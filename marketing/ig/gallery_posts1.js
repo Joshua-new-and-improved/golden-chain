@@ -10,13 +10,13 @@ const posts=[
  {t:'quote',img:'ric-cover',h:'So at every Mass',p:'You borrow his words. And the “roof” is you: Christ is about to come under it.',b:'Honest about our unworthiness. Confident in His word.'},
  {t:'end',img:'ric-cover',h:'Say it like you <em>mean it</em> this Sunday.',p:'Read Matthew 8 with Augustine and Chrysostom in Golden Chain.'}]},
 {id:'21-advent-explained',slides:[
- {t:'cover',img:'duc-cover',k:'Advent begins Sunday',lines:['Advent is not','early Christmas.']},
+ {t:'cover',img:'duc-cover',k:'First Sunday of Advent',lines:['Advent is not','early Christmas.']},
  {t:'detail',img:'duc-isaiah',pos:'tr',a:'Advent means “coming.” It looks two ways:',b:'back to Bethlehem, and forward to the end of time.'},
  {t:'pano',img:'duc-pano',of:2,i:0,pos:'bl',a:'Until 16 December the readings look forward:',b:'Christ will come again in glory.'},
  {t:'pano',img:'duc-pano',of:2,i:1,pos:'br',a:'From 17 December they turn to the manger:',b:'God came as a baby.'},
  {t:'frame',img:'duc-full',h:470,lead:'<b>Violet</b> means waiting, not mourning. <b>Rose</b> on 13 December means rejoice: halfway there. <b>One more candle</b> each week: the light grows. Then the <b>O Antiphons</b>, 17 to 23 December.'},
  {t:'detail',img:'duc-ezekiel',pos:'bl',sm:1,a:'The world starts Christmas in October. Advent says: not yet.',b:'Waiting is what makes the feast a feast.'},
- {t:'end',img:'duc-cover',h:'Four weeks. <em>Ten minutes</em> a day.',p:'Our Advent challenge starts Sunday in Golden Chain.'}]},
+ {t:'end',img:'duc-cover',h:'Four weeks. <em>Ten minutes</em> a day.',p:'Our Advent challenge starts today in Golden Chain.'}]},
 {id:'22-advent-challenge',slides:[
  {t:'cover',img:'jdf-cover',k:'First Sunday of Advent',lines:['The ten-minute','Advent challenge.']},
  {t:'detail',img:'jdf-hands',pos:'tl',a:'Every day until Christmas:',b:'read the Gospel, read one Father on it, pray one line, tick it off.'},
