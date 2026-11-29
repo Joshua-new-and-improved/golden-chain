@@ -154,7 +154,7 @@ function wkStoryHTML(w,i){
   if(!S2)return `<p class="wk-lead wk-drop">${esc(d.what)}</p>`;
   let n=0,first=true;
   return S2.map(x=>{
-    if(x.startsWith("img:")){const [k,cap]=x.slice(4).split("|");if(k===d.img)return "";n++;return wkFig(k,{cls:"wk-inline "+(n%2?"r":"l"),cap});}
+    if(x.startsWith("img:")){const [k,cap]=x.slice(4).split("|");if(k===d.img)return "";n++;return wkFig(k,{cls:"wk-inline "+(n%2?"r":"l"),cap:(cap||"").replace(/\s*\([^)]*\)\s*$/,"")});}
     const h=`<p class="wk-story-p${first?" wk-drop":""}">${esc(x)}</p>`;first=false;return h;}).join("");
 }
 function wkDayHTML(w,i,embed){
