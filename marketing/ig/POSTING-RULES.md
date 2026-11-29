@@ -36,3 +36,4 @@
 35. Post 21-advent-explained also NOT posted: Chrome offline at 18:30 Fri 27 Nov. Pending queue in order: 20, 57, 21.
 36. Post 55-advent NOT posted: Chrome offline at 12:30 Sat 28 Nov. Pending queue: 20, 57, 21, 55 (55 is the Advent-eve post; it is time-sensitive for 28-29 Nov).
 37. Post 35-watch NOT posted: Chrome offline at 18:30 Sat 28 Nov. Pending queue: 55, 35, 21, 20, 57.
+38. Post 58-four-flames NOT posted: Chrome offline at 12:30 Sun 29 Nov (First Sunday of Advent). Pending queue: 58, 55, 35, 21, 20, 57 (+22 due 18:30 today).
