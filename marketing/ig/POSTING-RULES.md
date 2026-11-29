@@ -38,3 +38,4 @@
 37. Post 35-watch NOT posted: Chrome offline at 18:30 Sat 28 Nov. Pending queue: 55, 35, 21, 20, 57.
 38. Post 58-four-flames NOT posted: Chrome offline at 12:30 Sun 29 Nov (First Sunday of Advent). Pending queue: 58, 55, 35, 21, 20, 57 (+22 due 18:30 today).
 39. Sun 29 Nov ~17:00 (Joshua: post everything that hasn't gone up): posted 20, 57, 21, 55, 35, 58 in that order (captions for 21/35/57 adjusted for dates; 21 cover re-rendered 'First Sunday of Advent'). Profile 38 posts. If any of their scheduled/retry bookings fire, reply "already posted". 55 slides had to be re-saved at q90 to fit the 3.8 MB upload cap. Next: 22 at 18:30 today.
+40. Post 22-advent-challenge posted Sun 29 Nov 18:31 on schedule. Profile 39 posts.
