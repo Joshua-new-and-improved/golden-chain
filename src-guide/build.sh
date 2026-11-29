@@ -1,3 +1,4 @@
 #!/bin/sh
-# Files and their order: build_order.txt. Packs: see PACKS in build.py.
-cd /home/claude/gc && python3 build.py
+# Files and their order: build_order.txt. Packs: see PACKS in build.py (+ packs_extra.json).
+# gen_weeks.py resolves the Bible Weeks references against the Douay-Rheims JSON first.
+cd /home/claude/gc && python3 gen_weeks.py && python3 build.py

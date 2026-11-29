@@ -1,0 +1,1235 @@
+{
+"cr-rebuke": {
+"t": "The Rebuke of Adam and Eve",
+"a": "Domenichino",
+"d": "1626",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.111718.html",
+"w": 1600,
+"h": 1151
+},
+"cr-west": {
+"t": "The Expulsion of Adam and Eve from Paradise",
+"a": "Benjamin West",
+"d": "1791",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.70986.html",
+"w": 1600,
+"h": 1070
+},
+"cr-eden": {
+"t": "Adam and Eve in Paradise",
+"a": "Francesco Solimena",
+"d": "c. 1700",
+"m": "Art Institute of Chicago",
+"u": "https://www.artic.edu/artworks/101077",
+"w": 1244,
+"h": 1600
+},
+"cr-faed": {
+"t": "Expulsion of Adam and Eve",
+"a": "John Faed",
+"d": "1880s",
+"m": "Cleveland Museum of Art",
+"u": "https://clevelandart.org/art/1980.258",
+"w": 1245,
+"h": 1600
+},
+"cr-day1": {
+"t": "The First Day, plate 2, from Creation of the World",
+"a": "Jan Harmensz. Muller",
+"d": "1590",
+"m": "Art Institute of Chicago",
+"u": "https://www.artic.edu/artworks/268298",
+"w": 1426,
+"h": 1600
+},
+"cr-durer": {
+"t": "Adam and Eve",
+"a": "Albrecht Dürer",
+"d": "1504",
+"m": "Cleveland Museum of Art",
+"u": "https://clevelandart.org/art/1944.473",
+"w": 1237,
+"h": 1600
+},
+"cr-cain": {
+"t": "Cain Killing Abel",
+"a": "Jan Harmensz. Muller",
+"d": "c. 1589",
+"m": "Art Institute of Chicago",
+"u": "https://www.artic.edu/artworks/268716",
+"w": 1600,
+"h": 1349
+},
+"cr-paolo": {
+"t": "The Annunciation and Expulsion from Paradise",
+"a": "Giovanni di Paolo",
+"d": "c. 1435",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.364.html",
+"w": 1600,
+"h": 1375
+},
+"no-turner": {
+"t": "The Evening of the Deluge",
+"a": "Joseph Mallord William Turner",
+"d": "c. 1843",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.46064.html",
+"w": 1591,
+"h": 1600
+},
+"no-linnell": {
+"t": "Noah:  The Eve of the Deluge",
+"a": "John Linnell",
+"d": "1848",
+"m": "Cleveland Museum of Art",
+"u": "https://clevelandart.org/art/1972.119",
+"w": 1600,
+"h": 1053
+},
+"no-castig": {
+"t": "Noah and the Animals Entering the Ark",
+"a": "Giovanni Benedetto Castiglione",
+"d": "1650–55",
+"m": "Cleveland Museum of Art",
+"u": "https://clevelandart.org/art/1993.222",
+"w": 1600,
+"h": 828
+},
+"no-monaco": {
+"t": "Noah",
+"a": "Lorenzo Monaco (Piero di Giovanni)",
+"d": "ca. 1408–10",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/436914",
+"w": 1084,
+"h": 1600
+},
+"no-rembr": {
+"t": "Noah's Ark",
+"a": "Rembrandt van Rijn",
+"d": "c. 1660",
+"m": "Art Institute of Chicago",
+"u": "https://www.artic.edu/artworks/90522",
+"w": 1600,
+"h": 1309
+},
+"no-sacr": {
+"t": "Noah's Sacrifice, plate IX from The Creation and Early History of Man",
+"a": "Jan Wierix",
+"d": "1606",
+"m": "Art Institute of Chicago",
+"u": "https://www.artic.edu/artworks/127364",
+"w": 1600,
+"h": 1248
+},
+"no-babel": {
+"t": "Destruction of the Tower of Babel: at right men and women flee from the burning tower, at left men and women raise their hands toward two flying angels, from \"Liber Genesis\"",
+"a": "Crispijn de Passe the Elder",
+"d": "1612",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/414782",
+"w": 1600,
+"h": 1073
+},
+"no-flandes": {
+"t": "The Baptism of Christ",
+"a": "Juan de Flandes",
+"d": "c. 1508/1519",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.46124.html",
+"w": 1019,
+"h": 1600
+},
+"ab-guardi": {
+"t": "Abraham Welcoming the Three Angels",
+"a": "Francesco Guardi",
+"d": "1750s",
+"m": "Cleveland Museum of Art",
+"u": "https://clevelandart.org/art/1952.235.4",
+"w": 1600,
+"h": 1184
+},
+"ab-rubens": {
+"t": "The Meeting of Abraham and Melchizedek",
+"a": "Sir Peter Paul Rubens",
+"d": "c. 1626",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.45640.html",
+"w": 1600,
+"h": 1277
+},
+"ab-guardi2": {
+"t": "The Angels Appearing to Abraham",
+"a": "Francesco Guardi",
+"d": "1750s",
+"m": "Cleveland Museum of Art",
+"u": "https://clevelandart.org/art/1952.235.3",
+"w": 1600,
+"h": 1176
+},
+"ab-lot": {
+"t": "Lot and His Family Leaving Sodom",
+"a": "Lucas Emil Vorsterman",
+"d": "1620",
+"m": "Cleveland Museum of Art",
+"u": "https://clevelandart.org/art/1991.266",
+"w": 1600,
+"h": 1369
+},
+"ab-teniers": {
+"t": "Abraham's Sacrifice of Isaac",
+"a": "David Teniers the Younger",
+"d": "1654–56",
+"m": "Art Institute of Chicago",
+"u": "https://www.artic.edu/artworks/111649",
+"w": 1600,
+"h": 1094
+},
+"ab-sarto": {
+"t": "The Sacrifice of Isaac",
+"a": "Andrea del Sarto",
+"d": "c. 1527",
+"m": "Cleveland Museum of Art",
+"u": "https://clevelandart.org/art/1937.577",
+"w": 1239,
+"h": 1600
+},
+"jo-blessing": {
+"t": "Isaac Blessing Jacob",
+"a": "Gerbrand van den Eeckhout",
+"d": "1642",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/436266",
+"w": 1600,
+"h": 1261
+},
+"ab-hagar": {
+"t": "Abraham Casting out Hagar and Ishmael",
+"a": "Rembrandt van Rijn",
+"d": "1637",
+"m": "Cleveland Museum of Art",
+"u": "https://clevelandart.org/art/1926.474",
+"w": 1239,
+"h": 1600
+},
+"ab-monaco": {
+"t": "Abraham",
+"a": "Lorenzo Monaco (Piero di Giovanni)",
+"d": "ca. 1408–10",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/436911",
+"w": 1054,
+"h": 1600
+},
+"jo-wrestle": {
+"t": "Jacob Wrestling with the Angel",
+"a": "Eugène Delacroix",
+"d": "1850",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/371674",
+"w": 1192,
+"h": 1600
+},
+"jo-guercino": {
+"t": "Joseph and Potiphar's Wife",
+"a": "Giovanni Francesco Barbieri, called Guercino",
+"d": "1649",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.66776.html",
+"w": 1600,
+"h": 1203
+},
+"jo-egypt": {
+"t": "Joseph of Egypt",
+"a": "Master of the Griselda Legend",
+"d": "c. 1490/1495",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.41612.html",
+"w": 920,
+"h": 1600
+},
+"jo-prison": {
+"t": "Joseph Interpreting the Dreams of His Fellow Prisoners",
+"a": "Master of the Story of Joseph",
+"d": "",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/437034",
+"w": 1600,
+"h": 1576
+},
+"jo-coypel": {
+"t": "Joseph Recognized by his Brothers",
+"a": "Charles Antoine Coypel",
+"d": "18th century",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/341466",
+"w": 1600,
+"h": 1240
+},
+"ex-veronese": {
+"t": "The Finding of Moses",
+"a": "Veronese",
+"d": "c. 1581/1582",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.45.html",
+"w": 1210,
+"h": 1600
+},
+"jo-breu": {
+"t": "Joseph Interpreting the Dreams of Pharaoh",
+"a": "Jörg Breu the Younger",
+"d": "ca. 1534–47",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/435776",
+"w": 1362,
+"h": 1600
+},
+"ex-firstborn": {
+"t": "The Death of the First Born",
+"a": "Erastus Salisbury Field",
+"d": "1865–80",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/10878",
+"w": 1600,
+"h": 1220
+},
+"ex-bush": {
+"t": "Landscape with Moses and the Burning Bush",
+"a": "Domenichino (Domenico Zampieri)",
+"d": "1610–16",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/436205",
+"w": 1240,
+"h": 1600
+},
+"ex-manna": {
+"t": "The Gathering of Manna",
+"a": "Bachiacca",
+"d": "1540/1555",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.41614.html",
+"w": 1358,
+"h": 1600
+},
+"ex-tau": {
+"t": "Plaque with Marking of the Door with the Letter Tau",
+"a": "",
+"d": "ca. 1200",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/464426",
+"w": 1600,
+"h": 1418
+},
+"ex-rock": {
+"t": "Moses Striking the Rock",
+"a": "Joachim Anthonisz Wtewael",
+"d": "1624",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.53142.html",
+"w": 1600,
+"h": 1065
+},
+"ex-field": {
+"t": "Pharaoh's Army Marching",
+"a": "Erastus Salisbury Field",
+"d": "c. 1865/1880",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.56731.html",
+"w": 1600,
+"h": 1198
+},
+"ex-calf": {
+"t": "The Worship of the Golden Calf",
+"a": "Workshop of Jacopo Tintoretto",
+"d": "c. 1594",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.321.html",
+"w": 1600,
+"h": 929
+},
+"jo-sold": {
+"t": "Manuscript Illumination with Joseph Sold by His Brothers in an Initial V, from an Antiphonary",
+"a": "Giovanni Pietro da Cemmo",
+"d": "ca. 1490",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/468925",
+"w": 1600,
+"h": 1597
+},
+"ju-jericho": {
+"t": "Plate 10: The Fall of Jericho, from \"The Battles of the Old Testament\"",
+"a": "Antonio Tempesta",
+"d": "ca. 1590–1610",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/401328",
+"w": 1600,
+"h": 1171
+},
+"ex-moses": {
+"t": "Moses",
+"a": "Lorenzo Monaco (Piero di Giovanni)",
+"d": "ca. 1408–10",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/436913",
+"w": 1171,
+"h": 1600
+},
+"ju-delilah": {
+"t": "Samson and Delilah",
+"a": "Gerrit van Honthorst",
+"d": "c. 1616",
+"m": "Cleveland Museum of Art",
+"u": "https://clevelandart.org/art/1968.23",
+"w": 1157,
+"h": 1600
+},
+"ju-samson": {
+"t": "Samson Rending the Lion",
+"a": "Albrecht Dürer",
+"d": "ca. 1497–98",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/336212",
+"w": 1185,
+"h": 1600
+},
+"ju-gideon": {
+"t": "Des Anges portant la Toison de Gedeon (The Angel and the Fleece of Gideon), from Recueil d'estampes d'après les plus beaux tableaux et d'après les plus beaux desseins qui sont en France (Cabinet Crozat)",
+"a": "Anne Claude de Caylus",
+"d": "1742",
+"m": "Art Institute of Chicago",
+"u": "https://www.artic.edu/artworks/281640",
+"w": 1184,
+"h": 1600
+},
+"da-abigail": {
+"t": "The Meeting of David and Abigail",
+"a": "Sir Peter Paul Rubens",
+"d": "c. 1630",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.99280.html",
+"w": 1600,
+"h": 1090
+},
+"ju-ruth": {
+"t": "Ruth and Boaz (recto)",
+"a": "",
+"d": "1600s",
+"m": "Cleveland Museum of Art",
+"u": "https://clevelandart.org/art/1954.684.a",
+"w": 1474,
+"h": 1600
+},
+"da-goliath": {
+"t": "David with the Head of Goliath",
+"a": "Andrea del Castagno",
+"d": "c. 1450/1455",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.1145.html",
+"w": 1131,
+"h": 1600
+},
+"ju-samuel": {
+"t": "The Story of Samuel",
+"a": "",
+"d": "mid-17th century",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/226424",
+"w": 1600,
+"h": 1106
+},
+"da-anoint": {
+"t": "Plate with David Anointed by Samuel",
+"a": "",
+"d": "629–630",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/464379",
+"w": 1600,
+"h": 1600
+},
+"da-battle": {
+"t": "Plate with the Battle of David and Goliath",
+"a": "",
+"d": "629–30",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/464377",
+"w": 1280,
+"h": 1600
+},
+"da-harp": {
+"t": "David Playing the Harp Before Saul",
+"a": "Lucas van Leyden",
+"d": "ca. 1508",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/364790",
+"w": 1184,
+"h": 1600
+},
+"da-nathan": {
+"t": "Nathan Admonishing David",
+"a": "Rembrandt (Rembrandt van Rijn)",
+"d": "1650–55",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/347895",
+"w": 1600,
+"h": 1175
+},
+"da-monaco": {
+"t": "David",
+"a": "Lorenzo Monaco (Piero di Giovanni)",
+"d": "ca. 1408–10",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/436912",
+"w": 1272,
+"h": 1600
+},
+"el-raven": {
+"t": "Elijah Fed by the Raven",
+"a": "Giovanni Girolamo Savoldo",
+"d": "c. 1510",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.46134.html",
+"w": 1286,
+"h": 1600
+},
+"el-widow": {
+"t": "The Prophet Elijah and the Widow of Zarephath",
+"a": "Cornelis van Poelenburch",
+"d": "c. 1630",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.131041.html",
+"w": 1600,
+"h": 1222
+},
+"da-solomon": {
+"t": "The Judgment of Solomon",
+"a": "Leonaert Bramer",
+"d": "1640s",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/435769",
+"w": 1600,
+"h": 1228
+},
+"el-chariot": {
+"t": "Elijah Taken Up in a Chariot of Fire",
+"a": "Giuseppe Angeli",
+"d": "c. 1740/1755",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.41685.html",
+"w": 1600,
+"h": 1046
+},
+"el-trans": {
+"t": "The Transfiguration, after Raphael",
+"a": "Biagio Pupini",
+"d": "1511–51",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/340574",
+"w": 1107,
+"h": 1600
+},
+"dn-rubens": {
+"t": "Daniel in the Lions' Den",
+"a": "Sir Peter Paul Rubens",
+"d": "c. 1614/1616",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.50298.html",
+"w": 1600,
+"h": 1082
+},
+"el-angel": {
+"t": "Elijah Visited by an Angel in the Wilderness (1 Kings 19:4-8)",
+"a": "Alessandro Magnasco",
+"d": "1687–1749",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/335975",
+"w": 1362,
+"h": 1600
+},
+"da-bathsheba": {
+"t": "The Toilet of Bathsheba",
+"a": "Rembrandt (Rembrandt van Rijn)",
+"d": "1643",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/437393",
+"w": 1600,
+"h": 1195
+},
+"dn-nebuchad": {
+"t": "Scenes from the Life of King Nebuchadnezzar",
+"a": "Nicola di Maestro Antonio d'Ancona",
+"d": "",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/436727",
+"w": 1600,
+"h": 550
+},
+"dn-dream": {
+"t": "Daniel interprets Nebuchadnezzar's Dream",
+"a": "Franz von Hauslab the Younger",
+"d": "1815–83",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/382751",
+"w": 1168,
+"h": 1600
+},
+"dn-praying": {
+"t": "Daniel Praying",
+"a": "William Holman Hunt",
+"d": "1849",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/891635",
+"w": 1600,
+"h": 1358
+},
+"jn-swallowed": {
+"t": "Jonah Swallowed",
+"a": "",
+"d": "280–90 CE",
+"m": "Cleveland Museum of Art",
+"u": "https://clevelandart.org/art/1965.237",
+"w": 1196,
+"h": 1600
+},
+"dn-susanna2": {
+"t": "Susanna and the Elders in the Garden, and the Trial of Susanna before the Elders",
+"a": "Master of Apollo and Daphne",
+"d": "c. 1500",
+"m": "Art Institute of Chicago",
+"u": "https://www.artic.edu/artworks/16218",
+"w": 1600,
+"h": 633
+},
+"dn-belshazzar": {
+"t": "Belshazzar's Feast",
+"a": "Jan Muller",
+"d": "ca. 1598",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/374030",
+"w": 1600,
+"h": 1432
+},
+"jn-gourd": {
+"t": "Jonah Under the Gourd Vine",
+"a": "",
+"d": "280–90 CE",
+"m": "Cleveland Museum of Art",
+"u": "https://clevelandart.org/art/1965.239",
+"w": 1600,
+"h": 1211
+},
+"jn-castup": {
+"t": "Jonah Cast Up",
+"a": "",
+"d": "280–90 CE",
+"m": "Cleveland Museum of Art",
+"u": "https://clevelandart.org/art/1965.238",
+"w": 1326,
+"h": 1600
+},
+"jn-praying": {
+"t": "Jonah Praying",
+"a": "",
+"d": "280–90 CE",
+"m": "Cleveland Museum of Art",
+"u": "https://clevelandart.org/art/1965.240",
+"w": 1204,
+"h": 1600
+},
+"dn-susanna": {
+"t": "Susanna",
+"a": "Domenico Tintoretto",
+"d": "c. 1580s",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.372.html",
+"w": 1094,
+"h": 1600
+},
+"jn-tobias": {
+"t": "Tobias and the Angel",
+"a": "Filippino Lippi",
+"d": "c. 1475/1480",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.370.html",
+"w": 1138,
+"h": 1600
+},
+"jn-tobias2": {
+"t": "Tobias and the Angel",
+"a": "Davide Ghirlandaio (David Bigordi)",
+"d": "ca. 1479",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/436488",
+"w": 1600,
+"h": 628
+},
+"jn-judith": {
+"t": "Judith with the Head of Holofernes",
+"a": "Lucas Cranach the Elder",
+"d": "ca. 1530",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/436038",
+"w": 1118,
+"h": 1600
+},
+"jn-heemsk": {
+"t": "Jonah Cast Out by the Whale onto the Shore of Nineveh",
+"a": "Maarten van Heemskerck",
+"d": "1566",
+"m": "Cleveland Museum of Art",
+"u": "https://clevelandart.org/art/2024.28",
+"w": 1600,
+"h": 1254
+},
+"jn-esther": {
+"t": "Esther before Ahasuerus",
+"a": "Artemisia Gentileschi",
+"d": "1620s",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/436453",
+"w": 1600,
+"h": 1224
+},
+"jn-macc": {
+"t": "Martyrdom of the Seven Maccabee Brothers and Their Mother",
+"a": "Dirck Vellert",
+"d": "ca. 1530–35",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/193425",
+"w": 1098,
+"h": 1600
+},
+"jn-mantegna": {
+"t": "Judith with the Head of Holofernes",
+"a": "Andrea Mantegna or Follower (Possibly Giulio Campagnola)",
+"d": "c. 1495/1500",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.1181.html",
+"w": 957,
+"h": 1600
+},
+"nt-zach": {
+"t": "The Annunciation to Zacharias; (verso) The Angel of the Annunciation",
+"a": "Giovanni di Paolo (Giovanni di Paolo di Grazia)",
+"d": "ca. 1455–60",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/458977",
+"w": 762,
+"h": 1600
+},
+"nt-blake": {
+"t": "The Angel Appearing to Zacharias",
+"a": "William Blake",
+"d": "1799–1800",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/435671",
+"w": 1600,
+"h": 1128
+},
+"nt-visit": {
+"t": "The Visitation with Saint Nicholas and Saint Anthony Abbot",
+"a": "Piero di Cosimo",
+"d": "c. 1489/1490",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.505.html",
+"w": 1600,
+"h": 1537
+},
+"nt-shepherds": {
+"t": "The Annunciation to the Shepherds",
+"a": "Jacopo Bassano",
+"d": "probably 1555/1560",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.267.html",
+"w": 1225,
+"h": 1600
+},
+"nt-johnbirth": {
+"t": "The Birth, Naming, and Circumcision of Saint John the Baptist",
+"a": "Giovanni Baronzio",
+"d": "c. 1335",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.41683.html",
+"w": 1339,
+"h": 1600
+},
+"nt-botticelli": {
+"t": "The Adoration of the Magi",
+"a": "Sandro Botticelli",
+"d": "c. 1478/1482",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.24.html",
+"w": 1600,
+"h": 1064
+},
+"nt-christus": {
+"t": "The Nativity",
+"a": "Petrus Christus",
+"d": "c. 1450",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.47.html",
+"w": 1187,
+"h": 1600
+},
+"nt-flight": {
+"t": "The Flight into Egypt",
+"a": "Vittore Carpaccio",
+"d": "c. 1515",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.32.html",
+"w": 1600,
+"h": 1036
+},
+"nt-present": {
+"t": "The Presentation in the Temple",
+"a": "Master of the Prado \"Adoration of the Magi\"",
+"d": "c. 1470/1480",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.46127.html",
+"w": 1324,
+"h": 1600
+},
+"nt-eyck": {
+"t": "The Annunciation",
+"a": "Jan van Eyck",
+"d": "c. 1434/1436",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.46.html",
+"w": 607,
+"h": 1600
+},
+"nt-angelico": {
+"t": "The Adoration of the Magi",
+"a": "Fra Angelico and Fra Filippo Lippi",
+"d": "c. 1440/1460",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.41581.html",
+"w": 1600,
+"h": 1600
+},
+"mi-poussin": {
+"t": "The Baptism of Christ",
+"a": "Nicolas Poussin",
+"d": "1641/1642",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.32692.html",
+"w": 1600,
+"h": 1259
+},
+"mi-temptation": {
+"t": "The Temptation of Christ",
+"a": "Juan de Flandes",
+"d": "c. 1500/1504",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.50726.html",
+"w": 1205,
+"h": 1600
+},
+"mi-greco": {
+"t": "Christ Cleansing the Temple",
+"a": "El Greco (Domenikos Theotokopoulos)",
+"d": "probably before 1570",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.43723.html",
+"w": 1600,
+"h": 1244
+},
+"sm-blessing": {
+"t": "Christ Blessing",
+"a": "Grifo di Tancredi",
+"d": "c. 1310",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.33.html",
+"w": 1136,
+"h": 1600
+},
+"mi-baptist": {
+"t": "Saint John the Baptist Preaching",
+"a": "Willem Reuter",
+"d": "c. 1665",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.129283.html",
+"w": 1600,
+"h": 1182
+},
+"sm-tombe": {
+"t": "Christ Preaching ('La Petite Tombe')",
+"a": "Rembrandt van Rijn",
+"d": "c. 1652",
+"m": "Cleveland Museum of Art",
+"u": "https://clevelandart.org/art/1958.306",
+"w": 1600,
+"h": 1211
+},
+"sm-beam": {
+"t": "The Parable of the Beam and the Mote",
+"a": "Netherlandish",
+"d": "ca. 1520–30",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/459281",
+"w": 1600,
+"h": 1415
+},
+"sm-charity": {
+"t": "Charity",
+"a": "Abraham Bloemaert",
+"d": "c. 1590",
+"m": "Cleveland Museum of Art",
+"u": "https://clevelandart.org/art/1994.10",
+"w": 1288,
+"h": 1600
+},
+"sm-lilies": {
+"t": "Gathering Lilies",
+"a": "Eastman Johnson",
+"d": "1865",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.140910.html",
+"w": 1269,
+"h": 1600
+},
+"pa-sower": {
+"t": "The Sower (The Parables of Our Lord and Saviour Jesus Christ)",
+"a": "Sir John Everett Millais",
+"d": "1864",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/382265",
+"w": 1262,
+"h": 1600
+},
+"pa-prodigal": {
+"t": "The Return of the Prodigal Son",
+"a": "Bartolomé Esteban Murillo",
+"d": "1667/1670",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.34956.html",
+"w": 1600,
+"h": 1450
+},
+"pa-samaritan": {
+"t": "The Good Samaritan",
+"a": "Domenico Fetti",
+"d": "ca. 1618–22",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/436302",
+"w": 1156,
+"h": 1600
+},
+"pa-puvis": {
+"t": "The Prodigal Son",
+"a": "Pierre Puvis de Chavannes",
+"d": "probably c. 1879",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.46675.html",
+"w": 1600,
+"h": 1167
+},
+"pa-shepherd": {
+"t": "Parable of the Good Shepherd",
+"a": "Philips Galle",
+"d": "1565",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/828276",
+"w": 1600,
+"h": 1222
+},
+"mr-jairus": {
+"t": "The Healing of Jairus' Daughter",
+"a": "",
+"d": "ca. 1520–25",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/198906",
+"w": 1224,
+"h": 1600
+},
+"mr-trans": {
+"t": "The Transfiguration",
+"a": "Franz Fallenter",
+"d": "1603",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/201366",
+"w": 1600,
+"h": 1056
+},
+"mr-delacroix": {
+"t": "Christ Asleep during the Tempest",
+"a": "Eugène Delacroix",
+"d": "ca. 1853",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/436176",
+"w": 1600,
+"h": 1318
+},
+"mr-water": {
+"t": "Christ Walking on Water, Holding the Hand of St. Peter (Second Composition), plate 9 from \"Les Tableaux de Rome, Les Eglises Jubilaires\" (The Paintings of Rome, The Churches Jubilee)",
+"a": "Jacques Callot",
+"d": "1607–11",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/415580",
+"w": 915,
+"h": 1366
+},
+"pa-judgment": {
+"t": "The Last Judgment",
+"a": "Joos van Cleve",
+"d": "ca. 1525–30",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/436794",
+"w": 1238,
+"h": 1600
+},
+"pa-lazarus": {
+"t": "The Parable of Lazarus and the Rich Man",
+"a": "Workshop of Domenico Fetti",
+"d": "1618/1628",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.229.html",
+"w": 1145,
+"h": 1600
+},
+"mr-lazarus": {
+"t": "The Raising of Lazarus",
+"a": "Benozzo Gozzoli",
+"d": "mid 1490s",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.1163.html",
+"w": 1600,
+"h": 1280
+},
+"mr-blind": {
+"t": "Christ Healing the Blind",
+"a": "El Greco (Domenikos Theotokopoulos)",
+"d": "ca. 1570",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/436572",
+"w": 1600,
+"h": 1330
+},
+"mr-lame": {
+"t": "Saints Peter and John Healing the Lame Man",
+"a": "Nicolas Poussin",
+"d": "1655",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/437330",
+"w": 1600,
+"h": 1209
+},
+"ps-wash": {
+"t": "Christ Washing the Feet of the Disciples, from \"The Small Passion\"",
+"a": "Albrecht Dürer",
+"d": "ca. 1508",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/387409",
+"w": 1265,
+"h": 1600
+},
+"ps-supper": {
+"t": "The Last Supper",
+"a": "Sebastiano Ricci",
+"d": "1713/1714",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.12130.html",
+"w": 1600,
+"h": 1030
+},
+"ps-agony": {
+"t": "The Agony in the Garden",
+"a": "Benvenuto di Giovanni",
+"d": "probably 1491",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.460.html",
+"w": 1600,
+"h": 1436
+},
+"ps-signorelli": {
+"t": "The Crucifixion",
+"a": "Luca Signorelli",
+"d": "c. 1504/1505",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.41690.html",
+"w": 1600,
+"h": 1152
+},
+"ps-carrying": {
+"t": "Christ Carrying the Cross",
+"a": "Benvenuto di Giovanni",
+"d": "probably 1491",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.41667.html",
+"w": 1600,
+"h": 1390
+},
+"ps-caravaggio": {
+"t": "The Denial of Saint Peter",
+"a": "Caravaggio (Michelangelo Merisi)",
+"d": "1610",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/437986",
+"w": 1600,
+"h": 1190
+},
+"ps-grunewald": {
+"t": "The Small Crucifixion",
+"a": "Matthias Grünewald",
+"d": "c. 1511/1520",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.46118.html",
+"w": 1189,
+"h": 1600
+},
+"ps-entomb": {
+"t": "The Entombment of Christ",
+"a": "Attributed to Fra Angelico",
+"d": "c. 1450",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.401.html",
+"w": 982,
+"h": 1600
+},
+"rs-marys": {
+"t": "Three Marys at the Tomb",
+"a": "Jacques Bellange",
+"d": "",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/369062",
+"w": 1093,
+"h": 1600
+},
+"ps-solario": {
+"t": "Lamentation",
+"a": "Andrea Solario",
+"d": "c. 1505-1507",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.46139.html",
+"w": 1441,
+"h": 1600
+},
+"rs-resurr": {
+"t": "The Resurrection",
+"a": "Benvenuto di Giovanni",
+"d": "probably 1491",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.41670.html",
+"w": 1600,
+"h": 1412
+},
+"rs-emmaus": {
+"t": "The Supper at Emmaus",
+"a": "Velázquez (Diego Rodríguez de Silva y Velázquez)",
+"d": "1622–23",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/437871",
+"w": 1600,
+"h": 1494
+},
+"rs-noli": {
+"t": "Christ as a Gardener Appearing to St. Mary Magdalen",
+"a": "Lucas van Leyden",
+"d": "1519",
+"m": "Cleveland Museum of Art",
+"u": "https://clevelandart.org/art/1953.350",
+"w": 1600,
+"h": 1274
+},
+"rs-thomas": {
+"t": "The Doubting Thomas, from \"The Small Passion\"",
+"a": "Albrecht Dürer",
+"d": "ca. 1510",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/387433",
+"w": 1234,
+"h": 1600
+},
+"ac-paul": {
+"t": "The Conversion of Saint Paul",
+"a": "Jacopo Tintoretto",
+"d": "c. 1544",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.46142.html",
+"w": 1600,
+"h": 1028
+},
+"ac-peter": {
+"t": "Guardroom with the Deliverance of Saint Peter",
+"a": "David Teniers the Younger",
+"d": "ca. 1645–47",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/437777",
+"w": 1600,
+"h": 1218
+},
+"ac-stephen2": {
+"t": "The Stoning of St. Stephen",
+"a": "Rembrandt (Rembrandt van Rijn)",
+"d": "1635",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/391554",
+"w": 1364,
+"h": 1600
+},
+"rs-ascension": {
+"t": "The Ascension",
+"a": "Johann Koerbecke",
+"d": "1456/1457",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.45890.html",
+"w": 1081,
+"h": 1600
+},
+"ac-tears": {
+"t": "The Tears of Saint Peter",
+"a": "Jusepe de Ribera (called Lo Spagnoletto)",
+"d": "ca. 1612–13",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/441971",
+"w": 1124,
+"h": 1600
+},
+"ac-athens": {
+"t": "Saint Paul preaching in Athens, after Raphael",
+"a": "Marcantonio Raimondi",
+"d": "ca. 1517–20",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/342755",
+"w": 1600,
+"h": 1189
+},
+"le-james": {
+"t": "The Apostle Saint James",
+"a": "Anton Maria Zanetti the Elder",
+"d": "1722",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/825915",
+"w": 816,
+"h": 1600
+},
+"le-michael": {
+"t": "Saint Michael the Archangel",
+"a": "Ignacio de Ries",
+"d": "1640s",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/437729",
+"w": 1078,
+"h": 1600
+},
+"ps-entry": {
+"t": "The Entry into Jerusalem (folio 156 recto), from a Mirror of Holiness (Mir’at al-quds) of Father Jerome Xavier",
+"a": "",
+"d": "1602–4",
+"m": "Cleveland Museum of Art",
+"u": "https://clevelandart.org/art/2005.145.156.a",
+"w": 820,
+"h": 1600
+},
+"ju-hannah": {
+"t": "Fol. 98r, Kings I, historiated initial F, Elkanah and Hannah kneeling before an altar with God appearing above",
+"a": "",
+"d": "c. 1275–1300",
+"m": "Cleveland Museum of Art",
+"u": "https://clevelandart.org/art/2008.2.98.a",
+"w": 1012,
+"h": 1600
+}
+}

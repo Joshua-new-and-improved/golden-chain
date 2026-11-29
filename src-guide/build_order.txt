@@ -20,6 +20,7 @@
 19_y3.js
 19b_y3.js
 20_capstone.js
+gen_lesson_index.js
 22_psy_domains.js
 22b_psy_extras.js
 40_t3a.js
@@ -130,6 +131,7 @@
 59n_ccc_courses.js
 60_pack_hooks.js
 61_search.js
+gen_ccc_slugs.js
 62_share_links.js
 63_welcome.js
 64_groups_plus.js
@@ -141,3 +143,4 @@
 69_vapol.js
 70_advent.js
 71_groups_fixes.js
+72_weeks_core.js
