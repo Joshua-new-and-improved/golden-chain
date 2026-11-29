@@ -144,3 +144,4 @@ gen_ccc_slugs.js
 70_advent.js
 71_groups_fixes.js
 72_weeks_core.js
+75_mass_cards.js

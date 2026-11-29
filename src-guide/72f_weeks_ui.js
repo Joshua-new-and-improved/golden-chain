@@ -149,38 +149,70 @@ async function wkPassage(el,w,i){
     const s0=segs[0];el.innerHTML=`<div class="wk-text">${html}</div><div class="wk-text-f"><span class="muted">Douay-Rheims (Challoner)</span>${s0?`<a href="#read-${s0[0]}-${s0[1]}-${s0[2]}">Read it with the full commentary in the Bible ›</a>`:""}</div>`;
   }catch(e){el.innerHTML=`<p class="muted">The passage could not load (are you offline?). <a href="#read-${segs[0]&&segs[0][0]}-${segs[0]&&segs[0][1]}-${segs[0]&&segs[0][2]}">Open it in the Bible</a></p>`;}
 }
-function wkDayPage(v,w,i){
-  const d=w.days[i];if(!d)return wkWeekPage(v,w);
-  wkActivateDay(w,i);
-  const k=wkKey(w,i),done=!!S.wk.done[k],cards=wkDeck(w.id).filter(c=>c.day===i);
-  const seg0=(WK_REF[k]||[])[0];
-  const fathers=d.fa.map(f=>`<article class="wk-father"><header><span class="wk-fa-i" aria-hidden="true">${esc(f[0].replace(/^(St|Pope St|Pope|The|Letter to the|Book of|Prophet|First Letter of)\s+/,"").charAt(0))}</span><span><strong>${esc(f[0])}</strong><span class="muted">${esc(f[1])} · ${esc(f[2])}</span></span></header>
+function wkStoryHTML(w,i){
+  const d=w.days[i],S2=(window.WK_STORY||{})[wkKey(w,i)];
+  if(!S2)return `<p class="wk-lead wk-drop">${esc(d.what)}</p>`;
+  let n=0,first=true;
+  return S2.map(x=>{
+    if(x.startsWith("img:")){const [k,cap]=x.slice(4).split("|");if(k===d.img)return "";n++;return wkFig(k,{cls:"wk-inline "+(n%2?"r":"l"),cap});}
+    const h=`<p class="wk-story-p${first?" wk-drop":""}">${esc(x)}</p>`;first=false;return h;}).join("");
+}
+function wkDayHTML(w,i,embed){
+  const d=w.days[i];const k=wkKey(w,i),done=!!S.wk.done[k],cards=wkDeck(w.id).filter(c=>c.day===i);
+  const seg0=(WK_REF[k]||[])[0];const hasStory=!!(window.WK_STORY||{})[k];
+  const words=hasStory?WK_STORY[k].filter(x=>!x.startsWith("img:")).join(" ").split(/\s+/).length:0;
+  const fathers=d.fa.map(f=>`<article class="wk-father wk-rise"><header><span class="wk-fa-i" aria-hidden="true">${esc(f[0].replace(/^(St|Pope St|Pope|The|Letter to the|Book of|Prophet|First Letter of)\s+/,"").charAt(0))}</span><span><strong>${esc(f[0])}</strong><span class="muted">${esc(f[1])} · ${esc(f[2])}</span></span></header>
     <div class="wk-fa-say${f[5]?" q":""}"><span class="wk-fa-l">${f[5]?"In his words":"What he says"}</span>${f[5]?"“":""}${esc(f[3])}${f[5]?"”":""}</div>
     <div class="wk-fa-plain"><span class="wk-fa-l">In plain words</span>${esc(f[4])}</div></article>`).join("");
-  v.innerHTML=`
-  <nav class="wk-crumb"><a href="#wk-${w.id}">‹ Week ${w.n}: ${esc(w.t)}</a><span>${i>0?`<a href="#wk-${w.id}-d${i}" aria-label="Previous day">‹ Day ${i}</a>`:""}${i<6?`<a href="#wk-${w.id}-d${i+2}" aria-label="Next day">Day ${i+2} ›</a>`:""}</span></nav>
-  <div class="wk-daybar">${w.days.map((x,j)=>`<a href="#wk-${w.id}-d${j+1}" class="${S.wk.done[wkKey(w,j)]?"done":""}${j===i?" cur":""}" aria-label="Day ${j+1}${j===i?" (this day)":""}">${j+1}</a>`).join("")}</div>
-  <article class="wk-day">
-   ${d.img?wkFig(d.img,{cls:"wk-dayimg",eager:true}):""}
-   <header class="wk-dayh"><div class="wk-num">Week ${w.n} · Day ${i+1} of 7</div><h1>${esc(d.t)}</h1>
-     <div class="wk-refrow"><span class="wk-ref">${esc(wkN(d.r))}</span>${seg0?`<a class="wk-open" href="#read-${seg0[0]}-${seg0[1]}-${seg0[2]}">Open in the Bible ›</a>`:""}</div></header>
-   <blockquote class="wk-key"><p>${esc(wkV(d.key))}</p><cite>${esc(wkN(d.key))}</cite></blockquote>
-   <section class="wk-sec"><h2>The passage</h2><details class="wk-pass" ${S.wk.passOpen===false?"":"open"}><summary>${esc(wkN(d.r))}</summary><div id="wk-ptext"></div></details></section>
-   <section class="wk-sec"><h2>What happens</h2><p class="wk-lead">${esc(d.what)}</p></section>
+  const m=wkImgMeta(d.img);
+  return `${embed?"":`<div class="wk-readbar" aria-hidden="true"><span></span></div>
+  <nav class="wk-crumb"><a href="#wk-${w.id}">‹ Week ${w.n}: ${esc(w.t)}</a><span>${i>0?`<a href="#wk-${w.id}-d${i}" aria-label="Previous day">‹ Day ${i}</a>`:""}${i<6?`<a href="#wk-${w.id}-d${i+2}" aria-label="Next day">Day ${i+2} ›</a>`:""}</span></nav>`}
+  <article class="wk-day${embed?" embed":""}">
+   <header class="wk-dhero${d.img?"":" noimg"}">${d.img?`<img src="${wkImgSrc(d.img)}" alt="${esc(m?m.t:"")}" decoding="async">`:""}
+     <div class="wk-dhero-in"><div class="wk-num">Week ${w.n} · Day ${i+1} of 7${hasStory?` · ${Math.max(3,Math.round(words/200)+6)} min`:""}</div><h1>${esc(d.t)}</h1>
+     <div class="wk-refrow"><span class="wk-ref">${esc(wkN(d.r))}</span>${seg0?`<a class="wk-open" href="#read-${seg0[0]}-${seg0[1]}-${seg0[2]}">Open in the Bible ›</a>`:""}</div></div>
+     ${d.img?`<button class="wk-zoom wk-whero-z" data-wkzoom="${esc(d.img)}" aria-label="About this painting">ⓘ</button>`:""}</header>
+   ${embed?"":`<div class="wk-daybar">${w.days.map((x,j)=>`<a href="#wk-${w.id}-d${j+1}" class="${S.wk.done[wkKey(w,j)]?"done":""}${j===i?" cur":""}" aria-label="Day ${j+1}${j===i?" (this day)":""}">${j+1}</a>`).join("")}</div>`}
+   <blockquote class="wk-key wk-rise"><p>${esc(wkV(d.key))}</p><cite>${esc(wkN(d.key))}</cite></blockquote>
+   <section class="wk-sec wk-story"><h2>The story</h2>${wkStoryHTML(w,i)}</section>
+   <section class="wk-sec"><h2>The passage</h2><details class="wk-pass"><summary><span>Read ${esc(wkN(d.r))} in the Douay-Rheims</span><span class="wk-chev" aria-hidden="true">⌄</span></summary><div class="wk-ptext"></div></details></section>
+   ${hasStory?`<section class="wk-sec wk-glance wk-rise"><h2>At a glance</h2><p>${esc(d.what)}</p></section>`:""}
    <section class="wk-sec"><h2>What the Fathers saw</h2><p class="muted wk-note">Each entry names its source. “In his words” marks a direct quotation; otherwise you are reading the substance of what he wrote.</p><div class="wk-fathers">${fathers}</div></section>
-   <section class="wk-sec wk-mean"><h2>What it means</h2><p>${esc(d.plain)}</p></section>
-   ${(d.more||[]).length?`<div class="wk-more">${d.more.map(m=>wkFig(m,{small:true})).join("")}</div>`:""}
-   <section class="wk-sec"><h2>Did you know?</h2><p class="muted wk-note">These are the facts Bible trivia loves to ask. They come up again in this week's quiz.</p><ol class="wk-facts">${d.facts.map(f=>`<li>${esc(f)}</li>`).join("")}</ol></section>
-   ${cards.length?`<section class="wk-sec"><h2>Memorise tonight</h2><p class="muted wk-note">These verses are now in <a href="#wk-review">Tonight's review</a>. Say the reference and the words aloud once before bed.</p><div class="wk-mem">${cards.map(c=>`<div class="wk-memc"><div class="wk-memr">${esc(wkN(c.ref))}<span class="chip">${esc(wkBoxLabel(c.id))}</span></div><p>${esc(wkV(c.ref))}</p><div class="wk-hook">${esc(c.hook)}</div></div>`).join("")}</div></section>`:""}
-   <section class="wk-sec wk-refl"><h2>Reflect</h2><p class="wk-ask">${esc(d.ask)}</p><label class="label" for="wk-note">Your notes (saved on this device)</label><textarea id="wk-note" rows="3" placeholder="Write a sentence or two…">${esc(S.wk.notes[k]||"")}</textarea></section>
-   <div class="wk-done">${done?`<span class="chip gold">✓ Studied</span>`:`<button class="primary" id="wk-mark">Mark Day ${i+1} as studied</button>`}
-     ${i<6?`<a class="btn" href="#wk-${w.id}-d${i+2}">Next: Day ${i+2} ›</a>`:`<a class="btn" href="#wk-${w.id}-quiz">Take the week's quiz ›</a>`}</div>
+   <section class="wk-sec wk-mean wk-rise"><h2>What it means</h2><p>${esc(d.plain)}</p></section>
+   ${(d.more||[]).length?`<div class="wk-more">${d.more.map(x=>wkFig(x,{small:true})).join("")}</div>`:""}
+   <section class="wk-sec"><h2>Did you know?</h2><p class="muted wk-note">These are the facts Bible trivia loves to ask. They come up again in this week's quiz.</p><ol class="wk-facts">${d.facts.map(f=>`<li class="wk-rise">${esc(f)}</li>`).join("")}</ol></section>
+   ${cards.length?`<section class="wk-sec"><h2>Memorise tonight</h2><p class="muted wk-note">These verses are now in <a href="#wk-review">Tonight's review</a>. Say the reference and the words aloud once before bed.</p><div class="wk-mem">${cards.map(c=>`<div class="wk-memc wk-rise"><div class="wk-memr">${esc(wkN(c.ref))}<span class="chip">${esc(wkBoxLabel(c.id))}</span></div><p>${esc(wkV(c.ref))}</p><div class="wk-hook">${esc(c.hook)}</div></div>`).join("")}</div></section>`:""}
+   <section class="wk-sec wk-refl"><h2>Reflect</h2><p class="wk-ask">${esc(d.ask)}</p><label class="label" for="wk-note-${k}">Your notes (saved on this device)</label><textarea class="wk-note" id="wk-note-${k}" rows="3" placeholder="Write a sentence or two…">${esc(S.wk.notes[k]||"")}</textarea></section>
+   <div class="wk-done">${done?`<span class="chip gold">✓ Studied</span>`:`<button class="primary wk-mark">Mark Day ${i+1} as studied</button>`}
+     ${i<6?`<a class="btn" href="#wk-${w.id}-d${i+2}">Next: Day ${i+2} ›</a>`:`<a class="btn" href="#wk-${w.id}-quiz">Take the week's quiz ›</a>`}${embed?`<a class="btn" href="#wk-${w.id}">Week ${w.n} overview</a>`:""}</div>
   </article>`;
-  wkPassage($("#wk-ptext"),w,i);
-  const det=$(".wk-pass");det.addEventListener("toggle",()=>{S.wk.passOpen=det.open;save();});
-  let t;$("#wk-note").oninput=e=>{clearTimeout(t);t=setTimeout(()=>{const x=e.target.value.trim();if(x)S.wk.notes[k]=x;else delete S.wk.notes[k];save();},400);};
-  const mk=$("#wk-mark");if(mk)mk.onclick=()=>{S.wk.done[k]=Date.now();save();toast(wkDoneN(w)===7?"Week complete! Take the quiz to finish.":`Day ${i+1} studied`);
-    location.hash=i<6?`#wk-${w.id}-d${i+2}`:`#wk-${w.id}`;};
+}
+function wkReveal(root){
+  const els=root.querySelectorAll(".wk-rise,.wk-inline,.wk-story-p");
+  if(!("IntersectionObserver" in window)||matchMedia("(prefers-reduced-motion: reduce)").matches){els.forEach(e=>e.classList.add("in"));return;}
+  const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}}),{rootMargin:"0px 0px -8% 0px"});
+  els.forEach(e=>io.observe(e));
+}
+function wkDayBind(root,w,i,embed,redraw){
+  const k=wkKey(w,i);wkReveal(root);
+  const det=root.querySelector(".wk-pass");let loaded=false;det.addEventListener("toggle",()=>{if(det.open&&!loaded){loaded=true;wkPassage(root.querySelector(".wk-ptext"),w,i);}});
+  let t;root.querySelector(".wk-note").oninput=e=>{clearTimeout(t);t=setTimeout(()=>{const x=e.target.value.trim();if(x)S.wk.notes[k]=x;else delete S.wk.notes[k];save();},400);};
+  const mk=root.querySelector(".wk-mark");if(mk)mk.onclick=()=>{S.wk.done[k]=Date.now();save();toast(wkDoneN(w)===7?"Week complete! Take the quiz to finish.":`Day ${i+1} studied`);
+    if(embed)redraw&&redraw();else location.hash=i<6?`#wk-${w.id}-d${i+2}`:`#wk-${w.id}`;};
+  if(!embed){const bar=document.querySelector(".wk-readbar span");if(bar){const art=root.querySelector(".wk-day");const f=()=>{if(!bar.isConnected){window.removeEventListener("scroll",f);return;}const r=art.getBoundingClientRect();const p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));bar.style.width=(p*100).toFixed(1)+"%";};window.addEventListener("scroll",f,{passive:true});f();}}
+}
+function wkDayPage(v,w,i){
+  const d=w.days[i];if(!d)return wkWeekPage(v,w);
+  wkActivateDay(w,i);v.innerHTML=wkDayHTML(w,i,false);wkDayBind(v,w,i,false);
+}
+// the day to study alongside today's Mass: the next unstudied day of the most recent week, or the season's suggested week
+function wkTodayPick(){
+  const started=WK.filter(w=>S.wk.start[w.id]).sort((a,b)=>S.wk.start[b.id]-S.wk.start[a.id]);
+  const tk=wkISO(new Date());
+  // if a day was studied today, keep showing it today
+  for(const w of started)for(let i=0;i<7;i++){const t=S.wk.done[wkKey(w,i)];if(t&&wkISO(new Date(t))===tk)return {w,i,today:true};}
+  const cur=started.find(w=>wkNextDay(w)!==null);if(cur)return {w:cur,i:wkNextDay(cur)};
+  const sea=wkSeason();const w=WKI[(sea&&sea.id)||"creation"];return {w,i:wkNextDay(w)??0,fresh:true};
 }
 
 // ----- flashcards (shared by week decks, famous verses and the nightly review) -----

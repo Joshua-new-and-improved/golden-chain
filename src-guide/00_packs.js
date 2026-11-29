@@ -3,7 +3,7 @@ const PACK_FILES=/*PACK_FILES*/{};
 const PACK_OK={};const _packP={};const _packRes={};
 // which packs each page needs (first part of the #hash)
 const PACK_NEEDS={lesson:["lessons"],academy:["lessons"],progress:["lessons"],
-  catechism:["ccc"],theology:["dq"],mass:["mass","intro"],reader:["intro","xref"],read:["intro","xref"],timeline:["intro"],groups:["studies"],group:["studies"],join:["studies"],dq:["dq"],saints:["deep"],weeks:["weeks"],wk:["weeks"]};
+  catechism:["ccc"],theology:["dq"],mass:["mass","intro"],reader:["intro","xref"],read:["intro","xref"],timeline:["intro"],groups:["studies"],group:["studies"],join:["studies"],dq:["dq"],saints:["deep"],weeks:["weeks"],wk:["weeks","wkstory"]};
 function packsFor(hash){const h=(hash||"#home").slice(1);const k=h.split("-")[0];return PACK_NEEDS[k]||[];}
 function PACK_DONE(n){PACK_OK[n]=1;try{packAfter(n);}catch(e){console.warn(e);}if(_packRes[n])_packRes[n]();}
 function packAfter(n){
