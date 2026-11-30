@@ -39,3 +39,6 @@
 38. Post 58-four-flames NOT posted: Chrome offline at 12:30 Sun 29 Nov (First Sunday of Advent). Pending queue: 58, 55, 35, 21, 20, 57 (+22 due 18:30 today).
 39. Sun 29 Nov ~17:00 (Joshua: post everything that hasn't gone up): posted 20, 57, 21, 55, 35, 58 in that order (captions for 21/35/57 adjusted for dates; 21 cover re-rendered 'First Sunday of Advent'). Profile 38 posts. If any of their scheduled/retry bookings fire, reply "already posted". 55 slides had to be re-saved at q90 to fit the 3.8 MB upload cap. Next: 22 at 18:30 today.
 40. Post 22-advent-challenge posted Sun 29 Nov 18:31 on schedule. Profile 39 posts.
+41. Mon 30 Nov 12:30: post 59-five-ways-metro NOT posted. Chrome was reachable and the grid showed 39 posts (59 not up), but no publish without Joshua's OK in chat; asked him, no reply yet. Pending.
+42. Mon 30 Nov 18:30: post 23-st-andrew-novena NOT posted: Chrome offline (extension not connected). Pending queue: 59, 23. 23 is time-sensitive (St Andrew is 30 Nov; novena wording may need adjusting if posted later).
+43. Mon 30 Nov 22:20: new posts 64-his-own-clothes, 65-the-mirror, 66-the-evidence (sad.js: reflective Passion series at Joshua's request; tally, mirror, evidence-tag and verdict layouts). Rendered and captioned (captions.json), NOT scheduled and NOT posted. Wait for Joshua to say when.
