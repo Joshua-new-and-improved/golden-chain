@@ -48,7 +48,7 @@ function mcWeek(sec){
   const fill=()=>{
     if(typeof wkTodayPick!=="function")return;
     const p=wkTodayPick(),w=p.w,i=p.i,d=w.days[i];
-    const h=sec.querySelector(".mc-t");h.innerHTML=`<span class="label">Bible Weeks · Week ${w.n}, Day ${i+1}</span><strong>${esc(d.t)}</strong><span class="muted">${esc(w.t)} · ${esc(wkN(d.r))}${p.fresh?" · suggested for the season":""}</span>`;
+    const h=sec.querySelector(".mc-t");h.innerHTML=`<span class="label">Bible Weeks · ${wkDF(w)?"Defend the Faith · ":""}Week ${w.n}, Day ${i+1}</span><strong>${esc(d.t)}</strong><span class="muted">${esc(w.t)} · ${esc(wkN(d.r))}${p.fresh?" · suggested for the season":""}</span>`;
     sec.querySelector(".mc-i").innerHTML=d.img?`<img src="${wkImgSrc(d.img,true)}" alt="">`:sec.querySelector(".mc-i").innerHTML;sec.querySelector(".mc-i").classList.toggle("pic",!!d.img);
     const draw=()=>{const q=wkTodayPick();if(q.w.id!==w.id||q.i!==i){fill();return;}
       wkActivateDay(w,i);inner.innerHTML=wkDayHTML(w,i,true);wkDayBind(inner,w,i,true,draw);};

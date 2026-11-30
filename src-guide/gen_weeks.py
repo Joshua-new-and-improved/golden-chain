@@ -3,19 +3,19 @@
 import json,re,subprocess,sys,os
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 BIB='/home/claude/golden-chain/bible/'
-FILES=['72a_weeks_gen.js','72b_weeks_hist.js','72c_weeks_proph.js','72d_weeks_gospel.js','72e_weeks_church.js']
+FILES=['72a_weeks_gen.js','72b_weeks_hist.js','72c_weeks_proph.js','72d_weeks_gospel.js','72e_weeks_church.js','76a_defend1.js','76b_defend2.js']
 js="global.window={};"+"".join("require('./%s');"%f for f in FILES)+"process.stdout.write(JSON.stringify({W:window.WK,F:window.WK_FAMOUS}))"
 D=json.loads(subprocess.check_output(['node','-e',js]))
-AB={'Gen':('genesis','Genesis'),'Ex':('exodus','Exodus'),'Jos':('joshua','Joshua'),'Jdg':('judges','Judges'),'Ru':('ruth','Ruth'),
+AB={'Gen':('genesis','Genesis'),'Ex':('exodus','Exodus'),'Lev':('leviticus','Leviticus'),'Num':('numbers','Numbers'),'Deut':('deuteronomy','Deuteronomy'),'Jos':('joshua','Joshua'),'Jdg':('judges','Judges'),'Ru':('ruth','Ruth'),
  '1 Sam':('1-samuel','1 Samuel'),'2 Sam':('2-samuel','2 Samuel'),'1 Kgs':('1-kings','1 Kings'),'2 Kgs':('2-kings','2 Kings'),
  'Dan':('daniel','Daniel'),'Jon':('jonah','Jonah'),'Tob':('tobit','Tobit'),'Jdt':('judith','Judith'),'Est':('esther','Esther'),
  '2 Mac':('2-maccabees','2 Maccabees'),'Ps':('psalms','Psalm'),'Prov':('proverbs','Proverbs'),'Eccl':('ecclesiastes','Ecclesiastes'),
  'Is':('isaiah','Isaiah'),'Jer':('jeremiah','Jeremiah'),'Mic':('micah','Micah'),'Mal':('malachi','Malachi'),
  'Mt':('matthew','Matthew'),'Mk':('mark','Mark'),'Lk':('luke','Luke'),'Jn':('john','John'),'Acts':('acts','Acts'),
  'Rom':('romans','Romans'),'1 Cor':('1-corinthians','1 Corinthians'),'2 Cor':('2-corinthians','2 Corinthians'),'Gal':('galatians','Galatians'),
- 'Eph':('ephesians','Ephesians'),'Phil':('philippians','Philippians'),'1 Thess':('1-thessalonians','1 Thessalonians'),
+ 'Eph':('ephesians','Ephesians'),'Phil':('philippians','Philippians'),'1 Thess':('1-thessalonians','1 Thessalonians'),'2 Thess':('2-thessalonians','2 Thessalonians'),'Col':('colossians','Colossians'),'Titus':('titus','Titus'),'Philem':('philemon','Philemon'),
  '1 Tim':('1-timothy','1 Timothy'),'2 Tim':('2-timothy','2 Timothy'),'Heb':('hebrews','Hebrews'),'Jas':('james','James'),
- '1 Pet':('1-peter','1 Peter'),'1 Jn':('1-john','1 John'),'Apoc':('revelation','Revelation')}
+ '1 Pet':('1-peter','1 Peter'),'2 Pet':('2-peter','2 Peter'),'3 Jn':('3-john','3 John'),'1 Jn':('1-john','1 John'),'Apoc':('revelation','Revelation')}
 B={}
 def book(s):
     if s not in B:B[s]=json.load(open(BIB+s+'.json'))
