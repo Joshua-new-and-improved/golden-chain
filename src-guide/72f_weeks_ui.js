@@ -118,7 +118,7 @@ function wkIndex(v){
 // ----- week page -----
 function wkWeekPage(v,w){
   const n=wkDoneN(w),q=S.wk.quiz[w.id],deck=wkDeck(w.id),inDeck=deck.filter(c=>S.wk.cards[c.id]).length,nx=wkNextDay(w);
-  const imgs=[...new Set([w.hero,...w.days.flatMap(d=>[d.img,...(d.more||[])]).filter(Boolean)])];
+  const imgs=[...new Set([w.hero,...w.days.flatMap((d,i)=>[d.img,...(d.more||[]),...((window.WK_DEEP||{})[wkKey(w,i)]||[]).flatMap(x=>[x.img,...x.body.filter(b=>b.startsWith("img:")).map(b=>b.slice(4).split("|")[0])])]).filter(Boolean)])];
   const T=wkTrack(w),prev=T.find(x=>x.n===w.n-1),next=T.find(x=>x.n===w.n+1);
   v.innerHTML=`
   <nav class="wk-crumb"><a href="#weeks">‹ All weeks</a><span>${prev?`<a href="#wk-${prev.id}" aria-label="Previous week">‹ Week ${prev.n}</a>`:""}${next?`<a href="#wk-${next.id}" aria-label="Next week">Week ${next.n} ›</a>`:""}</span></nav>
@@ -142,8 +142,10 @@ function wkWeekPage(v,w){
   <ol class="wk-days">${w.days.map((d,i)=>`<li><a href="#wk-${w.id}-d${i+1}" class="${S.wk.done[wkKey(w,i)]?"done":""}">
     <span class="wk-days-img">${d.img?`<img src="${wkImgSrc(d.img,true)}" alt="" loading="lazy" decoding="async">`:`<span class="wk-days-ph">${i+1}</span>`}</span>
     <span class="wk-days-t"><span class="label">Day ${i+1}${S.wk.done[wkKey(w,i)]?" · ✓ studied":""}</span><strong>${esc(d.t)}</strong><span class="muted">${esc(wkDF(w)?wkN(d.key):wkN(d.r))}</span></span></a></li>`).join("")}</ol>
+  ${(()=>{const L=w.days.flatMap((d,i)=>((window.WK_DEEP||{})[wkKey(w,i)]||[]).map((x,j)=>({x,i,j})));return L.length?`<h2 class="wk-h3">Hard questions this week</h2><p class="muted wk-note">${L.length} questions people most often ask about these chapters, each answered in full on its day.</p><ol class="wk-hq">${L.map(({x,i,j})=>`<li><a href="#wk-${w.id}-d${i+1}" data-hq="${j}"><span class="wk-dq-tag">${esc(x.tag||"Question")}</span><strong>${esc(x.t)}</strong><span class="muted">Day ${i+1} · ${esc(w.days[i].t)}</span></a></li>`).join("")}</ol>`:"";})()}
   <h2 class="wk-h3">Gallery</h2>
   <div class="wk-gal">${imgs.map(k=>{const m=wkImgMeta(k);return m?`<button class="wk-zoom" data-wkzoom="${esc(k)}" aria-label="${esc(m.t)}"><img src="${wkImgSrc(k,true)}" alt="${esc(m.t)}" loading="lazy" decoding="async"><span>${esc(m.t)}${m.a?` · ${esc(m.a)}`:""}</span></button>`:"";}).join("")}</div>`;
+  $$("[data-hq]",v).forEach(x=>x.onclick=()=>{window._wkOpen=+x.dataset.hq;});
 }
 
 // ----- day page -----
@@ -166,6 +168,26 @@ function wkStoryHTML(w,i){
     if(x.startsWith("img:")){const [k,cap]=x.slice(4).split("|");if(k===d.img)return "";n++;return wkFig(k,{cls:"wk-inline "+(n%2?"r":"l"),cap:(cap||"").replace(/\s*\([^)]*\)\s*$/,"")});}
     const h=`<p class="wk-story-p${first?" wk-drop":""}">${esc(x)}</p>`;first=false;return h;}).join("");
 }
+
+// ----- in-depth: hard questions and key words -----
+const wkRich=x=>esc(x).replace(/&lt;(\/?)b&gt;/g,"<$1b>");
+function wkDeepBody(blocks){let n=0;return blocks.map(b=>{
+  if(b.startsWith("h:"))return `<h3>${esc(b.slice(2))}</h3>`;
+  if(b.startsWith("img:")){const [k,cap]=b.slice(4).split("|");n++;return wkFig(k,{cls:"wk-dfig "+(n%2?"r":"l"),cap,small:false});}
+  if(b.startsWith("q:")){const [q,who]=b.slice(2).split("|");return `<blockquote class="wk-pq"><p>${esc(q)}</p>${who?`<cite>${esc(who)}</cite>`:""}</blockquote>`;}
+  if(b.startsWith("list:"))return `<ul class="wk-dl">${b.slice(5).split(";;").map(li=>`<li>${wkRich(li)}</li>`).join("")}</ul>`;
+  if(b.startsWith("box:")){const i=b.indexOf("|");return `<aside class="wk-box"><div class="wk-box-h">${esc(b.slice(4,i))}</div><p>${wkRich(b.slice(i+1))}</p></aside>`;}
+  if(b.startsWith("tl:"))return `<ol class="wk-tl">${b.slice(3).split(";;").map(e=>{const [w,t]=e.split("|");return `<li><span class="wk-tl-w">${esc(w)}</span><span class="wk-tl-t">${wkRich(t)}</span></li>`;}).join("")}</ol>`;
+  return `<p>${wkRich(b)}</p>`;}).join("");}
+function wkDeepHTML(w,i){
+  const k=wkKey(w,i),D=(window.WK_DEEP||{})[k],W=(window.WK_WORDS||{})[k];let h="";
+  if(D&&D.length){h+=`<section class="wk-sec wk-deep" id="wk-hard"><h2>Hard questions, answered</h2><p class="muted wk-note">The parts of this passage people most often misunderstand or ask about, explained in full. Tap a question to read the whole answer.</p>
+    ${D.map((x,j)=>{const words=JSON.stringify(x.body).split(/\s+/).length;const mins=Math.max(2,Math.round(words/220));const m=x.img&&wkImgMeta(x.img);
+    return `<details class="wk-dq${x.big?" big":""}" data-dq="${j}"><summary>${x.big&&x.img?`<span class="wk-dq-ban"><img src="${wkImgSrc(x.img,true)}" alt="" loading="lazy" decoding="async"></span>`:""}<span class="wk-dq-s"><span class="wk-dq-tag">${esc(x.tag||"Question")}</span><strong class="wk-dq-t">${esc(x.t)}</strong><span class="wk-dq-lead">${esc(x.lead)}</span><span class="wk-dq-more"><span class="o">Read the full answer</span><span class="c">Close</span> · ${mins} min</span></span>${!x.big&&x.img?`<span class="wk-dq-thumb"><img src="${wkImgSrc(x.img,true)}" alt="" loading="lazy" decoding="async"></span>`:""}</summary>
+      <div class="wk-dq-body">${x.big&&m?wkFig(x.img,{cls:"wk-dq-hero"}):""}${wkDeepBody(x.body)}${(x.src||[]).length?`<details class="wk-srcs"><summary>Sources and further reading (${x.src.length})</summary><ol>${x.src.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></details>`:""}
+      <button class="wk-dq-close" type="button">Close this answer ⌃</button></div></details>`;}).join("")}</section>`;}
+  if(W&&W.length)h+=`<section class="wk-sec"><h2>Key words</h2><p class="muted wk-note">The original words behind the English, and why they matter.</p><div class="wk-words">${W.map(x=>`<div class="wk-word wk-rise"><div class="wk-word-o" ${/[֐-׿]/.test(x[0])?'dir="rtl" lang="he"':/[Ͱ-Ͽἀ-῿]/.test(x[0])?'lang="grc"':""}>${esc(x[0])}</div><div class="wk-word-t">${esc(x[1])}</div><p>${esc(x[2])}</p></div>`).join("")}</div></section>`;
+  return h;}
 function wkDayHTML(w,i,embed){
   if(wkDF(w))return wkDefHTML(w,i,embed);
   const d=w.days[i];const k=wkKey(w,i),done=!!S.wk.done[k],cards=wkDeck(w.id).filter(c=>c.day===i);
@@ -189,6 +211,7 @@ function wkDayHTML(w,i,embed){
    ${hasStory?`<section class="wk-sec wk-glance wk-rise"><h2>At a glance</h2><p>${esc(d.what)}</p></section>`:""}
    <section class="wk-sec"><h2>What the Fathers saw</h2><p class="muted wk-note">Each entry names its source. “In his words” marks a direct quotation; otherwise you are reading the substance of what he wrote.</p><div class="wk-fathers">${fathers}</div></section>
    <section class="wk-sec wk-mean wk-rise"><h2>What it means</h2><p>${esc(d.plain)}</p></section>
+   ${wkDeepHTML(w,i)}
    ${(d.more||[]).length?`<div class="wk-more">${d.more.map(x=>wkFig(x,{small:true})).join("")}</div>`:""}
    <section class="wk-sec"><h2>Did you know?</h2><p class="muted wk-note">These are the facts Bible trivia loves to ask. They come up again in this week's quiz.</p><ol class="wk-facts">${d.facts.map(f=>`<li class="wk-rise">${esc(f)}</li>`).join("")}</ol></section>
    ${cards.length?`<section class="wk-sec"><h2>Memorise tonight</h2><p class="muted wk-note">These verses are now in <a href="#wk-review">Tonight's review</a>. Say the reference and the words aloud once before bed.</p><div class="wk-mem">${cards.map(c=>`<div class="wk-memc wk-rise"><div class="wk-memr">${esc(wkN(c.ref))}<span class="chip">${esc(wkBoxLabel(c.id))}</span></div><p>${esc(wkV(c.ref))}</p><div class="wk-hook">${esc(c.hook)}</div></div>`).join("")}</div></section>`:""}
@@ -205,6 +228,8 @@ function wkReveal(root){
 }
 function wkDayBind(root,w,i,embed,redraw){
   const k=wkKey(w,i);wkReveal(root);
+  root.querySelectorAll(".wk-dq-close").forEach(c=>c.onclick=()=>{const d=c.closest("details");d.open=false;d.scrollIntoView({behavior:"smooth",block:"start"});});
+  if(window._wkOpen!=null){const d=root.querySelector(`.wk-dq[data-dq="${window._wkOpen}"]`);window._wkOpen=null;if(d){d.open=true;setTimeout(()=>d.scrollIntoView({behavior:"smooth",block:"start"}),250);}}
   root.querySelectorAll('[data-wkcopy]').forEach(b=>b.onclick=()=>{const t=b.closest('.wk-short').querySelector('p').textContent+' ('+b.dataset.wkcopy+')';(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{b.textContent='Copied ✓';setTimeout(()=>b.textContent='Copy',1600);}).catch(()=>toast('Copy not available here'));});
   const det=root.querySelector(".wk-pass");let loaded=false;det.addEventListener("toggle",()=>{if(det.open&&!loaded){loaded=true;wkPassage(root.querySelector(".wk-ptext"),w,i);}});
   let t;root.querySelector(".wk-note").oninput=e=>{clearTimeout(t);t=setTimeout(()=>{const x=e.target.value.trim();if(x)S.wk.notes[k]=x;else delete S.wk.notes[k];save();},400);};

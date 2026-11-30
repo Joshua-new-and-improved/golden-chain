@@ -2293,5 +2293,113 @@
 "u": "https://www.nga.gov/collection/art-object-page.41635.html",
 "w": 1163,
 "h": 1600
+},
+"cr-bosch": {
+"t": "The Garden of Paradise",
+"a": "Workshop of Hieronymus Bosch",
+"d": "c. 1500–c. 1520",
+"m": "Art Institute of Chicago",
+"u": "https://www.artic.edu/artworks/22857",
+"w": 1600,
+"h": 1051
+},
+"cr-saraceni": {
+"t": "Paradise",
+"a": "Carlo Saraceni",
+"d": "ca. 1598",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/437607",
+"w": 1419,
+"h": 1600
+},
+"cr-teniers": {
+"t": "Adam and Eve in Paradise",
+"a": "David Teniers the Younger",
+"d": "1650s",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/459069",
+"w": 1205,
+"h": 1600
+},
+"cr-goltzius": {
+"t": "The Fall of Man",
+"a": "Hendrick Goltzius",
+"d": "1616",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.95659.html",
+"w": 1600,
+"h": 1201
+},
+"cr-durerws": {
+"t": "The Fall of Man [middle panel]",
+"a": "Workshop of Albrecht Altdorfer",
+"d": "c. 1535",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.41642.html",
+"w": 1273,
+"h": 1600
+},
+"cr-tapestry": {
+"t": "The Fall and Redemption of Man",
+"a": "",
+"d": "ca. 1480–90",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/463980",
+"w": 1600,
+"h": 1265
+},
+"cr-augglass": {
+"t": "Saint Augustine",
+"a": "",
+"d": "1340–50",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/471938",
+"w": 873,
+"h": 1600
+},
+"cr-aquinas": {
+"t": "Saint Thomas Aquinas Aided by Saints Peter and Paul",
+"a": "Bartolomeo degli Erri",
+"d": "",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/435617",
+"w": 1227,
+"h": 1600
+},
+"cr-godfather": {
+"t": "God the Father",
+"a": "Circle of Pierre Mignard I",
+"d": "after 1664",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.69367.html",
+"w": 1600,
+"h": 1243
+},
+"cr-bevilacqua": {
+"t": "God the Father",
+"a": "Ambrogio Bevilacqua",
+"d": "",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/438415",
+"w": 1600,
+"h": 857
+},
+"cr-andes": {
+"t": "Heart of the Andes",
+"a": "Frederic Edwin Church",
+"d": "1859",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/10481",
+"w": 1600,
+"h": 881
+},
+"cr-gdpparadise": {
+"t": "Paradise",
+"a": "Giovanni di Paolo (Giovanni di Paolo di Grazia)",
+"d": "1445",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/436512",
+"w": 1390,
+"h": 1600
 }
 }
