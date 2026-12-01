@@ -42,3 +42,4 @@
 41. Mon 30 Nov 12:30: post 59-five-ways-metro NOT posted. Chrome was reachable and the grid showed 39 posts (59 not up), but no publish without Joshua's OK in chat; asked him, no reply yet. Pending.
 42. Mon 30 Nov 18:30: post 23-st-andrew-novena NOT posted: Chrome offline (extension not connected). Pending queue: 59, 23. 23 is time-sensitive (St Andrew is 30 Nov; novena wording may need adjusting if posted later).
 43. Mon 30 Nov 22:20: new posts 64-his-own-clothes, 65-the-mirror, 66-the-evidence (sad.js: reflective Passion series at Joshua's request; tally, mirror, evidence-tag and verdict layouts). Rendered and captioned (captions.json), NOT scheduled and NOT posted. Wait for Joshua to say when.
+44. Tue 1 Dec 12:30: post 60-advent-prescription NOT posted: Chrome offline (extension not connected). Pending queue now: 59, 23, 60 (plus 64-66 ready, unscheduled). Publishing waits for Joshua's OK in chat.
