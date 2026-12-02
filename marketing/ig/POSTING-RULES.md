@@ -47,3 +47,4 @@
 46. Tue 1 Dec ~21:45 (Joshua: "post what needs to be posted"): posted 59, 23, 60, 24 in that order. 23 caption changed to say the novena began on his feast, 30 Nov ("not too late to start tonight"). Profile 43 posts. If any 59/23/60/24 booking fires again, reply "already posted". Still booked: 61 Wed 2 Dec 12:30, 62 Thu 3 Dec 12:30. Ready, unbooked: 64-66.
    CAPTION TIP: JS insertText/paste drops line breaks in the caption box; click the box and use computer type (keeps line breaks). Do not press Escape in the dialog (it asks to discard); click the dialog title to close the hashtag list.
 47. Wed 2 Dec 12:30: post 61-full-of-grace NOT posted: Chrome offline. Pending: 61 (+62 Thu 3 Dec 12:30). Needs Joshua's OK in chat to publish.
+48. Wed 2 Dec 18:30: post 36-universe-speaks-maths NOT posted: Chrome offline. Pending queue: 61, 36 (+62 Thu 3 Dec 12:30). Publish only with Joshua's OK in chat.
