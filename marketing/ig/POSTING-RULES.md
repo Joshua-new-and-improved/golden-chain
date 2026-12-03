@@ -50,3 +50,4 @@
 48. Wed 2 Dec 18:30: post 36-universe-speaks-maths NOT posted: Chrome offline. Pending queue: 61, 36 (+62 Thu 3 Dec 12:30). Publish only with Joshua's OK in chat.
 49. Thu 3 Dec 12:30: post 62-xavier-passport NOT posted: Chrome offline. Pending queue: 61, 36, 62 (62 is St Francis Xavier, feast 3 Dec: adjust wording if posted later). Publish only with Joshua's OK in chat.
 50. Thu 3 Dec 18:30: post 26-lewis-trilemma NOT posted: Chrome offline. Pending queue: 61, 36, 62, 26. Publish only with Joshua's OK in chat.
+51. Thu 3 Dec ~19:20 (Joshua: "try again"): posted 61, 36, 62, 26 in that order. Profile 47 posts. If any 61/36/62/26 booking fires again, reply "already posted". Nothing booked is pending now. Ready, unbooked: 64-66.
