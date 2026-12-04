@@ -2159,6 +2159,20 @@ button.primary,a.btn.primary{background:var(--accent);border-color:var(--accent)
 .wk-inline figcaption b{color:#efe6d4}
 @media (max-width:899px){header.top .wrap{flex-wrap:nowrap;gap:8px}.gc-theme{width:38px;height:38px}}
 @media (max-width:400px){.brand{font-size:1.3rem}.brand .mark{width:32px;height:32px}}
+/* contrast fixes found by the site audit */
+.wk{--wk-gold:#8a6414;--wk-gold-soft:color-mix(in srgb,#8a6414 12%,var(--card));--wk-ink:#243b80}
+:root[data-theme="dark"] .wk{--wk-gold:#d6b46a;--wk-ink:#cfdcf0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .wk{--wk-gold:#d6b46a;--wk-ink:#cfdcf0}}
+.as-today .asd-s,.ad-late,.adv-td .adv-gtd{color:var(--gold)}
+.cal-ob-k,.cal-ob{color:var(--rubric-red)!important}
+.ccc-wrong span{color:var(--rubric-red)}.ccc-o.bad{border-color:var(--rubric-red);background:color-mix(in srgb,var(--rubric-red) 10%,transparent)}.ccc-wrong{background:color-mix(in srgb,var(--rubric-red) 7%,transparent)}
+.gq-c[aria-pressed="true"]{background:#2f6a3c;border-color:#2f6a3c;color:#fff}
+:root[data-theme="dark"] :is(.sortgame .item[aria-pressed="true"],.bp-books button.cur,.bp-ch button.cur,.gcomp>.gc-send,.cal-c.today .cal-n,.ccc-steps b,.wk-how b,.wk-strip a.done b,.wk-daybar a.cur,.wk-tabs button[aria-selected="true"] .wk-tab-i){color:#14110d!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(.sortgame .item[aria-pressed="true"],.bp-books button.cur,.bp-ch button.cur,.gcomp>.gc-send,.cal-c.today .cal-n,.ccc-steps b,.wk-how b,.wk-strip a.done b,.wk-daybar a.cur,.wk-tabs button[aria-selected="true"] .wk-tab-i){color:#14110d!important}}
+.chips-row .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.cal-ob,.cal-ob-k{text-shadow:0 0 1px rgba(0,0,0,.4)}
+/* touch: give small controls a finger-sized target (≥40px) without changing how they look */
+@media (pointer:coarse){a.chip,button.chip,.wk-dq-x{min-height:40px}.who{display:inline-flex;align-items:center;min-height:40px}.blk{min-height:40px;min-width:40px}}
 /* ===================== end Design 2026 ===================== */
 </style>
 
@@ -5557,7 +5571,7 @@ const ERAS=[
   s:"Jacob's descendants multiply in Egypt and are enslaved. God reveals his name to Moses at the burning bush, strikes Egypt with plagues, saves Israel through the Passover and the Red Sea, and at Sinai makes Israel his covenant people, gives the Law, and comes to dwell among them in the Tabernacle.",
   more:"The Exodus is the central saving event of the Old Testament and the pattern for Christ's Passover from death to life (CCC 1150, 1334, 1363). The Law of Sinai shapes the rest of the Bible: the Ten Commandments (CCC 2056–2063), the priesthood, sacrifice and holiness codes of Leviticus.",
   figures:"Moses, Aaron, Miriam, Pharaoh, Jethro, Joshua, Bezalel"},
- {id:"wilderness",n:"The wilderness years",d:"Forty years after Sinai",col:"#a6814c",books:[["numbers","Numbers"],["deuteronomy","Deuteronomy"]],
+ {id:"wilderness",n:"The wilderness years",d:"Forty years after Sinai",col:"#8e6e41",books:[["numbers","Numbers"],["deuteronomy","Deuteronomy"]],
   s:"Israel travels from Sinai toward Canaan but refuses to enter the land when the spies report giants. A faithless generation dies in the desert; its children are counted, tested and taught. On the plains of Moab Moses renews the covenant in three great sermons and dies within sight of the land.",
   more:"The desert is the Bible's school of trust: manna, water from the rock, murmuring, rebellion and mercy (1 Cor 10:1–11 reads it as a warning and a type of the sacraments). Deuteronomy's 'Hear, O Israel' (6:4–5) becomes the first commandment Jesus names (Mk 12:29–30).",
   figures:"Moses, Aaron, Miriam, Caleb, Joshua, Korah, Balaam, Phinehas"},
@@ -5577,19 +5591,19 @@ const ERAS=[
   s:"Jerusalem and the Temple are destroyed and the leading families deported to Babylon. Far from the land, Israel mourns, repents and learns that God is not confined to one place. Ezekiel sees God's glory leave the Temple and promises a new heart and a new temple; Daniel keeps faith in a pagan court; Isaiah's later chapters announce comfort and return.",
   more:"Exile becomes a lasting biblical image of sin's effect and of the human condition before redemption. Much of the Old Testament reached its final shape during or after it.",
   figures:"Nebuchadnezzar, Ezekiel, Daniel, Shadrach, Meshach and Abednego, Baruch, Cyrus"},
- {id:"return",n:"Return and restoration",d:"538–c. 400 BC (Persian period)",col:"#3d8fb6",books:[["ezra","Ezra"],["nehemiah","Nehemiah"],["esther","Esther"],["haggai","Haggai"],["zechariah","Zechariah"],["malachi","Malachi"],["isaiah","Isaiah 56–66"],["1-chronicles","Chronicles (written now)"]],
+ {id:"return",n:"Return and restoration",d:"538–c. 400 BC (Persian period)",col:"#347a9b",books:[["ezra","Ezra"],["nehemiah","Nehemiah"],["esther","Esther"],["haggai","Haggai"],["zechariah","Zechariah"],["malachi","Malachi"],["isaiah","Isaiah 56–66"],["1-chronicles","Chronicles (written now)"]],
   s:"Cyrus of Persia lets the exiles return. Under Zerubbabel and the high priest Joshua they rebuild the Temple (completed 515 BC), urged on by Haggai and Zechariah. Ezra brings the Law and reforms the community; Nehemiah rebuilds Jerusalem's walls. In Persia, Esther saves her people from destruction.",
   more:"The restoration is real but modest: no Davidic king reigns, and the prophets look ahead to a messenger who will prepare the Lord's way (Mal 3:1), fulfilled in John the Baptist (Mk 1:2).",
   figures:"Cyrus, Zerubbabel, Haggai, Zechariah, Ezra, Nehemiah, Esther, Mordecai"},
- {id:"maccabees",n:"Greeks, Maccabees and the eve of the Messiah",d:"333–4 BC",col:"#d0782a",books:[["1-maccabees","1 Maccabees"],["2-maccabees","2 Maccabees"],["judith","Judith"],["sirach","Sirach"],["wisdom","Wisdom"],["daniel","Daniel 7–12 (visions)"]],
+ {id:"maccabees",n:"Greeks, Maccabees and the eve of the Messiah",d:"333–4 BC",col:"#a66021",books:[["1-maccabees","1 Maccabees"],["2-maccabees","2 Maccabees"],["judith","Judith"],["sirach","Sirach"],["wisdom","Wisdom"],["daniel","Daniel 7–12 (visions)"]],
   s:"Alexander the Great conquers the East; his successors rule Judea. Antiochus IV Epiphanes tries to force Greek religion on the Jews and desecrates the Temple (167 BC). Mattathias and his sons, led by Judas Maccabeus, revolt, purify the Temple (the origin of Hanukkah) and win independence. Rome takes control in 63 BC and Herod is made king.",
   more:"These centuries give the Church the deuterocanonical books that teach the resurrection of the body (2 Macc 7), prayer for the dead (2 Macc 12:46; CCC 1032), and creation from nothing (2 Macc 7:28; CCC 297), and the wisdom literature that prepares for the Word made flesh.",
   figures:"Alexander, Antiochus IV, Mattathias, Judas Maccabeus, Jonathan, Simon, Eleazar, the mother and her seven sons, Ben Sira"},
- {id:"messiah",n:"The Messiah",d:"c. 6 BC–AD 30/33",col:"#c09a2c",books:[["matthew","Matthew"],["mark","Mark"],["luke","Luke"],["john","John"]],
+ {id:"messiah",n:"The Messiah",d:"c. 6 BC–AD 30/33",col:"#8a6f20",books:[["matthew","Matthew"],["mark","Mark"],["luke","Luke"],["john","John"]],
   s:"The Word becomes flesh. Jesus is born of the Virgin Mary in Bethlehem, baptised by John, proclaims the Kingdom of God, calls the Twelve, heals and forgives, gives Peter the keys, institutes the Eucharist at the Last Supper, dies on the Cross, rises on the third day and ascends to the Father.",
   more:"Everything before points here, and everything after flows from here. The Gospels are 'the heart of all the Scriptures' (CCC 125), the principal witness to the life and teaching of the incarnate Word.",
   figures:"Jesus, Mary, Joseph, John the Baptist, Peter, the Twelve, Mary Magdalene, Pilate, Caiaphas"},
- {id:"church",n:"The Church",d:"AD 30–c. 100",col:"#6c7a89",books:[["acts","Acts"],["romans","Romans"],["1-corinthians","1–2 Corinthians"],["galatians","Galatians"],["ephesians","Ephesians"],["philippians","Philippians"],["colossians","Colossians"],["1-thessalonians","1–2 Thessalonians"],["1-timothy","1–2 Timothy, Titus"],["philemon","Philemon"],["hebrews","Hebrews"],["james","James"],["1-peter","1–2 Peter"],["1-john","1–3 John"],["jude","Jude"],["revelation","Revelation"]],
+ {id:"church",n:"The Church",d:"AD 30–c. 100",col:"#687583",books:[["acts","Acts"],["romans","Romans"],["1-corinthians","1–2 Corinthians"],["galatians","Galatians"],["ephesians","Ephesians"],["philippians","Philippians"],["colossians","Colossians"],["1-thessalonians","1–2 Thessalonians"],["1-timothy","1–2 Timothy, Titus"],["philemon","Philemon"],["hebrews","Hebrews"],["james","James"],["1-peter","1–2 Peter"],["1-john","1–3 John"],["jude","Jude"],["revelation","Revelation"]],
   s:"At Pentecost the Spirit is poured out and the Church is born. The Gospel spreads from Jerusalem to Samaria, Antioch and Rome. Paul is converted and becomes the apostle of the Gentiles; the Council of Jerusalem decides that Gentiles need not be circumcised. Letters guide the young churches in doctrine and life; Revelation unveils Christ's victory and the heavenly liturgy.",
   more:"The age of the Church continues until Christ returns. The New Testament closes with the Bride's prayer: 'Come, Lord Jesus' (Rev 22:20).",
   figures:"Peter, Paul, James, John, Stephen, Philip, Barnabas, Timothy, Lydia, Priscilla and Aquila"}

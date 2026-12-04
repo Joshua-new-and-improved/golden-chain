@@ -2159,6 +2159,20 @@ button.primary,a.btn.primary{background:var(--accent);border-color:var(--accent)
 .wk-inline figcaption b{color:#efe6d4}
 @media (max-width:899px){header.top .wrap{flex-wrap:nowrap;gap:8px}.gc-theme{width:38px;height:38px}}
 @media (max-width:400px){.brand{font-size:1.3rem}.brand .mark{width:32px;height:32px}}
+/* contrast fixes found by the site audit */
+.wk{--wk-gold:#8a6414;--wk-gold-soft:color-mix(in srgb,#8a6414 12%,var(--card));--wk-ink:#243b80}
+:root[data-theme="dark"] .wk{--wk-gold:#d6b46a;--wk-ink:#cfdcf0}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .wk{--wk-gold:#d6b46a;--wk-ink:#cfdcf0}}
+.as-today .asd-s,.ad-late,.adv-td .adv-gtd{color:var(--gold)}
+.cal-ob-k,.cal-ob{color:var(--rubric-red)!important}
+.ccc-wrong span{color:var(--rubric-red)}.ccc-o.bad{border-color:var(--rubric-red);background:color-mix(in srgb,var(--rubric-red) 10%,transparent)}.ccc-wrong{background:color-mix(in srgb,var(--rubric-red) 7%,transparent)}
+.gq-c[aria-pressed="true"]{background:#2f6a3c;border-color:#2f6a3c;color:#fff}
+:root[data-theme="dark"] :is(.sortgame .item[aria-pressed="true"],.bp-books button.cur,.bp-ch button.cur,.gcomp>.gc-send,.cal-c.today .cal-n,.ccc-steps b,.wk-how b,.wk-strip a.done b,.wk-daybar a.cur,.wk-tabs button[aria-selected="true"] .wk-tab-i){color:#14110d!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) :is(.sortgame .item[aria-pressed="true"],.bp-books button.cur,.bp-ch button.cur,.gcomp>.gc-send,.cal-c.today .cal-n,.ccc-steps b,.wk-how b,.wk-strip a.done b,.wk-daybar a.cur,.wk-tabs button[aria-selected="true"] .wk-tab-i){color:#14110d!important}}
+.chips-row .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.cal-ob,.cal-ob-k{text-shadow:0 0 1px rgba(0,0,0,.4)}
+/* touch: give small controls a finger-sized target (≥40px) without changing how they look */
+@media (pointer:coarse){a.chip,button.chip,.wk-dq-x{min-height:40px}.who{display:inline-flex;align-items:center;min-height:40px}.blk{min-height:40px;min-width:40px}}
 /* ===================== end Design 2026 ===================== */
 </style>
 
