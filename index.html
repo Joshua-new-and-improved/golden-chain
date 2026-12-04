@@ -5,7 +5,7 @@
 <title>Golden Chain · Scripture with St Thomas and the Fathers</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Read Scripture with St Thomas Aquinas and the Church Fathers: the whole Catholic Bible with commentary on every verse, daily Mass readings explained, theology, apologetics and prayers.">
-<meta name="theme-color" content="#f7f2e8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0f0d0a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f7f2e8" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#14110d" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Golden Chain">
 <meta property="og:title" content="Golden Chain · Scripture with St Thomas Aquinas and the Fathers">
@@ -27,39 +27,41 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400;1,7..72,600&display=swap">
+<script>try{var t=JSON.parse(localStorage.getItem("gc-theme")||"null");if(t==="day")document.documentElement.dataset.theme="light";else if(t==="compline")document.documentElement.dataset.theme="dark";}catch(e){}</script>
 <style>
 /* Layout: an Apple-style shell (frosted bar, white cards on a soft grey ground, large type) around study-guide readings
    modelled on Joshua's SLK 320 master guide: navy serif headings, colour-keyed callout boxes with a left rule. */
 :root{
-  --bg:#f7f2e8; --card:#fffdf8; --ink:#1c1a16; --muted:#6d6657; --line:#ddd5c3; --soft:#f0e9da;
-  --accent:#1f3a5f; --navy:#1f3a5f; --teal:#127a74; --gold:#a8730d;
-  --ok:#1e7634; --bad:#d70015; --warn:#b25000;
-  /* callout hues (guide colour key) */
-  --c-core:#1f3a5f; --c-def:#275fb9; --c-case:#9c5f0e; --c-apply:#26713e; --c-stance:#6a4bb0; --c-warn:#c0392b;
-  --c-analogy:#b64077; --c-hook:#886800; --c-check:#2473a8; --c-bridge:#8a5a2b; --c-clinical:#12807a; --c-confused:#3b5a86; --c-extra:#6e6e73;
-  --sense-lit:#5a4a2a; --sense-all:#275fb9; --sense-mor:#26713e; --sense-ana:#6a4bb0;
+  --bg:#f7f2e8; --card:#fcf9f3; --ink:#1e1a15; --muted:#6b6152; --line:#e2d8c6; --soft:#f2ebdd;
+  --accent:#2b4593; --navy:#243b80; --teal:#2f6a3c; --gold:#8a6414; --leaf:#b8923a; --rubric-red:#9a2d1f; --wall:#241612; --wall-ink:#efe6d4;
+  --ok:#2f6a3c; --bad:#9a2d1f; --warn:#8a4b0c; --season:#2f6a3c;
+  /* callout hues: collapsed onto the manuscript palette (lapis, rubric, gold, green, violet) */
+  --c-core:#243b80; --c-def:#2b4593; --c-case:#8a6414; --c-apply:#2f6a3c; --c-stance:#5b3a7a; --c-warn:#9a2d1f;
+  --c-analogy:#9a2d1f; --c-hook:#8a6414; --c-check:#2b4593; --c-bridge:#8a6414; --c-clinical:#2f6a3c; --c-confused:#243b80; --c-extra:#6b6152;
+  --sense-lit:#5a4a2a; --sense-all:#2b4593; --sense-mor:#2f6a3c; --sense-ana:#5b3a7a;
   /* legacy names used by components */
-  --surface:var(--card); --gloss:var(--soft); --rubric:var(--navy);
-  --f-ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --f-display:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --surface:var(--card); --gloss:var(--soft); --rubric:var(--rubric-red);
+  --f-ui:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --f-title:"Cormorant Garamond","EB Garamond",Georgia,"Times New Roman",serif;
+  --f-display:Literata,Georgia,"Times New Roman",serif;
   --f-body:var(--f-ui);
-  --f-read:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-read:Literata,Georgia,"Times New Roman",serif;
   --r:12px; --r-lg:20px; --shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(0,0,0,.06);
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0f0d0a; --card:#1b1813; --ink:#f3ecdf; --muted:#a8a08f; --line:#3a3429; --soft:#27221a;
-  --accent:#e6c97a; --navy:#a9c4ea; --teal:#5fc4bd; --gold:#e0b25a; --ok:#30d158; --bad:#ff453a; --warn:#ff9f0a;
-  --c-core:#7fa7d9; --c-def:#64a0ff; --c-case:#f0a548; --c-apply:#5cc27a; --c-stance:#a68ae8; --c-warn:#ff6b5e;
-  --c-analogy:#ee7fb0; --c-hook:#e8c547; --c-check:#5ab4ec; --c-bridge:#d19a63; --c-clinical:#4fc4ba; --c-confused:#8fa9d4; --c-extra:#a1a1a6;
-  --sense-lit:#d2bf93; --sense-all:#64a0ff; --sense-mor:#5cc27a; --sense-ana:#a68ae8;
+  --bg:#14110d; --card:#1d1914; --ink:#ece4d4; --muted:#a89b85; --line:#3a3228; --soft:#241f19;
+  --accent:#9fb3ec; --navy:#9fb3ec; --teal:#7fc29a; --gold:#d6b46a; --leaf:#d6b46a; --rubric-red:#e07a62; --wall:#0c0a08; --ok:#7fc29a; --bad:#e07a62; --warn:#e0a65a;
+  --c-core:#9fb3ec; --c-def:#9fb3ec; --c-case:#d6b46a; --c-apply:#7fc29a; --c-stance:#b99ad6; --c-warn:#e07a62;
+  --c-analogy:#e07a62; --c-hook:#d6b46a; --c-check:#9fb3ec; --c-bridge:#d6b46a; --c-clinical:#7fc29a; --c-confused:#9fb3ec; --c-extra:#a89b85;
+  --sense-lit:#d2bf93; --sense-all:#9fb3ec; --sense-mor:#7fc29a; --sense-ana:#b99ad6;
   --shadow:0 1px 2px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.4); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0f0d0a; --card:#1b1813; --ink:#f3ecdf; --muted:#a8a08f; --line:#3a3429; --soft:#27221a;
-  --accent:#e6c97a; --navy:#a9c4ea; --teal:#5fc4bd; --gold:#e0b25a; --ok:#30d158; --bad:#ff453a; --warn:#ff9f0a;
-  --c-core:#7fa7d9; --c-def:#64a0ff; --c-case:#f0a548; --c-apply:#5cc27a; --c-stance:#a68ae8; --c-warn:#ff6b5e;
-  --c-analogy:#ee7fb0; --c-hook:#e8c547; --c-check:#5ab4ec; --c-bridge:#d19a63; --c-clinical:#4fc4ba; --c-confused:#8fa9d4; --c-extra:#a1a1a6;
-  --sense-lit:#d2bf93; --sense-all:#64a0ff; --sense-mor:#5cc27a; --sense-ana:#a68ae8;
+  --bg:#14110d; --card:#1d1914; --ink:#ece4d4; --muted:#a89b85; --line:#3a3228; --soft:#241f19;
+  --accent:#9fb3ec; --navy:#9fb3ec; --teal:#7fc29a; --gold:#d6b46a; --leaf:#d6b46a; --rubric-red:#e07a62; --wall:#0c0a08; --ok:#7fc29a; --bad:#e07a62; --warn:#e0a65a;
+  --c-core:#9fb3ec; --c-def:#9fb3ec; --c-case:#d6b46a; --c-apply:#7fc29a; --c-stance:#b99ad6; --c-warn:#e07a62;
+  --c-analogy:#e07a62; --c-hook:#d6b46a; --c-check:#9fb3ec; --c-bridge:#d6b46a; --c-clinical:#7fc29a; --c-confused:#9fb3ec; --c-extra:#a89b85;
+  --sense-lit:#d2bf93; --sense-all:#9fb3ec; --sense-mor:#7fc29a; --sense-ana:#b99ad6;
   --shadow:0 1px 2px rgba(0,0,0,.5),0 8px 24px rgba(0,0,0,.4); color-scheme:dark}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -2109,6 +2111,55 @@ img{transition:opacity .35s}img[loading=lazy]:not([data-in]){opacity:0}img[data-
 .wk-hqd li a span{flex:1}
 .wk-hqd li em{flex:none;font:600 .62rem var(--f-ui);letter-spacing:.07em;text-transform:uppercase;font-style:normal;color:var(--muted)}
 @media(max-width:480px){.wk-hqd li em{display:none}.wk-hqg{grid-template-columns:1fr}}
+/* ===================== Design 2026 · "Vellum, Rubric & Lapis" ===================== */
+/* Warm vellum and iron-gall ink; rubric red to lead the eye; Marian lapis for every action; gold only as ornament. */
+header.top{border-top:4px solid var(--season)}
+.brand{font-family:var(--f-title);font-size:1.5rem;font-weight:600;letter-spacing:0}
+nav.main a{font-family:var(--f-ui)}
+nav.main a[aria-current="page"]{background:transparent;color:var(--ink);opacity:1;border-radius:0;box-shadow:inset 0 -2px 0 var(--leaf)}
+h1,h2{font-family:var(--f-title);font-weight:600;letter-spacing:0;font-variant-numeric:lining-nums}
+h1{font-size:clamp(2.35rem,5.2vw,3.7rem);line-height:1.02}
+h2{font-size:clamp(1.65rem,2.8vw,2.1rem);line-height:1.08}
+h3{font-family:var(--f-read);font-weight:600;letter-spacing:-.005em}
+.label{color:var(--rubric-red);letter-spacing:.13em}
+.brand,.wk-hero h1,.hero h1{text-wrap:balance}
+/* rubrics: verse numbers and drop capitals in red */
+.verses sup,.rd-text sup,.wk-text sup,.h-office .h-v sup{color:var(--rubric-red)}
+.dropcap::first-letter{font-family:var(--f-title);font-weight:600;color:var(--rubric-red);font-size:4.1em;line-height:.8}
+/* section headings in reading pages: ink, display face, a gold hairline */
+.reading h2,.notes h2,.dq h2,.exeg h2,.qa h2{font-family:var(--f-title);font-weight:600;color:var(--ink);font-size:clamp(1.6rem,2.6vw,1.95rem);border-bottom-color:color-mix(in srgb,var(--leaf) 55%,transparent)}
+.dq-tract h2,.prayer h3,.tcard h3,.bi-card h3,#termcard h3,.trad .tc h3,.flip .fa h3,.fc .face h2,.disp .ref{color:var(--ink)}
+.quote{border-left-color:var(--leaf)}
+/* actions: one accent, lapis */
+button.primary,a.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;border-radius:999px}
+:root[data-theme="dark"] button.primary,:root[data-theme="dark"] a.btn.primary{background:var(--accent);border-color:var(--accent);color:#14110d}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) button.primary,:root:not([data-theme="light"]) a.btn.primary{background:var(--accent);border-color:var(--accent);color:#14110d}}
+/* paintings hang on a dark gallery wall, with a museum caption */
+.wk-dfig{background:var(--wall);padding:16px 16px 12px;border-radius:14px;box-sizing:border-box}
+.wk-dfig img{box-shadow:0 14px 34px rgba(0,0,0,.5);border-radius:3px}
+.wk-dfig figcaption{color:#cbbfa8;font-family:var(--f-read)}
+.wk-hero,.hero{background:var(--wall)}
+.wk-hero h1,.hero h1{font-family:var(--f-title);font-weight:600}
+/* reading comfort: 60–68 characters a line */
+.wk-text,.rd-text,.verses .v,.wk-dq-body p{max-width:68ch}
+/* Compline toggle + line icons */
+.gc-theme{width:40px;height:40px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);display:inline-grid;place-items:center;padding:0;cursor:pointer;flex:none}
+.gc-theme:hover{border-color:var(--leaf)}
+.gc-ico{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.22em}
+.gc-theme .gc-ico{width:20px;height:20px}
+.gc-ico-w{display:inline-flex;color:var(--accent)}
+.gc-ico-slot{color:var(--accent);line-height:1}
+.gc-ico-slot .gc-ico{width:1.35em;height:1.35em}
+.wel-e .gc-ico,.gi-e .gc-ico{width:26px;height:26px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.wk-drop::first-letter,.wk-dq.big .wk-dq-body>p:first-of-type::first-letter{color:var(--rubric-red)}
+.wk-inline img{border-radius:3px;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.wk-inline{background:var(--wall);padding:14px 14px 12px;border-radius:14px;box-sizing:border-box}
+.wk-inline figcaption,.wk-inline figcaption b{color:#cbbfa8}
+.wk-inline figcaption b{color:#efe6d4}
+@media (max-width:899px){header.top .wrap{flex-wrap:nowrap;gap:8px}.gc-theme{width:38px;height:38px}}
+@media (max-width:400px){.brand{font-size:1.3rem}.brand .mark{width:32px;height:32px}}
+/* ===================== end Design 2026 ===================== */
 </style>
 
 </head>
@@ -2116,7 +2167,7 @@ img{transition:opacity .35s}img[loading=lazy]:not([data-in]){opacity:0}img[data-
 <header class="top"><div class="wrap">
   <a class="brand" href="#home"><img class="mark" src="brand/mark.svg?v=6" alt="" width="36" height="36">Golden Chain</a>
   <nav class="main" aria-label="Main">
-    <a href="#home">Home</a><a href="#reader">Bible</a><a href="#mass">Mass</a><a href="#hours">Hours</a><a href="#academy">Academy</a><a href="#groups">Groups</a><a href="#theology">Theology</a><a href="#prayers">Prayers</a><a href="#progress">Progress</a><details class="nav-more"><summary>More</summary><div class="nav-pop"><a href="#calendar">Calendar</a><a href="#catechism">Catechism notes</a><a href="#challenges">Challenges</a><a href="#questions">Life's questions</a><a href="#apologetics">Apologetics</a><a href="#highlights">My highlights</a><a href="#timeline">Timeline</a><a href="#gallery">Gallery</a><a href="#glossary">Glossary</a><a href="#cards">Flashcards</a><a href="#search">Search</a><a href="#support">Support 💛</a></div></details>
+    <a href="#home">Home</a><a href="#reader">Bible</a><a href="#mass">Mass</a><a href="#hours">Hours</a><a href="#academy">Academy</a><a href="#groups">Groups</a><a href="#theology">Theology</a><a href="#prayers">Prayers</a><a href="#progress">Progress</a><details class="nav-more"><summary>More</summary><div class="nav-pop"><a href="#calendar">Calendar</a><a href="#catechism">Catechism notes</a><a href="#challenges">Challenges</a><a href="#questions">Life's questions</a><a href="#apologetics">Apologetics</a><a href="#highlights">My highlights</a><a href="#timeline">Timeline</a><a href="#gallery">Gallery</a><a href="#glossary">Glossary</a><a href="#cards">Flashcards</a><a href="#search">Search</a><a href="#support">Support</a></div></details>
   </nav>
 </div></header>
 <div class="notice" id="ai-notice"><div class="wrap"><span>AI-prepared study aid, not an official Church text. Check summaries against the primary sources.</span><button class="notice-x" id="ai-notice-x" aria-label="Dismiss notice">×</button></div></div>
@@ -8895,7 +8946,7 @@ function welShortcuts(){const i=S.intent,c=S.intentCourse;const L=[];
   else if(i==="study"){add("#academy","🎓","The Academy","A course in Thomistic theology");add("#theology","🪜","Disputed questions","The hardest questions, in Summa form");add("#catechism","📜","The Catechism","All 96 sections, in depth");add("#apologetics","🛡️","Apologetics","Answer the objections");}
   else if(i==="explore"){add("#catechism-c1","✨","Why are we here?","The Catechism's first answer");add("#questions","💬","Big questions","Love, suffering, conscience, God");add("#apologetics","🛡️","Catholic beliefs, explained","Mary, the Pope, the saints and more");add("#reader","📖","Read the Gospels","In plain modern English");}
   return L;}
-function welRowHTML(){if(!S.intent)return `<div class="wel-cta"><span>👋 Make this page yours: tell us what brings you here.</span><button class="chip" data-welopen>Personalise</button></div>`;
+function welRowHTML(){if(!S.intent)return `<div class="wel-cta"><span>Make this page yours: tell us what brings you here.</span><button class="chip" data-welopen>Personalise</button></div>`;
   const it=WEL_INTENTS.find(x=>x[0]===S.intent);
   return `<section class="wel-row"><div class="wel-h"><span class="label">${it?it[1]+" "+esc(it[2]):"For you"}</span><button class="ghost wel-ch" data-welopen>Change</button></div><div class="wel-grid">${welShortcuts().map(([h,e,t,d])=>`<a href="${h}"><span class="wel-e">${e}</span><b>${esc(t)}</b><span class="muted">${esc(d)}</span></a>`).join("")}</div></section>`;}
 function welOpen(step){
@@ -9865,6 +9916,122 @@ function mcWeek(sec){
   };
   if(typeof packLoad==="function")packLoad(["weeks"]).then(fill).catch(()=>{sec.querySelector(".mc-t strong").textContent="Bible Weeks could not load (offline?)";});
 }
+
+
+// ---------- Design 2026 · "Vellum, Rubric & Lapis": season thread, Compline (night) mode, line icons for emoji ----------
+// Season: one thin band in the liturgical colour of the day. Compline: a reading-friendly dark mode the reader chooses.
+(function(){
+ const pad=n=>String(n).padStart(2,"0");
+ function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=(h+l-7*m+114)%31+1;return new Date(y,mo-1,da);}
+ const DAY=864e5,addD=(d,n)=>new Date(d.getTime()+n*DAY),same=(a,b)=>a.toDateString()===b.toDateString();
+ function season(now){
+  const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()),y=d.getFullYear();
+  const xmas=new Date(y,11,25),adv1=addD(xmas,-((xmas.getDay()||7)+21));     // 4th Sunday before Christmas
+  const ep=new Date(y,0,6),bapt=addD(ep,7-ep.getDay());                     // Sunday after 6 January
+  const E=easter(y),ash=addD(E,-46),pent=addD(E,49);
+  if(d>=xmas||d<=bapt) return ["Christmas","#b8923a"];
+  if(d>=adv1) return same(d,addD(adv1,14))?["Gaudete Sunday","#b9587a"]:["Advent","#5b3a7a"];
+  if(same(d,addD(E,-2))) return ["Good Friday","#9a2d1f"];
+  if(same(d,addD(E,-7))) return ["Palm Sunday","#9a2d1f"];
+  if(d>=ash&&d<E) return same(d,addD(E,-21))?["Laetare Sunday","#b9587a"]:["Lent","#5b3a7a"];
+  if(same(d,pent)) return ["Pentecost","#9a2d1f"];
+  if(d>=E&&d<pent) return ["Easter","#b8923a"];
+  return ["Ordinary Time","#2f6a3c"];
+ }
+ window.gcSeason=season;
+ const [sName,sCol]=season(new Date());
+ document.documentElement.style.setProperty("--season",sCol);
+ document.documentElement.dataset.season=sName;
+
+ // ----- Compline mode: Auto (follows the device) → Day → Compline -----
+ const KEY="gc-theme";
+ const get=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'"auto"')}catch(e){return "auto"}};
+ function apply(t){const r=document.documentElement;if(t==="day")r.dataset.theme="light";else if(t==="compline")r.dataset.theme="dark";else delete r.dataset.theme;
+  const dark=t==="compline"||(t!=="day"&&matchMedia("(prefers-color-scheme: dark)").matches);
+  const b=document.getElementById("gc-theme");if(b){b.setAttribute("aria-pressed",String(dark));b.title=dark?"Compline mode is on: switch to Day":"Switch to Compline (night) mode";b.setAttribute("aria-label",b.title);b.innerHTML=dark?ICO.sun:ICO.moon;}
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.setAttribute("content",dark?"#14110d":"#f7f2e8"));}
+ window.gcSetTheme=t=>{try{localStorage.setItem(KEY,JSON.stringify(t))}catch(e){}apply(t);};
+
+ // ----- Line icons that replace pictographic emoji in icon slots -----
+ const P={
+  book:"M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z",
+  cross:"M12 3v18M7 8h10",
+  pray:"M12 20V9.5L9.6 3.5 8.3 10 5.5 13.2V20M12 20V9.5l2.4-6 1.3 6.5 2.8 3.2V20M4 20h16",
+  dove:"M3 13c4 .5 6.5-1.5 8-6 1.2 3 3.2 4.8 6.5 4.8L21 10l-1 4c-1.8 3.2-5.6 5.2-9.6 4.4L6.5 21l.8-3.8C5.3 16.3 3.8 15 3 13z",
+  people:"M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2.5 20c.7-3.6 3.3-5.5 6.5-5.5s5.8 1.9 6.5 5.5M16 4.5a3 3 0 0 1 0 6M18 14.5c2 .6 3.2 2.4 3.5 5.5",
+  cap:"M3 9l9-5 9 5-9 5zM7 11v5c3 2 7 2 10 0v-5",
+  compass:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM15.5 8.5l-2 5-5 2 2-5z",
+  flame:"M12 21c-3.6 0-6-2.5-6-5.8 0-3.7 2.7-5.6 3.7-9.2 2.8 1.8 4.8 4.6 4.8 7.4.9-.8 1.4-1.8 1.4-2.8 1.4 1.4 2.1 3 2.1 4.6 0 3.3-2.4 5.8-6 5.8z",
+  bread:"M5 11a4 4 0 0 1 2-7h10a4 4 0 0 1 2 7v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z",
+  ring:"M12 21a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM9 6l3-3 3 3-3 3z",
+  map:"M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14",
+  search:"M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM21 21l-5-5",
+  clock:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",
+  cal:"M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+  candle:"M9 10h6v11H9zM12 10V7.5M12 3c1.1 1.4 1.5 2.5 0 4.3-1.5-1.8-1.1-2.9 0-4.3z",
+  scroll:"M8 4h10a2 2 0 0 1 2 2v1h-4M8 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7M8 4a2 2 0 0 1 2 2v12M11 10h4M11 14h4",
+  trophy:"M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M9 21h6M10 17h4",
+  speech:"M4 5h16v11H9l-5 4z",
+  thought:"M5 15a5 5 0 0 1 1-9.7A6 6 0 0 1 17 6a4.5 4.5 0 0 1 1 8.9H8zM7 19a1.3 1.3 0 1 0 0 .1",
+  ladder:"M8 3v18M16 3v18M8 7h8M8 12h8M8 17h8",
+  shield:"M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z",
+  star:"M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5l-5.4 3 1.2-6-4.5-4.2 6.1-.7z",
+  heart:"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z",
+  church:"M12 2v4M10 4h4M6 21V11l6-5 6 5v10M10 21v-5h4v5",
+  sun:"M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
+  moon:"M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z",
+  rose:"M12 21v-8M12 13c-3 0-5-2-5-5 2 0 3.5.5 5 2 1.5-1.5 3-2 5-2 0 3-2 5-5 5zM12 17c-2-1-4-1-5 0 1 1.5 3 1.5 5 0",
+  bulb:"M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z",
+  pen:"M4 20l4-1 11-11-3-3L5 16z",
+  lock:"M6 11h12v10H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3",
+  clip:"M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.7 17.2a1.7 1.7 0 0 1-2.4-2.4L15 7",
+  snow:"M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7",
+  tree:"M12 3l6 8h-3l4 6H5l4-6H6zM12 17v4",
+  teacher:"M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 21v-5a5 5 0 0 1 9-3M13 4h8v9h-5",
+  hand:"M8 12V5.5a1.5 1.5 0 0 1 3 0V11M11 10V4a1.5 1.5 0 0 1 3 0v6M14 10V5.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-6.5 7-2.7 0-4.5-1.6-5.8-3.8L3 13.5a1.5 1.5 0 0 1 2.6-1.5L8 15",
+  print:"M7 9V3h10v6M7 17H4v-8h16v8h-3M7 14h10v7H7z",
+  home:"M3 10.5 12 3l9 7.5V21H3z",
+  tool:"M14 7a4 4 0 0 0 5.3 5.3L21 14l-7 7-1.7-1.7A4 4 0 0 0 7 14L3 10l4-4z",
+  handshake:"M3 12l4-4 4 2 4-3 6 5-6 5-3-2-2 2z",
+  wine:"M8 3h8c0 5-1.5 8-4 8s-4-3-4-8zM12 11v8M8 21h8",
+  sword:"M14.5 3H21v6.5L9 21l-3-3zM5 16l3 3M3 21l2-2",
+  sunrise:"M3 18h18M7 18a5 5 0 0 1 10 0M12 4v4M5 9l1.5 1.5M19 9l-1.5 1.5",
+  refresh:"M4 12a8 8 0 1 0 3-6.2M4 4v4h4",
+  mega:"M3 10v4h4l8 5V5L7 10zM18 9a4 4 0 0 1 0 6",
+  party:"M4 20l5-14 9 9zM14 3v2M19 4l-1.5 1.5M21 9h-2"};
+ const MAP={"📖":"book","✝":"cross","🙏":"pray","📿":"pray","🕊":"dove","👥":"people","🎓":"cap","🧭":"compass","🔥":"flame","❤‍🔥":"flame","🍞":"bread","💍":"ring","🗺":"map","🔍":"search","🕰":"clock","⏰":"clock","📅":"cal","🕯":"candle","📜":"scroll","🏆":"trophy","💬":"speech","💭":"thought","🪜":"ladder","🛡":"shield","✨":"star","🌟":"star","⭐":"star","💛":"heart","💙":"heart","🤍":"heart","❤":"heart","⛪":"church","☀":"sun","🌙":"moon","🌹":"rose","💡":"bulb","✍":"pen","✏":"pen","🔒":"lock","📎":"clip","❄":"snow","🎄":"tree","🧑‍🏫":"teacher","✋":"hand","🖨":"print","🏡":"home","🛠":"tool","🤝":"handshake","🍷":"wine","🗡":"sword","🌅":"sunrise","🔄":"refresh","📣":"mega","🎉":"party"};
+ const svg=k=>`<svg class="gc-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${P[k]}"/></svg>`;
+ const ICO={sun:svg("sun"),moon:svg("moon")};
+ window.gcIcon=e=>{const k=MAP[String(e||"").replace(/️/g,"")];return k?svg(k):esc?esc(e):e;};
+ const EMO=/^(\p{Extended_Pictographic}(?:️|‍\p{Extended_Pictographic}|️?‍\p{Extended_Pictographic})*)️?\s*/u;
+ const SKIP="#v-group,#v-groups,.g-chat,.gchat,.gc-pick,.gstick,.greact,[contenteditable],textarea,input,script,style,svg,code";
+ function fix(root){
+  if(!root||root.nodeType!==1||root.closest&&root.closest(SKIP))return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const v=n.nodeValue;if(!v||v.length>400)return 2;const t=v.trimStart();if(!t)return 2;const c=t.codePointAt(0);return c>=0x2600?1:2;}});
+  const todo=[];let n;while((n=w.nextNode()))todo.push(n);
+  for(const t of todo){const p=t.parentElement;if(!p||p.closest(SKIP))continue;
+   const lead=t.nodeValue.match(/^\s*/)[0],m=t.nodeValue.slice(lead.length).match(EMO);if(!m)continue;
+   const k=MAP[m[1].replace(/️/g,"")];if(!k)continue;
+   const s=document.createElement("span");s.className="gc-ico-w";s.innerHTML=svg(k);
+   const rest=t.nodeValue.slice(lead.length+m[0].length);
+   p.insertBefore(s,t);t.nodeValue=rest?(" "+rest).replace(/^\s+/," "):"";
+   if(!rest)p.classList.add("gc-ico-slot");}
+ }
+ let q=new Set(),raf=0;
+ const mo=new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(x=>{if(x.nodeType===1)q.add(x);else if(x.nodeType===3&&x.parentElement)q.add(x.parentElement);});
+  if(!raf)raf=requestAnimationFrame(()=>{raf=0;const a=[...q];q.clear();a.forEach(fix);});});
+ function boot(){
+  fix(document.body);
+  mo.observe(document.body,{childList:true,subtree:true});
+  const hw=document.querySelector("header.top .wrap");
+  if(hw&&!document.getElementById("gc-theme")){const b=document.createElement("button");b.id="gc-theme";b.type="button";b.className="gc-theme";
+   b.onclick=()=>{const dark=document.documentElement.dataset.theme==="dark"||(!document.documentElement.dataset.theme&&matchMedia("(prefers-color-scheme: dark)").matches);gcSetTheme(dark?"day":"compline");toast&&toast(dark?"Day mode":"Compline mode: easier on the eyes at night");};
+   hw.appendChild(b);}
+  apply(get());
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>apply(get()));
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+})();
 
 </script>
 </body></html>

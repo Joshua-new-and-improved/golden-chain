@@ -16,7 +16,7 @@ function welShortcuts(){const i=S.intent,c=S.intentCourse;const L=[];
   else if(i==="study"){add("#academy","🎓","The Academy","A course in Thomistic theology");add("#theology","🪜","Disputed questions","The hardest questions, in Summa form");add("#catechism","📜","The Catechism","All 96 sections, in depth");add("#apologetics","🛡️","Apologetics","Answer the objections");}
   else if(i==="explore"){add("#catechism-c1","✨","Why are we here?","The Catechism's first answer");add("#questions","💬","Big questions","Love, suffering, conscience, God");add("#apologetics","🛡️","Catholic beliefs, explained","Mary, the Pope, the saints and more");add("#reader","📖","Read the Gospels","In plain modern English");}
   return L;}
-function welRowHTML(){if(!S.intent)return `<div class="wel-cta"><span>👋 Make this page yours: tell us what brings you here.</span><button class="chip" data-welopen>Personalise</button></div>`;
+function welRowHTML(){if(!S.intent)return `<div class="wel-cta"><span>Make this page yours: tell us what brings you here.</span><button class="chip" data-welopen>Personalise</button></div>`;
   const it=WEL_INTENTS.find(x=>x[0]===S.intent);
   return `<section class="wel-row"><div class="wel-h"><span class="label">${it?it[1]+" "+esc(it[2]):"For you"}</span><button class="ghost wel-ch" data-welopen>Change</button></div><div class="wel-grid">${welShortcuts().map(([h,e,t,d])=>`<a href="${h}"><span class="wel-e">${e}</span><b>${esc(t)}</b><span class="muted">${esc(d)}</span></a>`).join("")}</div></section>`;}
 function welOpen(step){
