@@ -2401,5 +2401,158 @@
 "u": "https://www.metmuseum.org/art/collection/search/436512",
 "w": 1390,
 "h": 1600
+},
+"no-franco": {
+"t": "The Deluge",
+"a": "Battista Franco",
+"d": "c. 1540s",
+"m": "Art Institute of Chicago",
+"u": "https://www.artic.edu/artworks/260506",
+"w": 1600,
+"h": 1005
+},
+"no-martin": {
+"t": "The Deluge, from Illustrations of the Bible",
+"a": "John Martin",
+"d": "1831",
+"m": "Art Institute of Chicago",
+"u": "https://www.artic.edu/artworks/118034",
+"w": 1600,
+"h": 1077
+},
+"no-lorck": {
+"t": "The Deluge",
+"a": "Lorck, Melchior",
+"d": "after 1548",
+"m": "Art Institute of Chicago",
+"u": "https://www.artic.edu/artworks/30310",
+"w": 1564,
+"h": 1009
+},
+"no-koch": {
+"t": "Heroic Landscape with Rainbow",
+"a": "Joseph Anton Koch",
+"d": "1824",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/439844",
+"w": 1423,
+"h": 1600
+},
+"no-cazin": {
+"t": "The Rainbow, Achères la Forêt",
+"a": "Jean-Charles Cazin",
+"d": "1883",
+"m": "Cleveland Museum of Art",
+"u": "https://clevelandart.org/art/1922.328",
+"w": 1600,
+"h": 1290
+},
+"nt-angelhum": {
+"t": "The Madonna of Humility",
+"a": "Fra Angelico",
+"d": "c. 1430",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.5.html",
+"w": 1193,
+"h": 1600
+},
+"nt-antonello": {
+"t": "Madonna and Child",
+"a": "Antonello da Messina",
+"d": "c. 1475",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.37.html",
+"w": 1187,
+"h": 1600
+},
+"nt-botmad": {
+"t": "Madonna and Child",
+"a": "Sandro Botticelli",
+"d": "c. 1470",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.23.html",
+"w": 1164,
+"h": 1600
+},
+"nt-memling": {
+"t": "Madonna and Child with Angels",
+"a": "Hans Memling",
+"d": "after 1479",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.48.html",
+"w": 1286,
+"h": 1600
+},
+"nt-byz": {
+"t": "Madonna and Child on a Curved Throne",
+"a": "Byzantine 13th Century (possibly from Constantinople)",
+"d": "c. 1260/1280",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.35.html",
+"w": 980,
+"h": 1600
+},
+"nt-fei": {
+"t": "Madonna and Child",
+"a": "Paolo di Giovanni Fei",
+"d": "1370s",
+"m": "The Metropolitan Museum of Art",
+"u": "https://www.metmuseum.org/art/collection/search/437248",
+"w": 1089,
+"h": 1600
+},
+"nt-flandesnat": {
+"t": "The Nativity",
+"a": "Juan de Flandes",
+"d": "c. 1508/1519",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.46122.html",
+"w": 1152,
+"h": 1600
+},
+"nt-expectant": {
+"t": "The Expectant Madonna with Saint Joseph",
+"a": "French 15th Century",
+"d": "c. 1425/1450",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.41644.html",
+"w": 786,
+"h": 1600
+},
+"nt-bronzino": {
+"t": "The Holy Family",
+"a": "Agnolo Bronzino",
+"d": "c. 1527/1528",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.531.html",
+"w": 1215,
+"h": 1600
+},
+"nt-masaccio": {
+"t": "The Madonna of Humility",
+"a": "Masaccio",
+"d": "c. 1423/1424",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.9.html",
+"w": 802,
+"h": 1600
+},
+"nt-pierocos": {
+"t": "The Nativity with the Infant Saint John",
+"a": "Piero di Cosimo",
+"d": "c. 1495/1505",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.515.html",
+"w": 1600,
+"h": 1600
+},
+"nt-lotto": {
+"t": "The Nativity",
+"a": "Lorenzo Lotto",
+"d": "1523",
+"m": "National Gallery of Art, Washington",
+"u": "https://www.nga.gov/collection/art-object-page.431.html",
+"w": 1221,
+"h": 1600
 }
 }
