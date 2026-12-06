@@ -102,47 +102,47 @@ function slideHTML(s,st,i){
   const [b1,b2,acc,ink]=TH[s.k];
   const L=(s.lines||[]).filter(Boolean).map(l=>`<p>${l}</p>`).join("");
   let art="";
-  if(s.art==="heat"){art=`<div class="ad-heat" style="--a:${acc}">${st.heat.map(v=>`<i${v?' class="on"':""}></i>`).join("")}</div>`;}
-  if(s.art==="months"){const mx=Math.max(1,...st.months);art=`<div class="ad-months">${st.months.map((v,m)=>`<div><span style="height:${Math.max(4,v/mx*100)}%;${m===st.topM?`background:${acc}`:""}"></span><b>${MONTHS[m][0]}</b></div>`).join("")}</div>`;}
-  if(s.art==="chain"){art=`<div class="ad-chain">${Array.from({length:9}).map((_,j)=>`<i style="animation-delay:${j*.12}s"></i>`).join("")}</div>`;}
-  if(s.art==="candle"){art=`<div class="ad-flame"><i></i></div>`;}
-  if(s.art==="rings"){art=`<div class="ad-rings"><i></i><i></i><i></i></div>`;}
-  if(s.k==="arch")return `<div class="ad-s ad-arch" style="--b1:${b1};--b2:${b2};--a:${acc};--ink:${ink}"><img src="${s.img}" alt="${esc(s.title)}" style="object-position:${s.pos}"><div class="ad-shade"></div><div class="ad-in ad-bottom"><div class="ad-k">${esc(s.kick)}</div><div class="ad-big ad-name">${esc(s.big)}</div><div class="ad-t">${esc(s.title)}</div><p>${esc(s.lines[0])}</p><blockquote>${esc(s.lines[1])}<cite>${esc(s.lines[2])}</cite></blockquote></div></div>`;
-  if(s.k==="verse")return `<div class="ad-s ad-verse" style="--b1:${b1};--b2:${b2};--a:${acc};--ink:${ink}"><div class="ad-in ad-mid"><div class="ad-k">${esc(s.kick)}</div><div class="ad-orn">✦</div><blockquote>${esc(s.title)}</blockquote><cite>${esc(s.lines[0])}</cite><p class="ad-small">Write it somewhere you will see it every morning.</p></div></div>`;
-  if(s.k==="sum")return `<div class="ad-s ad-sum" style="--b1:${b1};--b2:${b2};--a:${acc};--ink:${ink}"><div class="ad-in"><div class="ad-k">${esc(s.kick)}</div><div class="ad-t ad-sumt">${esc(s.title)}</div><div class="ad-sumhero"><img src="${s.arch.img}" alt="" style="object-position:${s.arch.pos}"><div><span>Patron</span><b>${esc(s.arch.name)}</b><em>${esc(s.arch.saint)}</em></div></div><div class="ad-grid">${s.grid.map(([a,b])=>`<div><b>${esc(b)}</b><span>${esc(a)}</span></div>`).join("")}</div><div class="ad-sumv">“${esc(s.verse[0].length>110?s.verse[0].slice(0,108).replace(/\s\S*$/,"")+"…":s.verse[0])}” <span>${esc(s.verse[1])}</span></div></div></div>`;
-  return `<div class="ad-s ad-${s.k}" style="--b1:${b1};--b2:${b2};--a:${acc};--ink:${ink}"><div class="ad-in"><div class="ad-k">${esc(s.kick)}</div><div class="ad-big${s.big.length>7?" ad-bigw":""}">${esc(s.big)}</div>${s.title?`<div class="ad-t">${esc(s.title)}</div>`:""}${L}</div>${art}</div>`;}
+  if(s.art==="heat"){art=`<div class="adw-heat" style="--a:${acc}">${st.heat.map(v=>`<i${v?' class="on"':""}></i>`).join("")}</div>`;}
+  if(s.art==="months"){const mx=Math.max(1,...st.months);art=`<div class="adw-months">${st.months.map((v,m)=>`<div><span style="height:${Math.max(4,v/mx*100)}%;${m===st.topM?`background:${acc}`:""}"></span><b>${MONTHS[m][0]}</b></div>`).join("")}</div>`;}
+  if(s.art==="chain"){art=`<div class="adw-chain">${Array.from({length:9}).map((_,j)=>`<i style="animation-delay:${j*.12}s"></i>`).join("")}</div>`;}
+  if(s.art==="candle"){art=`<div class="adw-flame"><i></i></div>`;}
+  if(s.art==="rings"){art=`<div class="adw-rings"><i></i><i></i><i></i></div>`;}
+  if(s.k==="arch")return `<div class="adw-s adw-arch" style="--b1:${b1};--b2:${b2};--a:${acc};--ink:${ink}"><img src="${s.img}" alt="${esc(s.title)}" style="object-position:${s.pos}"><div class="adw-shade"></div><div class="adw-in adw-bottom"><div class="adw-k">${esc(s.kick)}</div><div class="adw-big adw-name">${esc(s.big)}</div><div class="adw-t">${esc(s.title)}</div><p>${esc(s.lines[0])}</p><blockquote>${esc(s.lines[1])}<cite>${esc(s.lines[2])}</cite></blockquote></div></div>`;
+  if(s.k==="verse")return `<div class="adw-s adw-verse" style="--b1:${b1};--b2:${b2};--a:${acc};--ink:${ink}"><div class="adw-in adw-mid"><div class="adw-k">${esc(s.kick)}</div><div class="adw-orn">✦</div><blockquote>${esc(s.title)}</blockquote><cite>${esc(s.lines[0])}</cite><p class="adw-small">Write it somewhere you will see it every morning.</p></div></div>`;
+  if(s.k==="sum")return `<div class="adw-s adw-sum" style="--b1:${b1};--b2:${b2};--a:${acc};--ink:${ink}"><div class="adw-in"><div class="adw-k">${esc(s.kick)}</div><div class="adw-t adw-sumt">${esc(s.title)}</div><div class="adw-sumhero"><img src="${s.arch.img}" alt="" style="object-position:${s.arch.pos}"><div><span>Patron</span><b>${esc(s.arch.name)}</b><em>${esc(s.arch.saint)}</em></div></div><div class="adw-grid">${s.grid.map(([a,b])=>`<div><b>${esc(b)}</b><span>${esc(a)}</span></div>`).join("")}</div><div class="adw-sumv">“${esc(s.verse[0].length>110?s.verse[0].slice(0,108).replace(/\s\S*$/,"")+"…":s.verse[0])}” <span>${esc(s.verse[1])}</span></div></div></div>`;
+  return `<div class="adw-s adw-${s.k}" style="--b1:${b1};--b2:${b2};--a:${acc};--ink:${ink}"><div class="adw-in"><div class="adw-k">${esc(s.kick)}</div><div class="adw-big${s.big.length>7?" adw-bigw":""}">${esc(s.big)}</div>${s.title?`<div class="adw-t">${esc(s.title)}</div>`:""}${L}</div>${art}</div>`;}
 function adOpen(){
   const Y=adYear();if(Y==null){toast("Anno Domini returns in December.");return;}
   const go=()=>{
     const st=adStats(Y),sl=adSlides(st);
     let el=document.getElementById("ad");if(el)el.remove();
-    el=document.createElement("div");el.id="ad";el.className="ad";el.setAttribute("role","dialog");el.setAttribute("aria-label",`Anno Domini ${Y}: your year in the Golden Chain`);
-    el.innerHTML=`<div class="ad-stage"><div class="ad-bars">${sl.map(()=>`<i><b></b></i>`).join("")}</div>
-      <div class="ad-top"><span>Golden Chain · Anno Domini ${Y}</span><button class="ad-x" aria-label="Close">✕</button></div>
-      <div class="ad-deck"></div>
-      <button class="ad-prev" aria-label="Previous"></button><button class="ad-next" aria-label="Next"></button>
-      <div class="ad-act"><button class="ad-share">${svgI("M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7 8l5-5 5 5")}Share</button><button class="ad-wa">${svgI("M4 20l1.4-4.2A8 8 0 1 1 8.2 18.6z")}WhatsApp</button><button class="ad-save">${svgI("M12 3v12M7 10l5 5 5-5M5 21h14")}Save</button></div></div>`;
-    document.body.appendChild(el);document.body.classList.add("ad-lock");
+    el=document.createElement("div");el.id="ad";el.className="adw";el.setAttribute("role","dialog");el.setAttribute("aria-label",`Anno Domini ${Y}: your year in the Golden Chain`);
+    el.innerHTML=`<div class="adw-stage"><div class="adw-bars">${sl.map(()=>`<i><b></b></i>`).join("")}</div>
+      <div class="adw-top"><span>Golden Chain · Anno Domini ${Y}</span><button class="adw-x" aria-label="Close">✕</button></div>
+      <div class="adw-deck"></div>
+      <button class="adw-prev" aria-label="Previous"></button><button class="adw-next" aria-label="Next"></button>
+      <div class="adw-act"><button class="adw-share">${svgI("M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7 8l5-5 5 5")}Share</button><button class="adw-wa">${svgI("M4 20l1.4-4.2A8 8 0 1 1 8.2 18.6z")}WhatsApp</button><button class="adw-save">${svgI("M12 3v12M7 10l5 5 5-5M5 21h14")}Save</button></div></div>`;
+    document.body.appendChild(el);document.body.classList.add("adw-lock");
     PL={el,sl,st,i:0,t:null,paused:false};
-    const deck=el.querySelector(".ad-deck");
+    const deck=el.querySelector(".adw-deck");
     const show=i=>{PL.i=Math.max(0,Math.min(sl.length-1,i));deck.innerHTML=slideHTML(sl[PL.i],st,PL.i);
-      const dur=sl[PL.i].k==="arch"||sl[PL.i].k==="verse"?9000:7000;el.querySelectorAll(".ad-bars i").forEach((b,j)=>{b.className="";void b.offsetWidth;b.className=j<PL.i?"done":j===PL.i?"cur":"";b.firstChild.style.animationDuration=dur+"ms";});
+      const dur=sl[PL.i].k==="arch"||sl[PL.i].k==="verse"?9000:7000;el.querySelectorAll(".adw-bars i").forEach((b,j)=>{b.className="";void b.offsetWidth;b.className=j<PL.i?"done":j===PL.i?"cur":"";b.firstChild.style.animationDuration=dur+"ms";});
       clearTimeout(PL.t);if(PL.i<sl.length-1)PL.t=setTimeout(()=>{if(!PL.paused)show(PL.i+1);},dur);
       el.classList.toggle("last",PL.i===sl.length-1);el.classList.toggle("light",sl[PL.i].k==="verse");};
     PL.show=show;
-    el.querySelector(".ad-next").onclick=()=>show(PL.i+1);el.querySelector(".ad-prev").onclick=()=>show(PL.i-1);
-    el.querySelector(".ad-x").onclick=adClose;
+    el.querySelector(".adw-next").onclick=()=>show(PL.i+1);el.querySelector(".adw-prev").onclick=()=>show(PL.i-1);
+    el.querySelector(".adw-x").onclick=adClose;
     const hold=on=>{PL.paused=on;el.classList.toggle("paused",on);if(!on){clearTimeout(PL.t);PL.t=setTimeout(()=>show(PL.i+1),4000);}};
     deck.onpointerdown=()=>hold(true);deck.onpointerup=deck.onpointerleave=()=>PL.paused&&hold(false);
-    el.querySelector(".ad-share").onclick=()=>adShare(sl[PL.i],st,"share");
-    el.querySelector(".ad-save").onclick=()=>adShare(sl[PL.i],st,"save");
-    el.querySelector(".ad-wa").onclick=()=>adShare(sl[PL.i],st,"wa");
+    el.querySelector(".adw-share").onclick=()=>adShare(sl[PL.i],st,"share");
+    el.querySelector(".adw-save").onclick=()=>adShare(sl[PL.i],st,"save");
+    el.querySelector(".adw-wa").onclick=()=>adShare(sl[PL.i],st,"wa");
     el.addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(PL.i+1);if(e.key==="ArrowLeft")show(PL.i-1);if(e.key==="Escape")adClose();});
     el.tabIndex=-1;el.focus();show(0);
     S.adSeen=S.adSeen||{};S.adSeen[Y]=1;save();
   };
   if(typeof packLoad==="function")packLoad(["weeks"]).then(go).catch(go);else go();}
-function adClose(){const el=document.getElementById("ad");if(el)el.remove();document.body.classList.remove("ad-lock");if(PL)clearTimeout(PL.t);PL=null;if(location.hash==="#wrapped"||location.hash==="#anno-domini")history.replaceState(null,"","#home");}
+function adClose(){const el=document.getElementById("ad");if(el)el.remove();document.body.classList.remove("adw-lock");if(PL)clearTimeout(PL.t);PL=null;if(location.hash==="#wrapped"||location.hash==="#anno-domini")history.replaceState(null,"","#home");}
 const svgI=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 window.adOpen=adOpen;window.adPL=()=>PL;
 
@@ -197,7 +197,7 @@ async function adCanvas(s,st){
   return c;}
 const SITE="https://joshua-new-and-improved.github.io/golden-chain/";
 async function adShare(s,st,how){
-  const btn=document.querySelector(how==="save"?".ad-save":how==="wa"?".ad-wa":".ad-share");if(btn)btn.classList.add("busy");
+  const btn=document.querySelector(how==="save"?".adw-save":how==="wa"?".adw-wa":".adw-share");if(btn)btn.classList.add("busy");
   if(PL)PL.paused=true;
   try{
     const c=await adCanvas(s,st);const blob=await new Promise(r=>c.toBlob(r,"image/png"));
@@ -213,10 +213,10 @@ window.adCanvas=adCanvas;window.adStats=adStats;window.adSlides=adSlides;
 // ---- the home banner, only in season ----
 function adBanner(){
   const Y=adYear();const v=document.getElementById("v-home");if(!v||Y==null)return;
-  if(v.querySelector(".ad-ban"))return;
+  if(v.querySelector(".adw-ban"))return;
   const seen=S.adSeen&&S.adSeen[Y];
-  const b=document.createElement("a");b.href="#wrapped";b.className="ad-ban";
-  b.innerHTML=`<div class="ad-ban-art" aria-hidden="true">${Array.from({length:5}).map(()=>"<i></i>").join("")}</div><div class="ad-ban-t"><span>${seen?"Watch it again":"New · only until Epiphany"}</span><b>Anno Domini ${Y}</b><em>Your year in the Golden Chain</em></div><div class="ad-ban-go" aria-hidden="true">›</div>`;
+  const b=document.createElement("a");b.href="#wrapped";b.className="adw-ban";
+  b.innerHTML=`<div class="adw-ban-art" aria-hidden="true">${Array.from({length:5}).map(()=>"<i></i>").join("")}</div><div class="adw-ban-t"><span>${seen?"Watch it again":"New · only until Epiphany"}</span><b>Anno Domini ${Y}</b><em>Your year in the Golden Chain</em></div><div class="adw-ban-go" aria-hidden="true">›</div>`;
   v.insertBefore(b,v.firstChild);}
 if(typeof renderHome==="function"){const _rh=renderHome;renderHome=function(){const r=_rh.apply(this,arguments);try{adBanner();}catch(e){}return r;};}
 function adHash(){if(location.hash==="#wrapped"||location.hash==="#anno-domini")setTimeout(adOpen,60);}
