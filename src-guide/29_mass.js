@@ -38,6 +38,7 @@ async function renderMass(iso){
     ${typeof saintsHTML==="function"?saintsHTML(iso):""}
    </div>
    ${typeof obligationFor==="function"?obligHTML(obligationFor(iso,L),true):""}
+   ${typeof penanceHTML==="function"?penanceHTML(iso,e):""}
    <nav class="mass-jump" aria-label="Jump to">${note?`<a href="#" data-mj="exeg">Exegesis</a>`:""}<a href="#" data-mj="deep">Deeper</a>${e.r.map((r,i)=>`<a href="#" data-mj="reading-${i}">${esc((READ_LABEL[r.k]||r.k).replace(/ reading$/,"").replace("Responsorial psalm","Psalm"))}</a>`).join("")}<a href="#" data-mj="prayers">Prayers</a><a href="#" data-mj="mj-indulg">Indulgences</a></nav>
    ${note?`<section class="exeg" id="mj-exeg"><div class="label">Exegesis</div><h2>${esc(note.t)}</h2><p class="lead-p">${esc(note.o)}</p>
      ${note.n.map(([r,t])=>`<div class="ex-n"><div class="vr">${esc(r)}</div><p>${esc(t)}</p></div>`).join("")}

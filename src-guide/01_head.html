@@ -2173,6 +2173,15 @@ button.primary,a.btn.primary{background:var(--accent);border-color:var(--accent)
 .cal-ob,.cal-ob-k{text-shadow:0 0 1px rgba(0,0,0,.4)}
 /* touch: give small controls a finger-sized target (≥40px) without changing how they look */
 @media (pointer:coarse){a.chip,button.chip,.wk-dq-x{min-height:40px}.who{display:inline-flex;align-items:center;min-height:40px}.blk{min-height:40px;min-width:40px}}
+/* Friday / Wednesday penance note on the Mass page */
+.pen{margin:18px 0;padding:16px 20px;border:1px solid var(--line);border-left:0;border-radius:14px;background:var(--card);position:relative;overflow:hidden}
+.pen::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--rubric-red)}
+.pen.pen-free::before{background:var(--leaf)}
+.pen-tag{font:600 .72rem/1.2 var(--f-ui);letter-spacing:.13em;text-transform:uppercase;color:var(--rubric-red)}
+.pen.pen-free .pen-tag{color:var(--gold)}
+.pen-t{font-family:var(--f-title);font-weight:600;font-size:1.6rem;line-height:1.1;margin:.3em 0 .35em}
+.pen p{margin:.3em 0;font-family:var(--f-read);line-height:1.6;max-width:68ch}
+.pen summary{cursor:pointer;color:var(--accent);font:500 .9rem var(--f-ui);min-height:36px;display:flex;align-items:center}
 /* ===================== end Design 2026 ===================== */
 </style>
 

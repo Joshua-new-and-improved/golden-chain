@@ -146,3 +146,4 @@ gen_ccc_slugs.js
 72_weeks_core.js
 75_mass_cards.js
 78_design.js
+79_penance.js
