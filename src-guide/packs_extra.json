@@ -31,5 +31,15 @@
   "80e_exg_xmas1.js",
   "80f_exg_xmas2.js",
   "80g_exg_xmas3.js"
+ ],
+ "terms": [
+  "03b_terms_lessons.js"
+ ],
+ "apol": [
+  "12_apol.js"
+ ],
+ "qa": [
+  "13_qa.js",
+  "13b_qa.js"
  ]
 }

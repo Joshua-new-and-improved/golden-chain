@@ -76,9 +76,9 @@ function renderHome(){
    ["#hours","last-supper","Hours","The prayer of the Church","Morning, Daytime, Evening and Night Prayer and the Office of Readings, with psalms in the Douay-Rheims."],
    ["#theology","jacobs-ladder","Theology","The hardest questions, made clear",`${Math.max(DQ.length,typeof DQ_N!=="undefined"?DQ_N:0)} disputed questions in Summa form, from angels' bodies and grace to the Papacy, Palamism and hard texts of Scripture.`],
    ["#lesson-p1","doctors-temple","Integration","Psychology and theology","Four modules integrating the whole of psychology with Thomistic anthropology: causes, domains, clinical conditions and care."],
-   ["#apologetics","augustine-heresy","Apologetics","Answer the objections",`${DISPS.length} disputations on contested verses, with Protestant, Orthodox, Muslim and non-Trinitarian readings.`],
+   ["#apologetics","augustine-heresy","Apologetics","Answer the objections",`${PACK_COUNTS.apol} disputations on contested verses, with Protestant, Orthodox, Muslim and non-Trinitarian readings.`],
    ["#gallery","notre-dame","Gallery","Saints and churches",`${IMAGES.length} public-domain works from the National Gallery of Art.`],
-   ["#questions","madonna-giotto","Questions","Life's questions, answered deeply",`${QAS.length} questions on love, dating, marriage, the passions, conscience and prayer, with Thomas, real cases and analogies.`],
+   ["#questions","madonna-giotto","Questions","Life's questions, answered deeply",`${PACK_COUNTS.qa} questions on love, dating, marriage, the passions, conscience and prayer, with Thomas, real cases and analogies.`],
    ["#prayers","thomas-crucifix","Prayers","Prayers and your daily rule",`${PRAYERS.length} prayers and devotions explained, with a planner to build and tick off your day.`],
    ["#cards","four-doctors","Flashcards",`${due} card${due===1?"":"s"} due`,"Tap any underlined term to look it up; it joins your spaced-repetition deck."]];
   const cont=S.pos&&S.pos.b?{h:`#read-${S.pos.b}-${S.pos.c}-${S.pos.v}`,t:`${nameOf(S.pos.b)} ${S.pos.c}:${S.pos.v}`}:(S.book?{h:"#reader",t:`${nameOf(S.book)} ${S.ch||1}`}:null);
@@ -128,7 +128,7 @@ function renderAcademy(){
      ${k&&n>1?`<div class="modprog" data-modprog="${k}"><div class="bar"><i style="width:${d/n*100}%"></i></div><span class="mp-t">${d} of ${n} completed</span></div>`:""}
      ${k?`<div class="row-acts"><a class="btn primary" href="#lesson-${nextLesson(k)}">${d===0?"Start":d===n?"Review":"Continue"}</a>${n===1?`<span class="mod-tick">${doneTick(k,true)}</span>`:""}</div>
      ${n>1?`<details class="msyl"><summary>Syllabus · ${n} lessons</summary><ol class="syl">${ls.map(x=>`<li class="${isDone(x)?"done":""}">${doneTick(x)}<a href="#lesson-${x}">${esc(LESSONS[x].title)}</a>${isMastered(x)?`<span class="mast" title="Quiz score 80% or more">★</span>`:""}</li>`).join("")}</ol></details>`:""}`:""}</div></div>`;}).join("")}</div></div>`).join("")}
-  <div class="track"><h2>Apologetics track</h2><div class="mods"><div class="mod open">${imgTag("augustine-heresy",true)}<div class="mb"><div class="code">A1</div><div class="title">Answering objections to Catholic readings of Scripture</div><div class="meta">${DISPS.length} disputations · ${TRADS.length} tradition profiles</div><a class="btn primary" href="#apologetics">Open</a></div></div></div></div>`;
+  <div class="track"><h2>Apologetics track</h2><div class="mods"><div class="mod open">${imgTag("augustine-heresy",true)}<div class="mb"><div class="code">A1</div><div class="title">Answering objections to Catholic readings of Scripture</div><div class="meta">${PACK_COUNTS.apol} disputations · tradition profiles</div><a class="btn primary" href="#apologetics">Open</a></div></div></div></div>`;
 }
 
 function academyContinue(){const n=Object.keys(LESSONS).length,d=Object.keys(LESSONS).filter(isDone).length,m=Object.keys(LESSONS).filter(isMastered).length;const last=S.lastLesson&&LESSONS[S.lastLesson]?S.lastLesson:null;
@@ -259,8 +259,8 @@ function renderGallery(){
 
 // ---------- Apologetics ----------
 let apTab="trads", apFam="all", apTestIdx=null;
-const TRAD_BY=Object.fromEntries(TRADS.map(t=>[t.id,t]));
-const famOf=d=>{const t=TRAD_BY[d.trad];return t?t.fam:d.trad;};
+let _TRAD_BY=null;const TRAD_BY_get=()=>_TRAD_BY||(_TRAD_BY=Object.fromEntries(TRADS.map(t=>[t.id,t])));
+const famOf=d=>{const t=TRAD_BY_get()[d.trad];return t?t.fam:d.trad;};
 async function verseHTML(src){
   const out=[];
   for(const [slug,c,a,z] of src){try{const B=await loadBook(slug);const ch=B.chapters.find(x=>x.n===c);const vs=(ch?.verses||[]).filter(v=>v[0]>=a&&v[0]<=z);
@@ -268,7 +268,7 @@ async function verseHTML(src){
   return out.join("")+`<p class="ui muted" style="font-size:.7rem;margin:0">Douay-Rheims (public domain). Psalms and Kings follow the Vulgate numbering.</p>`;
 }
 function dispHTML(d,mode){
-  const t=TRAD_BY[d.trad];
+  const t=TRAD_BY_get()[d.trad];
   const head=`<div class="row" style="justify-content:space-between"><div><div class="label">${esc(t?.name||APOL_FAM[d.trad]||d.trad)} objection</div><div class="ref">${esc(d.title)}</div><div class="ui muted" style="font-size:.85rem">${esc(d.ref)}${d.unit?` · <a href="#reader" data-unit="${d.unit}">open in the Reader</a>`:""}</div></div>${S.apol[d.id]?`<span class="chip ok">Practised</span>`:""}</div>
    <div data-verses="${d.id}"><p class="muted ui" style="font-size:.8rem">Loading the text…</p></div>
    ${d.qur?`<div class="co extra"><div class="co-h">Qur'an (paraphrase)</div><p>${esc(d.qur)}</p></div>`:""}

@@ -8,11 +8,15 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(t._t);t._t=setTimeout(()=>t.hidden=true,1800);}
 
 // ---------- Term auto-tagging ----------
-const ALIAS = []; TERMS.forEach(t=>[t.t,...(t.alias||[])].forEach(a=>ALIAS.push([a,t.id])));
-ALIAS.sort((a,b)=>b[0].length-a[0].length);
-const ALIAS_MAP = Object.fromEntries(ALIAS.map(([a,id])=>[a.toLowerCase(),id]));
-const TERM_ALT=ALIAS.map(a=>a[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|");
-let TERM_RE;try{TERM_RE=new RegExp("(?<![\\w-])("+TERM_ALT+")(?![\\w-])","gi");}catch(e){TERM_RE=new RegExp("\\b("+TERM_ALT+")(?![\\w-])","gi");}
+let ALIAS=[],ALIAS_MAP={},TERM_RE=/$^/g;
+function buildTermIndex(){
+  ALIAS=[];TERMS.forEach(t=>[t.t,...(t.alias||[])].forEach(a=>ALIAS.push([a,t.id])));
+  ALIAS.sort((a,b)=>b[0].length-a[0].length);
+  ALIAS_MAP=Object.fromEntries(ALIAS.map(([a,id])=>[a.toLowerCase(),id]));
+  const TERM_ALT=ALIAS.map(a=>a[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|");
+  try{TERM_RE=new RegExp("(?<![\\w-])("+TERM_ALT+")(?![\\w-])","gi");}catch(e){TERM_RE=new RegExp("\\b("+TERM_ALT+")(?![\\w-])","gi");}
+}
+buildTermIndex();
 // common lower-case words are not tagged as glossary terms (capitalised or multi-word uses still are)
 const TERM_SKIP=new Set(["good","act","acts","end","ends","being","form","nature","cause","order","power","matter","object","person","life","love","law","reason","mind","word","light","image","knowledge","goods","truth"]);
 function tagTerms(root){
@@ -82,7 +86,7 @@ async function loadBook(slug){if(!BOOKS[slug]) BOOKS[slug]=await fetchJSON("bibl
 function slugOf(name){return (BIBLE_INDEX.find(b=>b.name===name)||{}).slug;}
 function nameOf(slug){return (BIBLE_INDEX.find(b=>b.slug===slug)||{}).name||slug;}
 if(!S.book){S.book="john";S.ch=1;}
-async function renderReader(){
+async function renderReader(){await JOHN_READY;
   const v=$("#v-reader");
   const book=S.book||"john", ch=S.ch||1, bname=nameOf(book), c=cover(bname);
   let B; try{B=await loadBook(book);}catch(e){v.innerHTML=`<p>Could not load ${esc(bname)}. Check your connection and reload the page.</p>`;return;}
@@ -287,12 +291,19 @@ function renderProgress(){
   $("#reset-yes").onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){};location.hash="#home";location.reload();};
 }
 
+// Speed: only the tiny book index blocks the first render. John (Douay, Vulgate, Catena) loads in the background;
+// the reader waits for it (renderReader awaits JOHN_READY).
+let JOHN_READY=Promise.resolve();
 async function boot(){
-  try{
-    const [idx,john,vg]=await Promise.all([fetchJSON("bible/index.json"),loadBook("john"),fetchJSON("bible/john.vulgate.json"),loadCatena(1)]);
-    BIBLE_INDEX=idx; VG=Object.fromEntries(Object.entries(vg).map(([c,o])=>[+c,o]));
-  }catch(e){toast("Some texts failed to load. Reload the page to try again.");}
+  try{BIBLE_INDEX=await fetchJSON("bible/index.json");}catch(e){toast("Some texts failed to load. Reload the page to try again.");}
+  JOHN_READY=Promise.all([loadBook("john"),fetchJSON("bible/john.vulgate.json"),loadCatena(1)])
+    .then(([john,vg])=>{VG=Object.fromEntries(Object.entries(vg).map(([c,o])=>[+c,o]));})
+    .catch(()=>toast("Some texts failed to load. Reload the page to try again."));
+  const h=location.hash||"#home";
+  if(/^#(reader|unit|search)/.test(h)) await JOHN_READY;
   route();
+  // warm the glossary terms quietly once the page is up, so term pop-ups work everywhere
+  setTimeout(()=>{const go=()=>packLoad(["terms"]).catch(()=>{});"requestIdleCallback" in window?requestIdleCallback(go,{timeout:4000}):go();},2500);
 }
 boot();
 

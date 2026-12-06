@@ -124,7 +124,7 @@ function wkWeekPage(v,w){
   <nav class="wk-crumb"><a href="#weeks">‹ All weeks</a><span>${prev?`<a href="#wk-${prev.id}" aria-label="Previous week">‹ Week ${prev.n}</a>`:""}${next?`<a href="#wk-${next.id}" aria-label="Next week">Week ${next.n} ›</a>`:""}</span></nav>
   <section class="wk-whero"><img src="${wkImgSrc(w.hero)}" alt="" decoding="async"><div class="wk-whero-in">
     <div class="wk-num">${wkDF(w)?"Defend the Faith · ":""}Week ${String(w.n).padStart(2,"0")}${wkDF(w)?"":` · ${w.tt==="OT"?"Old Testament":"New Testament"}`}</div><h1>${esc(w.t)}</h1><div class="wk-sub">${esc(w.sub)} · ${esc(w.era)}</div></div>
-    <button class="wk-zoom wk-whero-z" data-wkzoom="${esc(w.hero)}" aria-label="About this painting">ⓘ</button></section>
+    <button class="wk-zoom wk-whero-z" data-wkzoom="${esc(w.hero)}" aria-label="About this painting"></button></section>
   <div class="wk-strip" role="list">${w.days.map((d,i)=>`<a role="listitem" href="#wk-${w.id}-d${i+1}" class="${S.wk.done[wkKey(w,i)]?"done":""}${i===nx?" next":""}"><b>${S.wk.done[wkKey(w,i)]?"✓":i+1}</b><span>Day ${i+1}</span></a>`).join("")}</div>
   <p class="wk-blurb">${esc(w.blurb)}</p>
   <div class="wk-cta">${nx!==null?`<a class="btn primary" href="#wk-${w.id}-d${nx+1}">${n?"Continue with":"Start with"} Day ${nx+1}</a>`:`<span class="chip gold">✓ All seven days studied</span>`}
@@ -204,7 +204,7 @@ function wkDayHTML(w,i,embed){
    <header class="wk-dhero${d.img?"":" noimg"}">${d.img?`<img src="${wkImgSrc(d.img)}" alt="${esc(m?m.t:"")}" decoding="async">`:""}
      <div class="wk-dhero-in"><div class="wk-num">Week ${w.n} · Day ${i+1} of 7${hasStory?` · ${Math.max(3,Math.round(words/200)+6)} min`:""}</div><h1>${esc(d.t)}</h1>
      <div class="wk-refrow"><span class="wk-ref">${esc(wkN(d.r))}</span>${seg0?`<a class="wk-open" href="#read-${seg0[0]}-${seg0[1]}-${seg0[2]}">Open in the Bible ›</a>`:""}</div></div>
-     ${d.img?`<button class="wk-zoom wk-whero-z" data-wkzoom="${esc(d.img)}" aria-label="About this painting">ⓘ</button>`:""}</header>
+     ${d.img?`<button class="wk-zoom wk-whero-z" data-wkzoom="${esc(d.img)}" aria-label="About this painting"></button>`:""}</header>
    ${embed?"":`<div class="wk-daybar">${w.days.map((x,j)=>`<a href="#wk-${w.id}-d${j+1}" class="${S.wk.done[wkKey(w,j)]?"done":""}${j===i?" cur":""}" aria-label="Day ${j+1}${j===i?" (this day)":""}">${j+1}</a>`).join("")}</div>`}
    <blockquote class="wk-key wk-rise"><p>${esc(wkV(d.key))}</p><cite>${esc(wkN(d.key))}</cite></blockquote>
    <section class="wk-sec wk-story"><h2>The story</h2>${wkStoryHTML(w,i)}</section>
@@ -434,7 +434,7 @@ function wkDefHTML(w,i,embed){
    <header class="wk-dhero${d.img?"":" noimg"}">${d.img?`<img src="${wkImgSrc(d.img)}" alt="${esc(m?m.t:"")}" decoding="async">`:""}
      <div class="wk-dhero-in"><div class="wk-num">Defend the Faith · Week ${w.n} · Day ${i+1} of 7</div><h1>${esc(d.t)}</h1>
      <div class="wk-refrow"><span class="wk-ref">${esc(wkN(d.key))}</span>${seg0?`<a class="wk-open" href="#read-${seg0[0]}-${seg0[1]}-${seg0[2]}">Open in the Bible ›</a>`:""}</div></div>
-     ${d.img?`<button class="wk-zoom wk-whero-z" data-wkzoom="${esc(d.img)}" aria-label="About this painting">ⓘ</button>`:""}</header>
+     ${d.img?`<button class="wk-zoom wk-whero-z" data-wkzoom="${esc(d.img)}" aria-label="About this painting"></button>`:""}</header>
    ${embed?"":`<div class="wk-daybar">${w.days.map((x,j)=>`<a href="#wk-${w.id}-d${j+1}" class="${S.wk.done[wkKey(w,j)]?"done":""}${j===i?" cur":""}" aria-label="Day ${j+1}${j===i?" (this day)":""}">${j+1}</a>`).join("")}</div>`}
    <blockquote class="wk-key wk-rise"><p>${esc(wkV(d.key))}</p><cite>${esc(wkN(d.key))}</cite></blockquote>
    <div class="wk-dfpair">
