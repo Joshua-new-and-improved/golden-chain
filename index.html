@@ -2182,7 +2182,160 @@ button.primary,a.btn.primary{background:var(--accent);border-color:var(--accent)
 .pen-t{font-family:var(--f-title);font-weight:600;font-size:1.6rem;line-height:1.1;margin:.3em 0 .35em}
 .pen p{margin:.3em 0;font-family:var(--f-read);line-height:1.6;max-width:68ch}
 .pen summary{cursor:pointer;color:var(--accent);font:500 .9rem var(--f-ui);min-height:36px;display:flex;align-items:center}
+/* ===================== Mass page 2026: each card its own book ===================== */
+:root{--mc-top:62px}
+@media (max-width:899px){:root{--mc-top:0px}}
+.mc{overflow:clip;--mcc:var(--leaf);--mch:var(--card);--mcb:var(--card);--mci:color-mix(in srgb,var(--mcc) 14%,var(--card))}
+.mc>.mc-h{background:var(--mch);box-shadow:inset 5px 0 0 var(--mcc);border-radius:0}
+.mc.open>.mc-h{position:sticky;top:var(--mc-top);z-index:7;box-shadow:inset 5px 0 0 var(--mcc),0 8px 18px -12px rgba(0,0,0,.35);border-bottom:1px solid color-mix(in srgb,var(--mcc) 30%,var(--line))}
+.mc>.mc-b{background:var(--mcb)}
+.mc .mc-i{background:var(--mci);color:var(--mcc)}
+.mc .mc-t .label{color:var(--mcc)}
+.mc .mc-chev{background:color-mix(in srgb,var(--mcc) 16%,var(--card))}
+.mc .mc-chev::before{border-color:var(--mcc)}
+/* 1 · Exegesis: a scholar's folio (vellum, ruled, rubricated) */
+.mc[data-mc="exeg"]{--mcc:var(--rubric-red);--mcb:repeating-linear-gradient(to bottom,transparent 0 33px,color-mix(in srgb,var(--rubric-red) 5%,transparent) 33px 34px),var(--card)}
+/* 2 · Readings: the lectionary, edged in gold */
+.mc[data-mc="read"]{--mcc:var(--gold);--mch:linear-gradient(90deg,color-mix(in srgb,var(--leaf) 12%,var(--card)),var(--card) 60%)}
+/* 3 · Going deeper: an atlas, dotted like a map */
+.mc[data-mc="deep"]{--mcc:var(--accent);--mcb:radial-gradient(circle,color-mix(in srgb,var(--accent) 10%,transparent) 1px,transparent 1.4px) 0 0/18px 18px,var(--card)}
+/* 4 · Prayer for today: a chapel by candlelight */
+.mc[data-mc="pray"]{--mcc:#d6b46a;--mch:#241612;--mcb:radial-gradient(120% 60% at 50% 0,rgba(214,180,106,.18),transparent 60%),#241612;--mci:rgba(214,180,106,.14);border-color:#3a2a20;color:#efe6d4}
+.mc[data-mc="pray"] .mc-t strong,.mc[data-mc="pray"] .mc-in,.mc[data-mc="pray"] .mc-in h2,.mc[data-mc="pray"] .mc-in h3{color:#efe6d4}
+.mc[data-mc="pray"] .mc-t .muted,.mc[data-mc="pray"] .mc-in .muted{color:#cbbfa8}
+.mc[data-mc="pray"] .mc-in a{color:#e9cf8f}
+.mc[data-mc="pray"] .mc-in{font-family:var(--f-read)}
+/* 5 · Every day (death and judgment): memento mori */
+.mc[data-mc="last"]{--mcc:#b99ad6;--mch:#18141c;--mcb:#18141c;--mci:rgba(185,154,214,.14);border-color:#2e2636;color:#e6dfe9}
+.mc[data-mc="last"] .mc-t strong,.mc[data-mc="last"] .mc-in,.mc[data-mc="last"] .mc-in h2,.mc[data-mc="last"] .mc-in h3{color:#ece6ef}
+.mc[data-mc="last"] .mc-t .muted,.mc[data-mc="last"] .mc-in .muted{color:#bdb3c4}
+.mc[data-mc="last"] .mc-in a{color:#d3bdf0}
+/* 6 · Indulgences: the treasury, a sealed certificate */
+.mc[data-mc="ind"]{--mcc:#a8436a;--mcb:var(--card)}
+.mc[data-mc="ind"] .mc-in{margin:14px;border:1px solid color-mix(in srgb,#a8436a 35%,var(--line));outline:1px solid color-mix(in srgb,#a8436a 20%,var(--line));outline-offset:4px;border-radius:12px;padding:16px 18px}
+:root[data-theme="dark"] .mc[data-mc="ind"]{--mcc:#e391b4}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .mc[data-mc="ind"]{--mcc:#e391b4}}
+.mc[data-mc="pray"] .mc-chev,.mc[data-mc="last"] .mc-chev{background:rgba(255,255,255,.08)}
+/* 7 · Bible Weeks: the season's colour */
+.mc[data-mc="wk"]{--mcc:var(--season)}
+:root[data-theme="dark"] .mc[data-mc="wk"]{--mcc:color-mix(in srgb,var(--season) 50%,#fff)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .mc[data-mc="wk"]{--mcc:color-mix(in srgb,var(--season) 50%,#fff)}}
+/* readings inside the lectionary card: each kind of reading is set differently */
+.reading{position:relative}
+.reading .label{letter-spacing:.14em}
+.reading.rd-first{background:color-mix(in srgb,#8a5a1e 6%,var(--card));border-color:color-mix(in srgb,#8a5a1e 25%,var(--line))}
+.reading.rd-first .label{color:#7a4f18}
+.reading.rd-psalm{background:color-mix(in srgb,#2f6a3c 6%,var(--card));border-color:color-mix(in srgb,#2f6a3c 25%,var(--line))}
+.reading.rd-psalm .label{color:#2f6a3c}
+.reading.rd-psalm .rd-text{font-style:italic;padding-left:1.2em}
+.reading.rd-psalm .rd-text .v{margin-bottom:.55em}
+.reading.rd-second{background:color-mix(in srgb,var(--accent) 5%,var(--card));border-color:color-mix(in srgb,var(--accent) 25%,var(--line))}
+.reading.rd-second .label{color:var(--accent)}
+.reading.rd-second .label::before{content:"";display:inline-block;width:13px;height:13px;margin-right:8px;vertical-align:-2px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#c0563f,#8a2318);box-shadow:inset 0 0 0 2px rgba(255,255,255,.2)}
+.reading.rd-psalm .label::before{content:"♪";margin-right:7px;font-size:1.1em}
+.reading.rd-first .label::before{content:"";display:inline-block;width:16px;height:10px;margin-right:8px;vertical-align:0;border-radius:2px;border:1.5px solid currentColor;border-left-width:3px;border-right-width:3px}
+.reading.rd-gospel{background:color-mix(in srgb,var(--leaf) 9%,var(--card));border:1px solid color-mix(in srgb,var(--leaf) 60%,var(--line));outline:1px solid color-mix(in srgb,var(--leaf) 40%,transparent);outline-offset:-6px;padding:22px 26px 16px}
+.reading.rd-gospel .label{color:var(--gold)}
+.reading.rd-gospel .rd-text{font-size:calc(1.06rem * var(--read-scale,1))}
+.rd-intro{font:600 .74rem/1 var(--f-ui);letter-spacing:.2em;text-transform:uppercase;color:var(--rubric-red);text-align:center;margin:4px 0 12px}
+.rd-acc{margin:.9em 0 .2em;font-family:var(--f-read);font-size:.95rem;color:var(--muted)}
+.rd-acc span{font-style:italic}.rd-acc b{color:var(--ink)}
+:root[data-theme="dark"] .reading.rd-first .label{color:#d9b47a}
+:root[data-theme="dark"] .reading.rd-psalm .label{color:#7fc29a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .reading.rd-first .label{color:#d9b47a}:root:not([data-theme="light"]) .reading.rd-psalm .label{color:#7fc29a}}
+/* ---------- the study folio ---------- */
+.exf{--k:var(--rubric-red);font-family:var(--f-read);color:var(--ink);padding:10px 4px 6px}
+.exf h3,.exf h4,.exf h5{margin:0}
+.exf-h{padding:10px 0 22px;border-bottom:1px solid color-mix(in srgb,var(--leaf) 50%,transparent);margin-bottom:26px}
+.exf-k{font:600 .74rem/1.3 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--rubric-red)}
+.exf-t{font-family:var(--f-title);font-weight:600;font-size:clamp(2rem,4.4vw,2.9rem);line-height:1.03;margin:.25em 0 .2em;border:0;padding:0;text-wrap:balance}
+.exf-d{font-style:italic;font-size:1.18rem;line-height:1.55;color:var(--muted);margin:.2em 0 .7em;max-width:60ch}
+.exf-meta{font:500 .8rem var(--f-ui);color:var(--muted)}
+.exf-toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.exf-toc a{font:500 .82rem var(--f-ui);text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);min-height:36px;display:inline-flex;align-items:center}
+.exf-toc a:hover{border-color:var(--rubric-red);color:var(--rubric-red)}
+.exf p{font-size:1.06rem;line-height:1.78;margin:0 0 .9em;max-width:68ch}
+.exf-thread h3,.exf-s4 h3,.exf-ccc h3,.exf-pray h3{font:600 .78rem/1 var(--f-ui);letter-spacing:.18em;text-transform:uppercase;color:var(--rubric-red);margin-bottom:14px}
+.exf-thread p:first-of-type::first-letter{float:left;font-family:var(--f-title);font-weight:600;font-size:4.3em;line-height:.78;padding:.06em .1em 0 0;color:var(--rubric-red)}
+.exf-thread{scroll-margin-top:120px}
+.exf-rd{--k:#7a4f18;--kb:color-mix(in srgb,#8a5a1e 6%,var(--card));margin:38px 0;padding:26px clamp(16px,3vw,30px) 14px;border-radius:18px;background:var(--kb);border:1px solid color-mix(in srgb,var(--k) 28%,var(--line));scroll-margin-top:120px}
+.exf-psalm{--k:#2f6a3c;--kb:color-mix(in srgb,#2f6a3c 6%,var(--card))}
+.exf-second{--k:var(--accent);--kb:color-mix(in srgb,var(--accent) 5%,var(--card))}
+.exf-gospel{--k:var(--gold);--kb:color-mix(in srgb,var(--leaf) 9%,var(--card));border-color:color-mix(in srgb,var(--leaf) 60%,var(--line));outline:1px solid color-mix(in srgb,var(--leaf) 35%,transparent);outline-offset:-7px}
+:root[data-theme="dark"] .exf-first{--k:#d9b47a}:root[data-theme="dark"] .exf-psalm{--k:#7fc29a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .exf-first{--k:#d9b47a}:root:not([data-theme="light"]) .exf-psalm{--k:#7fc29a}}
+.exf-rh{display:flex;gap:16px;align-items:flex-start;margin-bottom:8px}
+.exf-orn{width:44px;height:44px;flex:none;padding:10px;box-sizing:border-box;border-radius:50%;background:color-mix(in srgb,var(--k) 14%,var(--card));fill:none;stroke:var(--k);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.exf-rk{font:600 .74rem/1.2 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--k)}
+.exf-rh h3{font-family:var(--f-title);font-weight:600;font-size:clamp(1.6rem,3vw,2.05rem);line-height:1.08;margin:.15em 0 .2em}
+.exf-sum{font-style:italic;color:var(--muted);margin:0!important}
+.exf-resp{margin:14px 0 6px;padding:14px 18px;border-radius:14px;background:color-mix(in srgb,var(--k) 10%,var(--card));font-family:var(--f-title);font-style:italic;font-size:1.45rem;line-height:1.25;color:var(--ink)}
+.exf-resp span{display:block;font:600 .7rem/1 var(--f-ui);font-style:normal;letter-spacing:.16em;text-transform:uppercase;color:var(--k);margin-bottom:6px}
+.exf-blk{margin-top:22px}
+.exf-blk>h4{font:600 .72rem/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--k);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.exf-blk>h4::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--k) 30%,transparent)}
+.exf-out{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid color-mix(in srgb,var(--k) 35%,transparent);display:grid;gap:8px}
+.exf-out li{position:relative;font-size:1rem;line-height:1.5;display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:12px}
+.exf-out li::before{content:"";position:absolute;left:-24px;top:.55em;width:10px;height:10px;border-radius:50%;background:var(--card);border:2px solid var(--k)}
+.exf-out b{font-family:var(--f-ui);font-size:.85rem;color:var(--k);padding-top:.15em}
+.exf-vv{display:grid;gap:4px}
+.exf-v{display:grid;grid-template-columns:84px minmax(0,1fr);gap:18px;padding:10px 0;border-top:1px solid color-mix(in srgb,var(--k) 14%,transparent)}
+.exf-v:first-child{border-top:0}
+.exf-vn{font-family:var(--f-title);font-weight:600;font-size:1.35rem;color:var(--k);text-align:right;padding-top:.05em;font-variant-numeric:lining-nums}
+.exf-vt h5{font-family:var(--f-read);font-weight:600;font-size:1.08rem;line-height:1.4;margin:0 0 .35em}
+.exf-vt p:last-child{margin-bottom:.3em}
+.exf-words{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.exf-w{background:var(--card);border:1px solid color-mix(in srgb,var(--k) 22%,var(--line));border-radius:14px;padding:14px 16px}
+.exf-wo{font-family:"SBL Hebrew","Ezra SIL","Times New Roman",var(--f-read);font-size:1.6rem;line-height:1.3;color:var(--k)}
+.exf-wt{font:500 .82rem var(--f-ui);color:var(--muted);margin:2px 0 6px}
+.exf-wt b{color:var(--ink)}
+.exf-w p{font-size:.95rem!important;line-height:1.55!important;margin:0!important}
+.exf-fa{margin:12px 0;padding:20px 22px;border-radius:14px;background:var(--wall);color:#efe6d4;position:relative}
+.exf-fa::before{content:"“";position:absolute;right:18px;top:-6px;font-family:var(--f-title);font-size:5rem;color:rgba(214,180,106,.35);line-height:1}
+.exf-fak{font:600 .68rem/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:#d6b46a;margin-bottom:8px}
+.exf-fa blockquote{margin:0;font-family:var(--f-read);font-size:1.02rem;line-height:1.7}
+.exf-fa.q blockquote{font-family:var(--f-title);font-style:italic;font-size:1.32rem;line-height:1.45}
+.exf-fa figcaption{margin-top:10px;font:500 .84rem var(--f-ui);color:#cbbfa8}
+.exf-fa figcaption b{color:#efe6d4}
+.exf-hq{margin:16px 0 6px;border:1px dashed color-mix(in srgb,var(--rubric-red) 45%,transparent);border-radius:14px;padding:4px 18px;background:var(--card)}
+.exf-hq summary{cursor:pointer;font-family:var(--f-read);font-weight:600;font-size:1.06rem;line-height:1.45;padding:12px 0;list-style:none}
+.exf-hq summary::-webkit-details-marker{display:none}
+.exf-hq summary::after{content:"+";float:right;font:400 1.4rem/1 var(--f-ui);color:var(--rubric-red)}
+.exf-hq[open] summary::after{content:"–"}
+.exf-hqk{display:block;font:600 .66rem/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--rubric-red);margin-bottom:6px}
+.exf-s4,.exf-ccc,.exf-pray{margin:40px 0;scroll-margin-top:120px}
+.exf-focus{font-style:italic}
+.exf-s4g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.exf-sn{--c:#7a4f18;border-radius:14px;padding:16px 18px;background:color-mix(in srgb,var(--c) 8%,var(--card));border-top:4px solid var(--c)}
+.exf-sn-a{--c:var(--accent)}.exf-sn-m{--c:#2f6a3c}.exf-sn-n{--c:#5b3a7a}
+:root[data-theme="dark"] .exf-sn-l{--c:#d9b47a}:root[data-theme="dark"] .exf-sn-m{--c:#7fc29a}:root[data-theme="dark"] .exf-sn-n{--c:#b99ad6}
+.exf-snh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:6px}
+.exf-snh b{font-family:var(--f-title);font-size:1.4rem;color:var(--c)}
+.exf-snh span{font:500 .75rem var(--f-ui);color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.exf-sn p{font-size:.98rem!important;margin:0!important}
+.exf-ccc ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.exf-ccc li{display:flex;gap:14px;align-items:baseline;font-size:1rem;line-height:1.55}
+.exf-cn{flex:none;font:600 .78rem var(--f-ui);padding:5px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,var(--card));color:var(--accent);white-space:nowrap}
+.exf-pray{background:radial-gradient(120% 80% at 50% 0,rgba(214,180,106,.2),transparent 60%),var(--wall);color:#efe6d4;border-radius:18px;padding:26px clamp(18px,3vw,30px)}
+.exf-pray h3{color:#d6b46a!important}
+.exf-lectio{margin:0;padding-left:1.3em;display:grid;gap:12px;font-size:1.05rem;line-height:1.6}
+.exf-lectio li::marker{color:#d6b46a;font-family:var(--f-title);font-weight:600}
+.exf-act{margin-top:18px;padding:14px 18px;border-radius:12px;border:1px solid rgba(214,180,106,.5);font-size:1.05rem;line-height:1.55}
+.exf-act span{display:block;font:600 .68rem/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:#d6b46a;margin-bottom:6px}
+@media (max-width:640px){.mc.open>.mc-h{padding:10px 12px}.mc.open>.mc-h .mc-t .muted{display:none}.mc.open>.mc-h .mc-i{width:34px;height:34px}.mc.open>.mc-h .mc-t strong{font-size:1rem}.exf-rd{padding:20px 14px 10px;margin:28px -4px}.exf-v{grid-template-columns:1fr;gap:2px}.exf-vn{text-align:left;font-size:1.15rem}.exf-s4g{grid-template-columns:1fr}.exf p{font-size:1.02rem}}
+.wk-dfig figcaption b{color:#efe6d4}
+.wk-fa-i{background:var(--wk-ink,#243b80);color:#fff}
+:root[data-theme="dark"] .wk-fa-i{background:var(--wk-ink,#cfdcf0);color:#16120a}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .wk-fa-i{background:var(--wk-ink,#cfdcf0);color:#16120a}}
+.mc[data-mc="pray"] .mc-n,.mc[data-mc="last"] .mc-n{color:rgba(255,255,255,.55)}
+.mc[data-mc="pray"] .mc-in>*,.mc[data-mc="ind"] .mc-in>*,.mc[data-mc="last"] .mc-in>*{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;margin:0!important}
+.mc[data-mc="pray"] .mc-in{padding:22px clamp(18px,3vw,30px) 26px}
+.mc[data-mc="pray"] .mc-in h2{text-align:center;border:0;font-size:2rem;margin-bottom:.2em}
+.mc[data-mc="pray"] .mc-in h2+p,.mc[data-mc="pray"] .mc-in .muted:first-of-type{text-align:center}
+.mc[data-mc="last"] .mc-in{padding:20px clamp(18px,3vw,30px) 24px}
+.mc[data-mc="ind"] .mc-in h2{border:0}
 /* ===================== end Design 2026 ===================== */
+
 </style>
 
 </head>
@@ -2238,7 +2391,7 @@ button.primary,a.btn.primary{background:var(--accent);border-color:var(--accent)
 </nav>
 <script>
 // ---------- Content packs: the core app is small; big content loads when a page needs it, then stays cached ----------
-const PACK_FILES={"lessons": "packs/lessons.1ea90b2c36.js", "ccc": "packs/ccc.012c2c62af.js", "dq": "packs/dq.dfd6458eb9.js", "mass": "packs/mass.73705d109e.js", "intro": "packs/intro.c3f42aa41e.js", "deep": "packs/deep.4439e4f6b9.js", "studies": "packs/studies.edcd5ce9f8.js", "weeks": "packs/weeks.9393d91036.js", "wkstory": "packs/wkstory.d3fbab1748.js", "xref": "packs/xref.053492aa00.js"};
+const PACK_FILES={"lessons": "packs/lessons.1ea90b2c36.js", "ccc": "packs/ccc.012c2c62af.js", "dq": "packs/dq.dfd6458eb9.js", "mass": "packs/mass.73705d109e.js", "intro": "packs/intro.c3f42aa41e.js", "deep": "packs/deep.4439e4f6b9.js", "studies": "packs/studies.edcd5ce9f8.js", "weeks": "packs/weeks.9393d91036.js", "wkstory": "packs/wkstory.d3fbab1748.js", "exg": "packs/exg.e8d4f142be.js", "xref": "packs/xref.053492aa00.js"};
 const PACK_OK={};const _packP={};const _packRes={};
 // which packs each page needs (first part of the #hash)
 const PACK_NEEDS={lesson:["lessons"],academy:["lessons"],progress:["lessons"],
@@ -6144,8 +6297,9 @@ async function renderMass(iso){
     const first=r.p[0];
     const body=segs.map(sg=>sg.vv.map(([n,t])=>{const w=useWeb()?webV(sg.s,sg.c,n):null;if(w==="")return "";const tt=w||t;return `<p class="v" id="m${i}-${sg.s}-${sg.c}-${n}" data-ref="${sg.s}|${sg.c}|${n}"><sup>${sg.c!==segs[0].c||segs.length>1?sg.c+":":""}${n}</sup>${esc(tt)}</p><div class="vc-slot" data-slot="${sg.s}|${sg.c}|${n}"></div>`;}).join("")).join(`<p class="muted ellip">…</p>`);
     blocks.push({i,r,segs});
-    html+=`<section class="reading" id="reading-${i}"><div class="rd-h"><div><div class="label">${esc(READ_LABEL[r.k]||r.k)}</div><h2>${esc(r.ref)}${first[0]==="psalms"?` <span class="muted rd-ps">(Douay-Rheims Ps ${first[1]})</span>`:""}</h2></div><a class="btn ghost rd-open" href="#read-${first[0]}-${first[1]}-${first[2]}">Open in Bible</a></div>
-     <div class="rd-text">${body}</div><div class="rd-notes" data-notes="${i}"></div></section>`;
+    const kd=typeof EX_KIND==="function"?EX_KIND(r.k):"first";
+    html+=`<section class="reading rd-${kd}" id="reading-${i}"><div class="rd-h"><div><div class="label">${esc(READ_LABEL[r.k]||r.k)}</div><h2>${esc(r.ref)}${first[0]==="psalms"?` <span class="muted rd-ps">(Douay-Rheims Ps ${first[1]})</span>`:""}</h2></div><a class="btn ghost rd-open" href="#read-${first[0]}-${first[1]}-${first[2]}">Open in Bible</a></div>
+     ${kd==="gospel"?`<div class="rd-intro" aria-hidden="true">✠ The holy Gospel</div>`:""}<div class="rd-text">${body}</div>${kd==="gospel"?`<p class="rd-acc"><span>The Gospel of the Lord.</span> <b>Praise to you, Lord Jesus Christ.</b></p>`:kd!=="psalm"?`<p class="rd-acc"><span>The word of the Lord.</span> <b>Thanks be to God.</b></p>`:""}<div class="rd-notes" data-notes="${i}"></div></section>`;
   }
   host.innerHTML=html;
   if(typeof deeperHTML==="function"){try{$("#mj-deep-host").innerHTML=deeperHTML(e,note);}catch(err){console.warn(err);}}
@@ -6171,6 +6325,65 @@ async function renderMass(iso){
     sec.querySelectorAll(".v").forEach(tagTerms);
   }
   if(typeof applyVerseMarks==="function")applyVerseMarks(host);
+}
+
+
+// generated by gen_exg_index.js: dates with a deep exegesis study
+const EXG_IDX={"2026-12-06":["A voice in the desert, and a God who comes like a shepherd","Isaiah’s “comfort”, Peter’s “patience” and Mark’s “beginning”: why God makes us wait, and how to build him a road."],"2026-12-07":["The desert blooms, and a man comes through the roof","Isaiah sees the blind see and the lame leap; Luke shows it happening, and then shows something greater: sins forgiven."],"2026-12-08":["Full of grace: the woman God kept for himself","From the first promise in Eden to Gabriel’s greeting in Nazareth: what the Immaculate Conception means, and what it does not."],"2026-12-09":["They shall take wings as eagles","The God who names every star does not forget you; the Christ who is meek and humble gives rest to the tired."],"2026-12-10":["The least in the kingdom, and the violence of love","God holds Israel by the hand; Jesus calls John the greatest of the prophets, and says the kingdom is taken by force."],"2026-12-11":["We piped and you did not dance","God laments a people who would not listen; Jesus laments a generation that rejected both the fasting prophet and the feasting Messiah."],"2026-12-12":["Elijah has already come","Sirach’s portrait of the prophet of fire, and Jesus’ answer to his disciples on the mountain: John was the Elijah they missed."],"2026-12-13":["Gaudete: the voice that is not the Word","Rejoice Sunday. Isaiah’s anointed herald, Mary’s Magnificat, Paul’s “always rejoice”, and John who knows exactly who he is not."],"2026-12-14":["A star shall rise out of Jacob","A pagan seer sees the Messiah from afar; the leaders of Israel, faced with John and Jesus, refuse to see what is in front of them."],"2026-12-15":["The son who said no and then went","Zephaniah promises a humble remnant; Jesus tells of two sons, and says sinners who repent go first into the Kingdom."],"2026-12-16":["Drop down dew, ye heavens","Isaiah’s Rorate caeli, and John in prison sending to ask: are you the one?"],"2026-12-17":["The book of the generation of Jesus Christ","The last days of Advent begin. Jacob blesses Judah with a sceptre; Matthew opens the New Testament with a list of names that is really a story of grace."],"2026-12-18":["Joseph, son of David, fear not","Jeremiah’s righteous Branch, and the just man who received the mystery in silence."],"2026-12-19":["Your prayer is heard","Two barren women, two promised sons: Samson’s mother and Elizabeth. Zechariah meets the angel in the Temple and falls silent."],"2026-12-20":["David wanted to build God a house. God built one in Mary.","The 4th Sunday of Advent: Nathan’s oracle, the mystery hidden for ages, and the Annunciation read as the answer to David."],"2026-12-21":["Arise, my love, and come","The Song of Songs and the Visitation: love on the run over the mountains, and two mothers meeting in the hill country."],"2026-12-22":["My soul doth magnify the Lord","Hannah gives her son back to God and sings; Mary sings the same song, greater. The great reversal."],"2026-12-23":["His name is John","Malachi’s messenger and refiner’s fire; the naming of the Baptist and a father’s tongue set free."],"2026-12-24":["The Dawn from on high","Christmas Eve morning. Nathan’s oracle once more, and Zechariah’s Benedictus: the last prophecy before the birth."],"2026-12-25":["The Word was made flesh","Christmas Day. Isaiah’s watchmen shout, the Son speaks the Father’s last word, and John tells the whole story from before the beginning."]};
+
+
+// ---------- Deep daily exegesis ("the study folio") ----------
+// Content lives in the lazy "exg" pack (80*_exg_*.js, each calling addExg). EXG_IDX (29n0) lists the dates so the
+// Mass page can title the card before the pack loads.
+// Schema per date: {th,d,thread[],rd:[{k,ref,sum,resp?,set[],out[[range,label]],cm[[verses,head,text]],w[[word,orig,translit,sense]],
+//   fa[[who,source,text,q?]],hq[[question,answer]]}],s4:{f,l,a,m,n},ccc[[num,text]],lectio[],act}
+const EXG={};function addExg(o){Object.assign(EXG,o);}
+function exgHas(iso){return typeof EXG_IDX!=="undefined"&&!!EXG_IDX[iso];}
+// inline markup allowed in content: <i>, <b>, <em>; everything else escaped
+function exR(s){return esc(String(s||"")).replace(/&lt;(\/?)(i|b|em)&gt;/g,"<$1$2>");}
+const EX_KIND=k=>/gospel/i.test(k)?"gospel":/psalm|canticle|respons/i.test(k)?"psalm":/second/i.test(k)?"second":"first";
+const EX_ORN={first:"M4 6c3-2 6-2 8 0 2-2 5-2 8 0v12c-3-2-6-2-8 0-2-2-5-2-8 0z",psalm:"M9 18V5l10-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM19 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z",
+ second:"M4 6h16v12H4zM4 6l8 7 8-7",gospel:"M12 3v18M6 8h12"};
+function exgHTML(X,e,iso){
+  const rd=X.rd||[];
+  const words=[X.thread,...rd.map(r=>[r.set,r.cm&&r.cm.map(c=>c[2]),r.hq&&r.hq.map(h=>h[1]),r.fa&&r.fa.map(f=>f[2])])].flat(3).join(" ").split(/\s+/).length;
+  const mins=Math.max(5,Math.round(words/200));
+  const toc=[["exf-thread","The thread"],...rd.map((r,i)=>["exr-"+i,r.k]),X.s4?["exf-s4","Four senses"]:null,X.ccc?["exf-ccc","Catechism"]:null,["exf-pray","Pray"]].filter(Boolean);
+  const P=arr=>(arr||[]).map(p=>`<p>${exR(p)}</p>`).join("");
+  const reading=(r,i)=>{const kd=EX_KIND(r.k);return `<section class="exf-rd exf-${kd}" id="exr-${i}">
+   <div class="exf-rh"><svg class="exf-orn" viewBox="0 0 24 24" aria-hidden="true"><path d="${EX_ORN[kd]}"/></svg><div><div class="exf-rk">${esc(r.k)}</div><h3>${esc(r.ref)}</h3>${r.sum?`<p class="exf-sum">${exR(r.sum)}</p>`:""}</div></div>
+   ${r.resp?`<div class="exf-resp"><span>Refrain · Douay-Rheims</span>${exR(r.resp)}</div>`:""}
+   ${r.set?`<div class="exf-blk"><h4>Setting</h4>${P(r.set)}</div>`:""}
+   ${r.out?`<div class="exf-blk"><h4>Shape of the passage</h4><ol class="exf-out">${r.out.map(([a,b])=>`<li><b>${esc(a)}</b><span>${exR(b)}</span></li>`).join("")}</ol></div>`:""}
+   ${r.cm?`<div class="exf-blk"><h4>Verse by verse</h4><div class="exf-vv">${r.cm.map(([v,h,t])=>`<div class="exf-v"><div class="exf-vn">${esc(v)}</div><div class="exf-vt">${h?`<h5>${exR(h)}</h5>`:""}${String(t).split(/\n\n/).map(p=>`<p>${exR(p)}</p>`).join("")}</div></div>`).join("")}</div></div>`:""}
+   ${r.w?`<div class="exf-blk"><h4>Words in the original</h4><div class="exf-words">${r.w.map(([en,o,tr,s])=>`<div class="exf-w"><div class="exf-wo" lang="${/[֐-׿]/.test(o)?"he":/[Ͱ-Ͽἀ-῿]/.test(o)?"grc":"la"}">${esc(o)}</div><div class="exf-wt"><i>${esc(tr)}</i> · <b>${esc(en)}</b></div><p>${exR(s)}</p></div>`).join("")}</div></div>`:""}
+   ${r.fa?`<div class="exf-blk"><h4>With the Fathers and the Doctors</h4>${r.fa.map(([who,src,t,q])=>`<figure class="exf-fa${q?" q":""}"><div class="exf-fak">${q?"In his words":"What he says"}</div><blockquote>${q?"“"+exR(t)+"”":exR(t)}</blockquote><figcaption><b>${esc(who)}</b> · ${esc(src)}</figcaption></figure>`).join("")}</div>`:""}
+   ${r.hq?r.hq.map(([q,a])=>`<details class="exf-hq"><summary><span class="exf-hqk">Often misunderstood</span>${exR(q)}</summary>${String(a).split(/\n\n/).map(p=>`<p>${exR(p)}</p>`).join("")}</details>`).join(""):""}
+  </section>`;};
+  const S=X.s4;
+  return `<article class="exf">
+  <header class="exf-h">
+   <div class="exf-k">Exegesis · ${esc(e&&e.n||"")}${e&&e.y&&/SUNDAY|SOLEMNITY/.test(e.t)?" · Year "+esc(e.y):""}</div>
+   <h2 class="exf-t">${exR(X.th)}</h2>
+   ${X.d?`<p class="exf-d">${exR(X.d)}</p>`:""}
+   <div class="exf-meta">${mins} minute study · ${rd.length} readings · Douay-Rheims text</div>
+   <nav class="exf-toc" aria-label="In this study">${toc.map(([id,l])=>`<a href="#${id}" data-exgo="${id}">${esc(l)}</a>`).join("")}</nav>
+  </header>
+  <section class="exf-thread" id="exf-thread"><h3>The thread</h3>${P(X.thread)}</section>
+  ${rd.map(reading).join("")}
+  ${S?`<section class="exf-s4" id="exf-s4"><h3>The four senses</h3>${S.f?`<p class="exf-focus">Focus: <b>${exR(S.f)}</b></p>`:""}<div class="exf-s4g">${[["l","Literal","what happened"],["a","Allegorical","what to believe"],["m","Moral","what to do"],["n","Anagogical","where we are going"]].map(([k,n,h])=>S[k]?`<div class="exf-sn exf-sn-${k}"><div class="exf-snh"><b>${n}</b><span>${h}</span></div><p>${exR(S[k])}</p></div>`:"").join("")}</div></section>`:""}
+  ${X.ccc?`<section class="exf-ccc" id="exf-ccc"><h3>In the Catechism</h3><ul>${X.ccc.map(([n,t])=>`<li><span class="exf-cn">CCC ${esc(n)}</span><span>${exR(t)}</span></li>`).join("")}</ul></section>`:""}
+  <section class="exf-pray" id="exf-pray"><h3>Pray with it</h3>${X.lectio?`<ol class="exf-lectio">${X.lectio.map(q=>`<li>${exR(q)}</li>`).join("")}</ol>`:""}${X.act?`<div class="exf-act"><span>Today</span>${exR(X.act)}</div>`:""}</section>
+  </article>`;
+}
+function exgBind(host){
+  host.querySelectorAll("[data-exgo]").forEach(a=>a.onclick=ev=>{ev.preventDefault();const t=host.querySelector("#"+a.dataset.exgo);t&&t.scrollIntoView({behavior:"smooth",block:"start"});});
+}
+async function exgFill(host,iso,e){
+  if(host.dataset.done)return;
+  try{await packLoad(["exg"]);}catch(err){host.innerHTML=`<p class="muted">The study could not load. Check your connection and open this card again.</p>`;return;}
+  const X=EXG[iso];if(!X){host.innerHTML=`<p class="muted">No study for this day yet.</p>`;return;}
+  host.innerHTML=exgHTML(X,e,iso);host.dataset.done="1";exgBind(host);
 }
 
 
@@ -9910,7 +10123,10 @@ function massCards(v,iso,e,note){
   const rk=(e.r||[]).map(r=>(READ_LABEL[r.k]||r.k).replace(/ reading$/,"").replace("Responsorial psalm","Psalm")).join(" · ");
   const gos=(e.r||[]).find(r=>/Gospel/.test(r.k));
   let n=0;const cards=[];
-  if(ex)cards.push(mcCard("exeg",++n,"Exegesis",note?note.t:"The readings explained",note?note.o.split(/(?<=\.)\s/)[0]:"",[ex]));
+  if(typeof exgHas==="function"&&exgHas(iso)){
+    const I=EXG_IDX[iso],host=document.createElement("div");host.className="exg-host";host.innerHTML=`<p class="muted">Opening the study…</p>`;
+    if(ex)ex.remove();const c=mcCard("exeg",++n,"Exegesis · the study",I[0],I[1],[host]);c._onopen=()=>exgFill(host,iso,e);if(c.classList.contains("open"))exgFill(host,iso,e);cards.push(c);
+  }else if(ex)cards.push(mcCard("exeg",++n,"Exegesis",note?note.t:"The readings explained",note?note.o.split(/(?<=\.)\s/)[0]:"",[ex]));
   cards.push(mcCard("read",++n,"The Mass readings",gos?`Gospel: ${gos.ref}`:"Today's readings",rk,[tr,rd]));
   if(deep)cards.push(mcCard("deep",++n,"Going deeper","Context, meaning and the four senses","The books behind today's readings, and their spiritual senses",[deep]));
   if(pr){const h=pr.querySelector("h2");cards.push(mcCard("pray",++n,"Prayer for today",h?h.textContent:"Prayer for today","A saint's prayer, with an intercession",[pr]));}

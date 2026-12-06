@@ -71,6 +71,8 @@ gen_lesson_index.js
 26_comm.js
 28_words.js
 29_mass.js
+29n0_exg_index.js
+29n_exegesis.js
 29a_mass_notes.js
 29b_mass_weekdays.js
 29c_mass_weekdays.js

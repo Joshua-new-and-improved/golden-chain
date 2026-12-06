@@ -27,7 +27,10 @@ function massCards(v,iso,e,note){
   const rk=(e.r||[]).map(r=>(READ_LABEL[r.k]||r.k).replace(/ reading$/,"").replace("Responsorial psalm","Psalm")).join(" · ");
   const gos=(e.r||[]).find(r=>/Gospel/.test(r.k));
   let n=0;const cards=[];
-  if(ex)cards.push(mcCard("exeg",++n,"Exegesis",note?note.t:"The readings explained",note?note.o.split(/(?<=\.)\s/)[0]:"",[ex]));
+  if(typeof exgHas==="function"&&exgHas(iso)){
+    const I=EXG_IDX[iso],host=document.createElement("div");host.className="exg-host";host.innerHTML=`<p class="muted">Opening the study…</p>`;
+    if(ex)ex.remove();const c=mcCard("exeg",++n,"Exegesis · the study",I[0],I[1],[host]);c._onopen=()=>exgFill(host,iso,e);if(c.classList.contains("open"))exgFill(host,iso,e);cards.push(c);
+  }else if(ex)cards.push(mcCard("exeg",++n,"Exegesis",note?note.t:"The readings explained",note?note.o.split(/(?<=\.)\s/)[0]:"",[ex]));
   cards.push(mcCard("read",++n,"The Mass readings",gos?`Gospel: ${gos.ref}`:"Today's readings",rk,[tr,rd]));
   if(deep)cards.push(mcCard("deep",++n,"Going deeper","Context, meaning and the four senses","The books behind today's readings, and their spiritual senses",[deep]));
   if(pr){const h=pr.querySelector("h2");cards.push(mcCard("pray",++n,"Prayer for today",h?h.textContent:"Prayer for today","A saint's prayer, with an intercession",[pr]));}

@@ -70,8 +70,9 @@ async function renderMass(iso){
     const first=r.p[0];
     const body=segs.map(sg=>sg.vv.map(([n,t])=>{const w=useWeb()?webV(sg.s,sg.c,n):null;if(w==="")return "";const tt=w||t;return `<p class="v" id="m${i}-${sg.s}-${sg.c}-${n}" data-ref="${sg.s}|${sg.c}|${n}"><sup>${sg.c!==segs[0].c||segs.length>1?sg.c+":":""}${n}</sup>${esc(tt)}</p><div class="vc-slot" data-slot="${sg.s}|${sg.c}|${n}"></div>`;}).join("")).join(`<p class="muted ellip">…</p>`);
     blocks.push({i,r,segs});
-    html+=`<section class="reading" id="reading-${i}"><div class="rd-h"><div><div class="label">${esc(READ_LABEL[r.k]||r.k)}</div><h2>${esc(r.ref)}${first[0]==="psalms"?` <span class="muted rd-ps">(Douay-Rheims Ps ${first[1]})</span>`:""}</h2></div><a class="btn ghost rd-open" href="#read-${first[0]}-${first[1]}-${first[2]}">Open in Bible</a></div>
-     <div class="rd-text">${body}</div><div class="rd-notes" data-notes="${i}"></div></section>`;
+    const kd=typeof EX_KIND==="function"?EX_KIND(r.k):"first";
+    html+=`<section class="reading rd-${kd}" id="reading-${i}"><div class="rd-h"><div><div class="label">${esc(READ_LABEL[r.k]||r.k)}</div><h2>${esc(r.ref)}${first[0]==="psalms"?` <span class="muted rd-ps">(Douay-Rheims Ps ${first[1]})</span>`:""}</h2></div><a class="btn ghost rd-open" href="#read-${first[0]}-${first[1]}-${first[2]}">Open in Bible</a></div>
+     ${kd==="gospel"?`<div class="rd-intro" aria-hidden="true">✠ The holy Gospel</div>`:""}<div class="rd-text">${body}</div>${kd==="gospel"?`<p class="rd-acc"><span>The Gospel of the Lord.</span> <b>Praise to you, Lord Jesus Christ.</b></p>`:kd!=="psalm"?`<p class="rd-acc"><span>The word of the Lord.</span> <b>Thanks be to God.</b></p>`:""}<div class="rd-notes" data-notes="${i}"></div></section>`;
   }
   host.innerHTML=html;
   if(typeof deeperHTML==="function"){try{$("#mj-deep-host").innerHTML=deeperHTML(e,note);}catch(err){console.warn(err);}}
