@@ -1,1 +1,35 @@
-{"weeks": ["72a_weeks_gen.js", "72b_weeks_hist.js", "72c_weeks_proph.js", "72d_weeks_gospel.js", "72e_weeks_church.js", "76a_defend1.js", "76b_defend2.js", "gen_weeks_verses.js", "72f_weeks_ui.js"], "wkstory": ["74a_story_gen.js", "74b_story_hist.js", "74c_story_kings.js", "74d_story_exile.js", "74e_story_gospel1.js", "74f_story_gospel2.js", "74g_story_passion.js", "74h_story_church.js", "77a_deep_creation.js", "77b_deep_noah.js", "77c_deep_nativity.js"], "exg": ["80a_exg_adv2.js", "80b_exg_adv2b.js", "80c_exg_adv3.js", "80d_exg_adv4.js"]}
+{
+ "weeks": [
+  "72a_weeks_gen.js",
+  "72b_weeks_hist.js",
+  "72c_weeks_proph.js",
+  "72d_weeks_gospel.js",
+  "72e_weeks_church.js",
+  "76a_defend1.js",
+  "76b_defend2.js",
+  "gen_weeks_verses.js",
+  "72f_weeks_ui.js"
+ ],
+ "wkstory": [
+  "74a_story_gen.js",
+  "74b_story_hist.js",
+  "74c_story_kings.js",
+  "74d_story_exile.js",
+  "74e_story_gospel1.js",
+  "74f_story_gospel2.js",
+  "74g_story_passion.js",
+  "74h_story_church.js",
+  "77a_deep_creation.js",
+  "77b_deep_noah.js",
+  "77c_deep_nativity.js"
+ ],
+ "exg": [
+  "80a_exg_adv2.js",
+  "80b_exg_adv2b.js",
+  "80c_exg_adv3.js",
+  "80d_exg_adv4.js",
+  "80e_exg_xmas1.js",
+  "80f_exg_xmas2.js",
+  "80g_exg_xmas3.js"
+ ]
+}
