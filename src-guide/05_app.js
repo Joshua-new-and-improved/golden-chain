@@ -5,7 +5,10 @@ function load(){try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){re
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-function toast(m){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(t._t);t._t=setTimeout(()=>t.hidden=true,1800);}
+function toast(m,ms){const t=$("#toast");t.textContent=m;t.hidden=false;clearTimeout(t._t);
+  // long enough to read: about 70 ms a character, between 2.2 and 10 seconds; tap to dismiss
+  const d=ms||Math.min(10000,Math.max(2200,String(m).length*70));t._t=setTimeout(()=>t.hidden=true,d);
+  if(!t._tap){t._tap=1;t.addEventListener("click",()=>{clearTimeout(t._t);t.hidden=true;});}}
 
 // ---------- Term auto-tagging ----------
 let ALIAS=[],ALIAS_MAP={},TERM_RE=/$^/g;

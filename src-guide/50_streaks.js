@@ -46,7 +46,7 @@ function logReading(ref,manual){
   try{if(typeof gcSyncReading==="function")gcSyncReading(d,ref||"read");}catch(e){}
   updateStreakPills();
   if(STREAK_MILESTONES.includes(info.streak)&&!S.streakCel[info.start+":"+info.streak]){S.streakCel[info.start+":"+info.streak]=1;save();celebrateStreak(info);}
-  else{const w=STREAK_WORDS[(info.total+info.streak)%STREAK_WORDS.length];toast(`🔥 Day ${info.streak}${info.streak>before?"":""}! ${STREAK_CHEERS[info.total%STREAK_CHEERS.length]}. “${w[0].length>70?w[0].slice(0,68)+"…":w[0]}” (${w[1]})`);}
+  else{const w=STREAK_WORDS[(info.total+info.streak)%STREAK_WORDS.length];toast(`🔥 Day ${info.streak}${info.streak>before?"":""}! ${STREAK_CHEERS[info.total%STREAK_CHEERS.length]}. “${w[0].length>70?w[0].slice(0,68)+"…":w[0]}” (${w[1]})`,Math.max(8000,w[0].length*75));}
   if(typeof renderHome==="function"&&!$("#v-home").hidden){const h=$("#home-streak");if(h)h.outerHTML=streakCardHTML();}
   return true;
 }
