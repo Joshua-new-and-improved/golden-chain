@@ -14,8 +14,8 @@ function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){
 const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LV = {plain:0, student:1, clinical:2};
-const lvAtLeast = l => LV[S.level] >= LV[l];
-const pick = o => o == null ? "" : (typeof o === "string" ? o : (S.level === "clinical" ? (o.c ?? o.s ?? o.p) : S.level === "student" ? (o.s ?? o.p) : (o.p ?? o.s)));
+const lvAtLeast = l => true;
+const pick = o => o == null ? "" : (typeof o === "string" ? o : [o.s ?? o.p, o.c].filter(Boolean).join("\n\n"));
 function toast(m){ let t = $("#toast"); if(!t){ const box = document.createElement("aside"); box.setAttribute("aria-label", "Notifications"); t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role","status"); box.append(t); document.body.append(box);} t.textContent = m; t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => t.hidden = true, 2200); }
 function dkey(d = new Date()){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
 const DAY = 864e5;
@@ -227,7 +227,7 @@ function navOf(v){ return ({boss:"arena",theories:"theories",thread:"threads",fi
 
 /* ---------- level switch ---------- */
 const LEVELS = [["plain","Plain"],["student","Student"],["clinical","Clinical"]];
-function levelSeg(){ return `<div class="seg" role="group" aria-label="Reading level">${LEVELS.map(([k,t]) => `<button type="button" data-level="${k}" aria-pressed="${S.level === k}">${t}</button>`).join("")}</div>`; }
+function levelSeg(){ return ""; return `<div class="seg" role="group" aria-label="Reading level">${LEVELS.map(([k,t]) => `<button type="button" data-level="${k}" aria-pressed="${S.level === k}">${t}</button>`).join("")}</div>`; }
 function bindLevel(root){ $$("[data-level]", root).forEach(b => b.onclick = () => { S.level = b.dataset.level; save(); route(); }); }
 
 /* ---------- streak & progress ---------- */
@@ -284,7 +284,7 @@ VIEWS.today = () => {
   return {title:"Today", html:`
 <div><div class="small muted">${esc(ds)} · ${esc(L.label)}</div><h1>${greeting()}</h1></div>
 <section class="season-band"><div class="kicker">${esc(L.season.name)} theme</div><div class="ser" style="font-size:22px;margin-top:2px;line-height:1.25">${esc(L.season.theme)}</div><div class="small" style="opacity:.9;margin-top:2px">${esc(L.season.blurb)}</div></section>
-${!S.seenIntro ? `<section class="card"><h2 style="font-size:21px">Choose your reading level</h2><p class="small muted">Every page has three levels. You can change this at any time.</p>${levelSeg()}<p class="tiny muted" style="margin:8px 0 0"><b>Plain</b> for everyone · <b>Student</b> adds theories, study design, effect sizes and references · <b>Clinical</b> adds DSM-5-TR and ICD-11 mapping, assessment and treatment.</p></section>` : ""}
+
 ${r ? `<a class="tile" href="#reading/${r.id}"><div class="row small"><span class="kicker" style="color:var(--brand)">Today's reading</span><span class="muted">${r.mins} min${S.read[r.id] ? " · read ✓" : ""}</span></div>
 <div class="ser" style="font-size:23px;font-weight:600;line-height:1.2;margin-top:6px">${esc(r.title)}</div><p class="small muted" style="margin:6px 0 0">${esc(r.hook)}</p>
 <div class="chips" style="margin-top:10px">${badge(r.ev.type, r.ev.contested)}<span class="ref" style="background:var(--th-bg)">${esc(r.th.refs[0])}</span></div>
@@ -310,7 +310,7 @@ function greeting(){ const h = new Date().getHours(); return h < 12 ? "Good morn
 VIEWS.reading = arg => {
   const [id, anchor] = (arg || "").split("/");
   const r = A.readings.find(x => x.id === id); if(!r) return VIEWS.readings();
-  const L = SEASONS[r.season], plain = S.level === "plain";
+  const L = SEASONS[r.season], plain = false;
   const ev = r.ev, stats = !plain && ev.stats && ev.stats.length;
   const idx = A.readings.indexOf(r);
   const done = !!S.read[r.id];
@@ -511,7 +511,7 @@ VIEWS.progress = () => {
 <div class="grid2"><div class="stat card"><b>${streakNow()} days</b><span>current streak</span></div><div class="stat card"><b>${S.streak.best || 0} days</b><span>best streak</span></div><div class="stat card"><b>${Object.keys(S.read).length} of ${A.readings.length}</b><span>daily readings</span></div><div class="stat card"><b>${lessonsDone} of ${totalL}</b><span>lessons passed</span></div></div>
 ${(() => { const v = Object.values(S.srs || {}); return `<section class="card"><h2 style="font-size:20px">Memory</h2><div class="grid3"><div class="stat"><b>${v.length}</b><span>cards in deck</span></div><div class="stat"><b>${srsDue().length}</b><span>due today</span></div><div class="stat"><b>${v.filter(x => x.b >= 4).length}</b><span>long-term (35+ days)</span></div></div><a class="small" href="#review">Review now</a> · <a class="small" href="#threads">Threads</a></section>`; })()}
 ${A.tracks.filter(t => t.status === "open").map(t => `<section class="card"><div class="row"><b>${esc(t.title)}</b><span class="small">${trackPct(t)}%</span></div><div class="bar" style="margin-top:8px"><i style="width:${trackPct(t)}%"></i></div></section>`).join("")}
-<section class="card"><h2 style="font-size:20px">Settings</h2><p class="small muted">Reading level</p>${levelSeg()}<div class="chips" style="margin-top:14px"><button class="btn ghost small" type="button" id="exp">Download my progress</button><button class="btn ghost small" type="button" id="reset" style="border-color:var(--alarm-ink);color:var(--alarm-ink)">Reset progress</button></div></section>`,
+<section class="card"><h2 style="font-size:20px">Settings</h2><div class="chips" style="margin-top:14px"><button class="btn ghost small" type="button" id="exp">Download my progress</button><button class="btn ghost small" type="button" id="reset" style="border-color:var(--alarm-ink);color:var(--alarm-ink)">Reset progress</button></div></section>`,
   after: root => { bindLevel(root);
     $("#exp", root).onclick = () => dl(new Blob([JSON.stringify(S, null, 1)], {type:"application/json"}), "anima-progress.json");
     $("#reset", root).onclick = () => { if(confirm("Reset all progress on this device?")){ const keep = {level:S.level, theme:S.theme, seenIntro:true}; Object.keys(S).forEach(k => delete S[k]); Object.assign(S, {read:{}, lessons:{}, sdays:{}, streak:{last:null,count:0,best:0}}, keep); save(); route(); } };
@@ -529,7 +529,6 @@ VIEWS.about = () => ({title:"About", html:`<h1>About Anima</h1><section class="c
 <h2 class="ab-h">How Aquinas is cited</h2><p>References to the <i>Summa Theologiae</i> give part, question and article (for example ST I-II q.40 a.1 is the First Part of the Second Part, question 40, article 1). Tap any reference to read the full article. Quotations in quotation marks are copied automatically from the public-domain English Dominican translation (Benziger Bros., 1947), so their wording is exact; everything else about Aquinas is a paraphrase in Anima's own words.</p>
 <h2 class="ab-h">How Anima helps you remember</h2><p>Each reading ends with <b>key ideas</b> and <b>recall questions</b>. Answer before you look: the effort of retrieval strengthens memory more than rereading (the testing effect). Cards you mark as recalled return at growing intervals, from 1 day up to 90 days (spaced practice); missed cards return the next day. In a large review of study techniques, practice testing and distributed practice were the two rated most useful (Dunlosky et al., 2013). Readings name what they <b>build on</b> and begin with a warm-up question from the earlier reading, and <b>threads</b> show how the readings connect.</p><p>Aquinas gives four rules for a good memory (ST II-II q.49 a.1 ad 2): attach what you learn to a striking image; set it in order so you can pass from one memory to the next; care about it earnestly; and reflect on it often. Anima's share cards, threads, practice and spaced review follow them.</p>
 <h2 class="ab-h">Why it feels like a game</h2><p>XP, ranks, daily quests, achievements and boss battles are there to make practice enjoyable. They reward the behaviours that build lasting learning (reading, recalling, spacing and connecting) and never take anything away: no XP is lost, and a missed day only resets the streak counter. Boss battles are multiple-choice retrieval practice with feedback.</p>
-<h2 class="ab-h">Reading levels</h2><p><b>Plain</b> is for everyone. <b>Student</b> adds theories, study design, sample sizes, effect sizes and limitations. <b>Clinical</b> adds DSM-5-TR and ICD-11 mapping, assessment, formulation and treatment, and notes on working with Catholic clients.</p>
 <h2 class="ab-h">Privacy</h2><p>Anima has no accounts, ads or tracking. Your progress is saved only in this browser.</p>
 <p class="small muted">A sister to <a href="https://joshua-new-and-improved.github.io/golden-chain/" target="_blank" rel="noopener">Golden Chain</a>. Fonts: Newsreader and Atkinson Hyperlegible (SIL Open Font License). AI-assisted study aid; not an official Church resource.</p></section>`});
 
