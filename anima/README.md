@@ -10,7 +10,12 @@ A sister to [Golden Chain](https://joshua-new-and-improved.github.io/golden-chai
 
 - **30 daily readings** that follow the liturgical year (Advent, Christmas, Ordinary Time, Lent, Easter), each with six cards: the idea, the evidence (with a strength badge), the Thomistic lens, in the clinic, practice, and go deeper.
 - **Three reading levels:** Plain, Student and Clinical.
-- **Academy:** the full Thomistic psychology track (9 lessons, ST I qq.75–89 and I-II qq.22–67) and clinical modules on anxiety, depression and ADHD (9 lessons), all with quizzes.
+- **Academy:** five tracks, 43 lessons, all with quizzes:
+  - Thomistic psychology (9 lessons, ST I qq.75–89 and I-II qq.22–67)
+  - Core psychology (7): learning, cognition, emotion, development, attachment, social psychology, mind and brain
+  - Clinical disorders (15): anxiety, depression, ADHD, trauma and PTSD, bipolar disorder, autism in educational settings
+  - Therapy and assessment (7): CBT and REBT, behavioural activation, exposure, EMDR, alliance and outcome, psychometrics, HPCSA ethics
+  - Integration (5): the Catholic Christian Meta-Model, Catholic pioneers, scrupulosity and OCD, spiritual direction, Catholic clients
 - **Weekly series:** *Aquinas on anger* and *Inside a panic attack*.
 - **Glossary** with tap-to-define terms, **Life's questions**, search, progress and streaks, night mode, and share cards for Instagram and WhatsApp.
 - **Need help now?** on every page, with South African helplines (checked 8 December 2026).

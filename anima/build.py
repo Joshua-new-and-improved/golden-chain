@@ -6,7 +6,7 @@ import hashlib, json, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC, PACKS = ROOT / "src", ROOT / "packs"
 GROUPS = {"readings": ["readings1.js", "readings2.js", "readings3.js"],
-          "academy": ["academy1.js", "academy2.js"],
+          "academy": ["academy1.js", "academy2.js", "academy3.js", "academy4.js"],
           "series": ["series.js"], "terms": ["terms.js"], "questions": ["questions.js"]}
 h8 = lambda b: hashlib.sha256(b).hexdigest()[:10]
 

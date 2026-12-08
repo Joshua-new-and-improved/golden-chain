@@ -3,14 +3,15 @@ A.tracks.push(
  {id:"thomist", status:"open", kicker:"Track 1 · Thomistic psychology", title:"The soul and its powers", color:"var(--th)",
   desc:"Aquinas's account of the human person, from the soul and its powers to the passions, habits and virtue, read beside modern psychology.",
   lessons:["th-soul","th-powers","th-inner","th-intellect","th-will","th-passions","th-eleven","th-habits","th-virtue"]},
- {id:"clinical", status:"open", kicker:"Track 3 · Clinical disorders", title:"Anxiety, depression and ADHD", color:"var(--cl)",
-  desc:"What each condition is, how it is assessed, and what treatment evidence shows, with notes for Catholic clients. Version 1 has three modules.",
-  groups:[{title:"Anxiety disorders", lessons:["anx-what","anx-assess","anx-treat"]},{title:"Depression", lessons:["dep-what","dep-assess","dep-treat"]},{title:"ADHD", lessons:["adhd-what","adhd-assess","adhd-treat"]}],
-  lessons:["anx-what","anx-assess","anx-treat","dep-what","dep-assess","dep-treat","adhd-what","adhd-assess","adhd-treat"]},
- {id:"core", status:"soon", kicker:"Track 2 · Core psychology", title:"Learning, cognition, emotion and development", color:"var(--ev)", desc:"Learning, cognition, emotion, development, attachment, social psychology and biases, neuroscience and the mind–brain question.", lessons:[]},
- {id:"therapy", status:"soon", kicker:"Track 4 · Therapy and assessment", title:"How therapy works", color:"var(--pr)", desc:"CBT and REBT, behavioural activation, exposure, EMDR (evidence and controversy), alliance and outcome research, psychometrics, HPCSA ethics.", lessons:[]},
- {id:"integration", status:"soon", kicker:"Track 5 · Integration", title:"Faith and psychology together", color:"var(--th)", desc:"The Catholic Christian Meta-Model of the Person; Allers, Baars and Terruwe, Vitz; scrupulosity and OCD; spiritual direction and therapy.", lessons:[]}
+ {id:"clinical", status:"open", kicker:"Track 3 · Clinical disorders", title:"Six conditions, from anxiety to autism", color:"var(--cl)",
+  desc:"What each condition is, how it is assessed, and what treatment evidence shows, with notes for Catholic clients: anxiety, depression, ADHD, trauma and PTSD, bipolar disorder, and autism in educational settings.",
+  groups:[{title:"Anxiety disorders", lessons:["anx-what","anx-assess","anx-treat"]},{title:"Depression", lessons:["dep-what","dep-assess","dep-treat"]},{title:"ADHD", lessons:["adhd-what","adhd-assess","adhd-treat"]},{title:"Trauma and PTSD", lessons:["ptsd-what","ptsd-treat"]},{title:"Bipolar disorder", lessons:["bp-what","bp-treat"]},{title:"Autism in educational settings", lessons:["asd-what","asd-school"]}],
+  lessons:["anx-what","anx-assess","anx-treat","dep-what","dep-assess","dep-treat","adhd-what","adhd-assess","adhd-treat","ptsd-what","ptsd-treat","bp-what","bp-treat","asd-what","asd-school"]},
+ {id:"core", status:"open", kicker:"Track 2 · Core psychology", title:"Learning, cognition, emotion and development", color:"var(--ev)", desc:"Learning, cognition, emotion, development, attachment, social psychology and replication, neuroscience and the mind–brain question.", lessons:["core-learning","core-cognition","core-emotion","core-development","core-attachment","core-social","core-mindbrain"]},
+ {id:"therapy", status:"open", kicker:"Track 4 · Therapy and assessment", title:"How therapy works", color:"var(--pr)", desc:"CBT and REBT, behavioural activation, exposure, EMDR (evidence and controversy), alliance and outcome research, psychometrics, HPCSA ethics.", lessons:["tx-cbt","tx-ba","tx-exposure","tx-emdr","tx-outcome","tx-psychometrics","tx-ethics"]},
+ {id:"integration", status:"open", kicker:"Track 5 · Integration", title:"Faith and psychology together", color:"var(--th)", desc:"The Catholic Christian Meta-Model of the Person; Allers, Baars and Terruwe, Vitz; scrupulosity and OCD; spiritual direction and therapy; working with Catholic clients.", lessons:["int-metamodel","int-pioneers","int-scrupulosity","int-direction","int-clients"]}
 );
+A.tracks.sort((a, b) => a.kicker.localeCompare(b.kicker));
 const L = (o) => { A.lessons[o.id] = o; };
 
 L({id:"th-soul", track:"thomist", title:"What is a soul?", refs:"ST I qq.75–76", mins:12,
