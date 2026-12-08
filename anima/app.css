@@ -207,3 +207,8 @@ ol.thread .t{display:block;font-weight:700;color:var(--brand)}ol.thread .s{displ
 
 [hidden]{display:none!important}
 ol.thread{padding-left:22px}
+.card.tc{border-top:4px solid var(--brand)}
+.tc-h{font-size:22px;margin:4px 0 0;line-height:1.25}
+.card.tc h3{font-size:17px;margin:18px 0 4px}
+.ex{background:var(--soft);border-radius:10px;padding:10px 14px}.ex p{margin:6px 0}
+.card.prose h2{font-size:19px;margin:16px 0 6px}

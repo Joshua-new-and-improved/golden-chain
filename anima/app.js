@@ -1,6 +1,6 @@
 /* Anima — core engine. Content arrives in lazy-loaded packs (packs/*.js) that call A.pack(). */
 "use strict";
-const PACK_FILES = /*PACKS*/{"readings":"packs/readings.d5e07b5db2.js","academy":"packs/academy.915ebb5a07.js","series":"packs/series.e08c995293.js","terms":"packs/terms.ef152100d7.js","questions":"packs/questions.a5d125abf2.js"}/*END*/;
+const PACK_FILES = /*PACKS*/{"readings":"packs/readings.0699a605c6.js","academy":"packs/academy.915ebb5a07.js","series":"packs/series.e08c995293.js","terms":"packs/terms.ef152100d7.js","questions":"packs/questions.a5d125abf2.js"}/*END*/;
 const A = window.A = {readings:[],tracks:[],lessons:{},series:[],terms:[],questions:[],_ok:{},_p:{},_res:{}};
 A.pack = (name, fn) => { try { fn(A); } finally { A._ok[name] = true; (A._res[name] || (() => {}))(); } };
 
@@ -41,12 +41,19 @@ function inline(s, ctx){
 }
 function md(s, ctx){
   if(!s) return "";
-  return String(s).split(/\n{2,}/).map(b => {
-    b = b.trim();
-    if(/^- /.test(b)) return "<ul>" + b.split(/\n/).map(l => "<li>" + inline(l.replace(/^- /, ""), ctx) + "</li>").join("") + "</ul>";
-    if(/^### /.test(b)) return "<h3>" + inline(b.slice(4), ctx) + "</h3>";
-    return "<p>" + inline(b, ctx) + "</p>";
-  }).join("");
+  const out = []; let para = [], list = null, kind = null;
+  const flushP = () => { if(para.length){ out.push("<p>" + inline(para.join(" "), ctx) + "</p>"); para = []; } };
+  const flushL = () => { if(list){ out.push(`<${kind}>` + list.map(l => "<li>" + inline(l, ctx) + "</li>").join("") + `</${kind}>`); list = null; kind = null; } };
+  String(s).split(/\n/).forEach(raw => {
+    const l = raw.trim(); let m;
+    if(!l){ flushP(); flushL(); return; }
+    if((m = l.match(/^- (.*)$/))){ flushP(); if(kind !== "ul"){ flushL(); list = []; kind = "ul"; } list.push(m[1]); return; }
+    if((m = l.match(/^\d+\. (.*)$/))){ flushP(); if(kind !== "ol"){ flushL(); list = []; kind = "ol"; } list.push(m[1]); return; }
+    if(/^### /.test(l)){ flushP(); flushL(); out.push("<h3>" + inline(l.slice(4), ctx) + "</h3>"); return; }
+    flushL(); para.push(l);
+  });
+  flushP(); flushL();
+  return out.join("");
 }
 function termFind(k){ k = k.toLowerCase(); return A.terms.find(t => t.id === k || t.t.toLowerCase() === k || (t.alias || []).some(a => a.toLowerCase() === k)); }
 
@@ -96,7 +103,7 @@ function todaysReading(){
 function applySeason(){ const L = liturgical(); const r = document.documentElement.style; r.setProperty("--season", L.season.color); r.setProperty("--season-soft", L.season.soft); }
 
 /* ---------- packs ---------- */
-const NEEDS = {field:["readings","terms"], today:["readings","academy","series","questions","terms"], reading:["readings","terms"], readings:["readings"], academy:["academy"], track:["academy"], lesson:["academy","terms"], series:["series","terms"], glossary:["terms"], term:["terms"], questions:["questions","terms"], q:["questions","terms"], search:Object.keys(PACK_FILES), progress:["readings","academy","series"], review:["readings","terms"], threads:["readings"], thread:["readings"]};
+const NEEDS = {field:["readings","terms"], today:["readings","academy","series","questions","terms"], reading:["readings","terms"], readings:["readings"], academy:["academy"], track:["academy"], lesson:["academy","terms"], series:["series","terms"], glossary:["terms"], term:["terms"], questions:["questions","terms"], q:["questions","terms"], search:Object.keys(PACK_FILES), progress:["readings","academy","series"], review:["readings","terms"], threads:["readings"], thread:["readings"], theories:["readings"]};
 function packLoad(names){
   return Promise.all(names.filter(n => PACK_FILES[n] && !A._ok[n]).map(n => A._p[n] || (A._p[n] = new Promise((res, rej) => {
     A._res[n] = res; const s = document.createElement("script"); s.src = PACK_FILES[n]; s.async = true;
@@ -133,7 +140,7 @@ const badge = (type, contested) => { const b = BADGE[type] || BADGE.theory; retu
 
 /* ---------- shell ---------- */
 const NAV = [["today","Today"],["academy","Academy"],["series","Series"],["glossary","Glossary"],["search","Search"]];
-const SIDENAV = [["today","Today"],["academy","Academy"],["series","Weekly series"],["readings","All readings","series"],["field","Field of psychology","academy"],["threads","Threads"],["review","Review"],["questions","Life's questions"],["glossary","Glossary"],["search","Search"],["progress","Progress"]];
+const SIDENAV = [["today","Today"],["academy","Academy"],["series","Weekly series"],["readings","All readings","series"],["field","Field of psychology","academy"],["theories","Theories"],["threads","Threads"],["review","Review"],["questions","Life's questions"],["glossary","Glossary"],["search","Search"],["progress","Progress"]];
 function shell(){
   document.body.innerHTML = `<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="top-in">
@@ -211,7 +218,7 @@ async function route(){
   if(window._routed){ window.scrollTo(0,0); const h = main.querySelector("h1"); if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); } }
   window._routed = true;
 }
-function navOf(v){ return ({thread:"threads",field:"field",st:"today",reading:"today",readings:"readings",track:"academy",lesson:"academy",term:"glossary",q:"questions",help:"today",about:"today"})[v] || v; }
+function navOf(v){ return ({theories:"theories",thread:"threads",field:"field",st:"today",reading:"today",readings:"readings",track:"academy",lesson:"academy",term:"glossary",q:"questions",help:"today",about:"today"})[v] || v; }
 
 /* ---------- level switch ---------- */
 const LEVELS = [["plain","Plain"],["student","Student"],["clinical","Clinical"]];
@@ -292,7 +299,8 @@ ${sr ? `<a class="tile" href="#series/${sr.id}/${sdIdx+1}" style="padding:0;over
 function bindLevelIntro(root){ $$("[data-level]", root).forEach(b => b.onclick = () => { S.level = b.dataset.level; S.seenIntro = true; save(); route(); toast("Reading level: " + b.textContent); }); }
 function greeting(){ const h = new Date().getHours(); return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"; }
 
-VIEWS.reading = id => {
+VIEWS.reading = arg => {
+  const [id, anchor] = (arg || "").split("/");
   const r = A.readings.find(x => x.id === id); if(!r) return VIEWS.readings();
   const L = SEASONS[r.season], plain = S.level === "plain";
   const ev = r.ev, stats = !plain && ev.stats && ev.stats.length;
@@ -301,10 +309,11 @@ VIEWS.reading = id => {
   return {title:r.title, html:`
 <div class="chips"><span class="chip season" style="background:${L.color};color:#fff">${esc(L.name)}</span>${r.field ? `<a class="chip" href="#field/${r.field}" style="text-decoration:none">${esc(fieldName(r.field))}</a>` : ""}<span class="chip">${r.mins} min${r.deep ? ` · <span class="dd-dot dd-key" aria-hidden="true"></span> +${r.deep.mins} min` : ""}</span></div>
 <h1>${esc(r.title)}</h1>
-<p class="muted" style="margin:0">${esc(r.hook)}</p>
+<p class="muted" style="margin:0">${esc(r.hook)}</p>${r.theory ? `<p class="small" style="margin:0">Theory: <a href="#reading/${r.id}/theory" data-jump="theory">${esc(r.theory.name)}</a></p>` : ""}
 ${levelSeg()}${r.deep && !(S.deepSeen > 2) ? `<p class="small muted dd-hint"><span class="dd-dot dd-key" aria-hidden="true"></span> Tap a dot at the end of a passage for more depth.</p>` : ""}
 ${buildsHTML(r)}
 <section class="card"><div class="kicker">The idea</div><div class="lead">${withDots(md(pick(r.idea)), r, "idea")}</div></section>
+${theoryHTML(r)}
 <section class="card ev"><div class="row" style="align-items:flex-start;flex-wrap:wrap"><div class="kicker">The evidence</div><div>${badge(ev.type, ev.contested)}</div></div>
 <div>${withDots(md(pick(ev)), r, plain || !r.clinic ? ["ev","clinic"] : "ev")}</div>
 ${stats ? `<div class="grid3" style="margin-top:10px">${ev.stats.map(([k,v]) => `<div class="stat"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
@@ -322,7 +331,7 @@ ${rememberHTML(r)}
 <div class="grid2"><button class="btn" type="button" id="markRead" aria-pressed="${done}">${done ? "Read ✓" : "Mark as read"}</button><button class="btn ghost" type="button" id="share">Share card</button></div>
 <div class="row small">${idx > 0 ? `<a href="#reading/${A.readings[idx-1].id}">← Previous</a>` : "<span></span>"}<a href="#readings">All readings</a>${idx < A.readings.length - 1 ? `<a href="#reading/${A.readings[idx+1].id}">Next →</a>` : "<span></span>"}</div>
 <p class="tiny muted" style="text-align:center">Anima is education, not therapy or diagnosis.</p>`,
-  after: root => { bindDots(root, r); bindRecall(root);
+  after: root => { bindDots(root, r); bindRecall(root); if(anchor){ const el = document.getElementById(anchor); if(el) setTimeout(() => el.scrollIntoView({block:"start"}), 50); }
     bindLevel(root);
     $("#markRead", root).onclick = () => { if(!S.read[r.id]){ S.read[r.id] = dkey(); srsEnqueue(r); bumpStreak(); save(); toast("Marked as read · recall cards added to your review"); route(); } };
     $("#share", root).onclick = () => shareCard({kicker:"Anima · " + L.name, line:r.share, ref:r.shareRef, color:L.color});
@@ -413,7 +422,7 @@ VIEWS.term = id => {
 VIEWS.questions = () => ({title:"Life's questions", html:`<h1>Life's questions</h1><p class="muted" style="margin:0">Honest answers to questions Catholics ask about the mind, faith and mental health.</p><section class="card"><ul class="clean list">${A.questions.map(q => `<li><a href="#q/${q.id}"><span class="grow"><span class="t ser" style="font-size:18px;font-weight:400">${esc(q.q)}</span><span class="s">${esc(q.short)}</span></span>${I.chev}</a></li>`).join("")}</ul></section>`});
 VIEWS.q = id => {
   const q = A.questions.find(x => x.id === id); if(!q) return VIEWS.questions();
-  return {title:q.q, html:`<a class="small" href="#questions">← Life's questions</a><h1>${esc(q.q)}</h1><section class="card th"><div class="kicker">The short answer</div><p class="lead" style="margin:0">${inline(q.short)}</p></section><section class="card prose">${md(q.a)}</section>${q.safety ? `<section class="card warn" role="note">${inline(q.safety)} <button class="btn small" type="button" style="margin-top:8px;background:var(--alarm);color:#fff" onclick="openHelp()">Need help now?</button></section>` : ""}${q.sources ? `<section class="card"><div class="kicker">Sources</div><div class="small">${md(q.sources)}</div></section>` : ""}<p class="tiny muted">Anima is education, not therapy, diagnosis or spiritual direction. Speak to your doctor about medication and to a priest about matters of conscience.</p>`};
+  return {title:q.q, html:`<a class="small" href="#questions">← Life's questions</a><h1>${esc(q.q)}</h1><section class="card th"><div class="kicker">The short answer</div><p class="lead" style="margin:0">${inline(q.short)}</p></section><section class="card prose">${md(q.a).replace(/<(\/?)h3>/g, "<$1h2>")}</section>${q.safety ? `<section class="card warn" role="note">${inline(q.safety)} <button class="btn small" type="button" style="margin-top:8px;background:var(--alarm);color:#fff" onclick="openHelp()">Need help now?</button></section>` : ""}${q.sources ? `<section class="card"><div class="kicker">Sources</div><div class="small">${md(q.sources)}</div></section>` : ""}<p class="tiny muted">Anima is education, not therapy, diagnosis or spiritual direction. Speak to your doctor about medication and to a priest about matters of conscience.</p>`};
 };
 VIEWS.search = q => {
   q = (q || "").trim();
@@ -427,6 +436,7 @@ function doSearch(q){
   const ql = q.toLowerCase(), out = [];
   const add = (t, kind, href, body) => { const tl = t.toLowerCase(), bl = body.toLowerCase(); let s = 0; if(tl.includes(ql)) s += 10; const i = bl.indexOf(ql); if(i >= 0) s += 3; if(s) out.push({t, kind, href, s, snip: i >= 0 ? body.slice(Math.max(0, i - 40), i + 70).replace(/\[\[([^\]|]+)(\|([^\]]+))?\]\]/g, (m,a,b,c) => c || a).replace(/[*]/g, "") : ""}); };
   A.readings.forEach(r => add(r.title, "Daily reading", "#reading/" + r.id, flat([r.hook, r.idea, r.ev, r.th, r.clinic, r.practice])));
+  A.readings.forEach(r => { if(r.theory){ const t = r.theory; add(t.name, "Theory · " + r.title, "#reading/" + r.id + "/theory", flat([t.who, t.core, t.parts, t.how, t.example, t.tested, t.critique])); } if(r.deep) add(r.title + " (in depth)", "Deep dive", "#reading/" + r.id, flat(r.deep.sections)); });
   Object.values(A.lessons).forEach(l => add(l.title, "Lesson", "#lesson/" + l.id, flat([l.refs, l.sections, l.sources])));
   A.series.forEach(s => s.days.forEach((d, i) => add(s.title + ": " + d.t, "Weekly series, day " + (i+1), `#series/${s.id}/${i+1}`, flat([d.ref, d.body, d.practice]))));
   A.terms.forEach(t => add(t.t, "Glossary", "#term/" + t.id, flat([t.d, t.alias, t.ref])));
@@ -469,6 +479,22 @@ VIEWS.thread = id => {
 <section class="card th"><div class="kicker">The big idea</div><p class="lead" style="margin:4px 0 0">${esc(t.big)}</p></section>
 <section class="card"><div class="kicker">The thread, in order</div><ol class="clean thread">${rs.map(r => `<li><a href="#reading/${r.id}">${S.read[r.id] ? I.done : I.todo}<span class="grow"><span class="t">${esc(r.title)}</span><span class="s">${esc(r.mem.keys[0][0])}: ${esc(r.mem.keys[0][1])}</span></span></a></li>`).join("")}</ol></section>
 <a class="btn" href="#review/${t.id}">Practise this thread (${Math.min(12, rs.reduce((n, r) => n + r.mem.cards.length, 0))} cards)</a>`};
+};
+function theoryHTML(r){
+  const t = r.theory; if(!t) return "";
+  return `<section class="card tc" id="theory"><div class="kicker">The theory, explained</div><h2 class="tc-h">${esc(t.name)}</h2><p class="small muted" style="margin:2px 0 10px">${esc(t.who)}</p>
+<div class="lead">${md(t.core)}</div>
+<h3>Key concepts</h3><dl class="keys">${t.parts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${inline(v)}</dd>`).join("")}</dl>
+<h3>How it works</h3>${md(t.how)}
+<h3>Worked example</h3><div class="ex">${md(t.example)}</div>
+<h3>How it has been tested</h3>${md(t.tested)}
+<h3>Critiques and rivals</h3>${md(t.critique)}
+<h3>Key sources</h3><ul class="small refs">${t.refs.map(x => `<li>${inline(x)}</li>`).join("")}</ul></section>`;
+}
+VIEWS.theories = () => {
+  const rs = A.readings.filter(r => r.theory).sort((a, b) => a.theory.name.localeCompare(b.theory.name));
+  return {title:"Theories", html:`<h1>Theories</h1><p class="muted" style="margin:0">Every psychological theory explained in Anima's readings, A to Z. Each one covers the core claim, key concepts, how it works, a worked example, how it has been tested and its main critiques.</p>
+<section class="card"><ul class="clean list">${rs.map(r => `<li><a href="#reading/${r.id}/theory"><span class="grow"><span class="t">${esc(r.theory.name)}</span><span class="s">${esc(r.theory.who)} · in “${esc(r.title)}”</span></span>${I.chev}</a></li>`).join("")}</ul></section>`};
 };
 VIEWS.progress = () => {
   const lessonsDone = Object.values(S.lessons).filter(x => x.done).length, totalL = A.tracks.filter(t => t.status === "open").reduce((n, t) => n + t.lessons.length, 0);
