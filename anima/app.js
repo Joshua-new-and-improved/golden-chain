@@ -16,7 +16,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const LV = {plain:0, student:1, clinical:2};
 const lvAtLeast = l => LV[S.level] >= LV[l];
 const pick = o => o == null ? "" : (typeof o === "string" ? o : (S.level === "clinical" ? (o.c ?? o.s ?? o.p) : S.level === "student" ? (o.s ?? o.p) : (o.p ?? o.s)));
-function toast(m){ let t = $("#toast"); if(!t){ t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role","status"); document.body.append(t);} t.textContent = m; t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => t.hidden = true, 2200); }
+function toast(m){ let t = $("#toast"); if(!t){ const box = document.createElement("aside"); box.setAttribute("aria-label", "Notifications"); t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role","status"); box.append(t); document.body.append(box);} t.textContent = m; t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => t.hidden = true, 2200); }
 function dkey(d = new Date()){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
 const DAY = 864e5;
 function ymd(y,m,d){ return new Date(y, m, d); }
@@ -113,6 +113,9 @@ function packLoad(names){
 
 /* ---------- icons ---------- */
 const I = {
+  map:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg>',
+  journey:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 20 6v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+  arena:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></svg>',
   today:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
   academy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>',
   series:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M16 4v5"/></svg>',
@@ -139,13 +142,14 @@ const BADGE = {
 const badge = (type, contested) => { const b = BADGE[type] || BADGE.theory; return `<span class="badge ${b[0]}">${b[2]}${b[1]}</span>` + (contested ? ' <span class="badge b-contest">Contested</span>' : ""); };
 
 /* ---------- shell ---------- */
-const NAV = [["today","Today"],["academy","Academy"],["series","Series"],["glossary","Glossary"],["search","Search"]];
-const SIDENAV = [["today","Today"],["academy","Academy"],["series","Weekly series"],["readings","All readings","series"],["field","Field of psychology","academy"],["theories","Theories"],["threads","Threads"],["review","Review"],["questions","Life's questions"],["glossary","Glossary"],["search","Search"],["progress","Progress"]];
+const NAV = [["today","Today"],["academy","Academy"],["map","Map"],["series","Series"],["search","Search"]];
+const SIDENAV = [["today","Today"],["journey","Your journey","journey"],["map","World map","map"],["arena","Boss arena","arena"],["academy","Academy"],["series","Weekly series"],["readings","All readings","series"],["field","Field of psychology","academy"],["theories","Theories"],["threads","Threads"],["review","Review"],["questions","Life's questions"],["glossary","Glossary"],["search","Search"],["progress","Progress"]];
 function shell(){
   document.body.innerHTML = `<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="top-in">
 <a class="logo" href="#today" aria-label="Anima home">${MARK(28,"var(--brand)")}<b>Anima</b></a>
 <div class="top-actions">
+<a class="hud" id="hud" href="#journey"></a>
 <button class="help-btn" id="helpBtn" type="button" aria-haspopup="dialog">${I.phone}Need help now?</button>
 <button class="icon-btn" id="themeBtn" type="button" aria-label="Night mode"></button>
 </div></div></header>
@@ -217,8 +221,9 @@ async function route(){
   if(out.after) out.after(main);
   if(window._routed){ window.scrollTo(0,0); const h = main.querySelector("h1"); if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); } }
   window._routed = true;
+  updateHUD(); if(A._ok && A._ok.readings) checkAch();
 }
-function navOf(v){ return ({theories:"theories",thread:"threads",field:"field",st:"today",reading:"today",readings:"readings",track:"academy",lesson:"academy",term:"glossary",q:"questions",help:"today",about:"today"})[v] || v; }
+function navOf(v){ return ({boss:"arena",theories:"theories",thread:"threads",field:"field",st:"today",reading:"today",readings:"readings",track:"academy",lesson:"academy",term:"glossary",q:"questions",help:"today",about:"today"})[v] || v; }
 
 /* ---------- level switch ---------- */
 const LEVELS = [["plain","Plain"],["student","Student"],["clinical","Clinical"]];
@@ -247,7 +252,7 @@ function shuffleArr(a){ a = a.slice(); for(let i = a.length - 1; i > 0; i--){ co
 function recallHTML(id, q, a, src){ return `<div class="rc" data-rc="${id}">${src ? `<div class="tiny muted rc-src">${src}</div>` : ""}<p class="rc-q">${esc(q)}</p><button class="btn ghost small" type="button" data-show>Show answer</button><div class="rc-a" hidden><p>${esc(a)}</p><p class="tiny muted" style="margin:0 0 6px">Did you recall it?</p><div class="chips"><button class="btn small ghost" type="button" data-rate="0">Not yet</button><button class="btn small" type="button" data-rate="1">Got it</button></div></div></div>`; }
 function bindRecall(root, onRate){ $$("[data-rc]", root).forEach(el => {
   const sh = $("[data-show]", el); if(sh) sh.onclick = () => { sh.hidden = true; const a = $(".rc-a", el); a.hidden = false; $("[data-rate='1']", a).focus(); };
-  $$("[data-rate]", el).forEach(b => b.onclick = () => { const ok = b.dataset.rate === "1"; srsRate(el.dataset.rc, ok); const s = srsGet(el.dataset.rc); const ask = $(".rc-a .tiny", el); if(ask) ask.remove(); $(".chips", el).outerHTML = `<p class="small muted" style="margin:6px 0 0">${ok ? "Well recalled." : "That's normal: effortful recall is what makes memories stick."} Next review ${relDay(s.d)}.</p>`; if(onRate) onRate(el, ok); });
+  $$("[data-rate]", el).forEach(b => b.onclick = () => { const ok = b.dataset.rate === "1"; srsRate(el.dataset.rc, ok); G(); if(ok) S.gs.correct++; quest("recall"); sfx(ok ? "good" : "bad"); award(ok ? 10 : 5, "recall", b); const s = srsGet(el.dataset.rc); const ask = $(".rc-a .tiny", el); if(ask) ask.remove(); $(".chips", el).outerHTML = `<p class="small muted" style="margin:6px 0 0">${ok ? "Well recalled." : "That's normal: effortful recall is what makes memories stick."} Next review ${relDay(s.d)}.</p>`; if(onRate) onRate(el, ok); });
 }); }
 function threadName(id){ const t = (A.threads || []).find(x => x.id === id); return t ? t.name : id; }
 function buildsHTML(r){
@@ -285,6 +290,8 @@ ${r ? `<a class="tile" href="#reading/${r.id}"><div class="row small"><span clas
 <div class="chips" style="margin-top:10px">${badge(r.ev.type, r.ev.contested)}<span class="ref" style="background:var(--th-bg)">${esc(r.th.refs[0])}</span></div>
 <span class="btn" style="margin-top:14px;width:100%">${S.read[r.id] ? "Read again" : "Begin reading"}</span></a>` : ""}
 ${reviewTile()}
+${questsHTML()}
+<div class="grid2"><a class="tile gtile" href="#map"><div class="kicker" style="color:var(--brand)">World map</div><div class="ser" style="font-size:18px;font-weight:600">Your journey through the year</div></a><a class="tile gtile" href="#arena"><div class="kicker" style="color:var(--alarm-ink)">Boss arena</div><div class="ser" style="font-size:18px;font-weight:600">${Object.keys(G().gs.bosses).length}/8 bosses defeated</div></a></div>
 <div class="grid3">
 <div class="stat card" style="padding:12px"><b>${st}</b><span>day streak${S.streak.best ? ` · best ${S.streak.best}` : ""}</span></div>
 <div class="stat card" style="padding:12px"><b>${readCount}/${A.readings.length}</b><span>readings</span></div>
@@ -293,8 +300,9 @@ ${reviewTile()}
 ${nl ? `<a class="tile" href="#lesson/${nl.l.id}"><div class="kicker">Continue in the Academy</div><div class="ser" style="font-size:19px;margin-top:2px">${esc(nl.l.title)}</div><div class="small muted">${esc(nl.tr.title)} · Lesson ${nl.tr.lessons.indexOf(nl.l.id)+1} of ${nl.tr.lessons.length}</div><div class="bar" style="margin-top:10px"><i style="width:${trackPct(nl.tr)}%"></i></div></a>` : ""}
 ${sr ? `<a class="tile" href="#series/${sr.id}/${sdIdx+1}" style="padding:0;overflow:hidden">${seriesArt(sr, sdIdx, 640, 220)}<div style="padding:14px 16px 16px"><div class="kicker" style="color:var(--pr)">Weekly series · Day ${sdIdx+1} of 7</div><div class="ser" style="font-size:19px">${esc(sr.title)}: ${esc(sr.days[sdIdx].t)}</div></div></a>` : ""}
 <section class="card"><div class="kicker">Life's questions</div><ul class="clean list">${A.questions.slice(0,3).map(q => `<li><a href="#q/${q.id}"><span class="grow t ser" style="font-size:17px;font-weight:400">${esc(q.q)}</span>${I.chev}</a></li>`).join("")}</ul><a class="small" href="#questions">All questions</a></section>
+<nav class="card more" aria-label="More"><div class="kicker">More</div><div class="chips" style="margin-top:6px"><a class="chip" href="#journey">Your journey</a><a class="chip" href="#arena">Boss arena</a><a class="chip" href="#review">Review</a><a class="chip" href="#threads">Threads</a><a class="chip" href="#theories">Theories</a><a class="chip" href="#readings">All readings</a><a class="chip" href="#glossary">Glossary</a><a class="chip" href="#field">Field of psychology</a><a class="chip" href="#questions">Life's questions</a><a class="chip" href="#progress">Progress</a></div></nav>
 <p class="tiny muted" style="text-align:center">Anima is education, not therapy or diagnosis. <a href="#about">About Anima</a></p>`,
-  after: bindLevelIntro};
+  after: root => { bindLevelIntro(root); bindQuests(root); }};
 };
 function bindLevelIntro(root){ $$("[data-level]", root).forEach(b => b.onclick = () => { S.level = b.dataset.level; S.seenIntro = true; save(); route(); toast("Reading level: " + b.textContent); }); }
 function greeting(){ const h = new Date().getHours(); return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"; }
@@ -333,7 +341,7 @@ ${rememberHTML(r)}
 <p class="tiny muted" style="text-align:center">Anima is education, not therapy or diagnosis.</p>`,
   after: root => { bindDots(root, r); bindRecall(root); if(anchor){ const el = document.getElementById(anchor); if(el) setTimeout(() => el.scrollIntoView({block:"start"}), 50); }
     bindLevel(root);
-    $("#markRead", root).onclick = () => { if(!S.read[r.id]){ S.read[r.id] = dkey(); srsEnqueue(r); bumpStreak(); save(); toast("Marked as read · recall cards added to your review"); route(); } };
+    $("#markRead", root).onclick = () => { if(!S.read[r.id]){ S.read[r.id] = dkey(); srsEnqueue(r); bumpStreak(); save(); if(todaysReading() && todaysReading().id === r.id) quest("read"); award(50, "read", $("#markRead", root)); sfx("good"); toast("+50 XP · recall cards added to your review"); setTimeout(route, 700); } };
     $("#share", root).onclick = () => shareCard({kicker:"Anima · " + L.name, line:r.share, ref:r.shareRef, color:L.color});
     $("#remind", root).onclick = () => icsReminder(r.practice.title, r.practice.text);
   }};
@@ -381,7 +389,7 @@ ${l.sources ? `<section class="card"><div class="kicker">Sources</div><div class
     });
     if(answered < l.quiz.length){ $("#qres", root).textContent = "Answer every question to finish the lesson."; return; }
     const pass = score >= Math.ceil(l.quiz.length * 0.6);
-    const prev = S.lessons[id] || {}; S.lessons[id] = {done: prev.done || pass, score: Math.max(prev.score || 0, score), at: dkey()};
+    const prev = S.lessons[id] || {}; S.lessons[id] = {done: prev.done || pass, score: Math.max(prev.score || 0, score), at: dkey()}; if(pass && !prev.done){ award(100, "lesson"); sfx("win"); confetti(); }
     if(pass) bumpStreak(); save();
     $("#qres", root).textContent = `You scored ${score} of ${l.quiz.length}. ` + (pass ? "Lesson complete." : "Have another look at the lesson and try again.");
   }; }};
@@ -403,7 +411,7 @@ ${d.cites ? `<section class="card"><div class="kicker">Sources</div><div class="
 <nav class="chips" aria-label="Days">${sr.days.map((x, j) => `<a class="btn small ${j === di ? "" : "ghost"}" style="min-width:48px" href="#series/${sr.id}/${j+1}" aria-label="Day ${j+1}${S.sdays[sr.id + "/" + (j+1)] ? ", read" : ""}"${j === di ? ' aria-current="page"' : ""}>${j+1}${S.sdays[sr.id + "/" + (j+1)] ? " ✓" : ""}</a>`).join("")}</nav>
 <div class="grid2"><button class="btn" id="sdone" type="button" aria-pressed="${!!S.sdays[k]}">${S.sdays[k] ? "Read ✓" : "Mark day as read"}</button><button class="btn ghost" id="share" type="button">Share card</button></div>`,
   after: root => {
-    $("#sdone", root).onclick = () => { if(!S.sdays[k]){ S.sdays[k] = dkey(); bumpStreak(); save(); } location.hash = di < 6 ? `#series/${sr.id}/${di+2}` : "#series"; if(di === 6) toast("Series complete"); };
+    $("#sdone", root).onclick = () => { if(!S.sdays[k]){ S.sdays[k] = dkey(); bumpStreak(); save(); award(30, "series"); } location.hash = di < 6 ? `#series/${sr.id}/${di+2}` : "#series"; if(di === 6) toast("Series complete"); };
     $("#share", root).onclick = () => shareCard({kicker:"Anima · " + sr.title, line:d.share || d.t, ref:d.shareRef || d.ref || "", color:sr.color});
   }};
 };
@@ -459,13 +467,13 @@ VIEWS.review = arg => {
 <p class="muted" style="margin:0">${th ? "Cards from every reading in this thread, mixed together." : "Recall first, then check. Cards you recall come back later each time (1, 3, 7, 16, 35 and 90 days); cards you miss come back tomorrow. Mixing topics is deliberate: it makes recall harder now and memory stronger later."}</p>
 <section class="card" id="rv" aria-live="polite"></section>`,
   after: root => {
-    const box = $("#rv", root); let i = 0, good = 0;
+    const box = $("#rv", root); let i = 0, good = 0, combo = 0;
     const show = () => {
       if(!deck.length){ box.innerHTML = `<p style="margin:0">${Object.keys(S.srs || {}).length ? "Nothing is due. Come back tomorrow, or practise a thread." : "Your deck is empty. Read today's reading and mark it as read to add its cards."}</p><p class="small" style="margin:10px 0 0"><a href="#threads">Browse threads</a></p>`; return; }
       if(i >= deck.length){ box.innerHTML = `<h2 style="font-size:20px;margin:0">Done</h2><p>You recalled ${good} of ${deck.length}.</p><p class="small muted">${good < deck.length ? "The ones you missed will come back tomorrow. That is how it should work." : "Each card now waits longer before it returns."}</p><p class="small"><a href="#threads">Browse threads</a> · <a href="#today">Today</a></p>`; $("h2", box).setAttribute("tabindex", "-1"); $("h2", box).focus(); return; }
       const c = deck[i];
       box.innerHTML = `<div class="row small"><span class="muted">Card ${i + 1} of ${deck.length}</span></div>${recallHTML(c.id, c.q, c.a, `From <a href="#reading/${c.r.id}">${esc(c.r.title)}</a>`)}`;
-      bindRecall(box, (el, ok) => { if(ok) good++; const nb = document.createElement("button"); nb.className = "btn small"; nb.type = "button"; nb.textContent = i + 1 < deck.length ? "Next card" : "Finish"; nb.style.marginTop = "10px"; nb.onclick = () => { i++; show(); }; el.appendChild(nb); nb.focus(); });
+      bindRecall(box, (el, ok) => { if(ok){ good++; combo++; G(); S.gs.bestCombo = Math.max(S.gs.bestCombo, combo); save(); } else combo = 0; if(combo >= 2) el.insertAdjacentHTML("afterbegin", `<div class=\"combo\">Combo ×${combo}</div>`); const nb = document.createElement("button"); nb.className = "btn small"; nb.type = "button"; nb.textContent = i + 1 < deck.length ? "Next card" : "Finish"; nb.style.marginTop = "10px"; nb.onclick = () => { i++; show(); }; el.appendChild(nb); nb.focus(); });
     };
     show();
   }};
@@ -478,7 +486,8 @@ VIEWS.thread = id => {
   return {title:t.name, html:`<a class="small" href="#threads">← Threads</a><h1>${esc(t.name)}</h1><p class="muted" style="margin:0">${esc(t.d)}</p>
 <section class="card th"><div class="kicker">The big idea</div><p class="lead" style="margin:4px 0 0">${esc(t.big)}</p></section>
 <section class="card"><div class="kicker">The thread, in order</div><ol class="clean thread">${rs.map(r => `<li><a href="#reading/${r.id}">${S.read[r.id] ? I.done : I.todo}<span class="grow"><span class="t">${esc(r.title)}</span><span class="s">${esc(r.mem.keys[0][0])}: ${esc(r.mem.keys[0][1])}</span></span></a></li>`).join("")}</ol></section>
-<a class="btn" href="#review/${t.id}">Practise this thread (${Math.min(12, rs.reduce((n, r) => n + r.mem.cards.length, 0))} cards)</a>`};
+<a class="btn" href="#boss/${t.id}" style="background:${BOSSES[t.id] ? BOSSES[t.id].c : "var(--brand)"};color:#fff">Fight the boss: ${esc(BOSSES[t.id] ? BOSSES[t.id].n : "")}</a>
+<a class="btn ghost" href="#review/${t.id}">Practise this thread (${Math.min(12, rs.reduce((n, r) => n + r.mem.cards.length, 0))} cards)</a>`};
 };
 function theoryHTML(r){
   const t = r.theory; if(!t) return "";
@@ -519,6 +528,7 @@ VIEWS.about = () => ({title:"About", html:`<h1>About Anima</h1><section class="c
 <h2 class="ab-h">How the evidence is chosen</h2><p>Anima prefers meta-analyses, randomised trials and clinical guidelines (APA, NICE, WHO), and uses DSM-5-TR and ICD-11 terms. Every study is cited with author and year and, where one exists, a DOI. Numbers are taken from the published abstract. Diagnostic criteria and test items are summarised in Anima's own words and never copied. Anything uncertain or disputed is marked <b>Contested</b>.</p>
 <h2 class="ab-h">How Aquinas is cited</h2><p>References to the <i>Summa Theologiae</i> give part, question and article (for example ST I-II q.40 a.1 is the First Part of the Second Part, question 40, article 1). Tap any reference to read the full article. Quotations in quotation marks are copied automatically from the public-domain English Dominican translation (Benziger Bros., 1947), so their wording is exact; everything else about Aquinas is a paraphrase in Anima's own words.</p>
 <h2 class="ab-h">How Anima helps you remember</h2><p>Each reading ends with <b>key ideas</b> and <b>recall questions</b>. Answer before you look: the effort of retrieval strengthens memory more than rereading (the testing effect). Cards you mark as recalled return at growing intervals, from 1 day up to 90 days (spaced practice); missed cards return the next day. In a large review of study techniques, practice testing and distributed practice were the two rated most useful (Dunlosky et al., 2013). Readings name what they <b>build on</b> and begin with a warm-up question from the earlier reading, and <b>threads</b> show how the readings connect.</p><p>Aquinas gives four rules for a good memory (ST II-II q.49 a.1 ad 2): attach what you learn to a striking image; set it in order so you can pass from one memory to the next; care about it earnestly; and reflect on it often. Anima's share cards, threads, practice and spaced review follow them.</p>
+<h2 class="ab-h">Why it feels like a game</h2><p>XP, ranks, daily quests, achievements and boss battles are there to make practice enjoyable. They reward the behaviours that build lasting learning (reading, recalling, spacing and connecting) and never take anything away: no XP is lost, and a missed day only resets the streak counter. Boss battles are multiple-choice retrieval practice with feedback.</p>
 <h2 class="ab-h">Reading levels</h2><p><b>Plain</b> is for everyone. <b>Student</b> adds theories, study design, sample sizes, effect sizes and limitations. <b>Clinical</b> adds DSM-5-TR and ICD-11 mapping, assessment, formulation and treatment, and notes on working with Catholic clients.</p>
 <h2 class="ab-h">Privacy</h2><p>Anima has no accounts, ads or tracking. Your progress is saved only in this browser.</p>
 <p class="small muted">A sister to <a href="https://joshua-new-and-improved.github.io/golden-chain/" target="_blank" rel="noopener">Golden Chain</a>. Fonts: Newsreader and Atkinson Hyperlegible (SIL Open Font License). AI-assisted study aid; not an official Church resource.</p></section>`});
@@ -542,6 +552,7 @@ function bindDots(root, r){
     if(open){ host.innerHTML = ""; return; }
     const sec = r.deep.sections[i];
     host.innerHTML = `<div class="dd-panel"><h2>${esc(sec.h)}</h2>${md(sec.body)}</div>`;
+    G(); const dk = r.id + ":" + i; if(!S.seenDots[dk]){ S.seenDots[dk] = 1; S.gs.dots++; quest("dots"); award(5, "dot", b); }
     b.setAttribute("aria-expanded", "true");
     S.deepSeen = (S.deepSeen || 0) + 1; save();
   });
@@ -645,6 +656,242 @@ function icsReminder(title, text){
 }
 
 /* ---------- boot ---------- */
+/* ================= GAME LAYER =================
+   XP, ranks, daily quests, achievements, combos, boss battles and the world map.
+   Design rule: reward learning, never punish. No XP is ever taken away. */
+const RANKS = [
+ [1,"Novice","Novitius"],[3,"Scholar","Scholaris"],[5,"Bachelor","Baccalaureus"],[8,"Licentiate","Licentiatus"],
+ [11,"Master","Magister"],[15,"Doctor","Doctor"],[20,"Angelic Doctor","Doctor Angelicus"]];
+function lvlXP(n){ return 50 * (n - 1) * n; }               // XP needed to reach level n (L2 = 100, L3 = 300, L4 = 600 …)
+function levelOf(xp){ let n = 1; while(xp >= lvlXP(n + 1)) n++; return n; }
+function rankOf(lv){ let r = RANKS[0]; RANKS.forEach(x => { if(lv >= x[0]) r = x; }); return r; }
+function G(){ S.xp = S.xp || 0; S.ach = S.ach || {}; S.gs = S.gs || {correct:0, dots:0, bosses:{}, quests:0, bestCombo:0, theories:0}; S.seenDots = S.seenDots || {}; return S; }
+
+function award(n, why, at){
+  G(); const before = levelOf(S.xp); S.xp += n; save();
+  floatXP(n, at); updateHUD();
+  const after = levelOf(S.xp);
+  if(after > before) setTimeout(() => levelUp(after), 450);
+  checkAch();
+}
+function floatXP(n, at){
+  const el = document.createElement("div"); el.className = "xpf"; el.textContent = "+" + n + " XP"; el.setAttribute("aria-hidden", "true");
+  let x = innerWidth / 2, y = innerHeight / 2;
+  if(at && at.getBoundingClientRect){ const r = at.getBoundingClientRect(); x = r.left + r.width / 2; y = r.top; }
+  el.style.left = x + "px"; el.style.top = y + "px"; document.body.append(el);
+  setTimeout(() => el.remove(), 1100);
+}
+
+/* ---------- sound (off by default) ---------- */
+let AC = null;
+function sfx(kind){
+  if(!S.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = {good:[660, 880], bad:[300, 220], level:[523, 659, 784, 1047], ach:[784, 988, 1175], hit:[440, 330], win:[523, 659, 784, 659, 1047]}[kind] || [600];
+    notes.forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = kind === "bad" ? "triangle" : "sine"; o.frequency.value = f; const t = AC.currentTime + i * 0.09; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.12, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18); o.connect(g).connect(AC.destination); o.start(t); o.stop(t + 0.2); });
+  } catch(e){}
+}
+
+/* ---------- confetti (respects reduced motion) ---------- */
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.createElement("canvas"); c.className = "confetti"; c.setAttribute("aria-hidden", "true"); c.width = innerWidth; c.height = innerHeight; document.body.append(c);
+  const x = c.getContext("2d"), cols = ["#5A2A55", "#1F5F6B", "#C9A227", "#34664A", "#9C4A26", "#E8C547"];
+  const P = Array.from({length:120}, () => ({x:innerWidth / 2, y:innerHeight / 3, vx:(Math.random() - .5) * 12, vy:Math.random() * -12 - 4, r:Math.random() * 6 + 3, c:cols[Math.floor(Math.random() * cols.length)], a:Math.random() * 6}));
+  let f = 0; (function tick(){ x.clearRect(0, 0, c.width, c.height); P.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.a += .2; x.save(); x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); x.restore(); }); if(++f < 110) requestAnimationFrame(tick); else c.remove(); })();
+}
+
+/* ---------- celebrations ---------- */
+const CQ = [];
+function celebrate(kicker, title, body, icon){
+  CQ.push([kicker, title, body, icon]); if(CQ.length === 1) celeShow();
+}
+function celeShow(){
+  if(!CQ.length) return; const [kicker, title, body, icon] = CQ[0];
+  sfx(kicker === "Level up" ? "level" : "ach"); confetti();
+  const d = document.createElement("div"); d.className = "cele-back";
+  d.innerHTML = `<div class="cele" role="dialog" aria-modal="true" aria-labelledby="celeT"><div class="cele-ic" aria-hidden="true">${icon || ""}</div><div class="kicker">${esc(kicker)}</div><h2 id="celeT">${esc(title)}</h2><p>${esc(body)}</p><button class="btn" type="button">Onwards</button></div>`;
+  document.body.append(d); const b = $("button", d); b.focus();
+  const close = () => { d.remove(); CQ.shift(); if(CQ.length) setTimeout(celeShow, 250); }; b.onclick = close; d.onclick = e => { if(e.target === d) close(); }; d.onkeydown = e => { if(e.key === "Escape") close(); };
+}
+function levelUp(lv){ const r = rankOf(lv); celebrate("Level up", `Level ${lv} · ${r[1]}`, `You are now a ${r[1]} (${r[2]}). Keep going: knowledge is a habit built by many acts.`, badgeSVG(lv, 64)); }
+
+/* ---------- badge art ---------- */
+function badgeSVG(lv, s = 34){
+  const r = rankOf(lv), tiers = RANKS.indexOf(r);
+  const cols = ["#7A6F8F", "#1F5F6B", "#34664A", "#9C4A26", "#5A2A55", "#B08A1E", "#C9A227"];
+  const c = cols[tiers] || cols[0];
+  return `<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 35 9v11c0 9-6.5 15.5-15 18C11.5 35.5 5 29 5 20V9z" fill="${c}"/><path d="M20 6 31 11.2V20c0 6.8-4.7 11.6-11 13.8C13.7 31.6 9 26.8 9 20v-8.8z" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2"/><text x="20" y="25" text-anchor="middle" font-family="Newsreader,serif" font-weight="700" font-size="${lv > 9 ? 13 : 15}" fill="#fff">${lv}</text></svg>`;
+}
+
+/* ---------- HUD in the header ---------- */
+function updateHUD(){
+  G(); const h = $("#hud"); if(!h) return;
+  const lv = levelOf(S.xp), a = lvlXP(lv), b = lvlXP(lv + 1), pct = Math.round(100 * (S.xp - a) / (b - a)), r = rankOf(lv);
+  h.innerHTML = `${badgeSVG(lv, 30)}<span class="hud-t"><b>${esc(r[1])}</b><span class="hud-bar" role="progressbar" aria-label="Experience to next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><i style="width:${pct}%"></i></span></span>`;
+  h.setAttribute("aria-label", `Level ${lv}, ${r[1]}, ${S.xp} XP. Open your journey`);
+}
+
+/* ---------- daily quests ---------- */
+const QUESTS = [
+ {k:"read", t:"Read today's reading", n:1, href:"#today"},
+ {k:"recall", t:"Recall 4 cards", n:4, href:"#review"},
+ {k:"dots", t:"Open 2 depth dots", n:2, href:"#today"}];
+function dq(){ G(); const d = dkey(); if(!S.dq || S.dq.d !== d) S.dq = {d, read:0, recall:0, dots:0, claimed:false}; return S.dq; }
+function quest(k, n = 1){ const q = dq(); const before = QUESTS.every(x => q[x.k] >= x.n); q[k] = (q[k] || 0) + n; save(); if(!before && QUESTS.every(x => q[x.k] >= x.n)) toast("All quests done! Claim your chest on Today."); }
+function questsHTML(){
+  const q = dq(), all = QUESTS.every(x => q[x.k] >= x.n);
+  return `<section class="card quests"><div class="row"><div class="kicker" style="color:var(--pr)">Daily quests</div><span class="small muted">Resets at midnight</span></div>
+<ul class="clean ql">${QUESTS.map(x => { const v = Math.min(q[x.k] || 0, x.n), done = v >= x.n; return `<li class="${done ? "done" : ""}"><a href="${x.href}"><span class="qi" aria-hidden="true">${done ? "✓" : ""}</span><span class="grow"><span class="t">${esc(x.t)}</span><span class="qbar"><i style="width:${100 * v / x.n}%"></i></span></span><span class="small muted">${v}/${x.n}</span></a></li>`; }).join("")}</ul>
+<button class="btn chest${all && !q.claimed ? " ready" : ""}" type="button" id="chest" ${all && !q.claimed ? "" : "disabled"}>${chestSVG(q.claimed)} ${q.claimed ? "Chest claimed · see you tomorrow" : all ? "Open the chest (+75 XP)" : "Complete all three to open the chest"}</button></section>`;
+}
+function chestSVG(open){ return `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18v10H3z" fill="#9C4A26"/><path d="${open ? "M3 10 5 3h14l2 7z" : "M3 10V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v3z"}" fill="#C9A227"/><rect x="10.5" y="9" width="3" height="4" rx=".6" fill="#3a2410"/></svg>`; }
+function bindQuests(root){ const c = $("#chest", root); if(c) c.onclick = () => { const q = dq(); if(q.claimed) return; q.claimed = true; S.gs.quests++; save(); award(75, "chest", c); confetti(); sfx("win"); route(); }; }
+
+/* ---------- achievements ---------- */
+const ACH = [
+ ["first-light","First light","Read your first daily reading.", s => Object.keys(s.read).length >= 1],
+ ["pilgrim","Pilgrim","Read 7 daily readings.", s => Object.keys(s.read).length >= 7],
+ ["advent","Advent watcher","Read every Advent reading.", s => A.readings.filter(r => r.season === "advent").every(r => s.read[r.id])],
+ ["year","A year of the soul","Read all the daily readings.", s => A.readings.every(r => s.read[r.id])],
+ ["streak3","Three days","Keep a 3-day streak.", s => (s.streak.best || 0) >= 3],
+ ["streak7","Faithful week","Keep a 7-day streak.", s => (s.streak.best || 0) >= 7],
+ ["spark","Memory spark","Recall 10 cards correctly.", s => s.gs.correct >= 10],
+ ["palace","Memory palace","Recall 100 cards correctly.", s => s.gs.correct >= 100],
+ ["combo","Unbroken","Reach a combo of 8 in review or battle.", s => s.gs.bestCombo >= 8],
+ ["diver","Deep diver","Open 10 depth dots.", s => s.gs.dots >= 10],
+ ["abyss","Into the depths","Open 50 depth dots.", s => s.gs.dots >= 50],
+ ["victory","First victory","Defeat a boss.", s => Object.keys(s.gs.bosses).length >= 1],
+ ["champion","Champion of the soul","Defeat all eight bosses.", s => (A.threads || []).every(t => s.gs.bosses[t.id])],
+ ["quester","Quest complete","Open your first daily chest.", s => s.gs.quests >= 1],
+ ["knight","Questing knight","Open 7 daily chests.", s => s.gs.quests >= 7],
+ ["apprentice","Apprentice","Pass an Academy lesson.", s => Object.values(s.lessons).some(x => x.done)],
+ ["scholar","Scholar's path","Pass 10 Academy lessons.", s => Object.values(s.lessons).filter(x => x.done).length >= 10],
+ ["bachelor","Baccalaureus","Reach level 5.", s => levelOf(s.xp) >= 5],
+ ["magister","Magister","Reach level 11.", s => levelOf(s.xp) >= 11]];
+function checkAch(){
+  G(); if(!A.readings) return; const fresh = [];
+  ACH.forEach(([id, t, d, test]) => { try { if(!S.ach[id] && test(S)){ S.ach[id] = dkey(); fresh.push([t, d]); } } catch(e){} });
+  if(fresh.length){ save(); setTimeout(() => celebrate("Achievement unlocked", fresh[0][0], fresh[0][1] + (fresh.length > 1 ? ` (+${fresh.length - 1} more)` : ""), achSVG(true, 64)), 900); }
+}
+function achSVG(on, s = 40){ return `<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="${on ? "#C9A227" : "var(--soft)"}"/><circle cx="20" cy="20" r="13" fill="none" stroke="${on ? "#fff" : "var(--line)"}" stroke-width="1.5"/><path d="M20 10l3 6.3 6.8.8-5 4.7 1.3 6.7L20 25.2l-6.1 3.3 1.3-6.7-5-4.7 6.8-.8z" fill="${on ? "#fff" : "var(--line)"}"/></svg>`; }
+
+/* ---------- bosses: one per thread ---------- */
+const BOSSES = {
+ passions:{n:"Tempestas", t:"Storm of the Unruled Passions", c:"#9C2F2F"},
+ appraisal:{n:"The Distorting Mirror", t:"Twister of meanings", c:"#1F5F6B"},
+ habit:{n:"Old Rut", t:"Keeper of Bad Habits", c:"#6B5A2E"},
+ hope:{n:"The Grey Fog", t:"Herald of Despair", c:"#4A4F55"},
+ love:{n:"The Lonely Tower", t:"Warden of Isolation", c:"#6B2E63"},
+ person:{n:"The Ghost in the Machine", t:"Splitter of body and soul", c:"#34664A"},
+ evidence:{n:"The Hydra of False Findings", t:"Every bad study grows two heads", c:"#9C4A26"},
+ faith:{n:"The False Dichotomy", t:"Who says you must choose", c:"#5A2A55"}};
+function bossSVG(id, s = 120, hit){
+  const b = BOSSES[id] || {c:"#5A2A55"};
+  return `<svg class="boss-art${hit ? " hit" : ""}" width="${s}" height="${s}" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="g${id}" cx="50%" cy="40%"><stop offset="0" stop-color="${b.c}" stop-opacity=".95"/><stop offset="1" stop-color="${b.c}" stop-opacity=".55"/></radialGradient></defs>
+<path d="M60 8c26 0 44 20 44 46 0 18-8 30-18 38l4 18-14-9-8 11-8-11-8 11-8-11-14 9 4-18C24 84 16 72 16 54 16 28 34 8 60 8z" fill="url(#g${id})"/>
+<ellipse cx="45" cy="52" rx="9" ry="11" fill="#fff"/><ellipse cx="75" cy="52" rx="9" ry="11" fill="#fff"/><circle cx="47" cy="55" r="4.5" fill="#1D2125"/><circle cx="73" cy="55" r="4.5" fill="#1D2125"/>
+<path d="M42 78q18 ${hit ? "-8" : "10"} 36 0" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`;
+}
+function bossDeck(tid){
+  const mine = srsAll().filter(c => c.r.mem.threads.includes(tid)), all = srsAll();
+  return shuffleArr(mine).slice(0, 8).map(c => {
+    const pool = shuffleArr(all.filter(o => o.id !== c.id && o.a !== c.a)), same = pool.filter(o => o.r.mem.threads.includes(tid));
+    const dis = (same.length >= 3 ? same : pool).slice(0, 3).map(o => o.a);
+    return {c, opts:shuffleArr([c.a, ...dis])};
+  });
+}
+VIEWS.arena = () => ({title:"Boss arena", html:`<a class="small" href="#map">← World map</a><h1>Boss arena</h1><p class="muted" style="margin:0">Each thread is guarded by a boss. Answer its questions to defeat it: every correct answer is a hit, every wrong answer costs a heart, and you always see the right answer. Losing just means more practice.</p>
+<div class="arena">${(A.threads || []).map(t => { const b = BOSSES[t.id], won = G().gs.bosses[t.id]; return `<a class="tile boss-tile${won ? " won" : ""}" href="#boss/${t.id}">${bossSVG(t.id, 72)}<div><div class="kicker">${won ? "Defeated ✓" : "Boss"}</div><div class="ser" style="font-size:19px;font-weight:600">${esc(b.n)}</div><div class="small muted">${esc(b.t)} · ${esc(t.name)}</div></div></a>`; }).join("")}</div>`});
+VIEWS.boss = id => {
+  const t = (A.threads || []).find(x => x.id === id); if(!t) return VIEWS.arena();
+  const b = BOSSES[id], deck = bossDeck(id), HP = Math.min(6, deck.length);
+  return {title:b.n, html:`<a class="small" href="#arena">← Boss arena</a>
+<section class="card battle" style="--bc:${b.c}"><div class="bhead"><div id="bart">${bossSVG(id, 110)}</div><div class="grow"><div class="kicker">${esc(t.name)}</div><h1 style="font-size:26px;margin:2px 0">${esc(b.n)}</h1><div class="small muted">${esc(b.t)}</div>
+<div class="hp" role="progressbar" aria-label="Boss health" aria-valuemin="0" aria-valuemax="${HP}" aria-valuenow="${HP}" id="bhp"><i style="width:100%"></i></div>
+<div class="row small" style="margin-top:6px"><span id="hearts" aria-label="3 hearts left">♥ ♥ ♥</span><span id="combo" class="combo" aria-live="polite"></span></div></div></div>
+<div id="bq" aria-live="polite"></div></section>`,
+  after: root => {
+    let hp = HP, hearts = 3, i = 0, combo = 0; const box = $("#bq", root);
+    const setHP = () => { const e = $("#bhp", root); e.firstElementChild.style.width = (100 * hp / HP) + "%"; e.setAttribute("aria-valuenow", hp); };
+    const setHearts = () => { const e = $("#hearts", root); e.textContent = "♥ ".repeat(hearts) + "♡ ".repeat(3 - hearts); e.setAttribute("aria-label", hearts + " hearts left"); };
+    const end = win => {
+      if(win){ S.gs.bosses[id] = dkey(); save(); award(150, "boss"); sfx("win"); confetti();
+        box.innerHTML = `<h2>Victory!</h2><p>${esc(b.n)} is defeated. +150 XP.</p><p class="small muted">Every card you answered also counts toward your memory practice.</p><div class="chips"><a class="btn" href="#arena">Back to the arena</a><a class="btn ghost" href="#thread/${id}">Review the thread</a></div>`;
+      } else { award(20, "attempt");
+        box.innerHTML = `<h2>Retreat and regroup</h2><p>${esc(b.n)} survives, for now. You still earned 20 XP for the attempt, and you saw the right answer each time.</p><div class="chips"><a class="btn" href="#thread/${id}">Study the thread</a><button class="btn ghost" type="button" onclick="route()">Fight again</button></div>`; }
+      $("h2", box).setAttribute("tabindex", "-1"); $("h2", box).focus();
+    };
+    const ask = () => {
+      if(hp <= 0) return end(true); if(hearts <= 0 || i >= deck.length) return end(hp <= 0);
+      const q = deck[i];
+      box.innerHTML = `<div class="small muted" style="margin:12px 0 4px">Question ${i + 1} · from <a href="#reading/${q.c.r.id}">${esc(q.c.r.title)}</a></div><p class="rc-q" style="font-size:18px">${esc(q.c.q)}</p><div class="opts">${q.opts.map((o, k) => `<button class="opt" type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div>`;
+      $$(".opt", box).forEach(btn => btn.onclick = () => {
+        const ok = q.opts[+btn.dataset.k] === q.c.a;
+        $$(".opt", box).forEach(x => { x.disabled = true; if(q.opts[+x.dataset.k] === q.c.a) x.classList.add("right"); });
+        srsRate(q.c.id, ok);
+        if(ok){ hp--; combo++; S.gs.correct++; S.gs.bestCombo = Math.max(S.gs.bestCombo, combo); save(); setHP(); sfx("hit"); award(10 + Math.min(combo, 5) * 2, "hit", btn); quest("recall");
+          $("#bart", root).innerHTML = bossSVG(id, 110, true); setTimeout(() => { const a = $("#bart", root); if(a) a.innerHTML = bossSVG(id, 110); }, 500);
+        } else { btn.classList.add("wrong"); hearts--; combo = 0; setHearts(); sfx("bad"); }
+        $("#combo", root).textContent = combo >= 2 ? `Combo ×${combo}` : "";
+        const nb = document.createElement("button"); nb.className = "btn"; nb.type = "button"; nb.style.marginTop = "12px";
+        nb.textContent = hp <= 0 ? "Final blow" : hearts <= 0 ? "See result" : "Next question"; nb.onclick = () => { i++; ask(); }; box.append(nb); nb.focus();
+      });
+    };
+    setHearts(); if(!deck.length){ box.innerHTML = "<p>This boss has no questions yet.</p>"; return; } ask();
+  }};
+};
+
+/* ---------- world map ---------- */
+function mapLabel(n, status){
+  const words = n.r.title.split(" "), lines = [""]; words.forEach(w => { if((lines[lines.length - 1] + " " + w).trim().length > 20 && lines.length < 3) lines.push(w); else lines[lines.length - 1] = (lines[lines.length - 1] + " " + w).trim(); });
+  const right = n.x > 180, x = n.x + (right ? -32 : 32), y0 = n.y + 5 - (lines.length - 1) * 7.5;
+  return `<text x="${x}" y="${y0}" text-anchor="${right ? "end" : "start"}" font-size="12.5" fill="var(--ink)">${lines.map((l, i) => `<tspan x="${x}" dy="${i ? 15 : 0}">${esc(l)}${i < lines.length - 1 ? " " : ""}</tspan>`).join("")}${status ? `<tspan fill-opacity="0" font-size="1">${esc(status)}</tspan>` : ""}</text>`;
+}
+VIEWS.map = () => {
+  const segs = [["advent","Advent"],["christmas","Christmas"],["ordinary","Ordinary Time"],["lent","Lent"],["easter","Easter"]];
+  const today = todaysReading(); let y = 40, nodes = [], labels = [], k = 0;
+  segs.forEach(([s, name]) => {
+    const rs = A.readings.filter(r => r.season === s).sort((a, b) => a.n - b.n);
+    labels.push({y, name, color:SEASONS[s].color}); y += 46;
+    rs.forEach(r => { const x = 180 + Math.sin(k * 0.9) * 110; nodes.push({x, y, r, s}); y += 78; k++; });
+    y += 14;
+  });
+  const H = y + 20, path = nodes.map((n, i) => (i ? "L" : "M") + n.x.toFixed(1) + " " + n.y).join(" ");
+  const readN = nodes.filter(n => S.read[n.r.id]).length;
+  return {title:"World map", html:`<div class="row"><h1>World map</h1><a class="btn small" href="#arena">Boss arena</a></div><p class="muted" style="margin:0">Your journey through the year: ${readN} of ${nodes.length} readings complete. Tap any stop to visit it. Today's stop is glowing.</p>
+<section class="card map-card"><svg class="worldmap" viewBox="0 0 360 ${H}" role="group" aria-label="Map of the year's readings">
+<path d="${path}" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="${path}" fill="none" stroke="var(--brand)" stroke-opacity=".25" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+${labels.map(l => `<g><rect x="96" y="${l.y - 18}" width="168" height="30" rx="15" fill="${l.color}"/><text x="180" y="${l.y + 2}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${esc(l.name)}</text></g>`).join("")}
+${nodes.map(n => { const done = S.read[n.r.id], cur = today && today.id === n.r.id, col = SEASONS[n.s].color; return `<a href="#reading/${n.r.id}"><g class="mnode${cur ? " cur" : ""}">
+${cur ? `<circle cx="${n.x}" cy="${n.y}" r="30" fill="${col}" opacity=".25" class="pulse"/>` : ""}
+<circle cx="${n.x}" cy="${n.y}" r="22" fill="${done ? col : "var(--card)"}" stroke="${col}" stroke-width="4"/>
+<text aria-hidden="true" x="${n.x}" y="${n.y + 6}" text-anchor="middle" font-size="16" font-weight="700" fill="${done ? "#fff" : col}">${done ? "✓" : n.r.n}</text>
+${mapLabel(n, (done ? " (read)" : "") + (cur ? " (today)" : ""))}</g></a>`; }).join("")}
+</svg></section>`};
+};
+
+/* ---------- your journey (profile) ---------- */
+VIEWS.journey = () => {
+  G(); const lv = levelOf(S.xp), r = rankOf(lv), a = lvlXP(lv), b = lvlXP(lv + 1);
+  const got = ACH.filter(x => S.ach[x[0]]).length;
+  return {title:"Your journey", html:`<section class="card journey"><div class="row" style="justify-content:flex-start;gap:14px">${badgeSVG(lv, 72)}<div><div class="kicker">Level ${lv}</div><h1 style="margin:0">${esc(r[1])}</h1><div class="small muted"><i>${esc(r[2])}</i> · ${S.xp} XP</div></div></div>
+<div class="hud-bar big" role="progressbar" aria-label="Experience to next level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(100 * (S.xp - a) / (b - a))}"><i style="width:${100 * (S.xp - a) / (b - a)}%"></i></div>
+<p class="small muted" style="margin:6px 0 0">${b - S.xp} XP to level ${lv + 1}${rankOf(lv + 1) !== r ? ` and the rank of ${rankOf(lv + 1)[1]}` : ""}.</p></section>
+<div class="grid3"><div class="stat card"><b>${S.gs.correct}</b><span>cards recalled</span></div><div class="stat card"><b>${Object.keys(S.gs.bosses).length}/8</b><span>bosses defeated</span></div><div class="stat card"><b>${S.gs.bestCombo}</b><span>best combo</span></div></div>
+<section class="card"><div class="row"><h2 style="font-size:20px;margin:0">Achievements</h2><span class="small muted">${got} of ${ACH.length}</span></div>
+<ul class="clean achs">${ACH.map(([id, t, d]) => { const on = S.ach[id]; return `<li class="${on ? "on" : ""}">${achSVG(!!on)}<div><b>${esc(t)}</b><span class="small muted">${esc(d)}${on ? ` · ${esc(on)}` : ""}</span></div></li>`; }).join("")}</ul></section>
+<section class="card"><h2 style="font-size:20px;margin:0 0 8px">Ranks</h2><ol class="clean ranks">${RANKS.map(x => `<li class="${lv >= x[0] ? "on" : ""}">${badgeSVG(x[0], 26)}<span><b>${esc(x[1])}</b> <i class="small muted">${esc(x[2])}</i></span><span class="small muted">level ${x[0]}</span></li>`).join("")}</ol>
+<p class="small muted" style="margin:8px 0 0">The ranks follow the medieval university where St Thomas taught: from novice to master and doctor of sacred theology.</p></section>
+<section class="card"><h2 style="font-size:20px;margin:0 0 8px">How to earn XP</h2><ul class="small" style="margin:0;padding-left:18px"><li>Daily reading: 50</li><li>Recalling a card: 10 (5 for an honest "not yet")</li><li>Opening a depth dot for the first time: 5</li><li>Boss hit: 10 plus a combo bonus; victory: 150</li><li>Academy lesson passed: 100 · Series day: 30 · Daily chest: 75</li></ul>
+<p class="small muted" style="margin:8px 0 0">You never lose XP. Missing a day costs nothing but the streak counter.</p></section>
+<section class="card"><h2 style="font-size:20px;margin:0 0 8px">Sound effects</h2><button class="btn ghost small" type="button" id="snd" aria-pressed="${!!S.sound}">${S.sound ? "Sound on" : "Sound off"}</button></section>`,
+  after: root => { $("#snd", root).onclick = () => { S.sound = !S.sound; save(); sfx("good"); route(); }; }};
+};
+NEEDS.map = ["readings"]; NEEDS.arena = ["readings"]; NEEDS.boss = ["readings"]; NEEDS.journey = ["readings","academy"];
+
 shell(); applySeason();
 addEventListener("hashchange", route);
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => { if(!S.theme) applyTheme(); });
