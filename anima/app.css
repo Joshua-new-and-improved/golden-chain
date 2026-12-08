@@ -165,3 +165,10 @@ h1[tabindex="-1"]:focus{outline:none}
 .sq cite{display:block;margin-top:8px;font:700 13px var(--sans);font-style:normal;color:var(--th)}
 details.card summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
 details.card p{margin:.7em 0}
+details.deep>summary{list-style:none}details.deep>summary::-webkit-details-marker{display:none}
+details.deep>summary::after{content:"Show";margin-inline-start:auto;font-size:13px;font-weight:700;color:var(--ev)}details.deep[open]>summary::after{content:"Hide"}
+details.deep>summary{display:flex;gap:10px;align-items:center}
+.toc{margin:8px 0 4px;padding-left:20px}.toc li{margin:3px 0}
+.dd{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.dd h3{font-size:20px;margin-bottom:4px}
+.dd p,.dd li{max-width:70ch}
+.refs li{margin:6px 0;overflow-wrap:anywhere}

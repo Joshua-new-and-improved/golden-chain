@@ -1,6 +1,6 @@
 /* Anima — core engine. Content arrives in lazy-loaded packs (packs/*.js) that call A.pack(). */
 "use strict";
-const PACK_FILES = /*PACKS*/{"readings":"packs/readings.4e58c227ea.js","academy":"packs/academy.915ebb5a07.js","series":"packs/series.e08c995293.js","terms":"packs/terms.ef152100d7.js","questions":"packs/questions.a5d125abf2.js"}/*END*/;
+const PACK_FILES = /*PACKS*/{"readings":"packs/readings.0a868e1aed.js","academy":"packs/academy.915ebb5a07.js","series":"packs/series.e08c995293.js","terms":"packs/terms.ef152100d7.js","questions":"packs/questions.a5d125abf2.js"}/*END*/;
 const A = window.A = {readings:[],tracks:[],lessons:{},series:[],terms:[],questions:[],_ok:{},_p:{},_res:{}};
 A.pack = (name, fn) => { try { fn(A); } finally { A._ok[name] = true; (A._res[name] || (() => {}))(); } };
 
@@ -96,7 +96,7 @@ function todaysReading(){
 function applySeason(){ const L = liturgical(); const r = document.documentElement.style; r.setProperty("--season", L.season.color); r.setProperty("--season-soft", L.season.soft); }
 
 /* ---------- packs ---------- */
-const NEEDS = {today:["readings","academy","series","questions","terms"], reading:["readings","terms"], readings:["readings"], academy:["academy"], track:["academy"], lesson:["academy","terms"], series:["series","terms"], glossary:["terms"], term:["terms"], questions:["questions","terms"], q:["questions","terms"], search:Object.keys(PACK_FILES), progress:["readings","academy","series"]};
+const NEEDS = {field:["readings","terms"], today:["readings","academy","series","questions","terms"], reading:["readings","terms"], readings:["readings"], academy:["academy"], track:["academy"], lesson:["academy","terms"], series:["series","terms"], glossary:["terms"], term:["terms"], questions:["questions","terms"], q:["questions","terms"], search:Object.keys(PACK_FILES), progress:["readings","academy","series"]};
 function packLoad(names){
   return Promise.all(names.filter(n => PACK_FILES[n] && !A._ok[n]).map(n => A._p[n] || (A._p[n] = new Promise((res, rej) => {
     A._res[n] = res; const s = document.createElement("script"); s.src = PACK_FILES[n]; s.async = true;
@@ -133,7 +133,7 @@ const badge = (type, contested) => { const b = BADGE[type] || BADGE.theory; retu
 
 /* ---------- shell ---------- */
 const NAV = [["today","Today"],["academy","Academy"],["series","Series"],["glossary","Glossary"],["search","Search"]];
-const SIDENAV = [["today","Today"],["academy","Academy"],["series","Weekly series"],["readings","All readings","series"],["questions","Life's questions"],["glossary","Glossary"],["search","Search"],["progress","Progress"]];
+const SIDENAV = [["today","Today"],["academy","Academy"],["series","Weekly series"],["readings","All readings","series"],["field","Field of psychology","academy"],["questions","Life's questions"],["glossary","Glossary"],["search","Search"],["progress","Progress"]];
 function shell(){
   document.body.innerHTML = `<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="top-in">
@@ -211,7 +211,7 @@ async function route(){
   if(window._routed){ window.scrollTo(0,0); const h = main.querySelector("h1"); if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); } }
   window._routed = true;
 }
-function navOf(v){ return ({st:"today",reading:"today",readings:"readings",track:"academy",lesson:"academy",term:"glossary",q:"questions",help:"today",about:"today"})[v] || v; }
+function navOf(v){ return ({field:"field",st:"today",reading:"today",readings:"readings",track:"academy",lesson:"academy",term:"glossary",q:"questions",help:"today",about:"today"})[v] || v; }
 
 /* ---------- level switch ---------- */
 const LEVELS = [["plain","Plain"],["student","Student"],["clinical","Clinical"]];
@@ -266,7 +266,7 @@ VIEWS.reading = id => {
   const idx = A.readings.indexOf(r);
   const done = !!S.read[r.id];
   return {title:r.title, html:`
-<div class="chips"><span class="chip season" style="background:${L.color};color:#fff">${esc(L.name)}</span><span class="chip">Reading ${r.n} of ${A.readings.filter(x => x.season === r.season).length} · ${r.mins} min</span></div>
+<div class="chips"><span class="chip season" style="background:${L.color};color:#fff">${esc(L.name)}</span>${r.field ? `<a class="chip" href="#field/${r.field}" style="text-decoration:none">${esc(fieldName(r.field))}</a>` : ""}<span class="chip">${r.mins} min${r.deep ? ` + ${r.deep.mins} min deep dive` : ""}</span></div>
 <h1>${esc(r.title)}</h1>
 <p class="muted" style="margin:0">${esc(r.hook)}</p>
 ${levelSeg()}
@@ -282,6 +282,7 @@ ${r.th.quote ? quoteHTML(r.th.quote) : ""}
 <div class="grid2 stack" style="margin-top:12px"><div class="mini meet"><b>Where they meet</b>${inline(r.th.meet)}</div><div class="mini differ"><b>Where they differ</b>${inline(r.th.differ)}</div></div></section>
 ${!plain && r.clinic ? `<section class="card cl"><div class="kicker">In the clinic</div>${md(pick(r.clinic))}</section>` : ""}
 ${r.safety ? `<section class="card warn" role="note"><b>If this is close to home.</b> ${inline(r.safety)} <button class="btn small" type="button" style="margin-top:8px;background:var(--alarm);color:#fff" onclick="openHelp()">Need help now?</button></section>` : ""}
+${r.deep ? deepHTML(r) : ""}
 <section class="card pr"><div class="kicker">Practice today</div>${md("**" + r.practice.title + ".** " + r.practice.text)}<button class="btn pr small" type="button" id="remind" style="margin-top:8px">Add a reminder for 7 pm</button></section>
 <section class="card"><div class="kicker">Go deeper</div><ul style="margin:6px 0 0;padding-left:18px">${(r.deeper||[]).map(([t,h]) => `<li style="margin:4px 0"><a href="${h}">${esc(t)}</a></li>`).join("")}</ul></section>
 <div class="grid2"><button class="btn" type="button" id="markRead" aria-pressed="${done}">${done ? "Read ✓" : "Mark as read"}</button><button class="btn ghost" type="button" id="share">Share card</button></div>
@@ -296,8 +297,8 @@ ${r.safety ? `<section class="card warn" role="note"><b>If this is close to home
 };
 VIEWS.readings = () => {
   const order = ["advent","christmas","ordinary","lent","easter"];
-  return {title:"All readings", html:`<h1>Daily readings</h1><p class="muted" style="margin:0">Thirty readings that follow the Church's year. Today's reading changes with the season.</p>
-${order.map(k => { const set = A.readings.filter(r => r.season === k).sort((a,b) => a.n - b.n); return `<section class="card"><div class="row"><h2 style="font-size:21px">${SEASONS[k].name}</h2><span class="chip">${esc(SEASONS[k].theme)}</span></div><ul class="clean list" style="margin-top:6px">${set.map(r => `<li><a href="#reading/${r.id}">${S.read[r.id] ? I.done : I.todo}<span class="grow"><span class="t">${esc(r.title)}</span><span class="s">${BADGE[r.ev.type][1]}${r.ev.contested ? " · contested" : ""} · ${esc(r.th.refs[0])}</span></span>${I.chev}</a></li>`).join("")}</ul></section>`; }).join("")}`};
+  return {title:"All readings", html:`<h1>Daily readings</h1><p class="muted" style="margin:0">Readings that follow the Church's year and work through the whole field of psychology. Today's reading changes with the season. <a href="#field">See the field map</a>.</p>
+${order.map(k => { const set = A.readings.filter(r => r.season === k).sort((a,b) => a.n - b.n); return `<section class="card"><div class="row"><h2 style="font-size:21px">${SEASONS[k].name}</h2><span class="chip">${esc(SEASONS[k].theme)}</span></div><ul class="clean list" style="margin-top:6px">${set.map(r => `<li><a href="#reading/${r.id}">${S.read[r.id] ? I.done : I.todo}<span class="grow"><span class="t">${esc(r.title)}</span><span class="s">${r.field ? esc(fieldName(r.field)) + " · " : ""}${BADGE[r.ev.type][1]}${r.ev.contested ? " · contested" : ""}${r.deep ? " · deep dive" : ""}</span></span>${I.chev}</a></li>`).join("")}</ul></section>`; }).join("")}`};
 };
 VIEWS.academy = () => ({title:"Academy", html:`<h1>Academy</h1><p class="muted" style="margin:0">Courses with short quizzes. Your progress stays on this device.</p>
 ${A.tracks.map(tr => tr.status === "open" ? `<a class="tile" href="#track/${tr.id}"><div class="row"><div class="kicker" style="color:${tr.color}">${esc(tr.kicker)}</div><span class="small" style="font-weight:700;color:var(--brand)">${trackPct(tr)}%</span></div><div class="ser" style="font-size:21px;line-height:1.2;margin-top:2px">${esc(tr.title)}</div><p class="small muted" style="margin:4px 0 8px">${esc(tr.desc)}</p><div class="bar"><i style="width:${trackPct(tr)}%"></i></div><p class="tiny muted" style="margin:6px 0 0">${tr.lessons.length} lessons</p></a>`
@@ -423,6 +424,26 @@ VIEWS.about = () => ({title:"About", html:`<h1>About Anima</h1><section class="c
 <h3>Reading levels</h3><p><b>Plain</b> is for everyone. <b>Student</b> adds theories, study design, sample sizes, effect sizes and limitations. <b>Clinical</b> adds DSM-5-TR and ICD-11 mapping, assessment, formulation and treatment, and notes on working with Catholic clients.</p>
 <h3>Privacy</h3><p>Anima has no accounts, ads or tracking. Your progress is saved only in this browser.</p>
 <p class="small muted">A sister to <a href="https://joshua-new-and-improved.github.io/golden-chain/" target="_blank" rel="noopener">Golden Chain</a>. Fonts: Newsreader and Atkinson Hyperlegible (SIL Open Font License). AI-assisted study aid; not an official Church resource.</p></section>`});
+
+/* ---------- deep dives and the field map ---------- */
+function fieldName(id){ const f = (A.fields || []).find(x => x.id === id); return f ? f.name : id; }
+function deepHTML(r){
+  const open = S.level !== "plain";
+  const toc = r.deep.sections.map((s, i) => `<li><a href="#" data-jump="dd-${r.id}-${i}">${esc(s.h)}</a></li>`).join("");
+  return `<details class="card deep"${open ? " open" : ""}><summary><span><span class="kicker" style="color:var(--ev)">Deep dive · ${r.deep.mins} min</span><br><b class="ser" style="font-size:19px">The science in depth</b></span></summary>
+<p class="small muted">History, theories, landmark studies, debates, South African context and the Thomistic synthesis.</p><ol class="small toc">${toc}</ol>
+${r.deep.sections.map((s, i) => `<section class="dd" id="dd-${r.id}-${i}"><h3>${esc(s.h)}</h3>${md(s.body)}</section>`).join("")}
+${r.deep.reading ? `<section class="dd"><h3>Reading list (Harvard)</h3><ul class="small refs">${r.deep.reading.map(x => `<li>${inline(x)}</li>`).join("")}</ul></section>` : ""}</details>`;
+}
+VIEWS.field = id => {
+  const fs = A.fields || [];
+  if(id){ const f = fs.find(x => x.id === id); if(f){ const rs = A.readings.filter(r => r.field === id);
+    return {title:f.name, html:`<a class="small" href="#field">← The field of psychology</a><h1>${esc(f.name)}</h1><p class="muted" style="margin:0">${esc(f.d)}</p><section class="card">${rs.length ? `<ul class="clean list">${rs.map(r => `<li><a href="#reading/${r.id}">${S.read[r.id] ? I.done : I.todo}<span class="grow"><span class="t">${esc(r.title)}</span><span class="s">${SEASONS[r.season].name}${r.deep ? " · deep dive" : ""}</span></span>${I.chev}</a></li>`).join("")}</ul>` : `<p class="muted" style="margin:0">Readings for this subfield are being written and will appear in the calendar soon.</p>`}</section>`}; } }
+  const covered = fs.filter(f => A.readings.some(r => r.field === f.id)).length;
+  return {title:"The field of psychology", html:`<h1>The field of psychology</h1><p class="muted" style="margin:0">Anima's daily readings are working through every major area of psychology across the Church's year. ${covered} of ${fs.length} subfields have readings so far; ${A.readings.filter(r => r.deep).length} readings have full deep dives.</p>
+<section class="card"><ul class="clean list">${fs.map(f => { const n = A.readings.filter(r => r.field === f.id).length, dd = A.readings.filter(r => r.field === f.id && r.deep).length; return `<li><a href="#field/${f.id}"><span class="grow"><span class="t">${esc(f.name)}</span><span class="s">${n ? `${n} reading${n > 1 ? "s" : ""}${dd ? ` · ${dd} deep dive${dd > 1 ? "s" : ""}` : ""}` : "Coming soon"}</span></span>${I.chev}</a></li>`; }).join("")}</ul></section>`};
+};
+document.addEventListener("click", e => { const j = e.target.closest("[data-jump]"); if(j){ e.preventDefault(); const t = document.getElementById(j.dataset.jump); if(t) t.scrollIntoView({behavior:"smooth", block:"start"}); } });
 
 /* ---------- Summa reader (public-domain English Dominican translation, Benziger 1947) ---------- */
 const PARTS = {"I":["FP","First Part",1],"I-II":["FS","First Part of the Second Part",2],"II-II":["SS","Second Part of the Second Part",3],"III":["TP","Third Part",4]};
