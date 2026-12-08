@@ -13,6 +13,7 @@ self.addEventListener("fetch", e => {
     return;
   }
   const nav = req.mode === "navigate";
-  e.respondWith(fetch(req).then(r => { if(r.ok){ const cp = r.clone(); caches.open(VER).then(c => c.put(nav ? "index.html" : req, cp)); } return r; })
+  const fresh = nav ? fetch(url.href, {cache:"no-cache", credentials:"same-origin"}) : fetch(req, {cache:"no-cache"});
+  e.respondWith(fresh.then(r => { if(r.ok){ const cp = r.clone(); caches.open(VER).then(c => c.put(nav ? "index.html" : req, cp)); } return r; })
     .catch(() => caches.match(nav ? "index.html" : req).then(r => r || caches.match("index.html"))));
 });

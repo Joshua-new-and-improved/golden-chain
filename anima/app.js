@@ -895,4 +895,4 @@ shell(); applySeason();
 addEventListener("hashchange", route);
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => { if(!S.theme) applyTheme(); });
 route();
-if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) addEventListener("load", () => { const had = !!navigator.serviceWorker.controller; let done = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if(had && !done){ done = true; location.reload(); } }); navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(r => r.update()).catch(() => {}); document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible") navigator.serviceWorker.getRegistration().then(r => r && r.update()); }); });
