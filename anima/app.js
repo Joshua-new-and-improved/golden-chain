@@ -1,0 +1,469 @@
+/* Anima — core engine. Content arrives in lazy-loaded packs (packs/*.js) that call A.pack(). */
+"use strict";
+const PACK_FILES = /*PACKS*/{"readings":"packs/readings.4a9a1e26bd.js","academy":"packs/academy.f57511c38a.js","series":"packs/series.e08c995293.js","terms":"packs/terms.ef152100d7.js","questions":"packs/questions.a5d125abf2.js"}/*END*/;
+const A = window.A = {readings:[],tracks:[],lessons:{},series:[],terms:[],questions:[],_ok:{},_p:{},_res:{}};
+A.pack = (name, fn) => { try { fn(A); } finally { A._ok[name] = true; (A._res[name] || (() => {}))(); } };
+
+/* ---------- state ---------- */
+const KEY = "anima-v1";
+const S = Object.assign({level:"plain", theme:null, read:{}, lessons:{}, sdays:{}, streak:{last:null,count:0,best:0}, seenIntro:false}, load());
+function load(){ try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e){ return {}; } }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+
+/* ---------- helpers ---------- */
+const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LV = {plain:0, student:1, clinical:2};
+const lvAtLeast = l => LV[S.level] >= LV[l];
+const pick = o => o == null ? "" : (typeof o === "string" ? o : (S.level === "clinical" ? (o.c ?? o.s ?? o.p) : S.level === "student" ? (o.s ?? o.p) : (o.p ?? o.s)));
+function toast(m){ let t = $("#toast"); if(!t){ t = document.createElement("div"); t.id = "toast"; t.className = "toast"; t.setAttribute("role","status"); document.body.append(t);} t.textContent = m; t.hidden = false; clearTimeout(t._t); t._t = setTimeout(() => t.hidden = true, 2200); }
+function dkey(d = new Date()){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+const DAY = 864e5;
+function ymd(y,m,d){ return new Date(y, m, d); }
+function addDays(d, n){ const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function daysBetween(a, b){ return Math.round((ymd(b.getFullYear(),b.getMonth(),b.getDate()) - ymd(a.getFullYear(),a.getMonth(),a.getDate())) / DAY); }
+
+/* inline markup: paragraphs, **bold**, *italic*, [[term]] or [[id|text]], [text](url) */
+function inline(s){
+  let h = esc(s);
+  h = h.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, a, b) => {
+    const t = termFind(a); const label = b || a;
+    return t ? `<button type="button" class="term" data-term="${t.id}">${label}</button>` : label;
+  });
+  h = h.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g, (m, t, u) => `<a href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`);
+  h = h.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*]+)\*/g, "<i>$1</i>");
+  return h;
+}
+function md(s){
+  if(!s) return "";
+  return String(s).split(/\n{2,}/).map(b => {
+    b = b.trim();
+    if(/^- /.test(b)) return "<ul>" + b.split(/\n/).map(l => "<li>" + inline(l.replace(/^- /, "")) + "</li>").join("") + "</ul>";
+    if(/^### /.test(b)) return "<h3>" + inline(b.slice(4)) + "</h3>";
+    return "<p>" + inline(b) + "</p>";
+  }).join("");
+}
+function termFind(k){ k = k.toLowerCase(); return A.terms.find(t => t.id === k || t.t.toLowerCase() === k || (t.alias || []).some(a => a.toLowerCase() === k)); }
+
+/* ---------- liturgical calendar (General Roman Calendar, South African usage: Epiphany on Sunday) ---------- */
+function easter(y){ const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1; return ymd(y, mo-1, da); }
+function advent1(y){ const xm = ymd(y,11,25), w = xm.getDay(); return addDays(xm, -(w === 0 ? 28 : w + 21)); }
+function epiphany(y){ for(let d = 2; d <= 8; d++){ const x = ymd(y,0,d); if(x.getDay() === 0) return x; } }
+function baptism(y){ const e = epiphany(y); return e.getDate() >= 7 ? addDays(e, 1) : addDays(e, 7); }
+const SEASONS = {
+  advent:{name:"Advent", color:"#3F2A6B", soft:"#D9CDF0", theme:"Hope and the anxious heart", blurb:"Readings on fear, worry, waiting and hope."},
+  christmas:{name:"Christmas", color:"#6E5310", soft:"#F2E3B8", theme:"Made for love", blurb:"Readings on belonging, attachment, gratitude and joy."},
+  ordinary:{name:"Ordinary Time", color:"#2F5D3A", soft:"#CFE6D6", theme:"The soul and its powers", blurb:"Readings on how the mind works: knowing, feeling, learning and choosing."},
+  lent:{name:"Lent", color:"#3F2A6B", soft:"#D9CDF0", theme:"Habits and self-control", blurb:"Readings on habit, temperance, anger and sorrow."},
+  triduum:{name:"Sacred Triduum", color:"#7A1F1F", soft:"#F2C9C9", theme:"Suffering and meaning", blurb:"Readings on suffering and meaning."},
+  easter:{name:"Easter", color:"#6E5310", soft:"#F2E3B8", theme:"New life", blurb:"Readings on recovery, treatment and the gifts of the Spirit."}
+};
+function liturgical(d = new Date()){
+  const day = ymd(d.getFullYear(), d.getMonth(), d.getDate()), y = day.getFullYear();
+  const E = easter(y), ash = addDays(E, -46), holyThu = addDays(E, -3), pent = addDays(E, 49), adv = advent1(y);
+  const bap = baptism(y), xmas = ymd(y,11,25);
+  let key, start;
+  if(day >= adv && day < xmas){ key = "advent"; start = adv; }
+  else if(day >= xmas){ key = "christmas"; start = xmas; }
+  else if(day <= bap){ key = "christmas"; start = ymd(y-1,11,25); }
+  else if(day < ash){ key = "ordinary"; start = addDays(bap, 1); }
+  else if(day < holyThu){ key = "lent"; start = ash; }
+  else if(day < E){ key = "triduum"; start = holyThu; }
+  else if(day <= pent){ key = "easter"; start = E; }
+  else { key = "ordinary"; start = addDays(pent, 1); }
+  const n = daysBetween(start, day), wk = Math.floor(n / 7) + 1;
+  let label = SEASONS[key].name;
+  if(key === "advent" || key === "lent" || key === "easter") label += " · week " + wk;
+  if(daysBetween(E, day) === -2) label = "Good Friday";
+  if(daysBetween(E, day) === 0) label = "Easter Sunday";
+  if(daysBetween(ash, day) === 0) label = "Ash Wednesday";
+  if(daysBetween(pent, day) === 0) label = "Pentecost";
+  if(day.getMonth() === 11 && day.getDate() === 8) label += " · Immaculate Conception";
+  return {key, label, dayIndex:n, season:SEASONS[key], goodFriday:daysBetween(E, day) === -2, pentecost:daysBetween(pent, day) === 0};
+}
+function todaysReading(){
+  const L = liturgical(); const k = L.key === "triduum" ? "lent" : L.key;
+  const set = A.readings.filter(r => r.season === k).sort((a,b) => a.n - b.n);
+  if(L.goodFriday){ const gf = A.readings.find(r => r.gf); if(gf) return gf; }
+  if(L.pentecost){ const p = A.readings.find(r => r.pent); if(p) return p; }
+  return set.length ? set[L.dayIndex % set.length] : A.readings[0];
+}
+function applySeason(){ const L = liturgical(); const r = document.documentElement.style; r.setProperty("--season", L.season.color); r.setProperty("--season-soft", L.season.soft); }
+
+/* ---------- packs ---------- */
+const NEEDS = {today:["readings","academy","series","questions","terms"], reading:["readings","terms"], readings:["readings"], academy:["academy"], track:["academy"], lesson:["academy","terms"], series:["series","terms"], glossary:["terms"], term:["terms"], questions:["questions","terms"], q:["questions","terms"], search:Object.keys(PACK_FILES), progress:["readings","academy","series"]};
+function packLoad(names){
+  return Promise.all(names.filter(n => PACK_FILES[n] && !A._ok[n]).map(n => A._p[n] || (A._p[n] = new Promise((res, rej) => {
+    A._res[n] = res; const s = document.createElement("script"); s.src = PACK_FILES[n]; s.async = true;
+    s.onerror = () => { delete A._p[n]; s.remove(); rej(new Error(n)); }; document.head.append(s);
+  }))));
+}
+
+/* ---------- icons ---------- */
+const I = {
+  today:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>',
+  academy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>',
+  series:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5M16 4v5"/></svg>',
+  glossary:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h6"/></svg>',
+  search:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
+  questions:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg>',
+  progress:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+  moon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
+  sun:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>',
+  phone:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
+  chev:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+  done:'<svg class="dot" viewBox="0 0 22 22" role="img" aria-label="Done"><circle cx="11" cy="11" r="10" fill="var(--cl)"/><path d="M6.5 11.5l3 3 6-6" fill="none" stroke="var(--card)" stroke-width="2"/></svg>',
+  todo:'<svg class="dot" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="var(--line)" stroke-width="2"/></svg>',
+  half:'<svg class="dot" viewBox="0 0 22 22" role="img" aria-label="In progress"><circle cx="11" cy="11" r="9" fill="none" stroke="var(--brand)" stroke-width="2"/><path d="M11 2a9 9 0 0 1 0 18z" fill="var(--brand)"/></svg>'
+};
+const MARK = (s=28,c="currentColor") => `<svg width="${s}" height="${s}" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="12.5" fill="none" stroke="${c}" stroke-width="1.5"/><circle cx="14" cy="15.5" r="8" fill="none" stroke="${c}" stroke-width="1.5"/><circle cx="14" cy="17" r="3.6" fill="${c}"/></svg>`;
+const BADGE = {
+  meta:['b-meta','Meta-analysis','<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="1" width="12" height="3" rx="1" fill="currentColor"/><rect x="1" y="5.5" width="12" height="3" rx="1" fill="currentColor"/><rect x="1" y="10" width="12" height="3" rx="1" fill="currentColor"/></svg>'],
+  rct:['b-rct','Randomised trial','<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="5.5" width="12" height="3" rx="1" fill="currentColor"/><rect x="1" y="10" width="12" height="3" rx="1" fill="currentColor"/></svg>'],
+  obs:['b-obs','Observational','<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1" y="10" width="12" height="3" rx="1" fill="currentColor"/></svg>'],
+  exp:['b-exp','Experiment','<svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="11.5" r="1.8" fill="currentColor"/><rect x="1" y="10" width="3" height="3" rx="1" fill="currentColor"/><rect x="10" y="10" width="3" height="3" rx="1" fill="currentColor"/></svg>'],
+  theory:['b-theory','Theory','<svg viewBox="0 0 14 14" aria-hidden="true"><rect x="1.5" y="10.5" width="11" height="2" rx="1" fill="none" stroke="currentColor"/></svg>']
+};
+const badge = (type, contested) => { const b = BADGE[type] || BADGE.theory; return `<span class="badge ${b[0]}">${b[2]}${b[1]}</span>` + (contested ? ' <span class="badge b-contest">Contested</span>' : ""); };
+
+/* ---------- shell ---------- */
+const NAV = [["today","Today"],["academy","Academy"],["series","Series"],["glossary","Glossary"],["search","Search"]];
+const SIDENAV = [["today","Today"],["academy","Academy"],["series","Weekly series"],["readings","All readings","series"],["questions","Life's questions"],["glossary","Glossary"],["search","Search"],["progress","Progress"]];
+function shell(){
+  document.body.innerHTML = `<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in">
+<a class="logo" href="#today" aria-label="Anima home">${MARK(28,"var(--brand)")}<b>Anima</b></a>
+<div class="top-actions">
+<button class="help-btn" id="helpBtn" type="button" aria-haspopup="dialog">${I.phone}Need help now?</button>
+<button class="icon-btn" id="themeBtn" type="button" aria-label="Night mode"></button>
+</div></div></header>
+<div class="wrap"><nav class="sidenav" aria-label="Sections" style="flex:0 0 200px">${SIDENAV.map(([h,t,ic]) => `<a href="#${h}" data-nav="${h}">${I[ic||h]||I.today}${t}</a>`).join("")}</nav>
+<main class="main" id="main" tabindex="-1"></main></div>
+<nav class="tabs" aria-label="Main">${NAV.map(([h,t]) => `<a href="#${h}" data-nav="${h}">${I[h]}${t}</a>`).join("")}</nav>`;
+  $("#helpBtn").onclick = openHelp;
+  $("#themeBtn").onclick = () => { const dark = document.documentElement.dataset.theme === "dark"; S.theme = dark ? "light" : "dark"; save(); applyTheme(); };
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-term]"); if(t){ e.preventDefault(); openTerm(t.dataset.term, t); }
+  });
+  applyTheme();
+}
+function applyTheme(){
+  const sys = matchMedia("(prefers-color-scheme: dark)").matches;
+  const dark = S.theme ? S.theme === "dark" : sys;
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  const b = $("#themeBtn"); if(b){ b.innerHTML = dark ? I.sun : I.moon; b.setAttribute("aria-label", dark ? "Day mode" : "Night mode"); }
+  const m = $('meta[name=theme-color]'); if(m) m.content = dark ? "#15171B" : "#F6F4EF";
+}
+
+/* ---------- sheets: help + term ---------- */
+let lastFocus = null;
+function openSheet(html, label){
+  closeSheet(); lastFocus = document.activeElement;
+  const sc = document.createElement("div"); sc.className = "scrim"; sc.onclick = closeSheet;
+  const sh = document.createElement("section"); sh.className = "sheet fade"; sh.setAttribute("role","dialog"); sh.setAttribute("aria-modal","true"); sh.setAttribute("aria-label", label);
+  sh.innerHTML = `<div class="grip" aria-hidden="true"></div>${html}<button class="btn ghost" type="button" data-close>Close</button>`;
+  sh.addEventListener("click", e => { if(e.target.closest("[data-close]")) closeSheet(); });
+  sh.addEventListener("keydown", e => { if(e.key === "Escape") closeSheet(); if(e.key === "Tab"){ const f = $$("a[href],button", sh); if(!f.length) return; if(e.shiftKey && document.activeElement === f[0]){ e.preventDefault(); f[f.length-1].focus(); } else if(!e.shiftKey && document.activeElement === f[f.length-1]){ e.preventDefault(); f[0].focus(); } } });
+  document.body.append(sc, sh); (sh.querySelector("h2") || sh).setAttribute("tabindex","-1"); (sh.querySelector("h2") || sh).focus();
+}
+function closeSheet(){ $$(".scrim,.sheet").forEach(x => x.remove()); if(lastFocus && document.contains(lastFocus)) lastFocus.focus(); lastFocus = null; }
+const HELP_CHECKED = "8 December 2026";
+function helpHTML(){
+  return `<h2>You don't have to carry this alone</h2>
+<p class="muted" style="margin:0">If you are thinking about suicide, or you are not safe, please reach out now. These South African lines are free or low-cost and confidential.</p>
+<a class="line-btn danger" href="tel:112"><span><b>In danger right now</b><span class="tiny">Emergency from any cell phone</span></span><span class="num">112</span></a>
+<a class="line-btn" href="tel:0800567567"><span><b>SADAG Suicide Crisis Helpline</b><span class="tiny muted">24 hours · toll-free</span></span><span class="num">0800 567 567</span></a>
+<a class="line-btn" href="tel:0861322322"><span><b>LifeLine national counselling line</b><span class="tiny muted">24 hours</span></span><span class="num">0861 322 322</span></a>
+<a class="line-btn" href="tel:0800747747"><span><b>UP Student Careline</b><span class="tiny muted">University of Pretoria students · 24 hours · toll-free</span></span><span class="num">0800 747 747</span></a>
+<a class="line-btn" href="tel:0800456789"><span><b>Cipla/SADAG Mental Health Helpline</b><span class="tiny muted">24 hours · toll-free · SMS 31393</span></span><span class="num">0800 456 789</span></a>
+<p class="tiny muted" style="margin:0">Ambulance 10177 · Police 10111. Students at other universities: your campus counselling centre or Higher Health (0800 36 36 36). Numbers checked ${HELP_CHECKED} against SADAG, LifeLine and government listings. <a href="#help">More on getting help</a>.</p>
+<p class="tiny muted" style="margin:0">Anima is education, not therapy or diagnosis.</p>`;
+}
+function openHelp(){ openSheet(helpHTML(), "Need help now"); }
+function openTerm(id){
+  const t = A.terms.find(x => x.id === id); if(!t) return;
+  openSheet(`<p class="kicker" style="margin:0">Glossary</p><h2>${esc(t.t)}</h2><div>${md(t.d)}</div>${t.ref ? `<p class="small"><span class="ref">${esc(t.ref)}</span></p>` : ""}<a class="btn ghost small" href="#term/${t.id}" data-close>Open in glossary</a>`, t.t);
+}
+
+/* ---------- router ---------- */
+async function route(){
+  const raw = decodeURIComponent((location.hash || "#today").slice(1));
+  const [name, ...rest] = raw.split("/"); const arg = rest.join("/");
+  const view = VIEWS[name] ? name : "today";
+  const main = $("#main");
+  $$("[data-nav]").forEach(a => a.dataset.nav === navOf(view) ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current"));
+  closeSheet();
+  const need = NEEDS[view] || [];
+  if(need.some(n => !A._ok[n])){
+    const t = setTimeout(() => main.innerHTML = '<p class="loading">Loading…</p>', 150);
+    try { await packLoad(need); } catch(e){ clearTimeout(t); main.innerHTML = `<div class="card warn"><h2>Couldn't load this page</h2><p>Check your connection and try again. Pages you have opened before work offline.</p><button class="btn small" onclick="route()">Try again</button></div>`; return; }
+    clearTimeout(t);
+  }
+  const out = VIEWS[view](arg) || {};
+  main.innerHTML = `<div class="fade" style="display:flex;flex-direction:column;gap:14px">${out.html || ""}</div>`;
+  document.title = (out.title ? out.title + " · " : "") + "Anima";
+  if(out.after) out.after(main);
+  if(window._routed){ window.scrollTo(0,0); const h = main.querySelector("h1"); if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); } }
+  window._routed = true;
+}
+function navOf(v){ return ({reading:"today",readings:"readings",track:"academy",lesson:"academy",term:"glossary",q:"questions",help:"today",about:"today"})[v] || v; }
+
+/* ---------- level switch ---------- */
+const LEVELS = [["plain","Plain"],["student","Student"],["clinical","Clinical"]];
+function levelSeg(){ return `<div class="seg" role="group" aria-label="Reading level">${LEVELS.map(([k,t]) => `<button type="button" data-level="${k}" aria-pressed="${S.level === k}">${t}</button>`).join("")}</div>`; }
+function bindLevel(root){ $$("[data-level]", root).forEach(b => b.onclick = () => { S.level = b.dataset.level; save(); route(); }); }
+
+/* ---------- streak & progress ---------- */
+function bumpStreak(){
+  const today = dkey(), y = dkey(addDays(new Date(), -1)), st = S.streak;
+  if(st.last === today) return;
+  st.count = st.last === y ? st.count + 1 : 1; st.last = today; st.best = Math.max(st.best || 0, st.count);
+}
+function streakNow(){ const st = S.streak; if(!st.last) return 0; return (st.last === dkey() || st.last === dkey(addDays(new Date(), -1))) ? st.count : 0; }
+function trackPct(tr){ const ls = tr.lessons || []; if(!ls.length) return 0; return Math.round(100 * ls.filter(id => S.lessons[id] && S.lessons[id].done).length / ls.length); }
+function nextLesson(){ for(const tr of A.tracks){ if(tr.status !== "open") continue; for(const id of tr.lessons){ if(!(S.lessons[id] && S.lessons[id].done)) return {tr, l:A.lessons[id]}; } } return null; }
+
+/* ---------- views ---------- */
+const VIEWS = {};
+VIEWS.today = () => {
+  const L = liturgical(), r = todaysReading(), now = new Date();
+  const ds = now.toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long"});
+  const nl = nextLesson(), sr = A.series[0], st = streakNow();
+  const readCount = Object.keys(S.read).length;
+  const thTrack = A.tracks.find(t => t.id === "thomist");
+  const sdIdx = sr ? Math.min(sr.days.length - 1, Object.keys(S.sdays).filter(k => k.startsWith(sr.id + "/")).length) : 0;
+  return {title:"Today", html:`
+<div><div class="small muted">${esc(ds)} · ${esc(L.label)}</div><h1>${greeting()}</h1></div>
+<section class="season-band"><div class="kicker">${esc(L.season.name)} theme</div><div class="ser" style="font-size:22px;margin-top:2px;line-height:1.25">${esc(L.season.theme)}</div><div class="small" style="opacity:.9;margin-top:2px">${esc(L.season.blurb)}</div></section>
+${!S.seenIntro ? `<section class="card"><h2 style="font-size:21px">Choose your reading level</h2><p class="small muted">Every page has three levels. You can change this at any time.</p>${levelSeg()}<p class="tiny muted" style="margin:8px 0 0"><b>Plain</b> for everyone · <b>Student</b> adds theories, study design, effect sizes and references · <b>Clinical</b> adds DSM-5-TR and ICD-11 mapping, assessment and treatment.</p></section>` : ""}
+${r ? `<a class="tile" href="#reading/${r.id}"><div class="row small"><span class="kicker" style="color:var(--brand)">Today's reading</span><span class="muted">${r.mins} min${S.read[r.id] ? " · read ✓" : ""}</span></div>
+<div class="ser" style="font-size:23px;font-weight:600;line-height:1.2;margin-top:6px">${esc(r.title)}</div><p class="small muted" style="margin:6px 0 0">${esc(r.hook)}</p>
+<div class="chips" style="margin-top:10px">${badge(r.ev.type, r.ev.contested)}<span class="ref" style="background:var(--th-bg)">${esc(r.th.refs[0])}</span></div>
+<span class="btn" style="margin-top:14px;width:100%">${S.read[r.id] ? "Read again" : "Begin reading"}</span></a>` : ""}
+<div class="grid3">
+<div class="stat card" style="padding:12px"><b>${st}</b><span>day streak${S.streak.best ? ` · best ${S.streak.best}` : ""}</span></div>
+<div class="stat card" style="padding:12px"><b>${readCount}/${A.readings.length}</b><span>readings</span></div>
+<div class="stat card" style="padding:12px"><b>${thTrack ? trackPct(thTrack) : 0}%</b><span>Thomistic track</span></div>
+</div>
+${nl ? `<a class="tile" href="#lesson/${nl.l.id}"><div class="kicker">Continue in the Academy</div><div class="ser" style="font-size:19px;margin-top:2px">${esc(nl.l.title)}</div><div class="small muted">${esc(nl.tr.title)} · Lesson ${nl.tr.lessons.indexOf(nl.l.id)+1} of ${nl.tr.lessons.length}</div><div class="bar" style="margin-top:10px"><i style="width:${trackPct(nl.tr)}%"></i></div></a>` : ""}
+${sr ? `<a class="tile" href="#series/${sr.id}/${sdIdx+1}" style="padding:0;overflow:hidden">${seriesArt(sr, sdIdx, 640, 220)}<div style="padding:14px 16px 16px"><div class="kicker" style="color:var(--pr)">Weekly series · Day ${sdIdx+1} of 7</div><div class="ser" style="font-size:19px">${esc(sr.title)}: ${esc(sr.days[sdIdx].t)}</div></div></a>` : ""}
+<section class="card"><div class="kicker">Life's questions</div><ul class="clean list">${A.questions.slice(0,3).map(q => `<li><a href="#q/${q.id}"><span class="grow t ser" style="font-size:17px;font-weight:400">${esc(q.q)}</span>${I.chev}</a></li>`).join("")}</ul><a class="small" href="#questions">All questions</a></section>
+<p class="tiny muted" style="text-align:center">Anima is education, not therapy or diagnosis. <a href="#about">About Anima</a></p>`,
+  after: bindLevelIntro};
+};
+function bindLevelIntro(root){ $$("[data-level]", root).forEach(b => b.onclick = () => { S.level = b.dataset.level; S.seenIntro = true; save(); route(); toast("Reading level: " + b.textContent); }); }
+function greeting(){ const h = new Date().getHours(); return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"; }
+
+VIEWS.reading = id => {
+  const r = A.readings.find(x => x.id === id); if(!r) return VIEWS.readings();
+  const L = SEASONS[r.season], plain = S.level === "plain";
+  const ev = r.ev, stats = !plain && ev.stats && ev.stats.length;
+  const idx = A.readings.indexOf(r);
+  const done = !!S.read[r.id];
+  return {title:r.title, html:`
+<div class="chips"><span class="chip season" style="background:${L.color};color:#fff">${esc(L.name)}</span><span class="chip">Reading ${r.n} of ${A.readings.filter(x => x.season === r.season).length} · ${r.mins} min</span></div>
+<h1>${esc(r.title)}</h1>
+<p class="muted" style="margin:0">${esc(r.hook)}</p>
+${levelSeg()}
+<section class="card"><div class="kicker">The idea</div><div class="lead">${md(pick(r.idea))}</div></section>
+<section class="card ev"><div class="row" style="align-items:flex-start;flex-wrap:wrap"><div class="kicker">The evidence</div><div>${badge(ev.type, ev.contested)}</div></div>
+<div>${md(pick(ev))}</div>
+${stats ? `<div class="grid3" style="margin-top:10px">${ev.stats.map(([k,v]) => `<div class="stat"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
+${!plain && ev.lim ? `<p class="small lim"><b>Limitations:</b> ${inline(ev.lim)}</p>` : ""}
+<div class="small cite">${(ev.cites||[]).map(c => `<p style="margin:6px 0 0">${inline(c.a)}${c.doi ? ` <a href="https://doi.org/${c.doi}" target="_blank" rel="noopener">doi:${esc(c.doi)}</a>` : c.url ? ` <a href="${c.url}" target="_blank" rel="noopener">link</a>` : ""}</p>`).join("")}</div></section>
+<section class="card th"><div class="kicker">The Thomistic lens</div><div class="lead" style="font-size:17.5px">${md(r.th.text)}</div>
+<div style="margin-top:8px">${r.th.refs.map(x => `<span class="ref">${esc(x)}</span>`).join("")}</div>
+<div class="grid2 stack" style="margin-top:12px"><div class="mini meet"><b>Where they meet</b>${inline(r.th.meet)}</div><div class="mini differ"><b>Where they differ</b>${inline(r.th.differ)}</div></div></section>
+${!plain && r.clinic ? `<section class="card cl"><div class="kicker">In the clinic</div>${md(pick(r.clinic))}</section>` : ""}
+${r.safety ? `<section class="card warn" role="note"><b>If this is close to home.</b> ${inline(r.safety)} <button class="btn small" type="button" style="margin-top:8px;background:var(--alarm);color:#fff" onclick="openHelp()">Need help now?</button></section>` : ""}
+<section class="card pr"><div class="kicker">Practice today</div>${md("**" + r.practice.title + ".** " + r.practice.text)}<button class="btn pr small" type="button" id="remind" style="margin-top:8px">Add a reminder for 7 pm</button></section>
+<section class="card"><div class="kicker">Go deeper</div><ul style="margin:6px 0 0;padding-left:18px">${(r.deeper||[]).map(([t,h]) => `<li style="margin:4px 0"><a href="${h}">${esc(t)}</a></li>`).join("")}</ul></section>
+<div class="grid2"><button class="btn" type="button" id="markRead" aria-pressed="${done}">${done ? "Read ✓" : "Mark as read"}</button><button class="btn ghost" type="button" id="share">Share card</button></div>
+<div class="row small">${idx > 0 ? `<a href="#reading/${A.readings[idx-1].id}">← Previous</a>` : "<span></span>"}<a href="#readings">All readings</a>${idx < A.readings.length - 1 ? `<a href="#reading/${A.readings[idx+1].id}">Next →</a>` : "<span></span>"}</div>
+<p class="tiny muted" style="text-align:center">Anima is education, not therapy or diagnosis.</p>`,
+  after: root => {
+    bindLevel(root);
+    $("#markRead", root).onclick = () => { if(!S.read[r.id]){ S.read[r.id] = dkey(); bumpStreak(); save(); toast("Marked as read · streak " + streakNow()); route(); } };
+    $("#share", root).onclick = () => shareCard({kicker:"Anima · " + L.name, line:r.share, ref:r.shareRef, color:L.color});
+    $("#remind", root).onclick = () => icsReminder(r.practice.title, r.practice.text);
+  }};
+};
+VIEWS.readings = () => {
+  const order = ["advent","christmas","ordinary","lent","easter"];
+  return {title:"All readings", html:`<h1>Daily readings</h1><p class="muted" style="margin:0">Thirty readings that follow the Church's year. Today's reading changes with the season.</p>
+${order.map(k => { const set = A.readings.filter(r => r.season === k).sort((a,b) => a.n - b.n); return `<section class="card"><div class="row"><h2 style="font-size:21px">${SEASONS[k].name}</h2><span class="chip">${esc(SEASONS[k].theme)}</span></div><ul class="clean list" style="margin-top:6px">${set.map(r => `<li><a href="#reading/${r.id}">${S.read[r.id] ? I.done : I.todo}<span class="grow"><span class="t">${esc(r.title)}</span><span class="s">${BADGE[r.ev.type][1]}${r.ev.contested ? " · contested" : ""} · ${esc(r.th.refs[0])}</span></span>${I.chev}</a></li>`).join("")}</ul></section>`; }).join("")}`};
+};
+VIEWS.academy = () => ({title:"Academy", html:`<h1>Academy</h1><p class="muted" style="margin:0">Courses with short quizzes. Your progress stays on this device.</p>
+${A.tracks.map(tr => tr.status === "open" ? `<a class="tile" href="#track/${tr.id}"><div class="row"><div class="kicker" style="color:${tr.color}">${esc(tr.kicker)}</div><span class="small" style="font-weight:700;color:var(--brand)">${trackPct(tr)}%</span></div><div class="ser" style="font-size:21px;line-height:1.2;margin-top:2px">${esc(tr.title)}</div><p class="small muted" style="margin:4px 0 8px">${esc(tr.desc)}</p><div class="bar"><i style="width:${trackPct(tr)}%"></i></div><p class="tiny muted" style="margin:6px 0 0">${tr.lessons.length} lessons</p></a>`
+ : `<div class="tile" style="border-style:dashed"><div class="kicker" style="color:${tr.color}">${esc(tr.kicker)}</div><div class="ser" style="font-size:19px;line-height:1.2;margin-top:2px">${esc(tr.title)}</div><p class="small muted" style="margin:4px 0 0">${esc(tr.desc)}</p><span class="chip" style="margin-top:8px">Coming in a later version</span></div>`).join("")}`});
+VIEWS.track = id => {
+  const tr = A.tracks.find(t => t.id === id); if(!tr) return VIEWS.academy();
+  const groups = tr.groups || [{title:null, lessons:tr.lessons}];
+  return {title:tr.title, html:`<a class="small" href="#academy">← Academy</a><div class="kicker" style="color:${tr.color}">${esc(tr.kicker)}</div><h1>${esc(tr.title)}</h1><p class="muted" style="margin:0">${esc(tr.desc)}</p><div class="bar"><i style="width:${trackPct(tr)}%"></i></div>
+${groups.map(g => `<section class="card">${g.title ? `<h2 style="font-size:20px">${esc(g.title)}</h2>` : ""}<ol class="clean list">${g.lessons.map(lid => { const l = A.lessons[lid], p = S.lessons[lid]; return `<li><a href="#lesson/${lid}">${p && p.done ? I.done : I.todo}<span class="grow"><span class="t">${esc(l.title)}</span><span class="s">${esc(l.refs)} · ${l.mins} min${p && p.score != null ? ` · quiz ${p.score}/${l.quiz.length}` : ""}</span></span>${I.chev}</a></li>`; }).join("")}</ol></section>`).join("")}`};
+};
+VIEWS.lesson = id => {
+  const l = A.lessons[id]; if(!l) return VIEWS.academy();
+  const tr = A.tracks.find(t => t.id === l.track), i = tr.lessons.indexOf(id);
+  const secs = l.sections.filter(s => !s.lv || lvAtLeast(s.lv));
+  const hidden = l.sections.length - secs.length;
+  return {title:l.title, html:`<a class="small" href="#track/${tr.id}">← ${esc(tr.title)}</a>
+<div class="kicker" style="color:${tr.color}">Lesson ${i+1} of ${tr.lessons.length} · ${l.mins} min</div><h1>${esc(l.title)}</h1><p style="margin:0"><span class="ref" style="background:var(--th-bg)">${esc(l.refs)}</span></p>
+${levelSeg()}
+${hidden ? `<p class="tiny muted" style="margin:0">${hidden} more section${hidden > 1 ? "s" : ""} at the ${S.level === "plain" ? "Student and Clinical levels" : "Clinical level"}.</p>` : ""}
+${secs.map(s => `<section class="card ${s.kind || ""} prose">${s.kind ? `<div class="kicker">${esc(({ev:"The evidence",th:"The Thomistic lens",cl:"In the clinic",pr:"Practice"})[s.kind])}</div>` : ""}<h2 style="font-size:21px;margin-bottom:6px">${esc(s.h)}</h2>${md(s.body)}</section>`).join("")}
+${l.sources ? `<section class="card"><div class="kicker">Sources</div><div class="small">${md(l.sources)}</div></section>` : ""}
+<section class="card quiz" aria-labelledby="qh"><h2 id="qh" style="font-size:21px">Check your understanding</h2><p class="small muted" style="margin-top:2px">${l.quiz.length} questions. Pass mark: ${Math.ceil(l.quiz.length*0.6)}.</p>
+<form id="quiz">${l.quiz.map((q, qi) => `<fieldset><legend>${qi+1}. ${inline(q.q)}</legend>${q.o.map((o, oi) => `<label class="opt"><input type="radio" name="q${qi}" value="${oi}"><span>${inline(o)}</span></label>`).join("")}<p class="why" id="why${qi}" hidden></p></fieldset>`).join("")}
+<button class="btn" type="submit">Check answers</button></form><p id="qres" role="status" style="font-weight:700"></p></section>
+<div class="row small">${i > 0 ? `<a href="#lesson/${tr.lessons[i-1]}">← Previous lesson</a>` : "<span></span>"}${i < tr.lessons.length - 1 ? `<a href="#lesson/${tr.lessons[i+1]}">Next lesson →</a>` : `<a href="#track/${tr.id}">Back to the track</a>`}</div>`,
+  after: root => { bindLevel(root); $("#quiz", root).onsubmit = e => {
+    e.preventDefault(); let score = 0, answered = 0;
+    l.quiz.forEach((q, qi) => {
+      const c = $(`input[name=q${qi}]:checked`, root); const why = $("#why" + qi, root);
+      $$(`input[name=q${qi}]`, root).forEach(inp => inp.closest(".opt").classList.remove("right","wrong"));
+      if(!c){ why.hidden = false; why.textContent = "Choose an answer."; return; }
+      answered++; const ok = +c.value === q.a; if(ok) score++;
+      c.closest(".opt").classList.add(ok ? "right" : "wrong");
+      if(!ok) $$(`input[name=q${qi}]`, root)[q.a].closest(".opt").classList.add("right");
+      why.hidden = false; why.innerHTML = (ok ? "<b>Correct.</b> " : "<b>Not quite.</b> ") + inline(q.why);
+    });
+    if(answered < l.quiz.length){ $("#qres", root).textContent = "Answer every question to finish the lesson."; return; }
+    const pass = score >= Math.ceil(l.quiz.length * 0.6);
+    const prev = S.lessons[id] || {}; S.lessons[id] = {done: prev.done || pass, score: Math.max(prev.score || 0, score), at: dkey()};
+    if(pass) bumpStreak(); save();
+    $("#qres", root).textContent = `You scored ${score} of ${l.quiz.length}. ` + (pass ? "Lesson complete." : "Have another look at the lesson and try again.");
+  }; }};
+};
+VIEWS.series = arg => {
+  const [sid, dayS] = (arg || "").split("/");
+  const sr = A.series.find(s => s.id === sid);
+  if(!sr) return {title:"Weekly series", html:`<h1>Weekly series</h1><p class="muted" style="margin:0">Seven-day deep dives, one short piece a day.</p>
+${A.series.map(s => { const n = Object.keys(S.sdays).filter(k => k.startsWith(s.id + "/")).length; return `<a class="tile" href="#series/${s.id}/1" style="padding:0;overflow:hidden">${seriesArt(s, 0, 640, 220)}<div style="padding:14px 16px 16px"><div class="kicker" style="color:var(--pr)">7 days · ${n}/7 read</div><div class="ser" style="font-size:21px">${esc(s.title)}</div><p class="small muted" style="margin:4px 0 0">${esc(s.sub)}</p></div></a>`; }).join("")}`};
+  const di = Math.max(1, Math.min(7, +dayS || 1)) - 1, d = sr.days[di], k = sr.id + "/" + (di+1);
+  return {title:sr.title + " · Day " + (di+1), html:`<a class="small" href="#series">← Weekly series</a>
+<figure style="margin:0">${seriesArt(sr, di, 900, 420)}</figure>
+<div class="kicker" style="color:var(--pr)">${esc(sr.title)} · Day ${di+1} of 7</div><h1>${esc(d.t)}</h1>
+${d.ref ? `<p style="margin:0">${d.ref.split(";").map(x => `<span class="ref" style="background:var(--th-bg)">${esc(x.trim())}</span>`).join("")}</p>` : ""}
+<section class="card prose">${md(d.body)}</section>
+${d.safety ? `<section class="card warn" role="note">${inline(d.safety)} <button class="btn small" type="button" style="margin-top:8px;background:var(--alarm);color:#fff" onclick="openHelp()">Need help now?</button></section>` : ""}
+${d.practice ? `<section class="card pr"><div class="kicker">Practice</div>${md(d.practice)}</section>` : ""}
+${d.cites ? `<section class="card"><div class="kicker">Sources</div><div class="small">${md(d.cites)}</div></section>` : ""}
+<nav class="chips" aria-label="Days">${sr.days.map((x, j) => `<a class="btn small ${j === di ? "" : "ghost"}" style="min-width:48px" href="#series/${sr.id}/${j+1}" aria-label="Day ${j+1}${S.sdays[sr.id + "/" + (j+1)] ? ", read" : ""}"${j === di ? ' aria-current="page"' : ""}>${j+1}${S.sdays[sr.id + "/" + (j+1)] ? " ✓" : ""}</a>`).join("")}</nav>
+<div class="grid2"><button class="btn" id="sdone" type="button" aria-pressed="${!!S.sdays[k]}">${S.sdays[k] ? "Read ✓" : "Mark day as read"}</button><button class="btn ghost" id="share" type="button">Share card</button></div>`,
+  after: root => {
+    $("#sdone", root).onclick = () => { if(!S.sdays[k]){ S.sdays[k] = dkey(); bumpStreak(); save(); } location.hash = di < 6 ? `#series/${sr.id}/${di+2}` : "#series"; if(di === 6) toast("Series complete"); };
+    $("#share", root).onclick = () => shareCard({kicker:"Anima · " + sr.title, line:d.share || d.t, ref:d.shareRef || d.ref || "", color:sr.color});
+  }};
+};
+VIEWS.glossary = () => {
+  const ts = [...A.terms].sort((a,b) => a.t.localeCompare(b.t));
+  const letters = [...new Set(ts.map(t => t.t[0].toUpperCase()))];
+  return {title:"Glossary", html:`<h1>Glossary</h1><p class="muted" style="margin:0">${ts.length} terms. Underlined words anywhere in Anima open their definition when you tap them.</p>
+<div class="search"><label for="gq" class="skip">Filter terms</label><input id="gq" type="search" placeholder="Filter terms" autocomplete="off"></div>
+<div id="glist">${letters.map(L => `<section class="card" data-letter><h2 style="font-size:20px">${L}</h2><ul class="clean list">${ts.filter(t => t.t[0].toUpperCase() === L).map(t => `<li data-t="${esc((t.t + " " + (t.alias||[]).join(" ")).toLowerCase())}"><a href="#term/${t.id}"><span class="grow"><span class="t">${esc(t.t)}</span><span class="s">${esc(t.d.replace(/\[\[([^\]|]+)(\|([^\]]+))?\]\]/g, (m,a,b,c) => c || a).replace(/[*]/g,"").slice(0,110))}…</span></span>${I.chev}</a></li>`).join("")}</ul></section>`).join("")}</div>`,
+  after: root => { const q = $("#gq", root); q.oninput = () => { const v = q.value.toLowerCase().trim(); $$("[data-t]", root).forEach(li => li.hidden = v && !li.dataset.t.includes(v)); $$("[data-letter]", root).forEach(s => s.hidden = !$$("[data-t]", s).some(li => !li.hidden)); }; }};
+};
+VIEWS.term = id => {
+  const t = A.terms.find(x => x.id === id); if(!t) return VIEWS.glossary();
+  return {title:t.t, html:`<a class="small" href="#glossary">← Glossary</a><h1>${esc(t.t)}</h1>${t.alias ? `<p class="muted" style="margin:0">Also: ${esc(t.alias.join(", "))}</p>` : ""}<section class="card prose lead" style="font-size:18px">${md(t.d)}</section>${t.ref ? `<p><span class="ref" style="background:var(--th-bg)">${esc(t.ref)}</span></p>` : ""}${t.see ? `<p class="small">See also: ${t.see.map(s => { const x = A.terms.find(y => y.id === s); return x ? `<a href="#term/${s}">${esc(x.t)}</a>` : ""; }).join(" · ")}</p>` : ""}`};
+};
+VIEWS.questions = () => ({title:"Life's questions", html:`<h1>Life's questions</h1><p class="muted" style="margin:0">Honest answers to questions Catholics ask about the mind, faith and mental health.</p><section class="card"><ul class="clean list">${A.questions.map(q => `<li><a href="#q/${q.id}"><span class="grow"><span class="t ser" style="font-size:18px;font-weight:400">${esc(q.q)}</span><span class="s">${esc(q.short)}</span></span>${I.chev}</a></li>`).join("")}</ul></section>`});
+VIEWS.q = id => {
+  const q = A.questions.find(x => x.id === id); if(!q) return VIEWS.questions();
+  return {title:q.q, html:`<a class="small" href="#questions">← Life's questions</a><h1>${esc(q.q)}</h1><section class="card th"><div class="kicker">The short answer</div><p class="lead" style="margin:0">${inline(q.short)}</p></section><section class="card prose">${md(q.a)}</section>${q.safety ? `<section class="card warn" role="note">${inline(q.safety)} <button class="btn small" type="button" style="margin-top:8px;background:var(--alarm);color:#fff" onclick="openHelp()">Need help now?</button></section>` : ""}${q.sources ? `<section class="card"><div class="kicker">Sources</div><div class="small">${md(q.sources)}</div></section>` : ""}<p class="tiny muted">Anima is education, not therapy, diagnosis or spiritual direction. Speak to your doctor about medication and to a priest about matters of conscience.</p>`};
+};
+VIEWS.search = q => {
+  q = (q || "").trim();
+  const res = q ? doSearch(q) : [];
+  return {title:"Search", html:`<h1>Search</h1><form class="search" id="sf" role="search"><label for="sq" class="skip">Search Anima</label><input id="sq" type="search" value="${esc(q)}" placeholder="Search readings, lessons, terms…" autocomplete="off"><button class="btn" type="submit">Search</button></form>
+${q ? `<p class="small muted" role="status">${res.length} result${res.length === 1 ? "" : "s"} for “${esc(q)}”</p><section class="card"><ul class="clean list">${res.slice(0,60).map(r => `<li><a href="${r.href}"><span class="grow"><span class="t">${esc(r.t)}</span><span class="s">${esc(r.kind)}${r.snip ? " · " + hl(r.snip, q) : ""}</span></span>${I.chev}</a></li>`).join("") || '<li class="muted" style="padding:12px 0">Nothing found. Try a shorter word.</li>'}</ul></section>` : `<p class="small muted">Try “anger”, “cogitative”, “ADHD”, “q.40” or “Frankl”.</p>`}`,
+  after: root => { $("#sf", root).onsubmit = e => { e.preventDefault(); location.hash = "#search/" + encodeURIComponent($("#sq", root).value.trim()); }; if(!q) $("#sq", root).focus(); }};
+};
+function flat(o){ return typeof o === "string" ? o : o == null ? "" : Array.isArray(o) ? o.map(flat).join(" ") : typeof o === "object" ? Object.values(o).map(flat).join(" ") : String(o); }
+function doSearch(q){
+  const ql = q.toLowerCase(), out = [];
+  const add = (t, kind, href, body) => { const tl = t.toLowerCase(), bl = body.toLowerCase(); let s = 0; if(tl.includes(ql)) s += 10; const i = bl.indexOf(ql); if(i >= 0) s += 3; if(s) out.push({t, kind, href, s, snip: i >= 0 ? body.slice(Math.max(0, i - 40), i + 70).replace(/\[\[([^\]|]+)(\|([^\]]+))?\]\]/g, (m,a,b,c) => c || a).replace(/[*]/g, "") : ""}); };
+  A.readings.forEach(r => add(r.title, "Daily reading", "#reading/" + r.id, flat([r.hook, r.idea, r.ev, r.th, r.clinic, r.practice])));
+  Object.values(A.lessons).forEach(l => add(l.title, "Lesson", "#lesson/" + l.id, flat([l.refs, l.sections, l.sources])));
+  A.series.forEach(s => s.days.forEach((d, i) => add(s.title + ": " + d.t, "Weekly series, day " + (i+1), `#series/${s.id}/${i+1}`, flat([d.ref, d.body, d.practice]))));
+  A.terms.forEach(t => add(t.t, "Glossary", "#term/" + t.id, flat([t.d, t.alias, t.ref])));
+  A.questions.forEach(x => add(x.q, "Life's question", "#q/" + x.id, flat([x.short, x.a])));
+  return out.sort((a,b) => b.s - a.s);
+}
+function hl(s, q){ const e = esc("…" + s + "…"); const re = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"); return e.replace(re, "<mark>$1</mark>"); }
+VIEWS.progress = () => {
+  const lessonsDone = Object.values(S.lessons).filter(x => x.done).length, totalL = A.tracks.filter(t => t.status === "open").reduce((n, t) => n + t.lessons.length, 0);
+  return {title:"Progress", html:`<h1>Your progress</h1><p class="muted" style="margin:0">Saved on this device only. Nothing is sent anywhere.</p>
+<div class="grid2"><div class="stat card"><b>${streakNow()} days</b><span>current streak</span></div><div class="stat card"><b>${S.streak.best || 0} days</b><span>best streak</span></div><div class="stat card"><b>${Object.keys(S.read).length} of ${A.readings.length}</b><span>daily readings</span></div><div class="stat card"><b>${lessonsDone} of ${totalL}</b><span>lessons passed</span></div></div>
+${A.tracks.filter(t => t.status === "open").map(t => `<section class="card"><div class="row"><b>${esc(t.title)}</b><span class="small">${trackPct(t)}%</span></div><div class="bar" style="margin-top:8px"><i style="width:${trackPct(t)}%"></i></div></section>`).join("")}
+<section class="card"><h2 style="font-size:20px">Settings</h2><p class="small muted">Reading level</p>${levelSeg()}<div class="chips" style="margin-top:14px"><button class="btn ghost small" type="button" id="exp">Download my progress</button><button class="btn ghost small" type="button" id="reset" style="border-color:var(--alarm);color:var(--alarm)">Reset progress</button></div></section>`,
+  after: root => { bindLevel(root);
+    $("#exp", root).onclick = () => dl(new Blob([JSON.stringify(S, null, 1)], {type:"application/json"}), "anima-progress.json");
+    $("#reset", root).onclick = () => { if(confirm("Reset all progress on this device?")){ const keep = {level:S.level, theme:S.theme, seenIntro:true}; Object.keys(S).forEach(k => delete S[k]); Object.assign(S, {read:{}, lessons:{}, sdays:{}, streak:{last:null,count:0,best:0}}, keep); save(); route(); } };
+  }};
+};
+VIEWS.help = () => ({title:"Need help now", html:`<section class="card">${helpHTML()}</section>
+<section class="card prose"><h2 style="font-size:21px">Getting help that isn't urgent</h2>
+<p>If things have been hard for a while, a good first step is your GP or a clinic nurse, who can check for physical causes and refer you on. University students can use their campus counselling service; at the University of Pretoria that is Student Counselling (SCU) and the 24-hour Student Careline above.</p>
+<p>In South Africa, psychologists, registered counsellors and psychiatrists must be registered with the Health Professions Council of South Africa (HPCSA). You can check a practitioner's registration on the HPCSA's online register before you book.</p>
+<p>SADAG (www.sadag.org) lists support groups and free helplines, including WhatsApp and SMS options.</p>
+<p>Catholics can also ask their parish priest for pastoral care. A priest is not a substitute for medical or psychological care, and good care often uses both.</p></section>`});
+VIEWS.about = () => ({title:"About", html:`<h1>About Anima</h1><section class="card prose"><p><i>Anima</i> is Latin for soul. Anima puts the science of the mind beside the Catholic philosophy of the soul, chiefly St Thomas Aquinas, so you can see where they agree and where they don't.</p>
+<p><b>Anima is education, not therapy or diagnosis.</b> Nothing here replaces a doctor, psychologist or priest. If you are struggling, use the <a href="#help">Need help now</a> page.</p>
+<h3>How the evidence is chosen</h3><p>Anima prefers meta-analyses, randomised trials and clinical guidelines (APA, NICE, WHO), and uses DSM-5-TR and ICD-11 terms. Every study is cited with author and year and, where one exists, a DOI. Numbers are taken from the published abstract. Diagnostic criteria and test items are summarised in Anima's own words and never copied. Anything uncertain or disputed is marked <b>Contested</b>.</p>
+<h3>How Aquinas is cited</h3><p>References to the <i>Summa Theologiae</i> give part, question and article (for example ST I-II q.40 a.1 is Part I of the Second Part, question 40, article 1). Unless a line is marked as a quotation, it is a paraphrase in Anima's own words.</p>
+<h3>Reading levels</h3><p><b>Plain</b> is for everyone. <b>Student</b> adds theories, study design, sample sizes, effect sizes and limitations. <b>Clinical</b> adds DSM-5-TR and ICD-11 mapping, assessment, formulation and treatment, and notes on working with Catholic clients.</p>
+<h3>Privacy</h3><p>Anima has no accounts, ads or tracking. Your progress is saved only in this browser.</p>
+<p class="small muted">A sister to <a href="https://joshua-new-and-improved.github.io/golden-chain/" target="_blank" rel="noopener">Golden Chain</a>. Fonts: Newsreader and Atkinson Hyperlegible (SIL Open Font License). AI-assisted study aid; not an official Church resource.</p></section>`});
+
+/* ---------- series art (generated SVG, works offline) ---------- */
+function seriesArt(sr, day, w, h){
+  let seed = 0; for(const c of sr.id + day) seed = (seed * 31 + c.charCodeAt(0)) >>> 0;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const [bg, a, b] = sr.palette; const motif = sr.motif;
+  let shapes = "";
+  if(motif === "flame"){
+    for(let i = 0; i < 7; i++){ const x = w * (0.1 + 0.8 * rnd()), hh = h * (0.3 + 0.5 * rnd()), ww = 30 + 60 * rnd(); shapes += `<path d="M${x} ${h} C${x - ww} ${h - hh * .5} ${x - ww * .2} ${h - hh * .8} ${x} ${h - hh} C${x + ww * .3} ${h - hh * .7} ${x + ww} ${h - hh * .4} ${x} ${h}Z" fill="${i % 2 ? a : b}" opacity="${0.35 + 0.4 * rnd()}"/>`; }
+    shapes += `<circle cx="${w * (0.15 + day * 0.11)}" cy="${h * 0.25}" r="${h * 0.09}" fill="${b}" opacity=".9"/>`;
+  } else {
+    let p = `M0 ${h * .6}`; const n = 14; for(let i = 1; i <= n; i++){ const x = w * i / n, spike = (i === 4 + day) ? -h * .45 : (rnd() - .5) * h * .18; p += ` L${x} ${h * .6 + spike}`; }
+    shapes += `<path d="${p}" fill="none" stroke="${a}" stroke-width="5" stroke-linejoin="round"/>`;
+    for(let i = 0; i < 3; i++) shapes += `<circle cx="${w * .82}" cy="${h * .3}" r="${h * (0.08 + i * 0.09)}" fill="none" stroke="${b}" stroke-width="2" opacity="${0.8 - i * 0.25}"/>`;
+  }
+  return `<svg class="series-img" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(sr.title)}, day ${day + 1}: abstract illustration" preserveAspectRatio="xMidYMid slice"><rect width="${w}" height="${h}" fill="${bg}"/>${shapes}<text x="24" y="${h - 22}" fill="#fff" font-family="Newsreader, Georgia, serif" font-size="${Math.round(h * .11)}" opacity=".9">Day ${day + 1}</text></svg>`;
+}
+
+/* ---------- share card (1080×1920, drawn locally) ---------- */
+async function shareCard({kicker, line, ref, color}){
+  try { await Promise.all(["600 72px Newsreader","700 32px 'Atkinson Hyperlegible'"].map(f => document.fonts.load(f))); } catch(e){}
+  const W = 1080, H = 1920, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+  const grd = g.createLinearGradient(0, 0, W * .4, H); grd.addColorStop(0, color); grd.addColorStop(1, "#15171B"); g.fillStyle = grd; g.fillRect(0, 0, W, H);
+  g.strokeStyle = "rgba(255,255,255,.85)"; g.lineWidth = 5; g.beginPath(); g.arc(W/2, 330, 110, 0, 7); g.stroke(); g.beginPath(); g.arc(W/2, 350, 70, 0, 7); g.stroke(); g.fillStyle = "rgba(255,255,255,.85)"; g.beginPath(); g.arc(W/2, 368, 32, 0, 7); g.fill();
+  g.fillStyle = "rgba(255,255,255,.8)"; g.font = "700 30px 'Atkinson Hyperlegible', sans-serif"; g.textAlign = "center"; g.fillText(kicker.toUpperCase(), W/2, 560);
+  g.fillStyle = "#fff"; let size = 76; g.font = `600 ${size}px Newsreader, Georgia, serif`;
+  let lines = wrap(g, line, W - 200); while(lines.length > 8 && size > 48){ size -= 6; g.font = `600 ${size}px Newsreader, Georgia, serif`; lines = wrap(g, line, W - 200); }
+  const lh = size * 1.28, top = H/2 - (lines.length * lh)/2 + 140; lines.forEach((l, i) => g.fillText(l, W/2, top + i * lh));
+  g.fillStyle = "rgba(255,255,255,.8)"; g.font = "400 34px 'Atkinson Hyperlegible', sans-serif"; if(ref) g.fillText(ref, W/2, top + lines.length * lh + 70);
+  g.font = "600 44px Newsreader, Georgia, serif"; g.fillStyle = "#fff"; g.fillText("Anima", W/2, H - 170);
+  g.font = "400 28px 'Atkinson Hyperlegible', sans-serif"; g.fillStyle = "rgba(255,255,255,.75)"; g.fillText("Psychology with St Thomas", W/2, H - 120);
+  const blob = await new Promise(r => c.toBlob(r, "image/png")); const file = new File([blob], "anima-card.png", {type:"image/png"});
+  if(navigator.canShare && navigator.canShare({files:[file]})){ try { await navigator.share({files:[file], title:"Anima", text:line}); return; } catch(e){ if(e.name === "AbortError") return; } }
+  dl(blob, "anima-card.png"); toast("Card saved. Post it to Instagram Stories or WhatsApp Status.");
+}
+function wrap(g, text, max){ const words = String(text).split(/\s+/), out = []; let cur = ""; for(const w of words){ const t = cur ? cur + " " + w : w; if(g.measureText(t).width > max && cur){ out.push(cur); cur = w; } else cur = t; } if(cur) out.push(cur); return out; }
+function dl(blob, name){ const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+function icsReminder(title, text){
+  const d = new Date(); if(d.getHours() >= 19) d.setDate(d.getDate() + 1); d.setHours(19, 0, 0, 0);
+  const f = x => x.getFullYear() + String(x.getMonth()+1).padStart(2,"0") + String(x.getDate()).padStart(2,"0") + "T" + String(x.getHours()).padStart(2,"0") + String(x.getMinutes()).padStart(2,"0") + "00";
+  const e = new Date(d.getTime() + 15 * 60000), clean = s => String(s).replace(/\[\[([^\]|]+)(\|([^\]]+))?\]\]/g, (m,a,b,c) => c || a).replace(/[*]/g,"").replace(/[,;\\]/g, m => "\\" + m).replace(/\n/g, "\\n");
+  const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Anima//EN","BEGIN:VEVENT","UID:" + Date.now() + "@anima","DTSTAMP:" + f(new Date()),"DTSTART:" + f(d),"DTEND:" + f(e),"SUMMARY:Anima practice: " + clean(title),"DESCRIPTION:" + clean(text),"BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:" + clean(title),"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+  dl(new Blob([ics], {type:"text/calendar"}), "anima-practice.ics"); toast("Open the file to add it to your calendar");
+}
+
+/* ---------- boot ---------- */
+shell(); applySeason();
+addEventListener("hashchange", route);
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => { if(!S.theme) applyTheme(); });
+route();
+if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));

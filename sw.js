@@ -8,6 +8,7 @@ self.addEventListener("fetch",e=>{
   const req=e.request;if(req.method!=="GET")return;
   const url=new URL(req.url);if(url.origin!==location.origin)return;
   const p=url.pathname;
+  if(/\/anima\//.test(p))return; // Anima (a separate app in /anima/) has its own service worker
   const appNav=req.mode==="navigate"&&/\/(index\.html)?$/.test(p)&&!/\/(catechism|m)\//.test(p);
   if(req.mode==="navigate"&&!appNav){e.respondWith(fetch(req).then(r=>{if(r.ok){const cp=r.clone();caches.open(VER).then(c=>c.put(req,cp));}return r;}).catch(()=>caches.match(req).then(r=>r||caches.match("index.html"))));return;}
   const isShell=appNav||/\/(index\.html|manifest\.json|lect(-\d{4})?\.json|sw\.js)$/.test(p)||/\/(bible|comm)\/index\.json$/.test(p);
