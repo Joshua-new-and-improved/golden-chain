@@ -252,11 +252,11 @@ ol.thread{padding-left:22px}
 .boss-art{transition:transform .2s}.boss-art.hit{animation:shake .45s}
 @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px) rotate(-4deg)}40%{transform:translateX(7px) rotate(3deg)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
 .opts{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-.opt{text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;line-height:1.4;cursor:pointer;transition:transform .1s,border-color .15s}
-.opt:hover:not(:disabled){border-color:var(--brand);transform:translateY(-1px)}
-.opt.right{border-color:#2E7D4F;background:color-mix(in srgb,#2E7D4F 14%,var(--card))}
-.opt.wrong{border-color:#9C2F2F;background:color-mix(in srgb,#9C2F2F 12%,var(--card))}
-.opt:disabled{cursor:default}
+.opts .opt{text-align:left;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;line-height:1.4;cursor:pointer;transition:transform .1s,border-color .15s}
+.opts .opt:hover:not(:disabled){border-color:var(--brand);transform:translateY(-1px)}
+.opts .opt.right{border-color:#2E7D4F;background:color-mix(in srgb,#2E7D4F 14%,var(--card))}
+.opts .opt.wrong{border-color:#9C2F2F;background:color-mix(in srgb,#9C2F2F 12%,var(--card))}
+.opts .opt:disabled{cursor:default}
 .map-card{padding:8px}
 .worldmap{width:100%;height:auto;display:block}
 .worldmap a:focus-visible circle{stroke-width:7}
@@ -270,3 +270,5 @@ ol.thread{padding-left:22px}
 .achs li div{display:flex;flex-direction:column}
 .ranks{display:flex;flex-direction:column;gap:8px}.ranks li{display:flex;align-items:center;gap:10px}.ranks li:not(.on) svg{filter:grayscale(1);opacity:.5}.ranks li span:nth-child(2){flex:1}
 @media (prefers-reduced-motion:reduce){.xpf,.chest.ready,.pulse,.boss-art.hit,.cele,.cele-back,.combo{animation:none}}
+
+.card.deep{border-left:4px solid var(--ev)}

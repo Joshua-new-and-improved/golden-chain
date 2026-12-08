@@ -1,6 +1,6 @@
 /* Anima — core engine. Content arrives in lazy-loaded packs (packs/*.js) that call A.pack(). */
 "use strict";
-const PACK_FILES = /*PACKS*/{"readings":"packs/readings.f6f509c72c.js","academy":"packs/academy.915ebb5a07.js","series":"packs/series.e08c995293.js","terms":"packs/terms.ef152100d7.js","questions":"packs/questions.a5d125abf2.js"}/*END*/;
+const PACK_FILES = /*PACKS*/{"readings":"packs/readings.f6f509c72c.js","academy":"packs/academy.46460f2dc6.js","series":"packs/series.e08c995293.js","terms":"packs/terms.ef152100d7.js","questions":"packs/questions.a5d125abf2.js"}/*END*/;
 const A = window.A = {readings:[],tracks:[],lessons:{},series:[],terms:[],questions:[],_ok:{},_p:{},_res:{}};
 A.pack = (name, fn) => { try { fn(A); } finally { A._ok[name] = true; (A._res[name] || (() => {}))(); } };
 
@@ -103,7 +103,7 @@ function todaysReading(){
 function applySeason(){ const L = liturgical(); const r = document.documentElement.style; r.setProperty("--season", L.season.color); r.setProperty("--season-soft", L.season.soft); }
 
 /* ---------- packs ---------- */
-const NEEDS = {field:["readings","terms"], today:["readings","academy","series","questions","terms"], reading:["readings","terms"], readings:["readings"], academy:["academy"], track:["academy"], lesson:["academy","terms"], series:["series","terms"], glossary:["terms"], term:["terms"], questions:["questions","terms"], q:["questions","terms"], search:Object.keys(PACK_FILES), progress:["readings","academy","series"], review:["readings","terms"], threads:["readings"], thread:["readings"], theories:["readings"]};
+const NEEDS = {field:["readings","terms"], today:["readings","academy","series","questions","terms"], reading:["readings","terms"], readings:["readings"], academy:["academy"], track:["academy"], lesson:["academy","terms"], series:["series","terms"], glossary:["terms"], term:["terms"], questions:["questions","terms"], q:["questions","terms"], search:Object.keys(PACK_FILES), progress:["readings","academy","series"], review:["readings","terms","academy"], threads:["readings"], thread:["readings"], theories:["readings"]};
 function packLoad(names){
   return Promise.all(names.filter(n => PACK_FILES[n] && !A._ok[n]).map(n => A._p[n] || (A._p[n] = new Promise((res, rej) => {
     A._res[n] = res; const s = document.createElement("script"); s.src = PACK_FILES[n]; s.async = true;
@@ -240,9 +240,16 @@ function streakNow(){ const st = S.streak; if(!st.last) return 0; return (st.las
 function trackPct(tr){ const ls = tr.lessons || []; if(!ls.length) return 0; return Math.round(100 * ls.filter(id => S.lessons[id] && S.lessons[id].done).length / ls.length); }
 function nextLesson(){ for(const tr of A.tracks){ if(tr.status !== "open") continue; for(const id of tr.lessons){ if(!(S.lessons[id] && S.lessons[id].done)) return {tr, l:A.lessons[id]}; } } return null; }
 
+
+/* ---------- lesson depth merge ---------- */
+A.mergeLessonDeep = X => { Object.entries(X).forEach(([id, x]) => { const l = A.lessons[id]; if(!l || l._deep) return; l._deep = true;
+  const add = x.add.map(s => Object.assign({kind:"deep"}, s));
+  let k = l.sections.findIndex(s => s.kind === "th" || /Thomistic/.test(s.h)); if(k < 0) k = l.sections.length;
+  l.sections.splice(k, 0, ...add); if(x.quiz) l.quiz = l.quiz.concat(x.quiz); if(x.mins) l.mins = x.mins;
+  if(x.sources) l.sources = (l.sources ? l.sources + " " : "") + x.sources; if(x.mem) l.mem = x.mem; }); };
 /* ---------- memory: spaced retrieval ---------- */
 const BOX_DAYS = [1, 3, 7, 16, 35, 90];
-function srsAll(){ const out = []; A.readings.forEach(r => (r.mem ? r.mem.cards : []).forEach((c, i) => out.push({id:`${r.id}:${i}`, r, q:c[0], a:c[1]}))); return out; }
+function srsAll(){ const out = []; (A.readings || []).forEach(r => (r.mem ? r.mem.cards : []).forEach((c, i) => out.push({id:`${r.id}:${i}`, r, q:c[0], a:c[1], href:"#reading/" + r.id, title:r.title}))); Object.values(A.lessons || {}).forEach(l => (l.mem ? l.mem.cards : []).forEach((c, i) => out.push({id:`L:${l.id}:${i}`, r:{id:l.id, title:l.title, mem:{threads:[]}}, q:c[0], a:c[1], href:"#lesson/" + l.id, title:l.title}))); return out; }
 function srsGet(id){ return (S.srs || {})[id]; }
 function srsEnqueue(r){ S.srs = S.srs || {}; (r.mem ? r.mem.cards : []).forEach((c, i) => { const id = `${r.id}:${i}`; if(!S.srs[id]) S.srs[id] = {b:0, d:dkey(addDays(new Date(), 1))}; }); }
 function srsRate(id, ok){ S.srs = S.srs || {}; const c = S.srs[id] || {b:0}; c.b = ok ? Math.min((S.srs[id] ? c.b + 1 : 1), BOX_DAYS.length - 1) : 0; c.d = dkey(addDays(new Date(), BOX_DAYS[c.b])); c.n = (c.n || 0) + 1; S.srs[id] = c; save(); }
@@ -370,13 +377,14 @@ VIEWS.lesson = id => {
 <div class="kicker" style="color:${tr.color}">Lesson ${i+1} of ${tr.lessons.length} · ${l.mins} min</div><h1>${esc(l.title)}</h1><p style="margin:0"><span class="ref" style="background:var(--th-bg)">${stLinks(esc(l.refs))}</span></p>
 ${levelSeg()}
 ${hidden ? `<p class="tiny muted" style="margin:0">${hidden} more section${hidden > 1 ? "s" : ""} at the ${S.level === "plain" ? "Student and Clinical levels" : "Clinical level"}.</p>` : ""}
-${secs.map(s => `<section class="card ${s.kind || ""} prose">${s.kind ? `<div class="kicker">${esc(({ev:"The evidence",th:"The Thomistic lens",cl:"In the clinic",pr:"Practice"})[s.kind])}</div>` : ""}<h2 style="font-size:21px;margin-bottom:6px">${esc(s.h)}</h2>${md(s.body, ctxPart)}</section>`).join("")}
+${secs.map(s => `<section class="card ${s.kind || ""} prose">${s.kind ? `<div class="kicker">${esc(({ev:"The evidence",th:"The Thomistic lens",cl:"In the clinic",pr:"Practice",deep:"Going deeper"})[s.kind])}</div>` : ""}<h2 style="font-size:21px;margin-bottom:6px">${esc(s.h)}</h2>${md(s.body, ctxPart)}</section>`).join("")}
+${l.mem ? `<section class="card mem"><div class="kicker">Remember this</div><dl class="keys">${l.mem.keys.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl><h2 class="mem-h">Test yourself</h2><p class="small muted" style="margin:0 0 6px">Answer before you look. Your answers schedule each card for spaced review.</p>${l.mem.cards.map((c, i) => recallHTML(`L:${l.id}:${i}`, c[0], c[1])).join("")}</section>` : ""}
 ${l.sources ? `<section class="card"><div class="kicker">Sources</div><div class="small">${md(l.sources)}</div></section>` : ""}
 <section class="card quiz" aria-labelledby="qh"><h2 id="qh" style="font-size:21px">Check your understanding</h2><p class="small muted" style="margin-top:2px">${l.quiz.length} questions. Pass mark: ${Math.ceil(l.quiz.length*0.6)}.</p>
 <form id="quiz">${l.quiz.map((q, qi) => `<fieldset><legend>${qi+1}. ${inline(q.q)}</legend>${q.o.map((o, oi) => `<label class="opt"><input type="radio" name="q${qi}" value="${oi}"><span>${inline(o)}</span></label>`).join("")}<p class="why" id="why${qi}" hidden></p></fieldset>`).join("")}
 <button class="btn" type="submit">Check answers</button></form><p id="qres" role="status" style="font-weight:700"></p></section>
 <div class="row small">${i > 0 ? `<a href="#lesson/${tr.lessons[i-1]}">← Previous lesson</a>` : "<span></span>"}${i < tr.lessons.length - 1 ? `<a href="#lesson/${tr.lessons[i+1]}">Next lesson →</a>` : `<a href="#track/${tr.id}">Back to the track</a>`}</div>`,
-  after: root => { bindLevel(root); $("#quiz", root).onsubmit = e => {
+  after: root => { bindLevel(root); bindRecall(root); $("#quiz", root).onsubmit = e => {
     e.preventDefault(); let score = 0, answered = 0;
     l.quiz.forEach((q, qi) => {
       const c = $(`input[name=q${qi}]:checked`, root); const why = $("#why" + qi, root);
@@ -389,7 +397,7 @@ ${l.sources ? `<section class="card"><div class="kicker">Sources</div><div class
     });
     if(answered < l.quiz.length){ $("#qres", root).textContent = "Answer every question to finish the lesson."; return; }
     const pass = score >= Math.ceil(l.quiz.length * 0.6);
-    const prev = S.lessons[id] || {}; S.lessons[id] = {done: prev.done || pass, score: Math.max(prev.score || 0, score), at: dkey()}; if(pass && !prev.done){ award(100, "lesson"); sfx("win"); confetti(); }
+    const prev = S.lessons[id] || {}; S.lessons[id] = {done: prev.done || pass, score: Math.max(prev.score || 0, score), at: dkey()}; if(pass && !prev.done){ award(100, "lesson"); sfx("win"); confetti(); if(l.mem){ S.srs = S.srs || {}; l.mem.cards.forEach((c, ci) => { const cid = `L:${l.id}:${ci}`; if(!S.srs[cid]) S.srs[cid] = {b:0, d:dkey(addDays(new Date(), 1))}; }); } }
     if(pass) bumpStreak(); save();
     $("#qres", root).textContent = `You scored ${score} of ${l.quiz.length}. ` + (pass ? "Lesson complete." : "Have another look at the lesson and try again.");
   }; }};
@@ -472,7 +480,7 @@ VIEWS.review = arg => {
       if(!deck.length){ box.innerHTML = `<p style="margin:0">${Object.keys(S.srs || {}).length ? "Nothing is due. Come back tomorrow, or practise a thread." : "Your deck is empty. Read today's reading and mark it as read to add its cards."}</p><p class="small" style="margin:10px 0 0"><a href="#threads">Browse threads</a></p>`; return; }
       if(i >= deck.length){ box.innerHTML = `<h2 style="font-size:20px;margin:0">Done</h2><p>You recalled ${good} of ${deck.length}.</p><p class="small muted">${good < deck.length ? "The ones you missed will come back tomorrow. That is how it should work." : "Each card now waits longer before it returns."}</p><p class="small"><a href="#threads">Browse threads</a> · <a href="#today">Today</a></p>`; $("h2", box).setAttribute("tabindex", "-1"); $("h2", box).focus(); return; }
       const c = deck[i];
-      box.innerHTML = `<div class="row small"><span class="muted">Card ${i + 1} of ${deck.length}</span></div>${recallHTML(c.id, c.q, c.a, `From <a href="#reading/${c.r.id}">${esc(c.r.title)}</a>`)}`;
+      box.innerHTML = `<div class="row small"><span class="muted">Card ${i + 1} of ${deck.length}</span></div>${recallHTML(c.id, c.q, c.a, `From <a href="${c.href}">${esc(c.title)}</a>`)}`;
       bindRecall(box, (el, ok) => { if(ok){ good++; combo++; G(); S.gs.bestCombo = Math.max(S.gs.bestCombo, combo); save(); } else combo = 0; if(combo >= 2) el.insertAdjacentHTML("afterbegin", `<div class=\"combo\">Combo ×${combo}</div>`); const nb = document.createElement("button"); nb.className = "btn small"; nb.type = "button"; nb.textContent = i + 1 < deck.length ? "Next card" : "Finish"; nb.style.marginTop = "10px"; nb.onclick = () => { i++; show(); }; el.appendChild(nb); nb.focus(); });
     };
     show();
