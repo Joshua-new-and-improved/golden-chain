@@ -8,7 +8,7 @@ from summa_lib import extract, question, clean, P as SUMMA_PARTS
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC, PACKS = ROOT / "src", ROOT / "packs"
 GROUPS = {"readings": ["readings1.js", "readings2.js", "readings3.js", "deep-advent.js","deep-christmas.js","deep-ordinary.js","deep-lent.js","deep-easter.js","memory.js","theory1.js","theory2.js", "fields.js"],
-          "academy": ["academy1.js", "academy2.js", "academy3.js", "academy4.js", "academy-core-deep.js"],
+          "academy": ["academy1.js", "academy2.js", "academy3.js", "academy4.js", "academy-core-deep.js", "academy-core-new.js"],
           "series": ["series.js"], "terms": ["terms.js"], "questions": ["questions.js"]}
 h8 = lambda b: hashlib.sha256(b).hexdigest()[:10]
 
