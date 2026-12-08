@@ -1,6 +1,6 @@
 /* Anima — core engine. Content arrives in lazy-loaded packs (packs/*.js) that call A.pack(). */
 "use strict";
-const PACK_FILES = /*PACKS*/{"readings":"packs/readings.fb71d392e9.js","academy":"packs/academy.915ebb5a07.js","series":"packs/series.e08c995293.js","terms":"packs/terms.ef152100d7.js","questions":"packs/questions.a5d125abf2.js"}/*END*/;
+const PACK_FILES = /*PACKS*/{"readings":"packs/readings.d5e07b5db2.js","academy":"packs/academy.915ebb5a07.js","series":"packs/series.e08c995293.js","terms":"packs/terms.ef152100d7.js","questions":"packs/questions.a5d125abf2.js"}/*END*/;
 const A = window.A = {readings:[],tracks:[],lessons:{},series:[],terms:[],questions:[],_ok:{},_p:{},_res:{}};
 A.pack = (name, fn) => { try { fn(A); } finally { A._ok[name] = true; (A._res[name] || (() => {}))(); } };
 
@@ -96,7 +96,7 @@ function todaysReading(){
 function applySeason(){ const L = liturgical(); const r = document.documentElement.style; r.setProperty("--season", L.season.color); r.setProperty("--season-soft", L.season.soft); }
 
 /* ---------- packs ---------- */
-const NEEDS = {field:["readings","terms"], today:["readings","academy","series","questions","terms"], reading:["readings","terms"], readings:["readings"], academy:["academy"], track:["academy"], lesson:["academy","terms"], series:["series","terms"], glossary:["terms"], term:["terms"], questions:["questions","terms"], q:["questions","terms"], search:Object.keys(PACK_FILES), progress:["readings","academy","series"]};
+const NEEDS = {field:["readings","terms"], today:["readings","academy","series","questions","terms"], reading:["readings","terms"], readings:["readings"], academy:["academy"], track:["academy"], lesson:["academy","terms"], series:["series","terms"], glossary:["terms"], term:["terms"], questions:["questions","terms"], q:["questions","terms"], search:Object.keys(PACK_FILES), progress:["readings","academy","series"], review:["readings","terms"], threads:["readings"], thread:["readings"]};
 function packLoad(names){
   return Promise.all(names.filter(n => PACK_FILES[n] && !A._ok[n]).map(n => A._p[n] || (A._p[n] = new Promise((res, rej) => {
     A._res[n] = res; const s = document.createElement("script"); s.src = PACK_FILES[n]; s.async = true;
@@ -133,7 +133,7 @@ const badge = (type, contested) => { const b = BADGE[type] || BADGE.theory; retu
 
 /* ---------- shell ---------- */
 const NAV = [["today","Today"],["academy","Academy"],["series","Series"],["glossary","Glossary"],["search","Search"]];
-const SIDENAV = [["today","Today"],["academy","Academy"],["series","Weekly series"],["readings","All readings","series"],["field","Field of psychology","academy"],["questions","Life's questions"],["glossary","Glossary"],["search","Search"],["progress","Progress"]];
+const SIDENAV = [["today","Today"],["academy","Academy"],["series","Weekly series"],["readings","All readings","series"],["field","Field of psychology","academy"],["threads","Threads"],["review","Review"],["questions","Life's questions"],["glossary","Glossary"],["search","Search"],["progress","Progress"]];
 function shell(){
   document.body.innerHTML = `<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="top-in">
@@ -211,7 +211,7 @@ async function route(){
   if(window._routed){ window.scrollTo(0,0); const h = main.querySelector("h1"); if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); } }
   window._routed = true;
 }
-function navOf(v){ return ({field:"field",st:"today",reading:"today",readings:"readings",track:"academy",lesson:"academy",term:"glossary",q:"questions",help:"today",about:"today"})[v] || v; }
+function navOf(v){ return ({thread:"threads",field:"field",st:"today",reading:"today",readings:"readings",track:"academy",lesson:"academy",term:"glossary",q:"questions",help:"today",about:"today"})[v] || v; }
 
 /* ---------- level switch ---------- */
 const LEVELS = [["plain","Plain"],["student","Student"],["clinical","Clinical"]];
@@ -227,6 +227,38 @@ function bumpStreak(){
 function streakNow(){ const st = S.streak; if(!st.last) return 0; return (st.last === dkey() || st.last === dkey(addDays(new Date(), -1))) ? st.count : 0; }
 function trackPct(tr){ const ls = tr.lessons || []; if(!ls.length) return 0; return Math.round(100 * ls.filter(id => S.lessons[id] && S.lessons[id].done).length / ls.length); }
 function nextLesson(){ for(const tr of A.tracks){ if(tr.status !== "open") continue; for(const id of tr.lessons){ if(!(S.lessons[id] && S.lessons[id].done)) return {tr, l:A.lessons[id]}; } } return null; }
+
+/* ---------- memory: spaced retrieval ---------- */
+const BOX_DAYS = [1, 3, 7, 16, 35, 90];
+function srsAll(){ const out = []; A.readings.forEach(r => (r.mem ? r.mem.cards : []).forEach((c, i) => out.push({id:`${r.id}:${i}`, r, q:c[0], a:c[1]}))); return out; }
+function srsGet(id){ return (S.srs || {})[id]; }
+function srsEnqueue(r){ S.srs = S.srs || {}; (r.mem ? r.mem.cards : []).forEach((c, i) => { const id = `${r.id}:${i}`; if(!S.srs[id]) S.srs[id] = {b:0, d:dkey(addDays(new Date(), 1))}; }); }
+function srsRate(id, ok){ S.srs = S.srs || {}; const c = S.srs[id] || {b:0}; c.b = ok ? Math.min((S.srs[id] ? c.b + 1 : 1), BOX_DAYS.length - 1) : 0; c.d = dkey(addDays(new Date(), BOX_DAYS[c.b])); c.n = (c.n || 0) + 1; S.srs[id] = c; save(); }
+function srsDue(){ const t = dkey(); return srsAll().filter(c => { const s = srsGet(c.id); return s && s.d <= t; }); }
+function relDay(d){ const n = Math.round((new Date(d + "T12:00") - new Date(dkey() + "T12:00")) / 864e5); return n <= 0 ? "today" : n === 1 ? "tomorrow" : `in ${n} days`; }
+function shuffleArr(a){ a = a.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function recallHTML(id, q, a, src){ return `<div class="rc" data-rc="${id}">${src ? `<div class="tiny muted rc-src">${src}</div>` : ""}<p class="rc-q">${esc(q)}</p><button class="btn ghost small" type="button" data-show>Show answer</button><div class="rc-a" hidden><p>${esc(a)}</p><p class="tiny muted" style="margin:0 0 6px">Did you recall it?</p><div class="chips"><button class="btn small ghost" type="button" data-rate="0">Not yet</button><button class="btn small" type="button" data-rate="1">Got it</button></div></div></div>`; }
+function bindRecall(root, onRate){ $$("[data-rc]", root).forEach(el => {
+  const sh = $("[data-show]", el); if(sh) sh.onclick = () => { sh.hidden = true; const a = $(".rc-a", el); a.hidden = false; $("[data-rate='1']", a).focus(); };
+  $$("[data-rate]", el).forEach(b => b.onclick = () => { const ok = b.dataset.rate === "1"; srsRate(el.dataset.rc, ok); const s = srsGet(el.dataset.rc); const ask = $(".rc-a .tiny", el); if(ask) ask.remove(); $(".chips", el).outerHTML = `<p class="small muted" style="margin:6px 0 0">${ok ? "Well recalled." : "That's normal: effortful recall is what makes memories stick."} Next review ${relDay(s.d)}.</p>`; if(onRate) onRate(el, ok); });
+}); }
+function threadName(id){ const t = (A.threads || []).find(x => x.id === id); return t ? t.name : id; }
+function buildsHTML(r){
+  const b = r.mem && r.mem.builds.filter(([id]) => A.readings.some(x => x.id === id)); if(!b || !b.length) return "";
+  const first = A.readings.find(x => x.id === b[0][0]), fc = first.mem && first.mem.cards[0];
+  return `<section class="card bo"><div class="kicker">Builds on</div><ul class="clean bo-list">${b.map(([id, t]) => { const x = A.readings.find(y => y.id === id); return `<li><a href="#reading/${id}">${esc(x.title)}</a><span class="small muted">${esc(t)}</span></li>`; }).join("")}</ul>
+${fc ? `<div class="warm"><div class="tiny kicker" style="color:var(--ev)">Warm-up · recall before you read</div>${recallHTML(`${first.id}:0`, fc[0], fc[1])}</div>` : ""}</section>`;
+}
+function rememberHTML(r){
+  if(!r.mem) return "";
+  const leads = A.readings.filter(x => x.mem && x.mem.builds.some(([id]) => id === r.id));
+  return `<section class="card mem"><div class="kicker">Remember this</div>
+<dl class="keys">${r.mem.keys.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+<h2 class="mem-h">Test yourself</h2><p class="small muted" style="margin:0 0 6px">Try to answer before you look. Your answers schedule each card for spaced review.</p>
+${r.mem.cards.map((c, i) => recallHTML(`${r.id}:${i}`, c[0], c[1])).join("")}
+<div class="chips" style="margin-top:12px">${r.mem.threads.map(t => `<a class="chip" href="#thread/${t}" style="text-decoration:none">Thread · ${esc(threadName(t))}</a>`).join("")}</div>
+${leads.length ? `<p class="small" style="margin:10px 0 0"><b>Leads to:</b> ${leads.map(x => `<a href="#reading/${x.id}">${esc(x.title)}</a>`).join(" · ")}</p>` : ""}</section>`;
+}
 
 /* ---------- views ---------- */
 const VIEWS = {};
@@ -245,6 +277,7 @@ ${r ? `<a class="tile" href="#reading/${r.id}"><div class="row small"><span clas
 <div class="ser" style="font-size:23px;font-weight:600;line-height:1.2;margin-top:6px">${esc(r.title)}</div><p class="small muted" style="margin:6px 0 0">${esc(r.hook)}</p>
 <div class="chips" style="margin-top:10px">${badge(r.ev.type, r.ev.contested)}<span class="ref" style="background:var(--th-bg)">${esc(r.th.refs[0])}</span></div>
 <span class="btn" style="margin-top:14px;width:100%">${S.read[r.id] ? "Read again" : "Begin reading"}</span></a>` : ""}
+${reviewTile()}
 <div class="grid3">
 <div class="stat card" style="padding:12px"><b>${st}</b><span>day streak${S.streak.best ? ` · best ${S.streak.best}` : ""}</span></div>
 <div class="stat card" style="padding:12px"><b>${readCount}/${A.readings.length}</b><span>readings</span></div>
@@ -270,6 +303,7 @@ VIEWS.reading = id => {
 <h1>${esc(r.title)}</h1>
 <p class="muted" style="margin:0">${esc(r.hook)}</p>
 ${levelSeg()}${r.deep && !(S.deepSeen > 2) ? `<p class="small muted dd-hint"><span class="dd-dot dd-key" aria-hidden="true"></span> Tap a dot at the end of a passage for more depth.</p>` : ""}
+${buildsHTML(r)}
 <section class="card"><div class="kicker">The idea</div><div class="lead">${withDots(md(pick(r.idea)), r, "idea")}</div></section>
 <section class="card ev"><div class="row" style="align-items:flex-start;flex-wrap:wrap"><div class="kicker">The evidence</div><div>${badge(ev.type, ev.contested)}</div></div>
 <div>${withDots(md(pick(ev)), r, plain || !r.clinic ? ["ev","clinic"] : "ev")}</div>
@@ -283,13 +317,14 @@ ${r.th.quote ? quoteHTML(r.th.quote) : ""}
 ${!plain && r.clinic ? `<section class="card cl"><div class="kicker">In the clinic</div>${withDots(md(pick(r.clinic)), r, "clinic")}</section>` : ""}
 ${r.safety ? `<section class="card warn" role="note"><b>If this is close to home.</b> ${inline(r.safety)} <button class="btn small" type="button" style="margin-top:8px;background:var(--alarm);color:#fff" onclick="openHelp()">Need help now?</button></section>` : ""}
 <section class="card pr"><div class="kicker">Practice today</div>${md("**" + r.practice.title + ".** " + r.practice.text)}<button class="btn pr small" type="button" id="remind" style="margin-top:8px">Add a reminder for 7 pm</button></section>
+${rememberHTML(r)}
 <section class="card"><div class="kicker">Go deeper</div><ul style="margin:6px 0 0;padding-left:18px">${(r.deeper||[]).map(([t,h]) => `<li style="margin:4px 0"><a href="${h}">${esc(t)}</a></li>`).join("")}</ul>${r.deep && r.deep.reading ? `<h3 style="margin:14px 0 4px;font-size:16px">Further reading (Harvard)</h3><ul class="small refs">${r.deep.reading.map(x => `<li>${inline(x)}</li>`).join("")}</ul>` : ""}</section>
 <div class="grid2"><button class="btn" type="button" id="markRead" aria-pressed="${done}">${done ? "Read ✓" : "Mark as read"}</button><button class="btn ghost" type="button" id="share">Share card</button></div>
 <div class="row small">${idx > 0 ? `<a href="#reading/${A.readings[idx-1].id}">← Previous</a>` : "<span></span>"}<a href="#readings">All readings</a>${idx < A.readings.length - 1 ? `<a href="#reading/${A.readings[idx+1].id}">Next →</a>` : "<span></span>"}</div>
 <p class="tiny muted" style="text-align:center">Anima is education, not therapy or diagnosis.</p>`,
-  after: root => { bindDots(root, r);
+  after: root => { bindDots(root, r); bindRecall(root);
     bindLevel(root);
-    $("#markRead", root).onclick = () => { if(!S.read[r.id]){ S.read[r.id] = dkey(); bumpStreak(); save(); toast("Marked as read · streak " + streakNow()); route(); } };
+    $("#markRead", root).onclick = () => { if(!S.read[r.id]){ S.read[r.id] = dkey(); srsEnqueue(r); bumpStreak(); save(); toast("Marked as read · recall cards added to your review"); route(); } };
     $("#share", root).onclick = () => shareCard({kicker:"Anima · " + L.name, line:r.share, ref:r.shareRef, color:L.color});
     $("#remind", root).onclick = () => icsReminder(r.practice.title, r.practice.text);
   }};
@@ -399,12 +434,49 @@ function doSearch(q){
   return out.sort((a,b) => b.s - a.s);
 }
 function hl(s, q){ const e = esc("…" + s + "…"); const re = new RegExp("(" + q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "ig"); return e.replace(re, "<mark>$1</mark>"); }
+
+function reviewTile(){
+  const due = srsDue().length, q = Object.keys(S.srs || {}).length;
+  const nxt = q ? Object.values(S.srs).map(x => x.d).sort()[0] : null;
+  return `<a class="tile" href="#review"><div class="row small"><span class="kicker" style="color:var(--ev)">Review</span><span class="muted">${q} card${q === 1 ? "" : "s"} in your deck</span></div>
+<div class="ser" style="font-size:21px;font-weight:600;margin-top:4px">${due ? `${due} card${due > 1 ? "s" : ""} ready to recall` : q ? "All caught up" : "Build your review deck"}</div>
+<p class="small muted" style="margin:4px 0 0">${due ? "A few minutes of recall now is worth more than rereading later." : q ? `Next cards come back ${relDay(nxt)}.` : "When you mark a reading as read, its recall cards join your deck and come back at growing intervals."}</p></a>`;
+}
+VIEWS.review = arg => {
+  const th = arg && (A.threads || []).find(t => t.id === arg);
+  let deck = th ? shuffleArr(srsAll().filter(c => c.r.mem.threads.includes(th.id))).slice(0, 12) : shuffleArr(srsDue()).slice(0, 20);
+  return {title:"Review", html:`<a class="small" href="${th ? "#thread/" + th.id : "#today"}">← ${th ? esc(th.name) : "Today"}</a><h1>${th ? "Practise this thread" : "Review"}</h1>
+<p class="muted" style="margin:0">${th ? "Cards from every reading in this thread, mixed together." : "Recall first, then check. Cards you recall come back later each time (1, 3, 7, 16, 35 and 90 days); cards you miss come back tomorrow. Mixing topics is deliberate: it makes recall harder now and memory stronger later."}</p>
+<section class="card" id="rv" aria-live="polite"></section>`,
+  after: root => {
+    const box = $("#rv", root); let i = 0, good = 0;
+    const show = () => {
+      if(!deck.length){ box.innerHTML = `<p style="margin:0">${Object.keys(S.srs || {}).length ? "Nothing is due. Come back tomorrow, or practise a thread." : "Your deck is empty. Read today's reading and mark it as read to add its cards."}</p><p class="small" style="margin:10px 0 0"><a href="#threads">Browse threads</a></p>`; return; }
+      if(i >= deck.length){ box.innerHTML = `<h2 style="font-size:20px;margin:0">Done</h2><p>You recalled ${good} of ${deck.length}.</p><p class="small muted">${good < deck.length ? "The ones you missed will come back tomorrow. That is how it should work." : "Each card now waits longer before it returns."}</p><p class="small"><a href="#threads">Browse threads</a> · <a href="#today">Today</a></p>`; $("h2", box).setAttribute("tabindex", "-1"); $("h2", box).focus(); return; }
+      const c = deck[i];
+      box.innerHTML = `<div class="row small"><span class="muted">Card ${i + 1} of ${deck.length}</span></div>${recallHTML(c.id, c.q, c.a, `From <a href="#reading/${c.r.id}">${esc(c.r.title)}</a>`)}`;
+      bindRecall(box, (el, ok) => { if(ok) good++; const nb = document.createElement("button"); nb.className = "btn small"; nb.type = "button"; nb.textContent = i + 1 < deck.length ? "Next card" : "Finish"; nb.style.marginTop = "10px"; nb.onclick = () => { i++; show(); }; el.appendChild(nb); nb.focus(); });
+    };
+    show();
+  }};
+};
+VIEWS.threads = () => ({title:"Threads", html:`<h1>Threads</h1><p class="muted" style="margin:0">Big ideas that run through the year's readings. Following a thread links each reading to the ones before and after it, so what you learn is organised, not scattered.</p>
+<section class="card"><ul class="clean list">${(A.threads || []).map(t => { const rs = A.readings.filter(r => r.mem && r.mem.threads.includes(t.id)), n = rs.filter(r => S.read[r.id]).length; return `<li><a href="#thread/${t.id}"><span class="grow"><span class="t">${esc(t.name)}</span><span class="s">${rs.length} readings · ${n} read</span></span>${I.chev}</a></li>`; }).join("")}</ul></section>`});
+VIEWS.thread = id => {
+  const t = (A.threads || []).find(x => x.id === id); if(!t) return VIEWS.threads();
+  const rs = A.readings.filter(r => r.mem && r.mem.threads.includes(t.id));
+  return {title:t.name, html:`<a class="small" href="#threads">← Threads</a><h1>${esc(t.name)}</h1><p class="muted" style="margin:0">${esc(t.d)}</p>
+<section class="card th"><div class="kicker">The big idea</div><p class="lead" style="margin:4px 0 0">${esc(t.big)}</p></section>
+<section class="card"><div class="kicker">The thread, in order</div><ol class="clean thread">${rs.map(r => `<li><a href="#reading/${r.id}">${S.read[r.id] ? I.done : I.todo}<span class="grow"><span class="t">${esc(r.title)}</span><span class="s">${esc(r.mem.keys[0][0])}: ${esc(r.mem.keys[0][1])}</span></span></a></li>`).join("")}</ol></section>
+<a class="btn" href="#review/${t.id}">Practise this thread (${Math.min(12, rs.reduce((n, r) => n + r.mem.cards.length, 0))} cards)</a>`};
+};
 VIEWS.progress = () => {
   const lessonsDone = Object.values(S.lessons).filter(x => x.done).length, totalL = A.tracks.filter(t => t.status === "open").reduce((n, t) => n + t.lessons.length, 0);
   return {title:"Progress", html:`<h1>Your progress</h1><p class="muted" style="margin:0">Saved on this device only. Nothing is sent anywhere.</p>
 <div class="grid2"><div class="stat card"><b>${streakNow()} days</b><span>current streak</span></div><div class="stat card"><b>${S.streak.best || 0} days</b><span>best streak</span></div><div class="stat card"><b>${Object.keys(S.read).length} of ${A.readings.length}</b><span>daily readings</span></div><div class="stat card"><b>${lessonsDone} of ${totalL}</b><span>lessons passed</span></div></div>
+${(() => { const v = Object.values(S.srs || {}); return `<section class="card"><h2 style="font-size:20px">Memory</h2><div class="grid3"><div class="stat"><b>${v.length}</b><span>cards in deck</span></div><div class="stat"><b>${srsDue().length}</b><span>due today</span></div><div class="stat"><b>${v.filter(x => x.b >= 4).length}</b><span>long-term (35+ days)</span></div></div><a class="small" href="#review">Review now</a> · <a class="small" href="#threads">Threads</a></section>`; })()}
 ${A.tracks.filter(t => t.status === "open").map(t => `<section class="card"><div class="row"><b>${esc(t.title)}</b><span class="small">${trackPct(t)}%</span></div><div class="bar" style="margin-top:8px"><i style="width:${trackPct(t)}%"></i></div></section>`).join("")}
-<section class="card"><h2 style="font-size:20px">Settings</h2><p class="small muted">Reading level</p>${levelSeg()}<div class="chips" style="margin-top:14px"><button class="btn ghost small" type="button" id="exp">Download my progress</button><button class="btn ghost small" type="button" id="reset" style="border-color:var(--alarm);color:var(--alarm)">Reset progress</button></div></section>`,
+<section class="card"><h2 style="font-size:20px">Settings</h2><p class="small muted">Reading level</p>${levelSeg()}<div class="chips" style="margin-top:14px"><button class="btn ghost small" type="button" id="exp">Download my progress</button><button class="btn ghost small" type="button" id="reset" style="border-color:var(--alarm-ink);color:var(--alarm-ink)">Reset progress</button></div></section>`,
   after: root => { bindLevel(root);
     $("#exp", root).onclick = () => dl(new Blob([JSON.stringify(S, null, 1)], {type:"application/json"}), "anima-progress.json");
     $("#reset", root).onclick = () => { if(confirm("Reset all progress on this device?")){ const keep = {level:S.level, theme:S.theme, seenIntro:true}; Object.keys(S).forEach(k => delete S[k]); Object.assign(S, {read:{}, lessons:{}, sdays:{}, streak:{last:null,count:0,best:0}}, keep); save(); route(); } };
@@ -418,10 +490,11 @@ VIEWS.help = () => ({title:"Need help now", html:`<section class="card">${helpHT
 <p>Catholics can also ask their parish priest for pastoral care. A priest is not a substitute for medical or psychological care, and good care often uses both.</p></section>`});
 VIEWS.about = () => ({title:"About", html:`<h1>About Anima</h1><section class="card prose"><p><i>Anima</i> is Latin for soul. Anima puts the science of the mind beside the Catholic philosophy of the soul, chiefly St Thomas Aquinas, so you can see where they agree and where they don't.</p>
 <p><b>Anima is education, not therapy or diagnosis.</b> Nothing here replaces a doctor, psychologist or priest. If you are struggling, use the <a href="#help">Need help now</a> page.</p>
-<h3>How the evidence is chosen</h3><p>Anima prefers meta-analyses, randomised trials and clinical guidelines (APA, NICE, WHO), and uses DSM-5-TR and ICD-11 terms. Every study is cited with author and year and, where one exists, a DOI. Numbers are taken from the published abstract. Diagnostic criteria and test items are summarised in Anima's own words and never copied. Anything uncertain or disputed is marked <b>Contested</b>.</p>
-<h3>How Aquinas is cited</h3><p>References to the <i>Summa Theologiae</i> give part, question and article (for example ST I-II q.40 a.1 is the First Part of the Second Part, question 40, article 1). Tap any reference to read the full article. Quotations in quotation marks are copied automatically from the public-domain English Dominican translation (Benziger Bros., 1947), so their wording is exact; everything else about Aquinas is a paraphrase in Anima's own words.</p>
-<h3>Reading levels</h3><p><b>Plain</b> is for everyone. <b>Student</b> adds theories, study design, sample sizes, effect sizes and limitations. <b>Clinical</b> adds DSM-5-TR and ICD-11 mapping, assessment, formulation and treatment, and notes on working with Catholic clients.</p>
-<h3>Privacy</h3><p>Anima has no accounts, ads or tracking. Your progress is saved only in this browser.</p>
+<h2 class="ab-h">How the evidence is chosen</h2><p>Anima prefers meta-analyses, randomised trials and clinical guidelines (APA, NICE, WHO), and uses DSM-5-TR and ICD-11 terms. Every study is cited with author and year and, where one exists, a DOI. Numbers are taken from the published abstract. Diagnostic criteria and test items are summarised in Anima's own words and never copied. Anything uncertain or disputed is marked <b>Contested</b>.</p>
+<h2 class="ab-h">How Aquinas is cited</h2><p>References to the <i>Summa Theologiae</i> give part, question and article (for example ST I-II q.40 a.1 is the First Part of the Second Part, question 40, article 1). Tap any reference to read the full article. Quotations in quotation marks are copied automatically from the public-domain English Dominican translation (Benziger Bros., 1947), so their wording is exact; everything else about Aquinas is a paraphrase in Anima's own words.</p>
+<h2 class="ab-h">How Anima helps you remember</h2><p>Each reading ends with <b>key ideas</b> and <b>recall questions</b>. Answer before you look: the effort of retrieval strengthens memory more than rereading (the testing effect). Cards you mark as recalled return at growing intervals, from 1 day up to 90 days (spaced practice); missed cards return the next day. In a large review of study techniques, practice testing and distributed practice were the two rated most useful (Dunlosky et al., 2013). Readings name what they <b>build on</b> and begin with a warm-up question from the earlier reading, and <b>threads</b> show how the readings connect.</p><p>Aquinas gives four rules for a good memory (ST II-II q.49 a.1 ad 2): attach what you learn to a striking image; set it in order so you can pass from one memory to the next; care about it earnestly; and reflect on it often. Anima's share cards, threads, practice and spaced review follow them.</p>
+<h2 class="ab-h">Reading levels</h2><p><b>Plain</b> is for everyone. <b>Student</b> adds theories, study design, sample sizes, effect sizes and limitations. <b>Clinical</b> adds DSM-5-TR and ICD-11 mapping, assessment, formulation and treatment, and notes on working with Catholic clients.</p>
+<h2 class="ab-h">Privacy</h2><p>Anima has no accounts, ads or tracking. Your progress is saved only in this browser.</p>
 <p class="small muted">A sister to <a href="https://joshua-new-and-improved.github.io/golden-chain/" target="_blank" rel="noopener">Golden Chain</a>. Fonts: Newsreader and Atkinson Hyperlegible (SIL Open Font License). AI-assisted study aid; not an official Church resource.</p></section>`});
 
 /* ---------- deep dives and the field map ---------- */

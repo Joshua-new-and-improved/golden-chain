@@ -5,7 +5,7 @@
 @font-face{font-family:"Atkinson Hyperlegible";src:url(fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 
 :root{
-  --bg:#F6F4EF;--card:#FFFFFF;--soft:#EDEAE3;--seg:#EAE6DD;--line:#E3DFD6;--ink:#1D2125;--muted:#4A4F55;
+  --bg:#F6F4EF;--card:#FFFFFF;--soft:#EDEAE3;--seg:#EAE6DD;--line:#E3DFD6;--ink:#1D2125;--muted:#4A4F55;--alarm-ink:#9C2F2F;
   --brand:#5A2A55;--brand-ink:#FFFFFF;--brand-soft:#F3EAF1;
   --ev:#1F5F6B;--ev-bg:#E6F0F1;--ev-line:#C5DADD;--ev-ink:#33484C;
   --th:#6B2E63;--th-bg:#F3EAF1;--th-line:#E0CCDB;
@@ -20,7 +20,7 @@
   color-scheme:light;
 }
 [data-theme=dark]{
-  --bg:#15171B;--card:#1F2227;--soft:#2A2E34;--seg:#262A30;--line:#2F343B;--ink:#ECE8E1;--muted:#B7B2A9;
+  --bg:#15171B;--card:#1F2227;--soft:#2A2E34;--seg:#262A30;--line:#2F343B;--ink:#ECE8E1;--muted:#B7B2A9;--alarm-ink:#F29A9A;
   --brand:#E0BCD8;--brand-ink:#2A1027;--brand-soft:#2E2230;
   --ev:#8FCBD3;--ev-bg:#16292C;--ev-line:#24464B;--ev-ink:#C9E2E5;
   --th:#E0BCD8;--th-bg:#2A1F29;--th-line:#4A3447;
@@ -187,3 +187,23 @@ details.card p{margin:.7em 0}
 .lead .dd-panel p,.lead .dd-panel li{font-size:16px}
 @keyframes ddin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.dd-panel{animation:none}}
+
+/* memory: builds-on, recall cards, key ideas, threads */
+.bo-list{margin:6px 0 0;display:flex;flex-direction:column;gap:8px}.bo-list li{display:flex;flex-direction:column;gap:2px}
+.bo-list a{font-weight:700}
+.warm{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.rc{margin:10px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.rc-q{margin:0 0 8px;font-weight:700;line-height:1.45}
+.rc-a{margin-top:4px}.rc-a>p:first-child{margin:4px 0 8px;padding-left:10px;border-left:3px solid var(--ev)}
+.rc-src{margin-bottom:4px}
+.keys{margin:6px 0 4px;display:grid;gap:2px}.keys dt{font-weight:700;margin-top:8px}.keys dd{margin:0;color:var(--ink2,inherit)}
+.mem-h{font-size:18px;margin:16px 0 2px}
+ol.thread{counter-reset:t;margin:6px 0 0;padding:0}ol.thread li{counter-increment:t}
+ol.thread a{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+ol.thread li:last-child a{border-bottom:0}
+ol.thread .t{display:block;font-weight:700;color:var(--brand)}ol.thread .s{display:block;font-size:14px;color:var(--muted)}
+
+.ab-h{font-size:19px;margin:18px 0 6px}
+
+[hidden]{display:none!important}
+ol.thread{padding-left:22px}
