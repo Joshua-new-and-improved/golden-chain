@@ -165,10 +165,25 @@ h1[tabindex="-1"]:focus{outline:none}
 .sq cite{display:block;margin-top:8px;font:700 13px var(--sans);font-style:normal;color:var(--th)}
 details.card summary{cursor:pointer;min-height:32px;display:flex;align-items:center}
 details.card p{margin:.7em 0}
-details.deep>summary{list-style:none}details.deep>summary::-webkit-details-marker{display:none}
-details.deep>summary::after{content:"Show";margin-inline-start:auto;font-size:13px;font-weight:700;color:var(--ev)}details.deep[open]>summary::after{content:"Hide"}
-details.deep>summary{display:flex;gap:10px;align-items:center}
 .toc{margin:8px 0 4px;padding-left:20px}.toc li{margin:3px 0}
 .dd{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}.dd h3{font-size:20px;margin-bottom:4px}
 .dd p,.dd li{max-width:70ch}
 .refs li{margin:6px 0;overflow-wrap:anywhere}
+
+/* depth dots (as in Golden Chain) */
+.card{--dot:var(--brand)}.card.ev{--dot:var(--ev)}.card.th{--dot:var(--th)}.card.cl{--dot:var(--cl)}
+.dd-dot{background:var(--dot,var(--brand));opacity:.8;vertical-align:middle;cursor:pointer;border:0;border-radius:50%;width:9px;height:9px;margin:0 0 3px 7px;padding:0;display:inline-block;position:relative}
+.dd-dot:after{content:"";position:absolute;inset:-12px}
+.dd-dot:hover{opacity:1;transform:scale(1.3)}
+.dd-dot[aria-expanded="true"]{opacity:1;box-shadow:0 0 0 3px color-mix(in srgb,var(--dot) 25%,transparent)}
+.dd-dot:focus-visible{outline:2px solid var(--dot);outline-offset:4px}
+.dd-dot+.dd-dot{margin-left:9px}
+.dd-key{cursor:default;margin:0 2px 2px 0;width:8px;height:8px}.dd-key:after{display:none}
+.dd-row{margin:6px 0 0}
+.dd-hint{margin:8px 0 0}
+.dd-panel{margin:12px 0 2px;padding:10px 0 4px 14px;border-left:3px solid var(--dot,var(--brand));animation:ddin .18s ease-out}
+.dd-panel h2{margin:0 0 6px;font-size:17px}
+.dd-panel p,.dd-panel li{font-size:16px}
+.lead .dd-panel p,.lead .dd-panel li{font-size:16px}
+@keyframes ddin{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dd-panel{animation:none}}

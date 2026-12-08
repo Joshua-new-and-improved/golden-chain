@@ -1,6 +1,6 @@
 /* Anima — core engine. Content arrives in lazy-loaded packs (packs/*.js) that call A.pack(). */
 "use strict";
-const PACK_FILES = /*PACKS*/{"readings":"packs/readings.8ba161876e.js","academy":"packs/academy.915ebb5a07.js","series":"packs/series.e08c995293.js","terms":"packs/terms.ef152100d7.js","questions":"packs/questions.a5d125abf2.js"}/*END*/;
+const PACK_FILES = /*PACKS*/{"readings":"packs/readings.78842870da.js","academy":"packs/academy.915ebb5a07.js","series":"packs/series.e08c995293.js","terms":"packs/terms.ef152100d7.js","questions":"packs/questions.a5d125abf2.js"}/*END*/;
 const A = window.A = {readings:[],tracks:[],lessons:{},series:[],terms:[],questions:[],_ok:{},_p:{},_res:{}};
 A.pack = (name, fn) => { try { fn(A); } finally { A._ok[name] = true; (A._res[name] || (() => {}))(); } };
 
@@ -266,29 +266,28 @@ VIEWS.reading = id => {
   const idx = A.readings.indexOf(r);
   const done = !!S.read[r.id];
   return {title:r.title, html:`
-<div class="chips"><span class="chip season" style="background:${L.color};color:#fff">${esc(L.name)}</span>${r.field ? `<a class="chip" href="#field/${r.field}" style="text-decoration:none">${esc(fieldName(r.field))}</a>` : ""}<span class="chip">${r.mins} min${r.deep ? ` + ${r.deep.mins} min deep dive` : ""}</span></div>
+<div class="chips"><span class="chip season" style="background:${L.color};color:#fff">${esc(L.name)}</span>${r.field ? `<a class="chip" href="#field/${r.field}" style="text-decoration:none">${esc(fieldName(r.field))}</a>` : ""}<span class="chip">${r.mins} min${r.deep ? ` · <span class="dd-dot dd-key" aria-hidden="true"></span> +${r.deep.mins} min` : ""}</span></div>
 <h1>${esc(r.title)}</h1>
 <p class="muted" style="margin:0">${esc(r.hook)}</p>
-${levelSeg()}
-<section class="card"><div class="kicker">The idea</div><div class="lead">${md(pick(r.idea))}</div></section>
+${levelSeg()}${r.deep && !(S.deepSeen > 2) ? `<p class="small muted dd-hint"><span class="dd-dot dd-key" aria-hidden="true"></span> Tap a dot at the end of a passage for more depth.</p>` : ""}
+<section class="card"><div class="kicker">The idea</div><div class="lead">${withDots(md(pick(r.idea)), r, "idea")}</div></section>
 <section class="card ev"><div class="row" style="align-items:flex-start;flex-wrap:wrap"><div class="kicker">The evidence</div><div>${badge(ev.type, ev.contested)}</div></div>
-<div>${md(pick(ev))}</div>
+<div>${withDots(md(pick(ev)), r, plain || !r.clinic ? ["ev","clinic"] : "ev")}</div>
 ${stats ? `<div class="grid3" style="margin-top:10px">${ev.stats.map(([k,v]) => `<div class="stat"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>` : ""}
 ${!plain && ev.lim ? `<p class="small lim"><b>Limitations:</b> ${inline(ev.lim)}</p>` : ""}
 <div class="small cite">${(ev.cites||[]).map(c => `<p style="margin:6px 0 0">${inline(c.a)}${c.doi ? ` <a href="https://doi.org/${c.doi}" target="_blank" rel="noopener">doi:${esc(c.doi)}</a>` : c.url ? ` <a href="${c.url}" target="_blank" rel="noopener">link</a>` : ""}</p>`).join("")}</div></section>
-<section class="card th"><div class="kicker">The Thomistic lens</div><div class="lead" style="font-size:17.5px">${md(r.th.text)}</div>
+<section class="card th"><div class="kicker">The Thomistic lens</div><div class="lead" style="font-size:17.5px">${withDots(md(r.th.text), r, "th")}</div>
 ${r.th.quote ? quoteHTML(r.th.quote) : ""}
 <div style="margin-top:8px">${r.th.refs.map(x => `<span class="ref">${stLinks(esc(x))}</span>`).join("")}</div>
 <div class="grid2 stack" style="margin-top:12px"><div class="mini meet"><b>Where they meet</b>${inline(r.th.meet)}</div><div class="mini differ"><b>Where they differ</b>${inline(r.th.differ)}</div></div></section>
-${!plain && r.clinic ? `<section class="card cl"><div class="kicker">In the clinic</div>${md(pick(r.clinic))}</section>` : ""}
+${!plain && r.clinic ? `<section class="card cl"><div class="kicker">In the clinic</div>${withDots(md(pick(r.clinic)), r, "clinic")}</section>` : ""}
 ${r.safety ? `<section class="card warn" role="note"><b>If this is close to home.</b> ${inline(r.safety)} <button class="btn small" type="button" style="margin-top:8px;background:var(--alarm);color:#fff" onclick="openHelp()">Need help now?</button></section>` : ""}
-${r.deep ? deepHTML(r) : ""}
 <section class="card pr"><div class="kicker">Practice today</div>${md("**" + r.practice.title + ".** " + r.practice.text)}<button class="btn pr small" type="button" id="remind" style="margin-top:8px">Add a reminder for 7 pm</button></section>
-<section class="card"><div class="kicker">Go deeper</div><ul style="margin:6px 0 0;padding-left:18px">${(r.deeper||[]).map(([t,h]) => `<li style="margin:4px 0"><a href="${h}">${esc(t)}</a></li>`).join("")}</ul></section>
+<section class="card"><div class="kicker">Go deeper</div><ul style="margin:6px 0 0;padding-left:18px">${(r.deeper||[]).map(([t,h]) => `<li style="margin:4px 0"><a href="${h}">${esc(t)}</a></li>`).join("")}</ul>${r.deep && r.deep.reading ? `<h3 style="margin:14px 0 4px;font-size:16px">Further reading (Harvard)</h3><ul class="small refs">${r.deep.reading.map(x => `<li>${inline(x)}</li>`).join("")}</ul>` : ""}</section>
 <div class="grid2"><button class="btn" type="button" id="markRead" aria-pressed="${done}">${done ? "Read ✓" : "Mark as read"}</button><button class="btn ghost" type="button" id="share">Share card</button></div>
 <div class="row small">${idx > 0 ? `<a href="#reading/${A.readings[idx-1].id}">← Previous</a>` : "<span></span>"}<a href="#readings">All readings</a>${idx < A.readings.length - 1 ? `<a href="#reading/${A.readings[idx+1].id}">Next →</a>` : "<span></span>"}</div>
 <p class="tiny muted" style="text-align:center">Anima is education, not therapy or diagnosis.</p>`,
-  after: root => {
+  after: root => { bindDots(root, r);
     bindLevel(root);
     $("#markRead", root).onclick = () => { if(!S.read[r.id]){ S.read[r.id] = dkey(); bumpStreak(); save(); toast("Marked as read · streak " + streakNow()); route(); } };
     $("#share", root).onclick = () => shareCard({kicker:"Anima · " + L.name, line:r.share, ref:r.shareRef, color:L.color});
@@ -298,7 +297,7 @@ ${r.deep ? deepHTML(r) : ""}
 VIEWS.readings = () => {
   const order = ["advent","christmas","ordinary","lent","easter"];
   return {title:"All readings", html:`<h1>Daily readings</h1><p class="muted" style="margin:0">Readings that follow the Church's year and work through the whole field of psychology. Today's reading changes with the season. <a href="#field">See the field map</a>.</p>
-${order.map(k => { const set = A.readings.filter(r => r.season === k).sort((a,b) => a.n - b.n); return `<section class="card"><div class="row"><h2 style="font-size:21px">${SEASONS[k].name}</h2><span class="chip">${esc(SEASONS[k].theme)}</span></div><ul class="clean list" style="margin-top:6px">${set.map(r => `<li><a href="#reading/${r.id}">${S.read[r.id] ? I.done : I.todo}<span class="grow"><span class="t">${esc(r.title)}</span><span class="s">${r.field ? esc(fieldName(r.field)) + " · " : ""}${BADGE[r.ev.type][1]}${r.ev.contested ? " · contested" : ""}${r.deep ? " · deep dive" : ""}</span></span>${I.chev}</a></li>`).join("")}</ul></section>`; }).join("")}`};
+${order.map(k => { const set = A.readings.filter(r => r.season === k).sort((a,b) => a.n - b.n); return `<section class="card"><div class="row"><h2 style="font-size:21px">${SEASONS[k].name}</h2><span class="chip">${esc(SEASONS[k].theme)}</span></div><ul class="clean list" style="margin-top:6px">${set.map(r => `<li><a href="#reading/${r.id}">${S.read[r.id] ? I.done : I.todo}<span class="grow"><span class="t">${esc(r.title)}</span><span class="s">${r.field ? esc(fieldName(r.field)) + " · " : ""}${BADGE[r.ev.type][1]}${r.ev.contested ? " · contested" : ""}${r.deep ? " · in depth" : ""}</span></span>${I.chev}</a></li>`).join("")}</ul></section>`; }).join("")}`};
 };
 VIEWS.academy = () => ({title:"Academy", html:`<h1>Academy</h1><p class="muted" style="margin:0">Courses with short quizzes. Your progress stays on this device.</p>
 ${A.tracks.map(tr => tr.status === "open" ? `<a class="tile" href="#track/${tr.id}"><div class="row"><div class="kicker" style="color:${tr.color}">${esc(tr.kicker)}</div><span class="small" style="font-weight:700;color:var(--brand)">${trackPct(tr)}%</span></div><div class="ser" style="font-size:21px;line-height:1.2;margin-top:2px">${esc(tr.title)}</div><p class="small muted" style="margin:4px 0 8px">${esc(tr.desc)}</p><div class="bar"><i style="width:${trackPct(tr)}%"></i></div><p class="tiny muted" style="margin:6px 0 0">${tr.lessons.length} lessons</p></a>`
@@ -427,13 +426,26 @@ VIEWS.about = () => ({title:"About", html:`<h1>About Anima</h1><section class="c
 
 /* ---------- deep dives and the field map ---------- */
 function fieldName(id){ const f = (A.fields || []).find(x => x.id === id); return f ? f.name : id; }
-function deepHTML(r){
-  const open = S.level !== "plain";
-  const toc = r.deep.sections.map((s, i) => `<li><a href="#" data-jump="dd-${r.id}-${i}">${esc(s.h)}</a></li>`).join("");
-  return `<details class="card deep"${open ? " open" : ""}><summary><span><span class="kicker" style="color:var(--ev)">Deep dive · ${r.deep.mins} min</span><br><b class="ser" style="font-size:19px">The science in depth</b></span></summary>
-<p class="small muted">History, theories, landmark studies, debates, South African context and the Thomistic synthesis.</p><ol class="small toc">${toc}</ol>
-${r.deep.sections.map((s, i) => `<section class="dd" id="dd-${r.id}-${i}"><h3>${esc(s.h)}</h3>${md(s.body)}</section>`).join("")}
-${r.deep.reading ? `<section class="dd"><h3>Reading list (Harvard)</h3><ul class="small refs">${r.deep.reading.map(x => `<li>${inline(x)}</li>`).join("")}</ul></section>` : ""}</details>`;
+function ddAt(sec){ if(sec.at) return sec.at; const h = sec.h; return /Thomist|Aquinas/i.test(h) ? "th" : /clinic|clinical|treat|what helps|South Africa|in practice|assessment/i.test(h) ? "clinic" : /evidence|meta|experiment|stab|interven|sobered|study|studies|data|trial|replicat|measur/i.test(h) ? "ev" : "idea"; }
+function withDots(html, r, at){
+  if(!r.deep) return html;
+  const ss = r.deep.sections.map((x, i) => [x, i]).filter(([x]) => [].concat(at).includes(ddAt(x)));
+  if(!ss.length) return html;
+  const dots = ss.map(([x, i]) => `<button class="dd-dot" type="button" data-dd="${i}" aria-expanded="false" aria-label="More depth: ${esc(x.h)}" title="${esc(x.h)}"></button>`).join("");
+  const k = html.lastIndexOf("</p>");
+  const out = k >= 0 && k === html.length - 4 ? html.slice(0, k) + dots + "</p>" : html + `<p class="dd-row">${dots}</p>`;
+  return out + `<div class="dd-host" aria-live="polite"></div>`;
+}
+function bindDots(root, r){
+  $$(".dd-dot", root).forEach(b => b.onclick = () => {
+    const card = b.closest(".card"), host = card.querySelector(".dd-host"), i = +b.dataset.dd, open = b.getAttribute("aria-expanded") === "true";
+    $$(".dd-dot", card).forEach(x => x.setAttribute("aria-expanded", "false"));
+    if(open){ host.innerHTML = ""; return; }
+    const sec = r.deep.sections[i];
+    host.innerHTML = `<div class="dd-panel"><h2>${esc(sec.h)}</h2>${md(sec.body)}</div>`;
+    b.setAttribute("aria-expanded", "true");
+    S.deepSeen = (S.deepSeen || 0) + 1; save();
+  });
 }
 VIEWS.field = id => {
   const fs = A.fields || [];
