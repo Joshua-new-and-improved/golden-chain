@@ -1,7 +1,7 @@
 // Anima offline support. The app shell is fetched fresh when online and served from cache offline;
 // content packs, fonts and icons are content-hashed and kept once fetched.
-const VER = "anima-fc423bc510";
-const SHELL = ["./", "index.html", "app.css", "app.js", "manifest.json", "brand/icon.svg", "brand/icon-192.png", "packs/readings.4a9a1e26bd.js", "packs/academy.915ebb5a07.js", "packs/series.e08c995293.js", "packs/terms.ef152100d7.js", "packs/questions.a5d125abf2.js", "fonts/atkinson-hyperlegible-latin-400-normal.woff2", "fonts/atkinson-hyperlegible-latin-700-normal.woff2", "fonts/newsreader-latin-400-italic.woff2", "fonts/newsreader-latin-400-normal.woff2", "fonts/newsreader-latin-600-normal.woff2", "app.css?v=02ce28cff6", "app.js?v=31ef4970fc"];
+const VER = "anima-68232d08ec";
+const SHELL = ["./", "index.html", "app.css", "app.js", "manifest.json", "brand/icon.svg", "brand/icon-192.png", "packs/readings.4e58c227ea.js", "packs/academy.915ebb5a07.js", "packs/series.e08c995293.js", "packs/terms.ef152100d7.js", "packs/questions.a5d125abf2.js", "fonts/atkinson-hyperlegible-latin-400-normal.woff2", "fonts/atkinson-hyperlegible-latin-700-normal.woff2", "fonts/newsreader-latin-400-italic.woff2", "fonts/newsreader-latin-400-normal.woff2", "fonts/newsreader-latin-600-normal.woff2", "app.css?v=b1c70eb087", "app.js?v=f7c5462970"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VER).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VER && k.startsWith("anima-")).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {

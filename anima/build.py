@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Build Anima: bundle src/*.js into content-hashed packs, wire them into app.js,
 version the service worker and cache-bust index.html. Run from the repo root: python3 build.py"""
-import hashlib, json, pathlib, re
+import hashlib, json, pathlib, re, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "tools"))
+from summa_lib import extract, question, clean, P as SUMMA_PARTS
 
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC, PACKS = ROOT / "src", ROOT / "packs"
@@ -9,6 +11,15 @@ GROUPS = {"readings": ["readings1.js", "readings2.js", "readings3.js"],
           "academy": ["academy1.js", "academy2.js", "academy3.js", "academy4.js"],
           "series": ["series.js"], "terms": ["terms.js"], "questions": ["questions.js"]}
 h8 = lambda b: hashlib.sha256(b).hexdigest()[:10]
+
+# --- exact Summa quotations for the readings (verified against the Benziger text) ---
+Q = json.loads((SRC / "quotes.json").read_text(encoding="utf-8"))
+gen = {}
+for rid, (part, q, a, start, end) in Q.items():
+    gen[rid] = {"ref": f"ST {part} q.{q} a.{a}", "text": extract(part, q, a, start, end)}
+(SRC / "quotes.gen.js").write_text("A.pack(\"readings\", A => { const Q = " + json.dumps(gen, ensure_ascii=False) +
+    "; A.readings.forEach(r => { if (Q[r.id]) r.th.quote = Q[r.id]; }); });\n", encoding="utf-8")
+GROUPS["readings"] = GROUPS["readings"] + ["quotes.gen.js"]
 
 PACKS.mkdir(exist_ok=True)
 for old in PACKS.glob("*.js"):
@@ -19,6 +30,34 @@ for name, parts in GROUPS.items():
     fn = f"packs/{name}.{h8(body)}.js"
     (ROOT / fn).write_bytes(body)
     files[name] = fn
+
+# --- full Summa questions cited anywhere in the content (public domain, Benziger 1947) ---
+STDIR = PACKS / "st"; STDIR.mkdir(exist_ok=True)
+for old in STDIR.glob("*.json"): old.unlink()
+alltext = "\n".join((SRC / f).read_text(encoding="utf-8") for f in sum(GROUPS.values(), []))
+need = set()
+for m in re.finditer(r"(?:ST\s+|Summa Theologiae\*\s+)(I-II|II-II|III|I)\b([^\"\n]{0,120})", alltext):
+    part = m.group(1)
+    for qm in re.finditer(r"qq?\.\s?(\d+)(?:[–-](\d+))?", m.group(2)):
+        a, b = int(qm.group(1)), int(qm.group(2) or qm.group(1))
+        for q in range(a, b + 1): need.add((part, q))
+for rid, (part, q, a, s1, e1) in Q.items(): need.add((part, q))
+for lid in re.finditer(r'refs:"ST (I-II|II-II|III|I) qq?\.(\d+)(?:[–-](\d+))?', alltext):
+    for q in range(int(lid.group(2)), int(lid.group(3) or lid.group(2)) + 1): need.add((lid.group(1), q))
+nst = 0
+for part, q in sorted(need):
+    try: d = question(part, q)
+    except FileNotFoundError: continue
+    out = {"p": part, "q": q, "t": d.get("title", ""), "i": clean(" ".join(d.get("outer", {}).get("text", [])[:1])), "a": {}}
+    for k, art in d.get("article", {}).items():
+        out["a"][k] = {"t": clean(art["title"][0]),
+                       "o": [clean(" ".join(o["text"])) for o in art.get("objections", {}).values()],
+                       "c": clean(" ".join(art.get("counter", []))),
+                       "b": [clean(x) for x in art.get("body", [])],
+                       "r": [clean(" ".join(r["text"])) for r in art.get("replies", {}).values()]}
+    (STDIR / f"{SUMMA_PARTS[part]}-{q}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    nst += 1
+print("summa questions bundled:", nst)
 
 app = (ROOT / "app.js").read_text(encoding="utf-8")
 app = re.sub(r"/\*PACKS\*/.*?/\*END\*/", "/*PACKS*/" + json.dumps(files, separators=(",", ":")) + "/*END*/", app, flags=re.S)

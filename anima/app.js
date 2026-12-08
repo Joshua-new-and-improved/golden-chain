@@ -1,6 +1,6 @@
 /* Anima — core engine. Content arrives in lazy-loaded packs (packs/*.js) that call A.pack(). */
 "use strict";
-const PACK_FILES = /*PACKS*/{"readings":"packs/readings.4a9a1e26bd.js","academy":"packs/academy.915ebb5a07.js","series":"packs/series.e08c995293.js","terms":"packs/terms.ef152100d7.js","questions":"packs/questions.a5d125abf2.js"}/*END*/;
+const PACK_FILES = /*PACKS*/{"readings":"packs/readings.4e58c227ea.js","academy":"packs/academy.915ebb5a07.js","series":"packs/series.e08c995293.js","terms":"packs/terms.ef152100d7.js","questions":"packs/questions.a5d125abf2.js"}/*END*/;
 const A = window.A = {readings:[],tracks:[],lessons:{},series:[],terms:[],questions:[],_ok:{},_p:{},_res:{}};
 A.pack = (name, fn) => { try { fn(A); } finally { A._ok[name] = true; (A._res[name] || (() => {}))(); } };
 
@@ -24,8 +24,13 @@ function addDays(d, n){ const x = new Date(d); x.setDate(x.getDate() + n); retur
 function daysBetween(a, b){ return Math.round((ymd(b.getFullYear(),b.getMonth(),b.getDate()) - ymd(a.getFullYear(),a.getMonth(),a.getDate())) / DAY); }
 
 /* inline markup: paragraphs, **bold**, *italic*, [[term]] or [[id|text]], [text](url) */
-function inline(s){
-  let h = esc(s);
+const ST_RX = /(?<![A-Za-z])(?:ST\s+(I-II|II-II|III|I)\s+)?(qq?)\.\s?(\d+)(?:[–-](\d+))?(?:\s+aa?\.\s?(\d+)(?:[–-]\d+)?(?:,\s*\d+)?)?(?:\s+ad\s+\d+)?/g;
+function stLinks(h, ctx){
+  let part = ctx || null;
+  return h.replace(ST_RX, (m, p, qq, q, q2, a) => { if(p) part = p; if(!part) return m; return `<a class="stl" href="#st/${part}/${q}${a ? "/" + a : ""}">${m}</a>`; });
+}
+function inline(s, ctx){
+  let h = stLinks(esc(s), ctx);
   h = h.replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (m, a, b) => {
     const t = termFind(a); const label = b || a;
     return t ? `<button type="button" class="term" data-term="${t.id}">${label}</button>` : label;
@@ -34,13 +39,13 @@ function inline(s){
   h = h.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*]+)\*/g, "<i>$1</i>");
   return h;
 }
-function md(s){
+function md(s, ctx){
   if(!s) return "";
   return String(s).split(/\n{2,}/).map(b => {
     b = b.trim();
-    if(/^- /.test(b)) return "<ul>" + b.split(/\n/).map(l => "<li>" + inline(l.replace(/^- /, "")) + "</li>").join("") + "</ul>";
-    if(/^### /.test(b)) return "<h3>" + inline(b.slice(4)) + "</h3>";
-    return "<p>" + inline(b) + "</p>";
+    if(/^- /.test(b)) return "<ul>" + b.split(/\n/).map(l => "<li>" + inline(l.replace(/^- /, ""), ctx) + "</li>").join("") + "</ul>";
+    if(/^### /.test(b)) return "<h3>" + inline(b.slice(4), ctx) + "</h3>";
+    return "<p>" + inline(b, ctx) + "</p>";
   }).join("");
 }
 function termFind(k){ k = k.toLowerCase(); return A.terms.find(t => t.id === k || t.t.toLowerCase() === k || (t.alias || []).some(a => a.toLowerCase() === k)); }
@@ -182,7 +187,7 @@ function helpHTML(){
 function openHelp(){ openSheet(helpHTML(), "Need help now"); }
 function openTerm(id){
   const t = A.terms.find(x => x.id === id); if(!t) return;
-  openSheet(`<p class="kicker" style="margin:0">Glossary</p><h2>${esc(t.t)}</h2><div>${md(t.d)}</div>${t.ref ? `<p class="small"><span class="ref">${esc(t.ref)}</span></p>` : ""}<a class="btn ghost small" href="#term/${t.id}" data-close>Open in glossary</a>`, t.t);
+  openSheet(`<p class="kicker" style="margin:0">Glossary</p><h2>${esc(t.t)}</h2><div>${md(t.d)}</div>${t.ref ? `<p class="small"><span class="ref">${stLinks(esc(t.ref))}</span></p>` : ""}<a class="btn ghost small" href="#term/${t.id}" data-close>Open in glossary</a>`, t.t);
 }
 
 /* ---------- router ---------- */
@@ -206,7 +211,7 @@ async function route(){
   if(window._routed){ window.scrollTo(0,0); const h = main.querySelector("h1"); if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); } }
   window._routed = true;
 }
-function navOf(v){ return ({reading:"today",readings:"readings",track:"academy",lesson:"academy",term:"glossary",q:"questions",help:"today",about:"today"})[v] || v; }
+function navOf(v){ return ({st:"today",reading:"today",readings:"readings",track:"academy",lesson:"academy",term:"glossary",q:"questions",help:"today",about:"today"})[v] || v; }
 
 /* ---------- level switch ---------- */
 const LEVELS = [["plain","Plain"],["student","Student"],["clinical","Clinical"]];
@@ -272,7 +277,8 @@ ${stats ? `<div class="grid3" style="margin-top:10px">${ev.stats.map(([k,v]) => 
 ${!plain && ev.lim ? `<p class="small lim"><b>Limitations:</b> ${inline(ev.lim)}</p>` : ""}
 <div class="small cite">${(ev.cites||[]).map(c => `<p style="margin:6px 0 0">${inline(c.a)}${c.doi ? ` <a href="https://doi.org/${c.doi}" target="_blank" rel="noopener">doi:${esc(c.doi)}</a>` : c.url ? ` <a href="${c.url}" target="_blank" rel="noopener">link</a>` : ""}</p>`).join("")}</div></section>
 <section class="card th"><div class="kicker">The Thomistic lens</div><div class="lead" style="font-size:17.5px">${md(r.th.text)}</div>
-<div style="margin-top:8px">${r.th.refs.map(x => `<span class="ref">${esc(x)}</span>`).join("")}</div>
+${r.th.quote ? quoteHTML(r.th.quote) : ""}
+<div style="margin-top:8px">${r.th.refs.map(x => `<span class="ref">${stLinks(esc(x))}</span>`).join("")}</div>
 <div class="grid2 stack" style="margin-top:12px"><div class="mini meet"><b>Where they meet</b>${inline(r.th.meet)}</div><div class="mini differ"><b>Where they differ</b>${inline(r.th.differ)}</div></div></section>
 ${!plain && r.clinic ? `<section class="card cl"><div class="kicker">In the clinic</div>${md(pick(r.clinic))}</section>` : ""}
 ${r.safety ? `<section class="card warn" role="note"><b>If this is close to home.</b> ${inline(r.safety)} <button class="btn small" type="button" style="margin-top:8px;background:var(--alarm);color:#fff" onclick="openHelp()">Need help now?</button></section>` : ""}
@@ -307,11 +313,12 @@ VIEWS.lesson = id => {
   const tr = A.tracks.find(t => t.id === l.track), i = tr.lessons.indexOf(id);
   const secs = l.sections.filter(s => !s.lv || lvAtLeast(s.lv));
   const hidden = l.sections.length - secs.length;
+  const ctxPart = ((l.refs || "").match(/ST (I-II|II-II|III|I)\b/) || [])[1];
   return {title:l.title, html:`<a class="small" href="#track/${tr.id}">← ${esc(tr.title)}</a>
-<div class="kicker" style="color:${tr.color}">Lesson ${i+1} of ${tr.lessons.length} · ${l.mins} min</div><h1>${esc(l.title)}</h1><p style="margin:0"><span class="ref" style="background:var(--th-bg)">${esc(l.refs)}</span></p>
+<div class="kicker" style="color:${tr.color}">Lesson ${i+1} of ${tr.lessons.length} · ${l.mins} min</div><h1>${esc(l.title)}</h1><p style="margin:0"><span class="ref" style="background:var(--th-bg)">${stLinks(esc(l.refs))}</span></p>
 ${levelSeg()}
 ${hidden ? `<p class="tiny muted" style="margin:0">${hidden} more section${hidden > 1 ? "s" : ""} at the ${S.level === "plain" ? "Student and Clinical levels" : "Clinical level"}.</p>` : ""}
-${secs.map(s => `<section class="card ${s.kind || ""} prose">${s.kind ? `<div class="kicker">${esc(({ev:"The evidence",th:"The Thomistic lens",cl:"In the clinic",pr:"Practice"})[s.kind])}</div>` : ""}<h2 style="font-size:21px;margin-bottom:6px">${esc(s.h)}</h2>${md(s.body)}</section>`).join("")}
+${secs.map(s => `<section class="card ${s.kind || ""} prose">${s.kind ? `<div class="kicker">${esc(({ev:"The evidence",th:"The Thomistic lens",cl:"In the clinic",pr:"Practice"})[s.kind])}</div>` : ""}<h2 style="font-size:21px;margin-bottom:6px">${esc(s.h)}</h2>${md(s.body, ctxPart)}</section>`).join("")}
 ${l.sources ? `<section class="card"><div class="kicker">Sources</div><div class="small">${md(l.sources)}</div></section>` : ""}
 <section class="card quiz" aria-labelledby="qh"><h2 id="qh" style="font-size:21px">Check your understanding</h2><p class="small muted" style="margin-top:2px">${l.quiz.length} questions. Pass mark: ${Math.ceil(l.quiz.length*0.6)}.</p>
 <form id="quiz">${l.quiz.map((q, qi) => `<fieldset><legend>${qi+1}. ${inline(q.q)}</legend>${q.o.map((o, oi) => `<label class="opt"><input type="radio" name="q${qi}" value="${oi}"><span>${inline(o)}</span></label>`).join("")}<p class="why" id="why${qi}" hidden></p></fieldset>`).join("")}
@@ -344,7 +351,7 @@ ${A.series.map(s => { const n = Object.keys(S.sdays).filter(k => k.startsWith(s.
   return {title:sr.title + " · Day " + (di+1), html:`<a class="small" href="#series">← Weekly series</a>
 <figure style="margin:0">${seriesArt(sr, di, 900, 420)}</figure>
 <div class="kicker" style="color:var(--pr)">${esc(sr.title)} · Day ${di+1} of 7</div><h1>${esc(d.t)}</h1>
-${d.ref ? `<p style="margin:0">${d.ref.split(";").map(x => `<span class="ref" style="background:var(--th-bg)">${esc(x.trim())}</span>`).join("")}</p>` : ""}
+${d.ref ? `<p style="margin:0"><span class="ref" style="background:var(--th-bg)">${stLinks(esc(d.ref))}</span></p>` : ""}
 <section class="card prose">${md(d.body)}</section>
 ${d.safety ? `<section class="card warn" role="note">${inline(d.safety)} <button class="btn small" type="button" style="margin-top:8px;background:var(--alarm);color:#fff" onclick="openHelp()">Need help now?</button></section>` : ""}
 ${d.practice ? `<section class="card pr"><div class="kicker">Practice</div>${md(d.practice)}</section>` : ""}
@@ -366,7 +373,7 @@ VIEWS.glossary = () => {
 };
 VIEWS.term = id => {
   const t = A.terms.find(x => x.id === id); if(!t) return VIEWS.glossary();
-  return {title:t.t, html:`<a class="small" href="#glossary">← Glossary</a><h1>${esc(t.t)}</h1>${t.alias ? `<p class="muted" style="margin:0">Also: ${esc(t.alias.join(", "))}</p>` : ""}<section class="card prose lead" style="font-size:18px">${md(t.d)}</section>${t.ref ? `<p><span class="ref" style="background:var(--th-bg)">${esc(t.ref)}</span></p>` : ""}${t.see ? `<p class="small">See also: ${t.see.map(s => { const x = A.terms.find(y => y.id === s); return x ? `<a href="#term/${s}">${esc(x.t)}</a>` : ""; }).join(" · ")}</p>` : ""}`};
+  return {title:t.t, html:`<a class="small" href="#glossary">← Glossary</a><h1>${esc(t.t)}</h1>${t.alias ? `<p class="muted" style="margin:0">Also: ${esc(t.alias.join(", "))}</p>` : ""}<section class="card prose lead" style="font-size:18px">${md(t.d)}</section>${t.ref ? `<p><span class="ref" style="background:var(--th-bg)">${stLinks(esc(t.ref))}</span></p>` : ""}${t.see ? `<p class="small">See also: ${t.see.map(s => { const x = A.terms.find(y => y.id === s); return x ? `<a href="#term/${s}">${esc(x.t)}</a>` : ""; }).join(" · ")}</p>` : ""}`};
 };
 VIEWS.questions = () => ({title:"Life's questions", html:`<h1>Life's questions</h1><p class="muted" style="margin:0">Honest answers to questions Catholics ask about the mind, faith and mental health.</p><section class="card"><ul class="clean list">${A.questions.map(q => `<li><a href="#q/${q.id}"><span class="grow"><span class="t ser" style="font-size:18px;font-weight:400">${esc(q.q)}</span><span class="s">${esc(q.short)}</span></span>${I.chev}</a></li>`).join("")}</ul></section>`});
 VIEWS.q = id => {
@@ -412,10 +419,54 @@ VIEWS.help = () => ({title:"Need help now", html:`<section class="card">${helpHT
 VIEWS.about = () => ({title:"About", html:`<h1>About Anima</h1><section class="card prose"><p><i>Anima</i> is Latin for soul. Anima puts the science of the mind beside the Catholic philosophy of the soul, chiefly St Thomas Aquinas, so you can see where they agree and where they don't.</p>
 <p><b>Anima is education, not therapy or diagnosis.</b> Nothing here replaces a doctor, psychologist or priest. If you are struggling, use the <a href="#help">Need help now</a> page.</p>
 <h3>How the evidence is chosen</h3><p>Anima prefers meta-analyses, randomised trials and clinical guidelines (APA, NICE, WHO), and uses DSM-5-TR and ICD-11 terms. Every study is cited with author and year and, where one exists, a DOI. Numbers are taken from the published abstract. Diagnostic criteria and test items are summarised in Anima's own words and never copied. Anything uncertain or disputed is marked <b>Contested</b>.</p>
-<h3>How Aquinas is cited</h3><p>References to the <i>Summa Theologiae</i> give part, question and article (for example ST I-II q.40 a.1 is Part I of the Second Part, question 40, article 1). Unless a line is marked as a quotation, it is a paraphrase in Anima's own words.</p>
+<h3>How Aquinas is cited</h3><p>References to the <i>Summa Theologiae</i> give part, question and article (for example ST I-II q.40 a.1 is the First Part of the Second Part, question 40, article 1). Tap any reference to read the full article. Quotations in quotation marks are copied automatically from the public-domain English Dominican translation (Benziger Bros., 1947), so their wording is exact; everything else about Aquinas is a paraphrase in Anima's own words.</p>
 <h3>Reading levels</h3><p><b>Plain</b> is for everyone. <b>Student</b> adds theories, study design, sample sizes, effect sizes and limitations. <b>Clinical</b> adds DSM-5-TR and ICD-11 mapping, assessment, formulation and treatment, and notes on working with Catholic clients.</p>
 <h3>Privacy</h3><p>Anima has no accounts, ads or tracking. Your progress is saved only in this browser.</p>
 <p class="small muted">A sister to <a href="https://joshua-new-and-improved.github.io/golden-chain/" target="_blank" rel="noopener">Golden Chain</a>. Fonts: Newsreader and Atkinson Hyperlegible (SIL Open Font License). AI-assisted study aid; not an official Church resource.</p></section>`});
+
+/* ---------- Summa reader (public-domain English Dominican translation, Benziger 1947) ---------- */
+const PARTS = {"I":["FP","First Part",1],"I-II":["FS","First Part of the Second Part",2],"II-II":["SS","Second Part of the Second Part",3],"III":["TP","Third Part",4]};
+function quoteHTML(qt){
+  const t = qt.text.trim(), lead = /^[a-z"“]/.test(t) && !/^"Like/.test(t) ? "… " : "", trail = /[.!?"”]$/.test(t) ? "" : " …";
+  return `<blockquote class="sq"><p>“${lead}${esc(t)}${trail}”</p><cite>${stLinks(esc(qt.ref))} · Aquinas, English Dominican translation</cite></blockquote>`;
+}
+A.st = {};
+async function stLoad(part, q){
+  const k = part + "-" + q; if(A.st[k]) return A.st[k];
+  const r = await fetch("packs/st/" + PARTS[part][0] + "-" + q + ".json"); if(!r.ok) throw new Error("missing");
+  return (A.st[k] = await r.json());
+}
+VIEWS.st = arg => {
+  const [part, qS, aS] = (arg || "").split("/"); const q = +qS, a = aS ? +aS : 0;
+  if(!PARTS[part] || !q) return {title:"Summa", html:`<h1>Summa Theologiae</h1><p>That reference could not be found.</p>`};
+  const na = `https://www.newadvent.org/summa/${PARTS[part][2]}${String(q).padStart(3,"0")}.htm${a ? "#article" + a : ""}`;
+  return {title:`ST ${part} q.${q}${a ? " a." + a : ""}`, html:`<p class="small" style="margin:0"><a href="#" onclick="history.back();return false">← Back</a></p><div id="stv"><p class="loading">Loading the Summa…</p></div>`,
+  after: async root => {
+    const box = $("#stv", root);
+    try {
+      const d = await stLoad(part, q), keys = Object.keys(d.a).map(Number).sort((x,y) => x - y);
+      const nav = `<nav class="chips" aria-label="Articles">${keys.map(k => `<a class="btn small ${k === a ? "" : "ghost"}" style="min-width:48px" href="#st/${part}/${q}/${k}"${k === a ? ' aria-current="page"' : ""} title="${esc(d.a[k].t)}">a.${k}</a>`).join("")}</nav>`;
+      const head = `<div class="kicker" style="color:var(--th)">Summa Theologiae · ${PARTS[part][1]} · Question ${q}</div>`;
+      const bold = (t, rx) => esc(t).replace(rx, "<b>$&</b>");
+      if(!a){
+        box.innerHTML = `${head}<h1>${esc(d.t)}</h1>${d.i ? `<p class="lead">${esc(d.i)}</p>` : ""}<section class="card"><ul class="clean list">${keys.map(k => `<li><a href="#st/${part}/${q}/${k}"><span class="grow"><span class="t">Article ${k}</span><span class="s">${esc(d.a[k].t)}</span></span>${I.chev}</a></li>`).join("")}</ul></section>`;
+      } else {
+        const x = d.a[a]; if(!x){ box.innerHTML = head + "<p>No such article.</p>" + nav; return; }
+        box.innerHTML = `${head}<h1 style="font-size:clamp(24px,5vw,32px)">Article ${a}. ${esc(x.t)}</h1>
+<p class="small muted" style="margin:0">ST ${esc(part)} q.${q} a.${a} · ${esc(d.t)}</p>
+<section class="card"><div class="kicker">How to read an article</div><p class="small" style="margin:4px 0 0">Aquinas first states the <b>objections</b> (views he will answer), then an authority <b>on the contrary</b>, then his own answer (<b>I answer that</b>), and finally <b>replies</b> to each objection. His own teaching is in the answer and the replies.</p></section>
+${x.o.length ? `<details class="card"><summary><b>Objections (${x.o.length})</b></summary>${x.o.map(o => `<p>${bold(o, /^Objection \d+:/)}</p>`).join("")}</details>` : ""}
+${x.c ? `<section class="card"><div class="kicker">On the contrary</div><p class="ser" style="margin:4px 0 0">${esc(x.c.replace(/^On the contrary,\s*/, ""))}</p></section>` : ""}
+<section class="card th"><div class="kicker">I answer that</div><div class="lead" style="font-size:17.5px">${x.b.map(p => `<p>${esc(p.replace(/^I answer that,\s*/, ""))}</p>`).join("")}</div></section>
+${x.r.length ? `<details class="card" open><summary><b>Replies to the objections (${x.r.length})</b></summary>${x.r.map(r => `<p>${bold(r, /^Reply to Objection \d+:/)}</p>`).join("")}</details>` : ""}
+${nav}`;
+      }
+      box.insertAdjacentHTML("beforeend", `<p class="tiny muted">Translation by the Fathers of the English Dominican Province (Benziger Bros., 1947), in the public domain. Text from summa.json. <a href="${na}" target="_blank" rel="noopener">Open on New Advent</a></p>`);
+      const h = box.querySelector("h1"); if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); }
+      document.title = `ST ${part} q.${q}${a ? " a." + a : ""} · Anima`;
+    } catch(e){ box.innerHTML = `<div class="card warn"><h2>Couldn't load this question</h2><p>Check your connection. Questions you have opened before work offline.</p></div>`; }
+  }};
+};
 
 /* ---------- series art (generated SVG, works offline) ---------- */
 function seriesArt(sr, day, w, h){
