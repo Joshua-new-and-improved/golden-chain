@@ -1,0 +1,132 @@
+/* Anima native layer: makes the web app behave like an iOS app.
+   Springs are Apple's duration/bounce model (WWDC23 "Animate with springs") sampled into CSS linear().
+   Everything here is off under prefers-reduced-motion. */
+:root{
+  --spring-smooth:linear(0, .048, .153, .278, .402, .515, .614, .696, .763, .817, .859, .893, .919, .939, .954, .965, .974, .981, .986, .989, .992, .994, .996, .998, 1);
+  --spring-snappy:linear(0, .049, .163, .303, .446, .577, .689, .781, .853, .907, .946, .973, .991, 1.002, 1.008, 1.01, 1.011, 1.01, 1.008, 1.005, 1.002, 1);
+  --spring-bouncy:linear(0, .051, .171, .323, .48, .625, .75, .851, .927, .98, 1.015, 1.035, 1.044, 1.046, 1.042, 1.036, 1.029, 1.022, 1.016, 1.01, 1.006, 1.003, 1, .999, .998, 1);
+  --ios:cubic-bezier(.32,.72,0,1);
+  --glass:color-mix(in srgb, var(--bg) 72%, transparent);
+  --glass-line:color-mix(in srgb, var(--ink) 9%, transparent);
+  --lift:0 1px 2px rgba(20,16,30,.05),0 6px 18px -6px rgba(40,20,50,.10),0 22px 40px -24px rgba(40,20,50,.18);
+  --aur1:#C9A6E8;--aur2:#9FD3D9;--aur3:#F2CF8C;
+}
+[data-theme=dark]{--lift:0 1px 0 rgba(255,255,255,.04) inset,0 10px 30px -12px rgba(0,0,0,.6);--aur1:#5A2A75;--aur2:#174A52;--aur3:#5E4217;--glass:color-mix(in srgb, var(--bg) 66%, transparent)}
+
+html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;scroll-behavior:auto}
+body{touch-action:manipulation;overscroll-behavior-y:none;background:var(--bg)}
+html.nv .main>.fade{animation:none}
+.tabs,.top,.nv-back,.hud{-webkit-user-select:none;user-select:none}
+
+/* aurora: three soft light fields drifting behind everything */
+body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;
+  background:radial-gradient(38vmax 30vmax at 18% 8%,color-mix(in srgb,var(--aur1) 55%,transparent),transparent 70%),
+             radial-gradient(34vmax 30vmax at 88% 22%,color-mix(in srgb,var(--aur2) 50%,transparent),transparent 70%),
+             radial-gradient(40vmax 28vmax at 60% 96%,color-mix(in srgb,var(--aur3) 40%,transparent),transparent 70%);
+  filter:saturate(120%);opacity:.75;animation:nvAurora 38s ease-in-out infinite alternate}
+@keyframes nvAurora{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(-3vmax,2vmax,0) rotate(8deg)}100%{transform:translate3d(2vmax,-2vmax,0) rotate(-6deg)}}
+
+/* glass navigation bar with collapsing large title */
+.top{background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(22px);backdrop-filter:saturate(180%) blur(22px);border-bottom:.5px solid transparent;padding-top:env(safe-area-inset-top);transition:border-color .3s,background .3s;view-transition-name:topbar}
+html[data-scrolled] .top{border-bottom-color:var(--glass-line)}
+.top-in{position:relative;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.nv-back{display:flex;align-items:center;gap:2px;min-height:44px;margin-left:-8px;margin-right:-8px;padding:0 8px 0 2px;border:0;background:none;color:var(--brand);font:600 17px var(--sans);max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transform:translateX(12px);transition:max-width .55s var(--spring-smooth),opacity .3s,transform .6s var(--spring-snappy);pointer-events:none}
+.nv-back svg{width:26px;height:26px;flex:none;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+html[data-depth="1"] .nv-back{max-width:110px;margin-right:0;opacity:1;transform:none;pointer-events:auto}
+.logo{transition:opacity .3s,transform .6s var(--spring-snappy),max-width .55s var(--spring-smooth);max-width:200px;overflow:hidden}
+.logo,.nv-back,.top-actions{flex:none}.logo>*{flex:none}
+html[data-depth="1"] .logo{max-width:0;opacity:0;transform:scale(.8);pointer-events:none}
+.nv-title{flex:1 1 0;min-width:0;margin:0 -4px;padding:0;opacity:0;transform:translateY(8px);font:600 17px/1.2 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;transition:opacity .25s,transform .5s var(--spring-snappy)}
+html[data-depth="0"] .nv-title{text-align:center}
+html[data-collapsed] .nv-title{opacity:1;transform:none}
+.help-btn{transition:transform .5s var(--spring-bouncy),padding .45s var(--spring-smooth),font-size .2s,gap .3s}
+@media(max-width:600px){
+  html[data-collapsed] .help-btn{font-size:0;gap:0;padding:0;width:44px;justify-content:center}
+  html[data-collapsed] .help-btn svg{width:20px;height:20px}
+  html[data-depth="1"] .hud{display:none}
+  html[data-collapsed] .hud{display:none}
+}
+.main h1{letter-spacing:-.015em;font-size:clamp(32px,8.6vw,44px);line-height:1.05;text-wrap:balance}
+
+/* reading progress line under the bar (scroll-driven where supported) */
+.nv-prog{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 64px);height:2px;z-index:21;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--brand),var(--ev));opacity:0;pointer-events:none}
+@supports (animation-timeline:scroll()){html[data-long] .nv-prog{opacity:1;animation:nvProg linear both;animation-timeline:scroll(root)}}
+@keyframes nvProg{to{transform:scaleX(1)}}
+
+/* floating glass tab bar with a sliding selection capsule */
+@media(max-width:959px){
+.tabs{left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));padding:6px;border-radius:32px;border:.5px solid var(--glass-line);background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);box-shadow:0 12px 40px -12px rgba(30,10,40,.35);view-transition-name:tabbar;max-width:520px;margin:0 auto;isolation:isolate}
+.tabs a{position:relative;z-index:1;min-height:52px;border-radius:26px;font-size:11px;font-weight:600;transition:color .3s}
+.tabs a[aria-current=page]{color:var(--brand)}
+.nv-ind{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:0;border-radius:26px;background:color-mix(in srgb,var(--brand) 13%,transparent);transition:transform .6s var(--spring-snappy),width .6s var(--spring-snappy);pointer-events:none}
+.tabs a.nv-pop svg{animation:nvPop .6s var(--spring-bouncy)}
+.wrap{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+}
+@keyframes nvPop{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:none}}
+
+/* cards: continuous corners, layered depth, tactile press */
+.card{border-radius:22px;box-shadow:var(--lift);border-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.btn{border-radius:16px}
+a.card,.card a.btn,.btn,.chip,.tabs a,.icon-btn,.help-btn,.line-btn,.opt,.hud,.nv-back,[data-term],.sidenav a,.dd-dot,.mapnode{transition:transform .5s var(--spring-bouncy),background-color .2s,color .2s,box-shadow .3s}
+:is(a.card,.btn,.chip,.tabs a,.icon-btn,.help-btn,.line-btn,.opt,.hud,.sidenav a):active{transform:scale(.95);transition-duration:.12s;transition-timing-function:ease-out}
+a.card:active{transform:scale(.975)}
+
+/* reveal: content below the fold rises in as it scrolls into view */
+.nv-rv{opacity:0;transform:translateY(28px) scale(.985)}
+.nv-rv.in{opacity:1;transform:none;transition:opacity .5s ease-out var(--d,0s),transform .9s var(--spring-smooth) var(--d,0s)}
+
+/* push / pop / tab transitions (View Transitions API) */
+.main{view-transition-name:page}
+::view-transition-group(page){animation-duration:.55s;animation-timing-function:var(--ios)}
+::view-transition-old(page),::view-transition-new(page){animation-duration:.55s;animation-timing-function:var(--ios);mix-blend-mode:normal;height:100%}
+html[data-nav=forward]::view-transition-old(page){animation-name:nvOutLeft}
+html[data-nav=forward]::view-transition-new(page){animation-name:nvInRight}
+html[data-nav=back]::view-transition-old(page){animation-name:nvOutRight}
+html[data-nav=back]::view-transition-new(page){animation-name:nvInLeft}
+html[data-nav=tab]::view-transition-old(page){animation:nvFadeOut .22s ease-out both}
+html[data-nav=tab]::view-transition-new(page){animation:nvTabIn .5s var(--spring-smooth) both}
+::view-transition-group(topbar),::view-transition-group(tabbar){animation:none}
+::view-transition-old(topbar){display:none}::view-transition-new(topbar){animation:none}
+@keyframes nvInRight{from{transform:translateX(100%);box-shadow:-20px 0 40px rgba(0,0,0,.12)}to{transform:none}}
+@keyframes nvOutLeft{to{transform:translateX(-28%);filter:brightness(.88)}}
+@keyframes nvOutRight{to{transform:translateX(100%)}}
+@keyframes nvInLeft{from{transform:translateX(-28%);filter:brightness(.88)}to{transform:none}}
+@keyframes nvFadeOut{to{opacity:0}}
+@keyframes nvTabIn{from{opacity:0;transform:scale(.985) translateY(8px)}to{opacity:1;transform:none}}
+
+/* sheets rise on a spring, follow your finger, and fall away */
+.scrim{animation:nvFadeIn .35s ease-out both;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.sheet,.sheet.fade{animation:nvSheetIn .6s var(--spring-snappy) both;border-radius:28px 28px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.18);will-change:transform}
+.sheet .grip{width:38px;height:5px;margin:2px auto 4px;background:color-mix(in srgb,var(--ink) 22%,transparent)}
+.sheet.nv-out{animation:nvSheetOut .38s var(--ios) both;pointer-events:none}
+.scrim.nv-out{animation:nvFadeOut .3s ease-out both;pointer-events:none}
+@keyframes nvSheetIn{from{transform:translateY(100%)}to{transform:none}}
+@keyframes nvSheetOut{from{transform:translateY(var(--y,0))}to{transform:translateY(105%)}}
+@keyframes nvFadeIn{from{opacity:0}}
+
+/* pull to refresh */
+.nv-ptr{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 70px);z-index:19;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:var(--card);box-shadow:var(--lift);display:grid;place-items:center;opacity:0;transform:translateY(-30px) scale(.6);pointer-events:none}
+.nv-ptr svg{width:22px;height:22px;fill:none;stroke:var(--brand);stroke-width:2.4;stroke-linecap:round}
+.nv-ptr.spin svg{animation:nvSpin .8s linear infinite}
+@keyframes nvSpin{to{transform:rotate(360deg)}}
+
+/* launch: the mark blooms open like an app icon */
+.nv-splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg)}
+.nv-splash img{width:96px;height:96px;border-radius:24px;box-shadow:0 20px 50px -10px rgba(60,20,70,.4);animation:nvBreath 1.6s ease-in-out infinite alternate}
+.nv-splash b{position:absolute;bottom:calc(14vh + env(safe-area-inset-bottom));font:600 22px var(--serif);letter-spacing:.06em;color:var(--brand);animation:nvFadeIn .8s .2s both}
+.nv-splash.go{animation:nvFadeOut .5s .15s ease-out both;pointer-events:none}
+.nv-splash.go img{animation:nvBloom .65s var(--ios) both}
+html.nv-launch .wrap{animation:nvLaunch .8s var(--spring-smooth) both}
+@keyframes nvBreath{to{transform:scale(1.05)}}
+@keyframes nvBloom{to{transform:scale(9);opacity:0}}
+@keyframes nvLaunch{from{transform:scale(.94);opacity:.4;filter:blur(4px)}to{transform:none;opacity:1;filter:none}}
+
+/* edge swipe back */
+.nv-shade{position:fixed;inset:0;z-index:15;background:#000;opacity:0;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  body::before{animation:none}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+  .nv-rv{opacity:1;transform:none}
+}

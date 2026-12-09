@@ -216,10 +216,14 @@ async function route(){
     clearTimeout(t);
   }
   const out = VIEWS[view](arg) || {};
-  main.innerHTML = `<div class="fade" style="display:flex;flex-direction:column;gap:14px">${out.html || ""}</div>`;
-  document.title = (out.title ? out.title + " · " : "") + "Anima";
-  if(out.after) out.after(main);
-  if(window._routed){ window.scrollTo(0,0); const h = main.querySelector("h1"); if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); } }
+  const paint = () => {
+    main.innerHTML = `<div class="fade" style="display:flex;flex-direction:column;gap:14px">${out.html || ""}</div>`;
+    document.title = (out.title ? out.title + " · " : "") + "Anima";
+    if(out.after) out.after(main);
+    if(window._routed){ window.scrollTo(0, window.NATIVE ? NATIVE.restoreY() : 0); const h = main.querySelector("h1"); if(h){ h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); } }
+  };
+  if(window.NATIVE && window._routed) await NATIVE.transition(paint, view); else paint();
+  if(window.NATIVE) NATIVE.painted(view, out.title || "Anima");
   window._routed = true;
   updateHUD(); if(A._ok && A._ok.readings) checkAch();
 }
@@ -903,4 +907,4 @@ shell(); applySeason();
 addEventListener("hashchange", route);
 matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", () => { if(!S.theme) applyTheme(); });
 route();
-if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) addEventListener("load", () => { const had = !!navigator.serviceWorker.controller; let done = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if(had && !done){ done = true; location.reload(); } }); navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(r => r.update()).catch(() => {}); document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible") navigator.serviceWorker.getRegistration().then(r => r && r.update()); }); });
+try{ if("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) addEventListener("load", () => { const had = !!navigator.serviceWorker.controller; let done = false; navigator.serviceWorker.addEventListener("controllerchange", () => { if(had && !done){ done = true; location.reload(); } }); navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).then(r => r.update()).catch(() => {}); document.addEventListener("visibilitychange", () => { if(document.visibilityState === "visible") navigator.serviceWorker.getRegistration().then(r => r && r.update()); }); }); }catch(e){}
