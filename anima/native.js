@@ -3,12 +3,13 @@
    scroll reveals and an app-style launch. Loaded before app.js; app.js calls NATIVE.transition/painted. */
 "use strict";
 {
-const RM = matchMedia("(prefers-reduced-motion: reduce)");
+const RMQ = matchMedia("(prefers-reduced-motion: reduce)");
+const RM = { get matches(){ return RMQ.matches || document.documentElement.hasAttribute("data-calm"); } };
 const ROOTS = new Set(["today","academy","map","series","search"]);
 const html = document.documentElement;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const ss = { get(k){ try { return JSON.parse(sessionStorage.getItem(k)); } catch(e){ return null; } }, set(k, v){ try { sessionStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
-const haptic = (ms = 8) => { try { navigator.vibrate && navigator.vibrate(ms); } catch(e){} };
+const haptic = (ms = 8) => { try { if(typeof S !== "undefined" && S.haptics === false) return; navigator.vibrate && navigator.vibrate(ms); } catch(e){} };
 const viewOf = h => (h || "#today").replace(/^#/, "").split("/")[0] || "today";
 const cur = () => location.hash || "#today";
 try { history.scrollRestoration = "manual"; } catch(e){}
@@ -144,6 +145,8 @@ function painted(view, label){
   const prev = stack[stack.length - 2]; const pv = prev ? viewOf(prev) : "";
   if(backEl) backEl.querySelector("span").textContent = ({today:"Today",academy:"Academy",map:"Map",series:"Series",search:"Search",track:"Track",lesson:"Lesson",reading:"Reading",journey:"Journey",arena:"Arena",review:"Review",threads:"Threads",theories:"Theories",glossary:"Glossary",readings:"Readings"})[pv] || "Back";
   if(["reading","lesson","st","series","q","thread"].includes(view)) html.dataset.long = ""; else delete html.dataset.long;
+  const first = $("#main > .fade > a.small:first-child");
+  if(first && prev && first.getAttribute("href") === prev && /^←/.test(first.textContent.trim())) first.classList.add("nv-dup");
   requestAnimationFrame(() => { placeInd(true); watchTitle(label); reveal(); });
   endLaunch();
 }
@@ -222,8 +225,8 @@ function refresh(){
   const m = main(); m.style.transition = "transform .45s cubic-bezier(.32,.72,0,1)"; m.style.transform = "translateY(64px)";
   ptr.style.transition = "transform .45s cubic-bezier(.32,.72,0,1)"; ptr.style.opacity = "1"; ptr.style.transform = "translateY(6px) scale(1)"; ptr.classList.add("spin");
   const t0 = performance.now();
-  Promise.resolve(typeof window.route === "function" ? window.route() : null).catch(() => {}).finally(() => setTimeout(() => { haptic(12); resetPull(); }, Math.max(0, 700 - (performance.now() - t0))));
+  Promise.resolve(typeof window.route === "function" ? window.route() : null).catch(() => {}).finally(() => setTimeout(() => { haptic(12); resetPull(); if(typeof toast === "function") toast("Up to date"); }, Math.max(0, 700 - (performance.now() - t0))));
 }
 
-window.NATIVE = {transition, restoreY, painted};
+window.NATIVE = {transition, restoreY, painted, haptic, calm: () => RM.matches, goBack};
 }

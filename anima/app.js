@@ -4,6 +4,15 @@ const PACK_FILES = /*PACKS*/{"readings":"packs/readings.f6f509c72c.js","academy"
 const A = window.A = {readings:[],tracks:[],lessons:{},series:[],terms:[],questions:[],_ok:{},_p:{},_res:{}};
 A.pack = (name, fn) => { try { fn(A); } finally { A._ok[name] = true; (A._res[name] || (() => {}))(); } };
 
+/* in-app confirm: browsers block confirm() inside the artifact frame */
+function askConfirm(title, msg, yes){ return new Promise(res => {
+  const prev = document.activeElement, d = document.createElement("div"); d.className = "alert-back";
+  d.innerHTML = `<div class="alert" role="alertdialog" aria-modal="true" aria-labelledby="alT" aria-describedby="alM"><h2 id="alT">${esc(title)}</h2><p id="alM">${esc(msg)}</p><div class="alert-btns"><button type="button" data-a="0">Cancel</button><button type="button" data-a="1" class="danger">${esc(yes)}</button></div></div>`;
+  document.body.append(d); const bs = $$("button", d); bs[0].focus();
+  const done = v => { d.classList.add("out"); setTimeout(() => d.remove(), 220); if(prev) prev.focus(); res(v); };
+  bs.forEach(b => b.onclick = () => done(b.dataset.a === "1")); d.onkeydown = e => { if(e.key === "Escape") done(false); if(e.key === "Tab"){ e.preventDefault(); (document.activeElement === bs[0] ? bs[1] : bs[0]).focus(); } };
+}); }
+
 /* ---------- state ---------- */
 const KEY = "anima-v1";
 const S = Object.assign({level:"plain", theme:null, read:{}, lessons:{}, sdays:{}, streak:{last:null,count:0,best:0}, seenIntro:false}, load());
@@ -157,6 +166,7 @@ function shell(){
 <main class="main" id="main" tabindex="-1"></main></div>
 <nav class="tabs" aria-label="Main">${NAV.map(([h,t]) => `<a href="#${h}" data-nav="${h}">${I[h]}${t}</a>`).join("")}</nav>`;
   $("#helpBtn").onclick = openHelp;
+  document.documentElement.toggleAttribute("data-calm", !!S.calm);
   $("#themeBtn").onclick = () => { const dark = document.documentElement.dataset.theme === "dark"; S.theme = dark ? "light" : "dark"; save(); applyTheme(); };
   document.addEventListener("click", e => {
     const t = e.target.closest("[data-term]"); if(t){ e.preventDefault(); openTerm(t.dataset.term, t); }
@@ -211,7 +221,7 @@ async function route(){
   closeSheet();
   const need = NEEDS[view] || [];
   if(need.some(n => !A._ok[n])){
-    const t = setTimeout(() => main.innerHTML = '<p class="loading">Loading…</p>', 150);
+    const t = setTimeout(() => main.innerHTML = '<div class="skel" role="status" aria-label="Loading"><i class="sk sk-t"></i><i class="sk sk-h"></i><i class="sk sk-c"></i><i class="sk sk-c short"></i><i class="sk sk-c"></i></div>', 150);
     try { await packLoad(need); } catch(e){ clearTimeout(t); main.innerHTML = `<div class="card warn"><h2>Couldn't load this page</h2><p>Check your connection and try again. Pages you have opened before work offline.</p><button class="btn small" onclick="route()">Try again</button></div>`; return; }
     clearTimeout(t);
   }
@@ -316,7 +326,7 @@ ${sr ? `<a class="tile" href="#series/${sr.id}/${sdIdx+1}" style="padding:0;over
   after: root => { bindLevelIntro(root); bindQuests(root); }};
 };
 function bindLevelIntro(root){ $$("[data-level]", root).forEach(b => b.onclick = () => { S.level = b.dataset.level; S.seenIntro = true; save(); route(); toast("Reading level: " + b.textContent); }); }
-function greeting(){ const h = new Date().getHours(); return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"; }
+function greeting(){ const h = new Date().getHours(); return h < 4 ? "Good night" : h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening"; }
 
 VIEWS.reading = arg => {
   const [id, anchor] = (arg || "").split("/");
@@ -474,21 +484,62 @@ function reviewTile(){
 }
 VIEWS.review = arg => {
   const th = arg && (A.threads || []).find(t => t.id === arg);
-  let deck = th ? shuffleArr(srsAll().filter(c => c.r.mem.threads.includes(th.id))).slice(0, 12) : shuffleArr(srsDue()).slice(0, 20);
+  const deck = th ? shuffleArr(srsAll().filter(c => c.r.mem.threads.includes(th.id))).slice(0, 12) : shuffleArr(srsDue()).slice(0, 20);
+  const total = Object.keys(S.srs || {}).length;
+  if(!deck.length) return {title:"Review", html:`<a class="small" href="${th ? "#thread/" + th.id : "#today"}">← ${th ? esc(th.name) : "Today"}</a><h1>Review</h1>
+<section class="card empty">${EMPTY.cards}<h2>${total ? "All caught up" : "Your deck is empty"}</h2><p class="muted">${total ? "Nothing is due today. Cards come back just before you would forget them." : "Read today's reading and mark it as read. Its recall cards join your deck and come back at growing intervals."}</p><a class="btn" href="${total ? "#threads" : "#today"}">${total ? "Practise a thread" : "Go to today's reading"}</a></section>`};
   return {title:"Review", html:`<a class="small" href="${th ? "#thread/" + th.id : "#today"}">← ${th ? esc(th.name) : "Today"}</a><h1>${th ? "Practise this thread" : "Review"}</h1>
-<p class="muted" style="margin:0">${th ? "Cards from every reading in this thread, mixed together." : "Recall first, then check. Cards you recall come back later each time (1, 3, 7, 16, 35 and 90 days); cards you miss come back tomorrow. Mixing topics is deliberate: it makes recall harder now and memory stronger later."}</p>
-<section class="card" id="rv" aria-live="polite"></section>`,
+<p class="muted" style="margin:0">${th ? "Cards from every reading in this thread, mixed together." : "Recall first, then flip. Swipe right if you got it, left if not. Cards you recall come back later each time (1, 3, 7, 16, 35 and 90 days); cards you miss come back tomorrow."}</p>
+<section class="fc" id="rv" aria-live="polite"></section>`,
   after: root => {
-    const box = $("#rv", root); let i = 0, good = 0, combo = 0;
+    const box = $("#rv", root); let i = 0, good = 0, combo = 0, best = 0, flipped = false, busy = false;
+    const rate = (ok, from) => {
+      if(busy || !flipped) return; busy = true;
+      const c = deck[i], card = $(".fc-card.cur", box);
+      srsRate(c.id, ok); G(); if(ok){ S.gs.correct++; good++; combo++; best = Math.max(best, combo); S.gs.bestCombo = Math.max(S.gs.bestCombo, combo); } else combo = 0;
+      save(); quest("recall"); sfx(ok ? "good" : "bad"); award(ok ? 10 : 5, "recall", from || card); if(window.NATIVE && NATIVE.haptic) NATIVE.haptic(ok ? 12 : [8, 40, 8]);
+      card.style.transition = "transform .45s cubic-bezier(.32,.72,0,1), opacity .45s";
+      const dx = (ok ? 1 : -1) * (innerWidth + 200);
+      card.style.transform = `translateX(${dx}px) rotate(${ok ? 22 : -22}deg)`; card.style.opacity = "0";
+      card.classList.add(ok ? "is-good" : "is-bad");
+      setTimeout(() => { i++; busy = false; show(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 320);
+    };
     const show = () => {
-      if(!deck.length){ box.innerHTML = `<p style="margin:0">${Object.keys(S.srs || {}).length ? "Nothing is due. Come back tomorrow, or practise a thread." : "Your deck is empty. Read today's reading and mark it as read to add its cards."}</p><p class="small" style="margin:10px 0 0"><a href="#threads">Browse threads</a></p>`; return; }
-      if(i >= deck.length){ box.innerHTML = `<h2 style="font-size:20px;margin:0">Done</h2><p>You recalled ${good} of ${deck.length}.</p><p class="small muted">${good < deck.length ? "The ones you missed will come back tomorrow. That is how it should work." : "Each card now waits longer before it returns."}</p><p class="small"><a href="#threads">Browse threads</a> · <a href="#today">Today</a></p>`; $("h2", box).setAttribute("tabindex", "-1"); $("h2", box).focus(); return; }
-      const c = deck[i];
-      box.innerHTML = `<div class="row small"><span class="muted">Card ${i + 1} of ${deck.length}</span></div>${recallHTML(c.id, c.q, c.a, `From <a href="${c.href}">${esc(c.title)}</a>`)}`;
-      bindRecall(box, (el, ok) => { if(ok){ good++; combo++; G(); S.gs.bestCombo = Math.max(S.gs.bestCombo, combo); save(); } else combo = 0; if(combo >= 2) el.insertAdjacentHTML("afterbegin", `<div class=\"combo\">Combo ×${combo}</div>`); const nb = document.createElement("button"); nb.className = "btn small"; nb.type = "button"; nb.textContent = i + 1 < deck.length ? "Next card" : "Finish"; nb.style.marginTop = "10px"; nb.onclick = () => { i++; show(); }; el.appendChild(nb); nb.focus(); });
+      flipped = false;
+      if(i >= deck.length){
+        const pct = Math.round(100 * good / deck.length);
+        box.innerHTML = `<div class="card fc-done"><div class="ring big" style="--p:${pct}" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pg" cx="60" cy="60" r="52" pathLength="100"/></svg><b>${pct}%</b></div>
+<h2 tabindex="-1">Session complete</h2><p>You recalled <b>${good}</b> of ${deck.length}${best >= 3 ? `, with a best combo of ×${best}` : ""}.</p>
+<p class="small muted">${good < deck.length ? "The ones you missed come back tomorrow. Struggling to recall is what makes memory stick." : "Every card now waits longer before it returns."}</p>
+<div class="chips" style="justify-content:center"><a class="btn" href="#today">Back to Today</a><a class="btn ghost" href="#threads">Practise a thread</a></div></div>`;
+        requestAnimationFrame(() => box.querySelector(".ring").classList.add("on")); $("h2", box).focus(); if(good === deck.length && deck.length >= 4) confetti(); return;
+      }
+      const c = deck[i], rest = deck.length - i;
+      box.innerHTML = `<div class="fc-top"><div class="fc-prog" role="progressbar" aria-label="Session progress" aria-valuemin="0" aria-valuemax="${deck.length}" aria-valuenow="${i}"><i style="width:${100 * i / deck.length}%"></i></div><span class="fc-count">${i + 1} / ${deck.length}</span>${combo >= 2 ? `<span class="fc-combo">×${combo}</span>` : ""}</div>
+<div class="fc-stage">${rest > 2 ? '<div class="fc-card ghost2" aria-hidden="true"></div>' : ""}${rest > 1 ? '<div class="fc-card ghost1" aria-hidden="true"></div>' : ""}
+<div class="fc-card cur" tabindex="0" role="group" aria-roledescription="flashcard" aria-label="Card ${i + 1} of ${deck.length}">
+<div class="fc-in"><div class="fc-face fc-front"><span class="kicker">Recall</span><p class="fc-q">${esc(c.q)}</p><span class="fc-hint">Think of the answer, then tap to flip</span></div>
+<div class="fc-face fc-back" inert><p class="fc-qs">${esc(c.q)}</p><p class="fc-a">${esc(c.a)}</p><a class="tiny fc-src" href="${c.href}">From ${esc(c.title)}</a></div></div>
+<span class="fc-stamp good" aria-hidden="true">Got it</span><span class="fc-stamp bad" aria-hidden="true">Not yet</span></div></div>
+<div class="fc-actions"><button class="btn ghost fc-no" type="button" data-rate="0" disabled>Not yet</button><button class="btn fc-flip" type="button" data-flip>Show answer</button><button class="btn fc-yes" type="button" data-rate="1" disabled>Got it</button></div>`;
+      const card = $(".fc-card.cur", box), flipBtn = $("[data-flip]", box);
+      const flip = () => { if(flipped) return; flipped = true; card.classList.add("flipped"); $(".fc-back", card).inert = false; $(".fc-front", card).inert = true; flipBtn.hidden = true; $$("[data-rate]", box).forEach(b => b.disabled = false); $(".fc-yes", box).focus({preventScroll:true}); if(window.NATIVE && NATIVE.haptic) NATIVE.haptic(6); };
+      flipBtn.onclick = flip;
+      $$("[data-rate]", box).forEach(b => b.onclick = () => rate(b.dataset.rate === "1", b));
+      card.onkeydown = e => { if(e.key === " " || e.key === "Enter"){ e.preventDefault(); flip(); } };
+      box.onkeydown = e => { if(e.key === "ArrowRight") rate(true); else if(e.key === "ArrowLeft") rate(false); };
+      let sx = 0, sy = 0, dx = 0, drag = false, moved = false;
+      card.onpointerdown = e => { if(e.target.closest("a") || busy) return; drag = true; moved = false; sx = e.clientX; sy = e.clientY; dx = 0; card.setPointerCapture(e.pointerId); card.style.transition = "none"; };
+      card.onpointermove = e => { if(!drag) return; dx = e.clientX - sx; const dy = e.clientY - sy; if(Math.abs(dx) > 6) moved = true; if(!flipped){ dx = dx * .25; } card.style.transform = `translateX(${dx}px) translateY(${dy * .15}px) rotate(${dx / 18}deg)`; card.style.setProperty("--g", flipped ? Math.max(0, Math.min(1, dx / 110)) : 0); card.style.setProperty("--b", flipped ? Math.max(0, Math.min(1, -dx / 110)) : 0); };
+      const end = () => { if(!drag) return; drag = false; card.style.transition = ""; if(flipped && Math.abs(dx) > 100){ rate(dx > 0); return; } card.style.transform = ""; card.style.setProperty("--g", 0); card.style.setProperty("--b", 0); if(!moved) flip(); else if(!flipped) card.animate([{transform:"translateX(0)"}, {transform:"translateX(-8px)"}, {transform:"translateX(6px)"}, {transform:"translateX(0)"}], {duration:320}); };
+      card.onpointerup = end; card.onpointercancel = end;
     };
     show();
   }};
+};
+const EMPTY = {
+  cards:'<svg class="empty-art" viewBox="0 0 160 110" aria-hidden="true"><rect x="38" y="22" width="78" height="62" rx="10" transform="rotate(-8 77 53)" fill="var(--soft)"/><rect x="44" y="18" width="78" height="62" rx="10" transform="rotate(5 83 49)" fill="var(--ev-bg)" stroke="var(--ev-line)"/><rect x="40" y="20" width="80" height="64" rx="10" fill="var(--card)" stroke="var(--line)"/><path d="M62 52l10 10 22-22" fill="none" stroke="var(--ev)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  search:'<svg class="empty-art" viewBox="0 0 160 110" aria-hidden="true"><circle cx="70" cy="50" r="30" fill="var(--brand-soft)" stroke="var(--brand)" stroke-width="6"/><path d="M92 72l22 22" stroke="var(--brand)" stroke-width="10" stroke-linecap="round"/><circle cx="62" cy="42" r="7" fill="var(--card)" opacity=".8"/></svg>'
 };
 VIEWS.threads = () => ({title:"Threads", html:`<h1>Threads</h1><p class="muted" style="margin:0">Big ideas that run through the year's readings. Following a thread links each reading to the ones before and after it, so what you learn is organised, not scattered.</p>
 <section class="card"><ul class="clean list">${(A.threads || []).map(t => { const rs = A.readings.filter(r => r.mem && r.mem.threads.includes(t.id)), n = rs.filter(r => S.read[r.id]).length; return `<li><a href="#thread/${t.id}"><span class="grow"><span class="t">${esc(t.name)}</span><span class="s">${rs.length} readings · ${n} read</span></span>${I.chev}</a></li>`; }).join("")}</ul></section>`});
@@ -523,13 +574,19 @@ VIEWS.progress = () => {
 <div class="grid2"><div class="stat card"><b>${streakNow()} days</b><span>current streak</span></div><div class="stat card"><b>${S.streak.best || 0} days</b><span>best streak</span></div><div class="stat card"><b>${Object.keys(S.read).length} of ${A.readings.length}</b><span>daily readings</span></div><div class="stat card"><b>${lessonsDone} of ${totalL}</b><span>lessons passed</span></div></div>
 ${(() => { const v = Object.values(S.srs || {}); return `<section class="card"><h2 style="font-size:20px">Memory</h2><div class="grid3"><div class="stat"><b>${v.length}</b><span>cards in deck</span></div><div class="stat"><b>${srsDue().length}</b><span>due today</span></div><div class="stat"><b>${v.filter(x => x.b >= 4).length}</b><span>long-term (35+ days)</span></div></div><a class="small" href="#review">Review now</a> · <a class="small" href="#threads">Threads</a></section>`; })()}
 ${A.tracks.filter(t => t.status === "open").map(t => `<section class="card"><div class="row"><b>${esc(t.title)}</b><span class="small">${trackPct(t)}%</span></div><div class="bar" style="margin-top:8px"><i style="width:${trackPct(t)}%"></i></div></section>`).join("")}
-<section class="card"><h2 style="font-size:20px">Settings</h2><div class="chips" style="margin-top:14px"><button class="btn ghost small" type="button" id="exp">Download my progress</button><button class="btn ghost small" type="button" id="reset" style="border-color:var(--alarm-ink);color:var(--alarm-ink)">Reset progress</button></div></section>`,
+<section class="card set"><h2 style="font-size:20px">Settings</h2>
+<div class="set-row"><span><b>Appearance</b></span><div class="segc" role="radiogroup" aria-label="Appearance">${[["", "System"], ["light", "Light"], ["dark", "Dark"]].map(([k, t]) => `<button type="button" role="radio" data-theme-set="${k}" aria-checked="${(S.theme || "") === k}">${t}</button>`).join("")}<i class="seg-thumb" aria-hidden="true"></i></div></div>
+${[["sound", "Sound effects", "Short tones for correct answers and rewards", !!S.sound], ["haptics", "Haptics", "Small vibrations on supported Android phones", S.haptics !== false], ["calm", "Calm motion", "Fewer and gentler animations", !!S.calm]].map(([k, t, d, on]) => `<div class="set-row"><span><b>${t}</b><span class="tiny muted">${d}</span></span><button class="sw" type="button" role="switch" data-sw="${k}" aria-checked="${on}" aria-label="${t}"><i></i></button></div>`).join("")}
+<div class="chips" style="margin-top:14px"><button class="btn ghost small" type="button" id="exp">Download my progress</button><button class="btn ghost small" type="button" id="copyp">Copy my progress</button><button class="btn ghost small danger" type="button" id="reset">Reset progress</button></div></section>`,
   after: root => { bindLevel(root);
     $("#exp", root).onclick = () => dl(new Blob([JSON.stringify(S, null, 1)], {type:"application/json"}), "anima-progress.json");
-    $("#reset", root).onclick = () => { if(confirm("Reset all progress on this device?")){ const keep = {level:S.level, theme:S.theme, seenIntro:true}; Object.keys(S).forEach(k => delete S[k]); Object.assign(S, {read:{}, lessons:{}, sdays:{}, streak:{last:null,count:0,best:0}}, keep); save(); route(); } };
+    $("#copyp", root).onclick = () => { try { navigator.clipboard.writeText(JSON.stringify(S)).then(() => toast("Progress copied"), () => toast("Couldn't copy here")); } catch(e){ toast("Couldn't copy here"); } };
+    $$("[data-theme-set]", root).forEach(b => b.onclick = () => { S.theme = b.dataset.themeSet || null; save(); $$("[data-theme-set]", root).forEach(x => x.setAttribute("aria-checked", x === b)); applyTheme(); });
+    $$("[data-sw]", root).forEach(b => b.onclick = () => { const k = b.dataset.sw, on = b.getAttribute("aria-checked") !== "true"; S[k] = on; save(); b.setAttribute("aria-checked", on); if(k === "sound" && on) sfx("good"); if(k === "calm") document.documentElement.toggleAttribute("data-calm", on); if(window.NATIVE && NATIVE.haptic) NATIVE.haptic(8); });
+    $("#reset", root).onclick = () => { askConfirm("Reset all progress?", "Your readings, lessons, review cards, XP and streak on this device will be cleared. This can't be undone.", "Reset").then(ok => { if(ok){ const keep = {level:S.level, theme:S.theme, seenIntro:true}; Object.keys(S).forEach(k => delete S[k]); Object.assign(S, {read:{}, lessons:{}, sdays:{}, streak:{last:null,count:0,best:0}}, keep); save(); route(); } }); };
   }};
 };
-VIEWS.help = () => ({title:"Need help now", html:`<section class="card">${helpHTML()}</section>
+VIEWS.help = () => ({title:"Need help now", html:`<h1>Need help now</h1><section class="card">${helpHTML()}</section>
 <section class="card prose"><h2 style="font-size:21px">Getting help that isn't urgent</h2>
 <p>If things have been hard for a while, a good first step is your GP or a clinic nurse, who can check for physical causes and refer you on. University students can use their campus counselling service; at the University of Pretoria that is Student Counselling (SCU) and the 24-hour Student Careline above.</p>
 <p>In South Africa, psychologists, registered counsellors and psychiatrists must be registered with the Health Professions Council of South Africa (HPCSA). You can check a practitioner's registration on the HPCSA's online register before you book.</p>

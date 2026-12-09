@@ -130,3 +130,5 @@ html.nv-launch .wrap{animation:nvLaunch .8s var(--spring-smooth) both}
   ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
   .nv-rv{opacity:1;transform:none}
 }
+
+@media(max-width:959px){.nv-dup{display:none}}
