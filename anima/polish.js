@@ -183,7 +183,8 @@ function peek(el){
 /* ---------- tab bar shrinks while reading; header tap scrolls to top ---------- */
 let lastY = scrollY, tk = false;
 addEventListener("scroll", () => { if(tk) return; tk = true; requestAnimationFrame(() => { tk = false; const y = scrollY, d = y - lastY;
-  if(y > 160 && d > 6) html.setAttribute("data-tabmin", ""); else if(d < -6 || y < 80) html.removeAttribute("data-tabmin");
+  const min = html.hasAttribute("data-tabmin");
+  if(!min && y > 160 && d > 6) html.setAttribute("data-tabmin", ""); else if(min && (d < -6 || y < 80)) html.removeAttribute("data-tabmin");
   lastY = y; }); }, {passive:true});
 document.addEventListener("click", e => { if(e.target.closest(".tabs") && html.hasAttribute("data-tabmin")) html.removeAttribute("data-tabmin"); const t = e.target.closest(".top"); if(t && !e.target.closest("a,button")) scrollTo({top:0, behavior: calm() ? "auto" : "smooth"}); });
 
@@ -225,7 +226,7 @@ function accessory(view){
 document.addEventListener("keydown", e => { if(e.key === "/" && !e.target.closest("input,textarea,select,[contenteditable]")){ e.preventDefault(); if(location.hash.startsWith("#search")){ const i = $("#sq"); if(i) i.focus(); } else location.hash = "#search"; } });
 
 /* ---------- wire into every paint ---------- */
-if(window.NATIVE){ const orig = NATIVE.painted; NATIVE.painted = (view, label) => { orig(view, label); bindTheme(); decorate(view); accessory(view); trackPlace(view); if(pendY){ const y = pendY; pendY = 0; requestAnimationFrame(() => scrollTo(0, y)); setTimeout(() => scrollTo(0, y), 150); } }; }
+if(window.NATIVE){ const orig = NATIVE.painted; NATIVE.painted = (view, label) => { orig(view, label); bindTheme(); trackPlace(view); NATIVE.afterAnim(() => { decorate(view); accessory(view); }); if(pendY){ const y = pendY; pendY = 0; requestAnimationFrame(() => scrollTo(0, y)); setTimeout(() => scrollTo(0, y), 150); } }; }
 bindTheme();
 const cur = (location.hash || "#today").slice(1).split("/")[0] || "today"; if(document.getElementById("main") && document.getElementById("main").children.length) decorate(cur);
 }

@@ -164,7 +164,7 @@ function shell(){
 </div></div></header>
 <div class="wrap"><nav class="sidenav" aria-label="Sections" style="flex:0 0 200px">${SIDENAV.map(([h,t,ic]) => `<a href="#${h}" data-nav="${h}">${I[ic||h]||I.today}${t}</a>`).join("")}</nav>
 <main class="main" id="main" tabindex="-1"></main></div>
-<nav class="tabs" aria-label="Main">${NAV.map(([h,t]) => `<a href="#${h}" data-nav="${h}">${I[h]}${t}</a>`).join("")}</nav>`;
+<nav class="tabs" aria-label="Main">${NAV.map(([h,t]) => `<a href="#${h}" data-nav="${h}">${I[h]}<span>${t}</span></a>`).join("")}</nav>`;
   $("#helpBtn").onclick = openHelp;
   document.documentElement.toggleAttribute("data-calm", !!S.calm);
   $("#themeBtn").onclick = () => { const dark = document.documentElement.dataset.theme === "dark"; S.theme = dark ? "light" : "dark"; save(); applyTheme(); };

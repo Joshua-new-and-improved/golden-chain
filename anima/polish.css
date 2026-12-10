@@ -42,15 +42,16 @@ p,li{text-wrap:pretty}
 /* ---------- Today: sky above the greeting ---------- */
 .hero{position:relative;padding-right:84px}
 .sky{position:absolute;right:0;top:-6px;width:78px;height:78px}
-.sky .ray{transform-origin:40px 40px;animation:nvSpinSlow 40s linear infinite}
-.sky .tw{animation:nvTwinkle 3s ease-in-out infinite alternate}
+.sky{animation:nvFadeIn .6s ease-out both}
+.sky .ray{transform-origin:40px 40px;animation:nvSpinSlow 12s cubic-bezier(.2,.7,.3,1) 1 both}
+.sky .tw{animation:nvTwinkle 1.4s ease-in-out 4 alternate both}
 .sky .tw:nth-child(2n){animation-delay:1.2s}.sky .tw:nth-child(3n){animation-delay:2.1s}
-.sky .bob{animation:nvBob 6s ease-in-out infinite alternate}
+.sky .bob{animation:nvBob 3s ease-in-out 2 alternate}
 @keyframes nvSpinSlow{to{transform:rotate(360deg)}}
 @keyframes nvTwinkle{from{opacity:.25}to{opacity:1}}
 @keyframes nvBob{to{transform:translateY(-4px)}}
 .flame{display:inline-block;width:20px;height:20px;vertical-align:-3px;margin-right:4px}
-.flame path{transform-origin:50% 90%;animation:nvFlick 1.6s ease-in-out infinite alternate}
+.flame path{transform-origin:50% 90%;animation:nvFlick 1.6s ease-in-out 6 alternate}
 .flame path+path{animation-duration:1.1s;animation-delay:.2s}
 @keyframes nvFlick{0%{transform:scale(1,1)}50%{transform:scale(.94,1.06) rotate(-2deg)}100%{transform:scale(1.04,.96) rotate(2deg)}}
 
@@ -73,9 +74,10 @@ p,li{text-wrap:pretty}
 .ring.big{width:132px;height:132px;margin:4px auto 10px;--c:var(--ev)}
 .ring.big circle{stroke-width:10}
 .ring.big b{font:600 30px var(--serif)}
-.chest.ready{animation:none;background:linear-gradient(100deg,#B08A1E,#C9A227 40%,#9C4A26);background-size:200% 100%;animation:nvGold 3s ease-in-out infinite alternate}
+.chest.ready{background:linear-gradient(100deg,#B08A1E,#C9A227 40%,#9C4A26)}
+.chest.ready::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-50%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:nvShine 1.6s .4s var(--ios) 3 both}
 @keyframes nvGold{to{background-position:100% 0}}
-.chest.ready svg{animation:wiggle 1.4s ease-in-out infinite}
+.chest.ready svg{animation:wiggle 1.4s ease-in-out 3}
 
 /* ---------- skeleton ---------- */
 .skel{display:flex;flex-direction:column;gap:12px;padding-top:6px}
@@ -121,7 +123,7 @@ p,li{text-wrap:pretty}
 /* ---------- empty states ---------- */
 .empty{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding:26px 20px}
 .empty h2{font-size:22px}.empty p{max-width:34ch;margin:0 0 8px}
-.empty-art{width:150px;height:auto;animation:nvFloat 5s ease-in-out infinite alternate}
+.empty-art{width:150px;height:auto;animation:nvFloat 2.5s ease-in-out 2 alternate}
 @keyframes nvFloat{to{transform:translateY(-6px)}}
 
 /* ---------- search ---------- */
@@ -163,7 +165,7 @@ mark{background:color-mix(in srgb,#E8C547 45%,transparent);color:var(--ink);bord
 .xpf{display:none}
 
 /* ---------- long-press preview and menu ---------- */
-.peek-back{position:fixed;inset:0;z-index:92;background:color-mix(in srgb,var(--bg) 40%,rgba(0,0,0,.35));-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);animation:nvFadeIn .3s ease-out both}
+.peek-back{position:fixed;inset:0;z-index:92;background:color-mix(in srgb,var(--bg) 40%,rgba(0,0,0,.35));-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);animation:nvFadeIn .3s ease-out both}
 .peek-back.out{animation:nvFadeOut .25s ease-out both}
 .peek{position:fixed;z-index:93;left:16px;right:16px;max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:10px}
 .peek-card{pointer-events:none;border-radius:22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);max-height:46vh;overflow:hidden}
@@ -213,15 +215,15 @@ mark{background:color-mix(in srgb,#E8C547 45%,transparent);color:var(--ink);bord
 .cele-back{background:rgba(10,6,14,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .cele{border-radius:28px;animation:nvAlert .6s var(--spring-bouncy) both;position:relative;overflow:hidden}
 .cele-ic{position:relative;height:110px;align-items:center}
-.cele-ic::before{content:"";position:absolute;left:50%;top:50%;width:220px;height:220px;margin:-110px 0 0 -110px;background:repeating-conic-gradient(from 0deg,rgba(232,197,71,.28) 0 10deg,transparent 10deg 30deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);animation:nvSpinSlow 14s linear infinite}
+.cele-ic::before{will-change:transform;content:"";position:absolute;left:50%;top:50%;width:220px;height:220px;margin:-110px 0 0 -110px;background:repeating-conic-gradient(from 0deg,rgba(232,197,71,.28) 0 10deg,transparent 10deg 30deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);animation:nvSpinSlow 14s linear infinite}
 .cele-ic svg{position:relative;width:84px;height:84px;filter:drop-shadow(0 8px 16px rgba(176,138,30,.45));animation:nvPop .8s .15s var(--spring-bouncy) both}
 
 /* ---------- tab bar shrinks while you read ---------- */
 @media(max-width:959px){
-.tabs{transition:transform .55s var(--spring-snappy),padding .4s var(--ios)}
-html[data-tabmin] .tabs{transform:translateY(6px) scale(.86);padding-top:2px;padding-bottom:2px}
-html[data-tabmin] .tabs a{min-height:44px;font-size:0}
-.tabs a{transition:color .3s,min-height .4s var(--ios),font-size .25s}
+.tabs{transition:transform .55s var(--spring-snappy);will-change:transform}
+html[data-tabmin] .tabs{transform:translate3d(0,10px,0) scale(.86)}
+.tabs a span{transition:opacity .2s}
+html[data-tabmin] .tabs a span{opacity:0}
 }
 
 /* ---------- calm motion (in-app setting) mirrors Reduce Motion ---------- */

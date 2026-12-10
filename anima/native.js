@@ -86,10 +86,10 @@ function placeInd(pop){
   if(pop && lastTab !== a && !RM.matches){ a.classList.remove("nv-pop"); void a.offsetWidth; a.classList.add("nv-pop"); }
   lastTab = a;
 }
-let ticking = false;
+let ticking = false, scrolledOn = null;
 function onScroll(){
   if(ticking) return; ticking = true;
-  requestAnimationFrame(() => { ticking = false; if(scrollY > 4) html.dataset.scrolled = ""; else delete html.dataset.scrolled; });
+  requestAnimationFrame(() => { ticking = false; const on = scrollY > 4; if(on !== scrolledOn){ scrolledOn = on; html.toggleAttribute("data-scrolled", on); } });
 }
 let titleIO = null;
 function watchTitle(label){
@@ -104,12 +104,11 @@ function watchTitle(label){
 
 /* ---------- reveal on scroll ---------- */
 let revIO = null;
-function reveal(){
-  if(revIO) revIO.disconnect();
+let pending = [];
+function reveal(prep){
   if(RM.matches || !("IntersectionObserver" in window)) return;
-  const kids = $$("#main > .fade > *"), H = innerHeight;
-  const below = kids.filter(k => k.getBoundingClientRect().top > H * .92);
-  below.forEach(k => k.classList.add("nv-rv"));
+  if(prep){ if(revIO) revIO.disconnect(); const H = innerHeight; pending = $$("#main > .fade > *").filter(k => k.offsetTop > H * .92 + scrollY); pending.forEach(k => k.classList.add("nv-rv")); return; }
+  const below = pending.filter(k => k.isConnected); pending = [];
   let batch = 0, raf = 0;
   revIO = new IntersectionObserver(ents => {
     ents.forEach(en => { if(!en.isIntersecting) return; const el = en.target; el.style.setProperty("--d", (batch++ * .06) + "s"); el.classList.add("in"); revIO.unobserve(el);
@@ -121,20 +120,22 @@ function reveal(){
 
 /* ---------- transitions ---------- */
 const main = () => $("#main");
+let settled = Promise.resolve();
+const afterAnim = fn => settled.then(() => requestAnimationFrame(() => requestAnimationFrame(fn)));
 async function transition(paint){
   const d = dir; lastDir = d; dir = "none";
   delete html.dataset.collapsed;
-  if(RM.matches || d === "none"){ paint(); return; }
-  if(d === "swipe"){ paint(); const m = main(); m.style.transform = ""; m.animate([{transform:"translateX(-28%)", filter:"brightness(.88)"}, {transform:"none", filter:"none"}], {duration:420, easing:"cubic-bezier(.32,.72,0,1)"}); return; }
+  if(RM.matches || d === "none"){ settled = Promise.resolve(); paint(); return; }
+  if(d === "swipe"){ paint(); const m = main(); m.style.transform = ""; const a = m.animate([{transform:"translate3d(-28%,0,0)", opacity:.6}, {transform:"none", opacity:1}], {duration:420, easing:"cubic-bezier(.32,.72,0,1)"}); settled = a.finished.catch(() => {}); return; }
   if(document.startViewTransition){
     html.dataset.nav = d;
-    try { const t = document.startViewTransition(paint); t.ready.catch(() => {}); await t.updateCallbackDone; t.finished.catch(() => {}).finally(() => { if(html.dataset.nav === d) delete html.dataset.nav; }); }
+    try { const t = document.startViewTransition(paint); t.ready.catch(() => {}); settled = t.finished.catch(() => {}); await t.updateCallbackDone; t.finished.catch(() => {}).finally(() => { if(html.dataset.nav === d) delete html.dataset.nav; }); }
     catch(e){ delete html.dataset.nav; }
     return;
   }
   paint();
   const K = {forward:[{transform:"translateX(40%)", opacity:0}, {transform:"none", opacity:1}], back:[{transform:"translateX(-30%)", opacity:0}, {transform:"none", opacity:1}], tab:[{transform:"translateY(8px) scale(.985)", opacity:0}, {transform:"none", opacity:1}]}[d];
-  if(K) main().animate(K, {duration: d === "tab" ? 380 : 480, easing:"cubic-bezier(.32,.72,0,1)"});
+  if(K) settled = main().animate(K, {duration: d === "tab" ? 380 : 480, easing:"cubic-bezier(.32,.72,0,1)"}).finished.catch(() => {});
 }
 function restoreY(){ const d = lastDir; lastDir = "none"; const y = d === "back" || d === "swipe" ? (ys[cur()] || 0) : 0;
   if(y){ const fix = () => { if(Math.abs(scrollY - y) > 2) scrollTo(0, y); }; requestAnimationFrame(fix); setTimeout(fix, 120); }
@@ -147,7 +148,9 @@ function painted(view, label){
   if(["reading","lesson","st","series","q","thread"].includes(view)) html.dataset.long = ""; else delete html.dataset.long;
   const first = $("#main > .fade > a.small:first-child");
   if(first && prev && first.getAttribute("href") === prev && /^←/.test(first.textContent.trim())) first.classList.add("nv-dup");
-  requestAnimationFrame(() => { placeInd(true); watchTitle(label); reveal(); });
+  requestAnimationFrame(() => placeInd(true));
+  reveal(true);
+  afterAnim(() => { watchTitle(label); reveal(false); });
   endLaunch();
 }
 
@@ -228,5 +231,5 @@ function refresh(){
   Promise.resolve(typeof window.route === "function" ? window.route() : null).catch(() => {}).finally(() => setTimeout(() => { haptic(12); resetPull(); if(typeof toast === "function") toast("Up to date"); }, Math.max(0, 700 - (performance.now() - t0))));
 }
 
-window.NATIVE = {transition, restoreY, painted, haptic, calm: () => RM.matches, goBack};
+window.NATIVE = {transition, restoreY, painted, haptic, calm: () => RM.matches, goBack, afterAnim};
 }
