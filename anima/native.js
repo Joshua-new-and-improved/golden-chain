@@ -20,9 +20,19 @@ if(stack[stack.length - 1] !== cur()) stack = ROOTS.has(viewOf(cur())) ? [cur()]
 const ys = ss.get("nv-y") || {};
 let dir = "none", lastDir = "none";
 
+/* card tapped: the next push expands that card into the page (and back collapses it) */
+let heroEl = null, heroTo = "", fromHash = "";
+const heroPairs = {};
+document.addEventListener("click", e => {
+  if(e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const a = e.target.closest("a.tile, a.card"); const h = a && a.getAttribute("href");
+  if(h && h.startsWith("#") && h !== cur()){ heroEl = a; heroTo = h; } else { heroEl = null; }
+});
+const inView = (el, pad = 0) => { const r = el.getBoundingClientRect(); return r.bottom > 60 + pad && r.top < innerHeight - pad && r.height < innerHeight * .9; };
+
 /* direction: runs before app.js's hashchange listener because this file loads first */
 addEventListener("hashchange", e => {
-  const from = "#" + (e.oldURL.split("#")[1] || "today"), to = cur();
+  const from = "#" + (e.oldURL.split("#")[1] || "today"), to = cur(); fromHash = from;
   ys[from] = scrollY; ss.set("nv-y", ys);
   if(dir === "swipe"){ stack.pop(); }
   else if(stack.length > 1 && stack[stack.length - 2] === to){ stack.pop(); dir = "back"; }
@@ -82,8 +92,13 @@ function placeInd(pop){
   const a = $('.tabs a[aria-current="page"]');
   if(!a){ ind.style.opacity = "0"; return; }
   ind.style.opacity = "1";
-  const tb = a.parentElement.getBoundingClientRect(), r = a.getBoundingClientRect();
-  ind.style.width = r.width + "px"; ind.style.transform = `translateX(${r.left - tb.left}px)`;
+  const tb = a.parentElement.getBoundingClientRect(), r = a.getBoundingClientRect(), x1 = r.left - tb.left, w = r.width;
+  const x0 = ind._x;
+  ind.style.width = w + "px"; ind.style.transform = `translateX(${x1}px)`; ind._x = x1;
+  if(pop && x0 !== undefined && Math.abs(x0 - x1) > 2 && !RM.matches && ind.animate){
+    const lo = Math.min(x0, x1), span = (Math.abs(x1 - x0) + w) / w;
+    ind.animate([{transform:`translateX(${x0}px) scale(1,1)`}, {transform:`translateX(${lo}px) scale(${Math.min(span, 2.4)},.86)`, offset:.42}, {transform:`translateX(${x1}px) scale(1.06,.96)`, offset:.78}, {transform:`translateX(${x1}px) scale(1,1)`}], {duration:620, easing:"cubic-bezier(.32,.72,0,1)"});
+  }
   if(pop && lastTab !== a && !RM.matches){ a.classList.remove("nv-pop"); void a.offsetWidth; a.classList.add("nv-pop"); }
   lastTab = a;
 }
@@ -134,6 +149,39 @@ async function transition(paint){
   snapTitle();
   if(RM.matches || d === "none"){ settled = Promise.resolve(); paint(); return; }
   if(d === "swipe"){ paint(); const m = main(); m.style.transform = ""; const a = m.animate([{transform:"translate3d(-28%,0,0)", opacity:.55}, {transform:"none", opacity:1}], {duration:380, easing:"cubic-bezier(.32,.72,0,1)"}); settled = a.finished.catch(() => {}); return; }
+  if(document.startViewTransition && d === "forward" && heroEl && heroTo === cur() && heroEl.isConnected && inView(heroEl)){
+    const card = heroEl, origin = fromHash; heroEl = null;
+    card.style.viewTransitionName = "hero"; html.dataset.nav = "expand";
+    try {
+      const t = document.startViewTransition(() => {
+        paint();
+        const f = $("#main > .fade"); if(f){ f.style.viewTransitionName = "hero"; f.style.maxHeight = Math.max(200, innerHeight - f.getBoundingClientRect().top) + "px"; f.style.overflow = "hidden"; }
+        heroPairs[cur()] = origin;
+      });
+      t.ready.catch(() => {}); settled = t.finished.catch(() => {});
+      await t.updateCallbackDone;
+      t.finished.catch(() => {}).finally(() => { const f = $("#main > .fade"); if(f){ f.style.viewTransitionName = ""; f.style.maxHeight = ""; f.style.overflow = ""; } if(html.dataset.nav === "expand") delete html.dataset.nav; });
+    } catch(e){ delete html.dataset.nav; paint(); }
+    return;
+  }
+  heroEl = null;
+  const back = fromHash;
+  if(document.startViewTransition && d === "back" && heroPairs[back] === cur() && scrollY < 160){
+    const old = $("#main > .fade");
+    if(old){ old.style.viewTransitionName = "hero"; old.style.maxHeight = Math.max(200, innerHeight - old.getBoundingClientRect().top) + "px"; old.style.overflow = "hidden"; }
+    html.dataset.nav = "collapse"; delete heroPairs[back];
+    try {
+      const t = document.startViewTransition(() => {
+        paint();
+        const tile = $$("#main a.tile, #main a.card").find(a => a.getAttribute("href") === back && inView(a));
+        if(tile) tile.style.viewTransitionName = "hero"; else html.dataset.nav = "back";
+      });
+      t.ready.catch(() => {}); settled = t.finished.catch(() => {});
+      await t.updateCallbackDone;
+      t.finished.catch(() => {}).finally(() => { $$("#main a.tile, #main a.card").forEach(a => a.style.viewTransitionName = ""); delete html.dataset.nav; });
+    } catch(e){ delete html.dataset.nav; }
+    return;
+  }
   if(document.startViewTransition){
     html.dataset.nav = d;
     try { const t = document.startViewTransition(paint); t.ready.catch(() => {}); settled = t.finished.catch(() => {}); await t.updateCallbackDone; t.finished.catch(() => {}).finally(() => { if(html.dataset.nav === d) delete html.dataset.nav; }); }

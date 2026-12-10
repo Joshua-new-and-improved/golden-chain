@@ -244,3 +244,16 @@ html[data-tabmin] .nv-acc{transform:translateY(calc(100% + 20px));opacity:0;poin
 .acc-x{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:none;color:var(--muted);display:grid;place-items:center}
 @media(min-width:960px){.nv-acc{bottom:24px;right:24px;left:auto;width:360px}}
 @media(max-width:959px){body:has(.nv-acc:not(.gone)) .wrap{padding-bottom:calc(180px + env(safe-area-inset-bottom))}}
+
+/* large title follows your scroll and hands over to the bar */
+@supports (animation-timeline: scroll()){
+  .main h1{animation:nvTitleOut linear both;animation-timeline:scroll(root);animation-range:0 110px;transform-origin:0 100%}
+  @keyframes nvTitleOut{to{opacity:0;transform:translate3d(0,-8px,0) scale(.93)}}
+}
+@media (prefers-reduced-motion:reduce){.main h1{animation:none}}
+html[data-calm] .main h1{animation:none}
+
+/* tactile press: sink, dim a touch, settle back on a soft spring */
+:is(a.card,.tile){transition:transform .55s var(--spring-smooth),box-shadow .3s,filter .2s}
+:is(a.card,.tile):active{transform:scale(.965);filter:brightness(.97);transition:transform .16s cubic-bezier(.2,.8,.2,1),filter .1s}
+:is(.btn,.chip,.icon-btn,.help-btn,.opt,.sw,.segc button):active{transform:scale(.94);transition:transform .12s cubic-bezier(.2,.8,.2,1)}
