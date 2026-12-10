@@ -70,6 +70,7 @@ function init(){
   prog = document.createElement("div"); prog.className = "nv-prog"; document.body.append(prog);
   ptr = document.createElement("div"); ptr.className = "nv-ptr"; ptr.setAttribute("aria-hidden", "true");
   ptr.innerHTML = '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4h-4"/></svg>'; document.body.append(ptr);
+  const setTop = () => html.style.setProperty("--toph", $(".top").offsetHeight + "px"); setTop(); addEventListener("resize", setTop);
   wrapSheets(); gestures();
   addEventListener("scroll", onScroll, {passive:true}); onScroll();
   document.addEventListener("touchstart", () => {}, {passive:true}); /* enables :active on iOS */
@@ -92,9 +93,15 @@ function onScroll(){
   requestAnimationFrame(() => { ticking = false; const on = scrollY > 4; if(on !== scrolledOn){ scrolledOn = on; html.toggleAttribute("data-scrolled", on); } });
 }
 let titleIO = null;
+/* clear the bar's small title at once on navigation, so the last page's name never lingers */
+function snapTitle(){
+  if(!titleEl){ delete html.dataset.collapsed; return; }
+  const snap = [titleEl, $(".help-btn"), $(".hud")].filter(Boolean);
+  snap.forEach(el => el.style.transition = "none"); delete html.dataset.collapsed; titleEl.textContent = ""; void titleEl.offsetWidth;
+  requestAnimationFrame(() => requestAnimationFrame(() => snap.forEach(el => el.style.transition = "")));
+}
 function watchTitle(label){
   if(titleIO) titleIO.disconnect();
-  delete html.dataset.collapsed;
   const h = $("#main h1"); titleEl.textContent = h ? h.textContent.trim() : label;
   if(!h) return;
   const topH = $(".top").offsetHeight;
@@ -124,9 +131,9 @@ let settled = Promise.resolve();
 const afterAnim = fn => settled.then(() => requestAnimationFrame(() => requestAnimationFrame(fn)));
 async function transition(paint){
   const d = dir; lastDir = d; dir = "none";
-  delete html.dataset.collapsed;
+  snapTitle();
   if(RM.matches || d === "none"){ settled = Promise.resolve(); paint(); return; }
-  if(d === "swipe"){ paint(); const m = main(); m.style.transform = ""; const a = m.animate([{transform:"translate3d(-28%,0,0)", opacity:.6}, {transform:"none", opacity:1}], {duration:420, easing:"cubic-bezier(.32,.72,0,1)"}); settled = a.finished.catch(() => {}); return; }
+  if(d === "swipe"){ paint(); const m = main(); m.style.transform = ""; const a = m.animate([{transform:"translate3d(-28%,0,0)", opacity:.55}, {transform:"none", opacity:1}], {duration:380, easing:"cubic-bezier(.32,.72,0,1)"}); settled = a.finished.catch(() => {}); return; }
   if(document.startViewTransition){
     html.dataset.nav = d;
     try { const t = document.startViewTransition(paint); t.ready.catch(() => {}); settled = t.finished.catch(() => {}); await t.updateCallbackDone; t.finished.catch(() => {}).finally(() => { if(html.dataset.nav === d) delete html.dataset.nav; }); }
@@ -134,8 +141,8 @@ async function transition(paint){
     return;
   }
   paint();
-  const K = {forward:[{transform:"translateX(40%)", opacity:0}, {transform:"none", opacity:1}], back:[{transform:"translateX(-30%)", opacity:0}, {transform:"none", opacity:1}], tab:[{transform:"translateY(8px) scale(.985)", opacity:0}, {transform:"none", opacity:1}]}[d];
-  if(K) settled = main().animate(K, {duration: d === "tab" ? 380 : 480, easing:"cubic-bezier(.32,.72,0,1)"}).finished.catch(() => {});
+  const K = {forward:[{transform:"translate3d(100%,0,0)"}, {transform:"none"}], back:[{transform:"translate3d(-28%,0,0)", opacity:.55}, {transform:"none", opacity:1}], tab:[{transform:"translate3d(0,6px,0)", opacity:0}, {transform:"none", opacity:1}]}[d];
+  if(K) settled = main().animate(K, {duration: d === "tab" ? 280 : 480, easing:"cubic-bezier(.32,.72,0,1)"}).finished.catch(() => {});
 }
 function restoreY(){ const d = lastDir; lastDir = "none"; const y = d === "back" || d === "swipe" ? (ys[cur()] || 0) : 0;
   if(y){ const fix = () => { if(Math.abs(scrollY - y) > 2) scrollTo(0, y); }; requestAnimationFrame(fix); setTimeout(fix, 120); }

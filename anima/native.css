@@ -18,17 +18,10 @@ body{touch-action:manipulation;overscroll-behavior-y:none;background:var(--bg)}
 html.nv .main>.fade{animation:none}
 .tabs,.top,.nv-back,.hud{-webkit-user-select:none;user-select:none}
 
-/* aurora: three soft light fields drifting behind everything */
-body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;
-  background:radial-gradient(38vmax 30vmax at 18% 8%,color-mix(in srgb,var(--aur1) 55%,transparent),transparent 70%),
-             radial-gradient(34vmax 30vmax at 88% 22%,color-mix(in srgb,var(--aur2) 50%,transparent),transparent 70%),
-             radial-gradient(40vmax 28vmax at 60% 96%,color-mix(in srgb,var(--aur3) 40%,transparent),transparent 70%);
-  opacity:.75}
-@keyframes nvAurora{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(-3vmax,2vmax,0) rotate(8deg)}100%{transform:translate3d(2vmax,-2vmax,0) rotate(-6deg)}}
-
 /* glass navigation bar with collapsing large title */
-.top{background:var(--glass);-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);border-bottom:.5px solid transparent;padding-top:env(safe-area-inset-top);transition:border-color .3s,background .3s;view-transition-name:topbar}
-html[data-scrolled] .top{border-bottom-color:var(--glass-line)}
+.top{background:transparent;-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);border-bottom:.5px solid transparent;padding-top:env(safe-area-inset-top);transition:border-color .3s,background .3s;view-transition-name:topbar}
+html[data-scrolled] .top{border-bottom-color:var(--glass-line);background:var(--glass)}
+html:not([data-scrolled]) .top{-webkit-backdrop-filter:none;backdrop-filter:none}
 .top-in{position:relative;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
 .nv-back{display:flex;align-items:center;gap:2px;min-height:44px;margin-left:-8px;margin-right:-8px;padding:0 8px 0 2px;border:0;background:none;color:var(--brand);font:600 17px var(--sans);max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transform:translateX(12px);transition:opacity .25s,transform .45s var(--spring-snappy);pointer-events:none}
 .nv-back svg{width:26px;height:26px;flex:none;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -75,24 +68,33 @@ a.card:active{transform:scale(.975)}
 .nv-rv{opacity:0;transform:translateY(28px) scale(.985)}
 .nv-rv.in{opacity:1;transform:none;transition:opacity .5s ease-out var(--d,0s),transform .9s var(--spring-smooth) var(--d,0s)}
 
-/* push / pop / tab transitions (View Transitions API) */
-.main{view-transition-name:page}
-::view-transition-group(page){animation-duration:.55s;animation-timing-function:var(--ios)}
-::view-transition-old(page),::view-transition-new(page){animation-duration:.55s;animation-timing-function:var(--ios);mix-blend-mode:normal;height:100%}
-html[data-nav=forward]::view-transition-old(page){animation-name:nvOutLeft}
-html[data-nav=forward]::view-transition-new(page){animation-name:nvInRight}
-html[data-nav=back]::view-transition-old(page){animation-name:nvOutRight}
-html[data-nav=back]::view-transition-new(page){animation-name:nvInLeft}
-html[data-nav=tab]::view-transition-old(page){animation:nvFadeOut .22s ease-out both}
-html[data-nav=tab]::view-transition-new(page){animation:nvTabIn .5s var(--spring-smooth) both}
-::view-transition-group(topbar),::view-transition-group(tabbar){animation:none}
+/* push / pop / tab transitions (View Transitions API).
+   Each page is an opaque sheet, so one page's text never shows through another. */
+.wrap{padding-top:0}
+.main{view-transition-name:page;background:var(--bg);min-height:100svh}
+@media(max-width:959px){
+  .main{margin:calc(-1 * var(--toph,64px)) -16px 0;padding:calc(var(--toph,64px) + 18px) 16px 0;
+    background:radial-gradient(70% 300px at 6% 0,color-mix(in srgb,var(--aur1) 42%,transparent),transparent 72%) no-repeat,
+               radial-gradient(60% 260px at 100% 30px,color-mix(in srgb,var(--aur2) 36%,transparent),transparent 72%) no-repeat,
+               var(--bg)}
+}
+@media(min-width:960px){.main{padding-top:18px}}
+::view-transition-group(page){animation-duration:.5s;animation-timing-function:var(--ios);z-index:1}
+::view-transition-group(topbar),::view-transition-group(tabbar){animation:none;z-index:3}
 ::view-transition-old(topbar){display:none}::view-transition-new(topbar){animation:none}
+::view-transition-old(page),::view-transition-new(page){animation-duration:.5s;animation-timing-function:var(--ios);mix-blend-mode:normal;height:100%}
+html[data-nav=forward]::view-transition-old(page){animation-name:nvOutLeft}
+html[data-nav=forward]::view-transition-new(page){animation-name:nvInRight;box-shadow:-8px 0 24px rgba(0,0,0,.10)}
+html[data-nav=back]::view-transition-old(page){animation-name:nvOutRight;z-index:2;box-shadow:-8px 0 24px rgba(0,0,0,.10)}
+html[data-nav=back]::view-transition-new(page){animation-name:nvInLeft}
+html[data-nav=tab]::view-transition-old(page){animation:none;opacity:0}
+html[data-nav=tab]::view-transition-new(page){animation:nvTabIn .28s cubic-bezier(.2,.8,.2,1) both}
 @keyframes nvInRight{from{transform:translate3d(100%,0,0)}to{transform:none}}
-@keyframes nvOutLeft{to{transform:translate3d(-28%,0,0);opacity:.6}}
+@keyframes nvOutLeft{to{transform:translate3d(-28%,0,0);opacity:.55}}
 @keyframes nvOutRight{to{transform:translate3d(100%,0,0)}}
-@keyframes nvInLeft{from{transform:translate3d(-28%,0,0);opacity:.6}to{transform:none}}
+@keyframes nvInLeft{from{transform:translate3d(-28%,0,0);opacity:.55}to{transform:none}}
 @keyframes nvFadeOut{to{opacity:0}}
-@keyframes nvTabIn{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
+@keyframes nvTabIn{from{opacity:0;transform:translate3d(0,6px,0)}to{opacity:1;transform:none}}
 
 /* sheets rise on a spring, follow your finger, and fall away */
 .scrim{animation:nvFadeIn .35s ease-out both}
