@@ -498,11 +498,11 @@ VIEWS.review = arg => {
       const c = deck[i], card = $(".fc-card.cur", box);
       srsRate(c.id, ok); G(); if(ok){ S.gs.correct++; good++; combo++; best = Math.max(best, combo); S.gs.bestCombo = Math.max(S.gs.bestCombo, combo); } else combo = 0;
       save(); quest("recall"); sfx(ok ? "good" : "bad"); award(ok ? 10 : 5, "recall", from || card); if(window.NATIVE && NATIVE.haptic) NATIVE.haptic(ok ? 12 : [8, 40, 8]);
-      card.style.transition = "transform .45s cubic-bezier(.32,.72,0,1), opacity .45s";
+      card.style.transition = "transform .32s cubic-bezier(.32,.72,0,1), opacity .32s";
       const dx = (ok ? 1 : -1) * (innerWidth + 200);
       card.style.transform = `translateX(${dx}px) rotate(${ok ? 22 : -22}deg)`; card.style.opacity = "0";
       card.classList.add(ok ? "is-good" : "is-bad");
-      setTimeout(() => { i++; busy = false; show(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 320);
+      setTimeout(() => { i++; busy = false; show(); }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220);
     };
     const show = () => {
       flipped = false;

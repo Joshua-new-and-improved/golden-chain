@@ -55,7 +55,7 @@ let launching = false;
 function endLaunch(){
   ss.set("nv-launched", 1);
   if(!splash || launching) return; launching = true;
-  const wait = Math.max(0, 650 - (performance.now() - launchT0));
+  const wait = Math.max(0, 450 - (performance.now() - launchT0));
   setTimeout(() => {
     html.classList.add("nv-launch"); splash.classList.add("go");
     setTimeout(() => { if(splash) splash.remove(); splash = null; html.classList.remove("nv-launch"); }, 900);
@@ -97,7 +97,7 @@ function placeInd(pop){
   ind.style.width = w + "px"; ind.style.transform = `translateX(${x1}px)`; ind._x = x1;
   if(pop && x0 !== undefined && Math.abs(x0 - x1) > 2 && !RM.matches && ind.animate){
     const lo = Math.min(x0, x1), span = (Math.abs(x1 - x0) + w) / w;
-    ind.animate([{transform:`translateX(${x0}px) scale(1,1)`}, {transform:`translateX(${lo}px) scale(${Math.min(span, 2.4)},.86)`, offset:.42}, {transform:`translateX(${x1}px) scale(1.06,.96)`, offset:.78}, {transform:`translateX(${x1}px) scale(1,1)`}], {duration:620, easing:"cubic-bezier(.32,.72,0,1)"});
+    ind.animate([{transform:`translateX(${x0}px) scale(1,1)`}, {transform:`translateX(${lo}px) scale(${Math.min(span, 2.4)},.86)`, offset:.42}, {transform:`translateX(${x1}px) scale(1.06,.96)`, offset:.78}, {transform:`translateX(${x1}px) scale(1,1)`}], {duration:440, easing:"cubic-bezier(.32,.72,0,1)"});
   }
   if(pop && lastTab !== a && !RM.matches){ a.classList.remove("nv-pop"); void a.offsetWidth; a.classList.add("nv-pop"); }
   lastTab = a;
@@ -148,7 +148,7 @@ async function transition(paint){
   const d = dir; lastDir = d; dir = "none";
   snapTitle();
   if(RM.matches || d === "none"){ settled = Promise.resolve(); paint(); return; }
-  if(d === "swipe"){ paint(); const m = main(); m.style.transform = ""; const a = m.animate([{transform:"translate3d(-28%,0,0)", opacity:.55}, {transform:"none", opacity:1}], {duration:380, easing:"cubic-bezier(.32,.72,0,1)"}); settled = a.finished.catch(() => {}); return; }
+  if(d === "swipe"){ paint(); const m = main(); m.style.transform = ""; const a = m.animate([{transform:"translate3d(-28%,0,0)", opacity:.55}, {transform:"none", opacity:1}], {duration:300, easing:"cubic-bezier(.32,.72,0,1)"}); settled = a.finished.catch(() => {}); return; }
   if(document.startViewTransition && d === "forward" && heroEl && heroTo === cur() && heroEl.isConnected && inView(heroEl)){
     const card = heroEl, origin = fromHash; heroEl = null;
     card.style.viewTransitionName = "hero"; html.dataset.nav = "expand";
@@ -190,7 +190,7 @@ async function transition(paint){
   }
   paint();
   const K = {forward:[{transform:"translate3d(100%,0,0)"}, {transform:"none"}], back:[{transform:"translate3d(-28%,0,0)", opacity:.55}, {transform:"none", opacity:1}], tab:[{transform:"translate3d(0,6px,0)", opacity:0}, {transform:"none", opacity:1}]}[d];
-  if(K) settled = main().animate(K, {duration: d === "tab" ? 280 : 480, easing:"cubic-bezier(.32,.72,0,1)"}).finished.catch(() => {});
+  if(K) settled = main().animate(K, {duration: d === "tab" ? 200 : 360, easing:"cubic-bezier(.32,.72,0,1)"}).finished.catch(() => {});
 }
 function restoreY(){ const d = lastDir; lastDir = "none"; const y = d === "back" || d === "swipe" ? (ys[cur()] || 0) : 0;
   if(y){ const fix = () => { if(Math.abs(scrollY - y) > 2) scrollTo(0, y); }; requestAnimationFrame(fix); setTimeout(fix, 120); }
@@ -218,7 +218,7 @@ function wrapSheets(){
     if(!live.length || RM.matches) return orig();
     const ghosts = live.map(el => { const g = el.cloneNode(true); g.classList.add("nv-out"); g.removeAttribute("role"); g.setAttribute("aria-hidden", "true"); g.inert = true; if(el.style.transform) g.style.setProperty("--y", el.style.transform.match(/translateY\(([^)]+)\)/)?.[1] || "0px"); g.style.transform = ""; if(el.classList.contains("sheet")) g.scrollTop = el.scrollTop; return g; });
     orig();
-    ghosts.forEach(g => { document.body.append(g); setTimeout(() => g.remove(), 420); });
+    ghosts.forEach(g => { document.body.append(g); setTimeout(() => g.remove(), 300); });
   };
   const origOpen = window.openSheet;
   if(typeof origOpen === "function") window.openSheet = function(...a){ const r = origOpen.apply(this, a); haptic(6); return r; };
@@ -257,33 +257,33 @@ function gestures(){
   }, {passive:true});
   document.addEventListener("touchend", () => {
     if(!g) return; const k = g, dt = Math.max(1, performance.now() - k.t); g = null;
-    const spring = "transform .55s cubic-bezier(.32,.72,0,1), box-shadow .4s";
+    const spring = "transform .38s cubic-bezier(.32,.72,0,1), box-shadow .3s";
     if(k.k === "edge" && k.dx !== undefined){
       const m = main(), v = k.dx / dt;
-      if(k.dx > W() * .33 || v > .5){ m.style.transition = "transform .28s cubic-bezier(.32,.72,0,1)"; m.style.transform = `translateX(${W()}px)`; haptic(8);
-        setTimeout(() => { m.style.transition = ""; m.style.boxShadow = ""; dir = "swipe"; goBack(); }, 260); }
-      else { m.style.transition = spring; m.style.transform = ""; m.style.boxShadow = ""; setTimeout(() => m.style.transition = "", 560); }
+      if(k.dx > W() * .33 || v > .5){ m.style.transition = "transform .22s cubic-bezier(.32,.72,0,1)"; m.style.transform = `translateX(${W()}px)`; haptic(8);
+        setTimeout(() => { m.style.transition = ""; m.style.boxShadow = ""; dir = "swipe"; goBack(); }, 200); }
+      else { m.style.transition = spring; m.style.transform = ""; m.style.boxShadow = ""; setTimeout(() => m.style.transition = "", 400); }
     } else if(k.k === "pull"){
       if(k.armed){ refresh(); } else resetPull();
     } else if(k.k === "sheet" && k.dy !== undefined){
       const v = k.dy / dt;
       if(k.dy > 120 || v > .6){ haptic(6); window.closeSheet(); }
-      else { k.el.style.transition = "transform .5s " + getComputedStyle(html).getPropertyValue("--spring-snappy"); k.el.style.transform = ""; }
+      else { k.el.style.transition = "transform .36s " + getComputedStyle(html).getPropertyValue("--spring-snappy"); k.el.style.transform = ""; }
     }
   }, {passive:true});
   document.addEventListener("touchcancel", () => { if(g && g.k === "pull") resetPull(); if(g && g.k === "edge"){ const m = main(); m.style.transform = ""; m.style.boxShadow = ""; } g = null; }, {passive:true});
 }
 function resetPull(){
   const m = main(); if(!m) return;
-  m.style.transition = "transform .6s cubic-bezier(.32,.72,0,1)"; m.style.transform = "";
-  ptr.classList.remove("spin"); ptr.style.transition = "opacity .3s, transform .5s cubic-bezier(.32,.72,0,1)"; ptr.style.opacity = "0"; ptr.style.transform = "translateY(-30px) scale(.6)";
-  setTimeout(() => { m.style.transition = ""; }, 620);
+  m.style.transition = "transform .42s cubic-bezier(.32,.72,0,1)"; m.style.transform = "";
+  ptr.classList.remove("spin"); ptr.style.transition = "opacity .2s, transform .36s cubic-bezier(.32,.72,0,1)"; ptr.style.opacity = "0"; ptr.style.transform = "translateY(-30px) scale(.6)";
+  setTimeout(() => { m.style.transition = ""; }, 440);
 }
 function refresh(){
-  const m = main(); m.style.transition = "transform .45s cubic-bezier(.32,.72,0,1)"; m.style.transform = "translateY(64px)";
-  ptr.style.transition = "transform .45s cubic-bezier(.32,.72,0,1)"; ptr.style.opacity = "1"; ptr.style.transform = "translateY(6px) scale(1)"; ptr.classList.add("spin");
+  const m = main(); m.style.transition = "transform .32s cubic-bezier(.32,.72,0,1)"; m.style.transform = "translateY(64px)";
+  ptr.style.transition = "transform .32s cubic-bezier(.32,.72,0,1)"; ptr.style.opacity = "1"; ptr.style.transform = "translateY(6px) scale(1)"; ptr.classList.add("spin");
   const t0 = performance.now();
-  Promise.resolve(typeof window.route === "function" ? window.route() : null).catch(() => {}).finally(() => setTimeout(() => { haptic(12); resetPull(); if(typeof toast === "function") toast("Up to date"); }, Math.max(0, 700 - (performance.now() - t0))));
+  Promise.resolve(typeof window.route === "function" ? window.route() : null).catch(() => {}).finally(() => setTimeout(() => { haptic(12); resetPull(); if(typeof toast === "function") toast("Up to date"); }, Math.max(0, 450 - (performance.now() - t0))));
 }
 
 window.NATIVE = {transition, restoreY, painted, haptic, calm: () => RM.matches, goBack, afterAnim};

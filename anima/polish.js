@@ -31,7 +31,7 @@ window.toast = function(m, icon){
   clearTimeout(islT);
   isl.innerHTML = `<span class="dot">${icon || ICON.check}</span><span></span>`; isl.lastChild.textContent = m;
   isl.hidden = false; isl.classList.remove("in", "out"); void isl.offsetWidth; isl.classList.add("in");
-  islT = setTimeout(() => { isl.classList.remove("in"); isl.classList.add("out"); islT = setTimeout(() => { isl.hidden = true; }, 450); }, 2600);
+  islT = setTimeout(() => { isl.classList.remove("in"); isl.classList.add("out"); islT = setTimeout(() => { isl.hidden = true; }, 320); }, 2600);
 };
 
 /* ---------- XP: a gold orb arcs into the level badge ---------- */
@@ -41,7 +41,7 @@ window.floatXP = function(n, at){
   const lbl = document.createElement("div"); lbl.className = "xp-lbl"; lbl.setAttribute("aria-hidden", "true"); lbl.textContent = "+" + n + " XP";
   lbl.style.left = x + "px"; lbl.style.top = y + "px"; document.body.append(lbl);
   if(calm()){ setTimeout(() => lbl.remove(), 900); return; }
-  lbl.animate([{opacity:0, transform:"translate(-50%,-80%) scale(.7)"}, {opacity:1, transform:"translate(-50%,-140%) scale(1.1)", offset:.25}, {opacity:0, transform:"translate(-50%,-260%) scale(1)"}], {duration:1000, easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish = () => lbl.remove();
+  lbl.animate([{opacity:0, transform:"translate(-50%,-80%) scale(.7)"}, {opacity:1, transform:"translate(-50%,-140%) scale(1.1)", offset:.25}, {opacity:0, transform:"translate(-50%,-260%) scale(1)"}], {duration:750, easing:"cubic-bezier(.2,.8,.2,1)"}).onfinish = () => lbl.remove();
   const hud = document.getElementById("hud"), hr = hud && hud.getBoundingClientRect();
   const visible = hr && hr.width > 0 && getComputedStyle(hud).display !== "none";
   const tx = visible ? hr.left + 15 : innerWidth - 40, ty = visible ? hr.top + hr.height / 2 : 30;
@@ -50,7 +50,7 @@ window.floatXP = function(n, at){
     const o = document.createElement("div"); o.className = "xp-orb"; o.setAttribute("aria-hidden", "true"); document.body.append(o);
     const cx = (x + tx) / 2 + (j - k / 2) * 30, cy = Math.min(y, ty) - 120 - j * 20, F = [];
     for(let i = 0; i <= 14; i++){ const t = i / 14, u = 1 - t; F.push({transform:`translate(${u*u*x + 2*u*t*cx + t*t*tx}px,${u*u*y + 2*u*t*cy + t*t*ty}px) scale(${1 - t * .45})`, opacity: t < .9 ? 1 : 0}); }
-    const a = o.animate(F, {duration:760 + j * 90, delay:120 + j * 70, easing:"cubic-bezier(.45,0,.2,1)", fill:"both"});
+    const a = o.animate(F, {duration:540 + j * 70, delay:60 + j * 50, easing:"cubic-bezier(.45,0,.2,1)", fill:"both"});
     a.onfinish = () => { o.remove(); if(j === 0 && hud){ hud.classList.remove("bump"); void hud.offsetWidth; hud.classList.add("bump"); hap(6); setTimeout(() => hud.classList.remove("bump"), 700); } };
   }
 };
@@ -87,12 +87,12 @@ window.questsHTML = function(){
 function roll(el){
   if(el.dataset.rolled) return; const text = el.textContent; if(!/\d/.test(text)) return; el.dataset.rolled = "1";
   let di = 0;
-  const parts = [...text].map(ch => /\d/.test(ch) ? `<span class="rd" style="--rd:${(di++) * .06}s"><span data-d="${ch}">${"0123456789".split("").map(d => `<span>${d}</span>`).join("")}</span></span>` : `<span>${ch === " " ? "&nbsp;" : esc(ch)}</span>`).join("");
+  const parts = [...text].map(ch => /\d/.test(ch) ? `<span class="rd" style="--rd:${(di++) * .04}s"><span data-d="${ch}">${"0123456789".split("").map(d => `<span>${d}</span>`).join("")}</span></span>` : `<span>${ch === " " ? "&nbsp;" : esc(ch)}</span>`).join("");
   el.innerHTML = `<span class="vh">${esc(text)}</span><span aria-hidden="true">${parts}</span>`;
   const settle = () => { const f = $(".flame", el); el.textContent = text; if(f) el.prepend(f); };
   if(calm()){ settle(); return; }
   requestAnimationFrame(() => requestAnimationFrame(() => $$("[data-d]", el).forEach(s => s.style.transform = `translateY(-${s.dataset.d * 10}%)`)));
-  setTimeout(settle, 1300 + di * 60);
+  setTimeout(settle, 900 + di * 40);
 }
 
 /* ---------- per-screen finishing ---------- */
@@ -151,7 +151,7 @@ const PEEKABLE = "a.tile, a.card, .list a, a.orb";
 document.addEventListener("pointerdown", e => {
   if(e.pointerType === "mouse") return; const el = e.target.closest(PEEKABLE); if(!el || !el.getAttribute("href") || !el.getAttribute("href").startsWith("#")) return;
   pressEl = el; sx = e.clientX; sy = e.clientY;
-  pressT = setTimeout(() => { if(!calm()) el.classList.add("pressing"); pressT = setTimeout(() => { el.classList.remove("pressing"); suppress = true; peek(el); }, 330); }, 160);
+  pressT = setTimeout(() => { if(!calm()) el.classList.add("pressing"); pressT = setTimeout(() => { el.classList.remove("pressing"); suppress = true; peek(el); }, 280); }, 160);
 }, {passive:true});
 const cancelPress = () => { clearTimeout(pressT); if(pressEl) pressEl.classList.remove("pressing"); pressEl = null; };
 document.addEventListener("pointermove", e => { if(pressEl && Math.hypot(e.clientX - sx, e.clientY - sy) > 10) cancelPress(); }, {passive:true});
@@ -171,8 +171,8 @@ function peek(el){
   wrap.append(menu); document.body.append(back, wrap);
   const H = wrap.offsetHeight, top = Math.max(70, Math.min(r.top, innerHeight - H - 24));
   wrap.style.top = top + "px";
-  if(!calm()) wrap.firstElementChild.animate([{transform:`translateY(${r.top - top}px) scale(.96)`}, {transform:"translateY(0) scale(1.02)", offset:.6}, {transform:"none"}], {duration:520, easing:"cubic-bezier(.32,.72,0,1)"});
-  const close = () => { back.classList.add("out"); wrap.style.transition = "opacity .2s, transform .25s"; wrap.style.opacity = "0"; wrap.style.transform = "scale(.97)"; setTimeout(() => { back.remove(); wrap.remove(); }, 230); if(prev && document.contains(prev)) prev.focus({preventScroll:true}); };
+  if(!calm()) wrap.firstElementChild.animate([{transform:`translateY(${r.top - top}px) scale(.96)`}, {transform:"translateY(0) scale(1.02)", offset:.6}, {transform:"none"}], {duration:360, easing:"cubic-bezier(.32,.72,0,1)"});
+  const close = () => { back.classList.add("out"); wrap.style.transition = "opacity .2s, transform .25s"; wrap.style.opacity = "0"; wrap.style.transform = "scale(.97)"; setTimeout(() => { back.remove(); wrap.remove(); }, 180); if(prev && document.contains(prev)) prev.focus({preventScroll:true}); };
   const copy = t => { try { navigator.clipboard.writeText(t).then(() => toast("Copied"), () => toast("Couldn't copy here")); } catch(e){ toast("Couldn't copy here"); } };
   menu.onclick = e => { const b = e.target.closest("[data-a]"); if(!b) return; const a = b.dataset.a; close(); if(a === "open") location.hash = href; else if(a === "link") copy(SITE + href); else copy(title); };
   back.onclick = close; wrap.onclick = e => { if(e.target === wrap) close(); };
@@ -198,7 +198,7 @@ function bindTheme(){
     if(!document.startViewTransition || calm()) return go();
     html.setAttribute("data-vt-theme", "");
     const t = document.startViewTransition(go);
-    t.ready.then(() => { const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)); html.animate({clipPath:[`circle(0px at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`]}, {duration:700, easing:"cubic-bezier(.32,.72,0,1)", pseudoElement:"::view-transition-new(root)"}); }).catch(() => {});
+    t.ready.then(() => { const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)); html.animate({clipPath:[`circle(0px at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`]}, {duration:480, easing:"cubic-bezier(.32,.72,0,1)", pseudoElement:"::view-transition-new(root)"}); }).catch(() => {});
     t.finished.catch(() => {}).finally(() => html.removeAttribute("data-vt-theme"));
   };
 }
@@ -224,6 +224,12 @@ function accessory(view){
   $(".acc-x", acc).onclick = () => { S.cont = null; save(); acc.classList.add("gone"); hap(6); };
 }
 document.addEventListener("keydown", e => { if(e.key === "/" && !e.target.closest("input,textarea,select,[contenteditable]")){ e.preventDefault(); if(location.hash.startsWith("#search")){ const i = $("#sq"); if(i) i.focus(); } else location.hash = "#search"; } });
+
+/* ---------- warm every section in the background so first visits start at once ---------- */
+const idle = fn => ("requestIdleCallback" in window) ? requestIdleCallback(fn, {timeout:3000}) : setTimeout(fn, 900);
+const queue = ["readings", "academy", "series", "terms", "questions"];
+const warm = () => { const n = queue.shift(); if(!n) return; try { packLoad([n]).catch(() => {}).finally(() => idle(warm)); } catch(e){ idle(warm); } };
+setTimeout(() => idle(warm), 1500);
 
 /* ---------- wire into every paint ---------- */
 if(window.NATIVE){ const orig = NATIVE.painted; NATIVE.painted = (view, label) => { orig(view, label); bindTheme(); trackPlace(view); NATIVE.afterAnim(() => { decorate(view); accessory(view); }); if(pendY){ const y = pendY; pendY = 0; requestAnimationFrame(() => scrollTo(0, y)); setTimeout(() => scrollTo(0, y), 150); } }; }
