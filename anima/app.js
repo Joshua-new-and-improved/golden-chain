@@ -1,6 +1,6 @@
 /* Anima — core engine. Content arrives in lazy-loaded packs (packs/*.js) that call A.pack(). */
 "use strict";
-const PACK_FILES = /*PACKS*/{"readings":"packs/readings.f6f509c72c.js","academy":"packs/academy.1d40286d02.js","series":"packs/series.e08c995293.js","terms":"packs/terms.ef152100d7.js","questions":"packs/questions.a5d125abf2.js"}/*END*/;
+const PACK_FILES = /*PACKS*/{"readings":"packs/readings.f6f509c72c.js","academy":"packs/academy.16d2a36d54.js","series":"packs/series.e08c995293.js","terms":"packs/terms.ef152100d7.js","questions":"packs/questions.a5d125abf2.js"}/*END*/;
 const A = window.A = {readings:[],tracks:[],lessons:{},series:[],terms:[],questions:[],_ok:{},_p:{},_res:{}};
 A.pack = (name, fn) => { try { fn(A); } finally { A._ok[name] = true; (A._res[name] || (() => {}))(); } };
 
@@ -112,7 +112,7 @@ function todaysReading(){
 function applySeason(){ const L = liturgical(); const r = document.documentElement.style; r.setProperty("--season", L.season.color); r.setProperty("--season-soft", L.season.soft); }
 
 /* ---------- packs ---------- */
-const NEEDS = {field:["readings","terms"], today:["readings","academy","series","questions","terms"], reading:["readings","terms"], readings:["readings"], academy:["academy"], track:["academy"], lesson:["academy","terms"], series:["series","terms"], glossary:["terms"], term:["terms"], questions:["questions","terms"], q:["questions","terms"], search:Object.keys(PACK_FILES), progress:["readings","academy","series"], review:["readings","terms","academy"], threads:["readings"], thread:["readings"], theories:["readings"]};
+const NEEDS = {field:["readings","terms"], today:["readings","academy","series","questions","terms"], reading:["readings","terms"], readings:["readings"], academy:["academy"], module:["academy"], exam:["academy","terms"], transcript:["academy"], track:["academy"], lesson:["academy","terms"], series:["series","terms"], glossary:["terms"], term:["terms"], questions:["questions","terms"], q:["questions","terms"], search:Object.keys(PACK_FILES), progress:["readings","academy","series"], review:["readings","terms","academy"], threads:["readings"], thread:["readings"], theories:["readings"]};
 function packLoad(names){
   return Promise.all(names.filter(n => PACK_FILES[n] && !A._ok[n]).map(n => A._p[n] || (A._p[n] = new Promise((res, rej) => {
     A._res[n] = res; const s = document.createElement("script"); s.src = PACK_FILES[n]; s.async = true;
@@ -237,7 +237,7 @@ async function route(){
   window._routed = true;
   updateHUD(); if(A._ok && A._ok.readings) checkAch();
 }
-function navOf(v){ return ({boss:"arena",theories:"theories",thread:"threads",field:"field",st:"today",reading:"today",readings:"readings",track:"academy",lesson:"academy",term:"glossary",q:"questions",help:"today",about:"today"})[v] || v; }
+function navOf(v){ return ({boss:"arena",theories:"theories",thread:"threads",field:"field",st:"today",reading:"today",readings:"readings",track:"academy",lesson:"academy",module:"academy",exam:"academy",transcript:"academy",term:"glossary",q:"questions",help:"today",about:"today"})[v] || v; }
 
 /* ---------- level switch ---------- */
 const LEVELS = [["plain","Plain"],["student","Student"],["clinical","Clinical"]];
@@ -253,6 +253,35 @@ function bumpStreak(){
 function streakNow(){ const st = S.streak; if(!st.last) return 0; return (st.last === dkey() || st.last === dkey(addDays(new Date(), -1))) ? st.count : 0; }
 function trackPct(tr){ const ls = tr.lessons || []; if(!ls.length) return 0; return Math.round(100 * ls.filter(id => S.lessons[id] && S.lessons[id].done).length / ls.length); }
 function nextLesson(){ for(const tr of A.tracks){ if(tr.status !== "open") continue; for(const id of tr.lessons){ if(!(S.lessons[id] && S.lessons[id].done)) return {tr, l:A.lessons[id]}; } } return null; }
+/* ---------- the degree programme ---------- */
+const PG = () => A.programme;
+function lDone(id){ return !!(S.lessons[id] && S.lessons[id].done); }
+function lPct(id){ const p = S.lessons[id], l = A.lessons[id]; return p && p.score != null && l ? Math.round(100 * p.score / l.quiz.length) : null; }
+function exOf(m){ return (S.exams || {})[m.id]; }
+function modLessonsDone(m){ return m.lessons.filter(lDone).length; }
+function modDone(m){ const e = exOf(m); return modLessonsDone(m) === m.lessons.length && !!(e && e.pass); }
+function prereqOK(m){ return m.prereq.every(c => modDone(PG().byCode[c])); }
+function modMark(m){ const e = exOf(m); if(!e || !e.pass) return null; const ps = m.lessons.map(lPct).filter(x => x != null); const avg = ps.length ? ps.reduce((a, b) => a + b, 0) / ps.length : e.best; return Math.round(avg * .4 + e.best * .6); }
+function modState(m){ if(modDone(m)) return "done"; if(!prereqOK(m)) return "locked"; return modLessonsDone(m) || exOf(m) ? "active" : "open"; }
+function modPct(m){ return Math.round(100 * (modLessonsDone(m) + (exOf(m) && exOf(m).pass ? 1 : 0)) / (m.lessons.length + 1)); }
+function examReady(m){ return prereqOK(m) && modLessonsDone(m) === m.lessons.length; }
+function nextStep(){ if(!PG()) return null; for(const m of PG().modules){ if(modDone(m) || !prereqOK(m)) continue; const id = m.lessons.find(x => !lDone(x)); return id ? {m, id} : {m, exam:true}; } return null; }
+function degreeStats(){ const P = PG(), done = P.modules.filter(modDone), cr = done.reduce((t, m) => t + m.credits, 0), tot = P.modules.reduce((t, m) => t + m.credits, 0);
+  const mk = done.map(m => [modMark(m), m.credits]).filter(x => x[0] != null), w = mk.reduce((t, [, c]) => t + c, 0);
+  return {cr, tot, avg: w ? Math.round(mk.reduce((t, [k, c]) => t + k * c, 0) / w) : null, done: done.length, n: P.modules.length, pct: Math.round(100 * cr / tot)}; }
+function resultOf(mark){ const P = PG(); return mark == null ? "" : mark >= P.distinction ? "Pass with distinction" : mark >= P.passMark ? "Pass" : "Not yet"; }
+function seeded(str){ let h = 2166136261; for(const c of String(str)){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } h = h || 1; return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return (h >>> 0) / 4294967296; }; }
+function shuf(arr, seed){ const r = seeded(seed), a = arr.slice(); for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function optsHTML(q, qi, seed){ return shuf(q.o.map((o, oi) => [o, oi]), seed).map(([o, oi]) => `<label class="opt"><input type="radio" name="q${qi}" value="${oi}"><span>${inline(o)}</span></label>`).join(""); }
+function gradeQuiz(root, qs){ let score = 0, answered = 0;
+  qs.forEach((q, qi) => { const c = $(`input[name=q${qi}]:checked`, root), why = $("#why" + qi, root);
+    $$(`input[name=q${qi}]`, root).forEach(inp => inp.closest(".opt").classList.remove("right", "wrong"));
+    if(!c){ why.hidden = false; why.textContent = "Choose an answer."; return; }
+    answered++; const ok = +c.value === q.a; if(ok) score++;
+    c.closest(".opt").classList.add(ok ? "right" : "wrong");
+    if(!ok){ const r = $(`input[name=q${qi}][value="${q.a}"]`, root); if(r) r.closest(".opt").classList.add("right"); }
+    why.hidden = false; why.innerHTML = (ok ? "<b>Correct.</b> " : "<b>Not quite.</b> ") + inline(q.why); });
+  return {score, answered}; }
 
 
 /* ---------- lesson depth merge ---------- */
@@ -318,7 +347,7 @@ ${questsHTML()}
 <div class="stat card" style="padding:12px"><b>${readCount}/${A.readings.length}</b><span>readings</span></div>
 <div class="stat card" style="padding:12px"><b>${thTrack ? trackPct(thTrack) : 0}%</b><span>Thomistic track</span></div>
 </div>
-${nl ? `<a class="tile" href="#lesson/${nl.l.id}"><div class="kicker">Continue in the Academy</div><div class="ser" style="font-size:19px;margin-top:2px">${esc(nl.l.title)}</div><div class="small muted">${esc(nl.tr.title)} · Lesson ${nl.tr.lessons.indexOf(nl.l.id)+1} of ${nl.tr.lessons.length}</div><div class="bar" style="margin-top:10px"><i style="width:${trackPct(nl.tr)}%"></i></div></a>` : ""}
+${(() => { const nx = nextStep(); if(!nx) return ""; const m = nx.m; return nx.exam ? `<a class="tile" href="#exam/${m.id}"><div class="kicker">Continue your degree</div><div class="ser" style="font-size:19px;margin-top:2px">${esc(m.code)} module exam</div><div class="small muted">${esc(m.title)} · ${PG().examSize} questions</div><div class="bar" style="margin-top:10px"><i style="width:${modPct(m)}%"></i></div></a>` : `<a class="tile" href="#lesson/${nx.id}"><div class="kicker">Continue your degree</div><div class="ser" style="font-size:19px;margin-top:2px">${esc(A.lessons[nx.id].title)}</div><div class="small muted">${esc(m.code)} ${esc(m.title)} · Lesson ${m.lessons.indexOf(nx.id) + 1} of ${m.lessons.length}</div><div class="bar" style="margin-top:10px"><i style="width:${modPct(m)}%"></i></div></a>`; })()}
 ${sr ? `<a class="tile" href="#series/${sr.id}/${sdIdx+1}" style="padding:0;overflow:hidden">${seriesArt(sr, sdIdx, 640, 220)}<div style="padding:14px 16px 16px"><div class="kicker" style="color:var(--pr)">Weekly series · Day ${sdIdx+1} of 7</div><div class="ser" style="font-size:19px">${esc(sr.title)}: ${esc(sr.days[sdIdx].t)}</div></div></a>` : ""}
 <section class="card"><div class="kicker">Life's questions</div><ul class="clean list">${A.questions.slice(0,3).map(q => `<li><a href="#q/${q.id}"><span class="grow t ser" style="font-size:17px;font-weight:400">${esc(q.q)}</span>${I.chev}</a></li>`).join("")}</ul><a class="small" href="#questions">All questions</a></section>
 <nav class="card more" aria-label="More"><div class="kicker">More</div><div class="chips" style="margin-top:6px"><a class="chip" href="#journey">Your journey</a><a class="chip" href="#arena">Boss arena</a><a class="chip" href="#review">Review</a><a class="chip" href="#threads">Threads</a><a class="chip" href="#theories">Theories</a><a class="chip" href="#readings">All readings</a><a class="chip" href="#glossary">Glossary</a><a class="chip" href="#field">Field of psychology</a><a class="chip" href="#questions">Life's questions</a><a class="chip" href="#progress">Progress</a></div></nav>
@@ -372,9 +401,65 @@ VIEWS.readings = () => {
   return {title:"All readings", html:`<h1>Daily readings</h1><p class="muted" style="margin:0">Readings that follow the Church's year and work through the whole field of psychology. Today's reading changes with the season. <a href="#field">See the field map</a>.</p>
 ${order.map(k => { const set = A.readings.filter(r => r.season === k).sort((a,b) => a.n - b.n); return `<section class="card"><div class="row"><h2 style="font-size:21px">${SEASONS[k].name}</h2><span class="chip">${esc(SEASONS[k].theme)}</span></div><ul class="clean list" style="margin-top:6px">${set.map(r => `<li><a href="#reading/${r.id}">${S.read[r.id] ? I.done : I.todo}<span class="grow"><span class="t">${esc(r.title)}</span><span class="s">${r.field ? esc(fieldName(r.field)) + " · " : ""}${BADGE[r.ev.type][1]}${r.ev.contested ? " · contested" : ""}${r.deep ? " · in depth" : ""}</span></span>${I.chev}</a></li>`).join("")}</ul></section>`; }).join("")}`};
 };
-VIEWS.academy = () => ({title:"Academy", html:`<h1>Academy</h1><p class="muted" style="margin:0">Courses with short quizzes. Your progress stays on this device.</p>
-${A.tracks.map(tr => tr.status === "open" ? `<a class="tile" href="#track/${tr.id}"><div class="row"><div class="kicker" style="color:${tr.color}">${esc(tr.kicker)}</div><span class="small" style="font-weight:700;color:var(--brand)">${trackPct(tr)}%</span></div><div class="ser" style="font-size:21px;line-height:1.2;margin-top:2px">${esc(tr.title)}</div><p class="small muted" style="margin:4px 0 8px">${esc(tr.desc)}</p><div class="bar"><i style="width:${trackPct(tr)}%"></i></div><p class="tiny muted" style="margin:6px 0 0">${tr.lessons.length} lessons</p></a>`
- : `<div class="tile" style="border-style:dashed"><div class="kicker" style="color:${tr.color}">${esc(tr.kicker)}</div><div class="ser" style="font-size:19px;line-height:1.2;margin-top:2px">${esc(tr.title)}</div><p class="small muted" style="margin:4px 0 0">${esc(tr.desc)}</p><span class="chip" style="margin-top:8px">Coming in a later version</span></div>`).join("")}`});
+const MOD_IC = {done:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', locked:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>', active:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/></svg>', open:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'};
+function modStatusText(m){ const st = modState(m), mk = modMark(m);
+  return st === "done" ? `Passed · ${mk}%${mk >= PG().distinction ? " · distinction" : ""}` : st === "locked" ? `Requires ${m.prereq.filter(c => !modDone(PG().byCode[c])).join(" and ")}` : st === "active" ? (examReady(m) ? "Lessons complete · exam open" : `${modLessonsDone(m)} of ${m.lessons.length} lessons`) : `Ready to start · ${m.lessons.length} lessons`; }
+VIEWS.academy = () => {
+  const P = PG(), d = degreeStats(), nx = nextStep();
+  return {title:"Academy", html:`<h1>Academy</h1><p class="muted" style="margin:0">${esc(P.title)}: a course in four levels, from foundations to an honours-level integration seminar. Each module has lessons, quizzes and an exam, and builds on the ones before it.</p>
+<section class="card deg"><div class="ring big deg-ring" style="--p:${d.pct}" aria-hidden="true"><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pg" cx="60" cy="60" r="52" pathLength="100"/></svg><b>${d.pct}%</b></div>
+<div class="deg-t"><div class="kicker">Your degree</div><p style="margin:2px 0"><b>${d.cr}</b> of ${d.tot} credits · <b>${d.done}</b> of ${d.n} modules</p><p class="small muted" style="margin:0">${d.avg != null ? `Average mark ${d.avg}%` : "Pass a module exam to earn credits"}</p><a class="small" href="#transcript">View your transcript</a></div></section>
+${nx ? `<a class="tile" href="${nx.exam ? "#exam/" + nx.m.id : "#lesson/" + nx.id}"><div class="kicker">${nx.exam ? "Up next · module exam" : `Up next · ${esc(nx.m.code)}, lesson ${nx.m.lessons.indexOf(nx.id) + 1} of ${nx.m.lessons.length}`}</div><div class="ser" style="font-size:20px;margin-top:2px">${esc(nx.exam ? nx.m.code + " " + nx.m.title : A.lessons[nx.id].title)}</div><div class="small muted">${nx.exam ? `${P.examSize} questions · pass mark ${P.examPass}%` : `${A.lessons[nx.id].mins} min · ${esc(nx.m.title)}`}</div></a>` : `<section class="card"><div class="kicker">Complete</div><h2>Every module passed</h2><p>You have completed ${esc(P.title)}. <a href="#transcript">See your transcript</a>.</p></section>`}
+${P.years.map(y => `<section class="yr" aria-labelledby="yr${y.n}"><div class="yr-h"><span class="yr-n">${esc(y.title)}</span><h2 id="yr${y.n}">${esc(y.sub)}</h2><span class="small muted">${y.modules.reduce((t, m) => t + m.credits, 0)} credits</span></div>
+<ol class="clean path">${y.modules.map(m => { const st = modState(m); return `<li class="pm st-${st}" style="--mc:${m.color}"><a class="pmod" href="#module/${m.id}"><span class="pm-dot">${MOD_IC[st]}</span><span class="grow"><span class="pm-code">${esc(m.code)} · ${m.credits} credits</span><span class="t">${esc(m.title)}</span><span class="s">${esc(modStatusText(m))}</span><span class="bar" aria-hidden="true"><i style="width:${modPct(m)}%"></i></span></span>${I.chev}</a></li>`; }).join("")}</ol></section>`).join("")}
+<p class="tiny muted" style="text-align:center">Anima is a self-study course for learning and does not award an accredited qualification.</p>`};
+};
+VIEWS.module = id => {
+  const P = PG(), m = P.byId[id]; if(!m) return VIEWS.academy();
+  const y = P.years.find(t => t.n === m.year), st = modState(m), e = exOf(m), mk = modMark(m), ready = examReady(m);
+  return {title:m.code + " " + m.title, html:`<a class="small" href="#academy">← Academy</a><div class="kicker" style="color:${m.color}">${esc(y.title)} · ${esc(m.code)} · ${m.credits} credits</div><h1>${esc(m.title)}</h1><p class="muted" style="margin:0">${esc(m.desc)}</p><div class="bar"><i style="width:${modPct(m)}%"></i></div>
+${m.prereq.length ? `<p class="small" style="margin:0">Prerequisite${m.prereq.length > 1 ? "s" : ""}: ${m.prereq.map(c => { const pm = P.byCode[c], ok = modDone(pm); return `<a href="#module/${pm.id}">${esc(c)}</a> ${ok ? "✓" : "(not yet passed)"}`; }).join(", ")}</p>` : ""}
+${st === "locked" ? `<section class="card note"><p style="margin:0">This module builds on ${m.prereq.map(esc).join(" and ")}. You can read its lessons now; the exam opens once the prerequisites are passed.</p></section>` : ""}
+<section class="card"><div class="kicker">Learning outcomes</div><p class="small muted" style="margin:2px 0 6px">By the end of this module you should be able to:</p><ul>${m.outcomes.map(o => `<li>${esc(o)}</li>`).join("")}</ul></section>
+<section class="card"><h2 style="font-size:20px">Lessons</h2><ol class="clean list">${m.lessons.map((lid, i) => { const l = A.lessons[lid], pc = lPct(lid); return `<li><a href="#lesson/${lid}">${lDone(lid) ? I.done : I.todo}<span class="grow"><span class="t">${esc(l.title)}</span><span class="s">${l.mins} min${pc != null ? ` · quiz ${pc}%` : ""}</span></span>${I.chev}</a></li>`; }).join("")}</ol></section>
+<section class="card exam-card"><div class="kicker">Module exam</div><h2 style="font-size:20px">${P.examSize} questions from across the module</h2><p class="small muted" style="margin:2px 0 10px">Pass mark ${P.examPass}%. Each attempt draws a new set of questions. Your module mark is 40% lesson quizzes and 60% your best exam.</p>
+${e ? `<p style="margin:0 0 10px">Best exam result: <b>${e.best}%</b>${e.pass ? " · passed" : ""}${mk != null ? ` · module mark <b>${mk}%</b> (${resultOf(mk).toLowerCase()})` : ""}</p>` : ""}
+${ready ? `<a class="btn" href="#exam/${m.id}">${e ? "Retake the exam" : "Start the exam"}</a>` : `<button class="btn" type="button" disabled>${st === "locked" ? "Pass the prerequisites first" : `Finish the lessons first (${modLessonsDone(m)} of ${m.lessons.length})`}</button>`}</section>`};
+};
+VIEWS.exam = id => {
+  const P = PG(), m = P.byId[id]; if(!m) return VIEWS.academy();
+  if(!examReady(m)) return {title:"Exam", html:`<a class="small" href="#module/${m.id}">← ${esc(m.code)}</a><h1>${esc(m.code)} exam</h1><section class="card"><p>The exam opens once you have passed every lesson in this module${m.prereq.length ? " and its prerequisites" : ""}.</p><a class="btn" href="#module/${m.id}">Back to the module</a></section>`};
+  const e = exOf(m) || {}, attempt = (e.n || 0) + 1;
+  const pool = m.lessons.flatMap(lid => A.lessons[lid].quiz.map((q, qi) => ({q, src:lid, k:lid + ":" + qi})));
+  const qs = shuf(pool, m.id + ":" + attempt).slice(0, P.examSize).map(x => x.q);
+  return {title:m.code + " exam", html:`<a class="small" href="#module/${m.id}">← ${esc(m.code)} ${esc(m.title)}</a><div class="kicker" style="color:${m.color}">Module exam · attempt ${attempt}</div><h1>${esc(m.code)} exam</h1><p class="muted" style="margin:0">${qs.length} questions drawn from all ${m.lessons.length} lessons. Pass mark ${P.examPass}%. Take your time; you can retake it.</p>
+<section class="card quiz" aria-labelledby="qh"><h2 id="qh" class="vh">Exam questions</h2><form id="quiz">${qs.map((q, qi) => `<fieldset><legend>${qi + 1}. ${inline(q.q)}</legend>${optsHTML(q, qi, m.id + ":" + attempt + ":" + qi)}<p class="why" id="why${qi}" hidden></p></fieldset>`).join("")}
+<button class="btn" type="submit">Submit the exam</button></form><p id="qres" role="status" style="font-weight:700"></p><div id="qnext"></div></section>`,
+  after: root => { $("#quiz", root).onsubmit = ev => { ev.preventDefault();
+    const {score, answered} = gradeQuiz(root, qs);
+    if(answered < qs.length){ $("#qres", root).textContent = `Answer every question to submit (${answered} of ${qs.length} answered).`; return; }
+    const pct = Math.round(100 * score / qs.length), pass = pct >= P.examPass, prev = exOf(m) || {}, first = pass && !prev.pass;
+    S.exams = S.exams || {}; S.exams[m.id] = {best: Math.max(prev.best || 0, pct), pass: !!(prev.pass || pass), n: (prev.n || 0) + 1, at: dkey()}; save();
+    $("#qres", root).textContent = `You scored ${score} of ${qs.length} (${pct}%). ` + (pass ? (first ? `${m.code} passed: ${m.credits} credits earned.` : "Passed again.") : `The pass mark is ${P.examPass}%. Review the lessons and try again; you'll get a new set of questions.`);
+    const nx = nextStep();
+    $("#qnext", root).innerHTML = `<div class="chips" style="margin-top:10px"><a class="btn" href="#module/${m.id}">Back to ${esc(m.code)}</a>${pass && nx ? `<a class="btn ghost" href="${nx.exam ? "#exam/" + nx.m.id : "#lesson/" + nx.id}">Next: ${esc(nx.m.code)}</a>` : ""}<a class="btn ghost" href="#transcript">Transcript</a></div>`;
+    $("button[type=submit]", root).disabled = true;
+    if(first){ award(200, "exam", $("#qres", root)); sfx("win"); confetti(); const mk = modMark(m);
+      setTimeout(() => celebrate("Module passed", `${m.code} ${m.title}`, `Module mark ${mk}% · ${resultOf(mk).toLowerCase()} · ${m.credits} credits`, achSVG(true, 64)), 900);
+      if(degreeStats().done === P.modules.length) setTimeout(() => celebrate("Course complete", P.title, "You have passed every module. Your transcript is ready.", achSVG(true, 64)), 2400); }
+    else if(!pass) sfx("bad");
+  }; }};
+};
+VIEWS.transcript = () => {
+  const P = PG(), d = degreeStats();
+  const rows = P.years.map(y => `<section class="card"><h2 style="font-size:19px">${esc(y.title)} · ${esc(y.sub)}</h2><ul class="clean tr-rows">${y.modules.map(m => { const mk = modMark(m), st = modState(m); return `<li><a href="#module/${m.id}"><span class="tr-code">${esc(m.code)}</span><span class="grow"><span class="t">${esc(m.title)}</span><span class="s">${m.credits} credits · ${st === "done" ? esc(resultOf(mk)) : st === "locked" ? "Not yet available" : modLessonsDone(m) ? "In progress" : "Not started"}</span></span><span class="tr-mark">${mk != null ? mk + "%" : "–"}</span></a></li>`; }).join("")}</ul></section>`).join("");
+  const text = [P.title + " · Anima transcript", ...P.modules.map(m => `${m.code}  ${m.title}  ${m.credits} cr  ${modMark(m) != null ? modMark(m) + "%" : "-"}`), `Credits ${d.cr}/${d.tot}` + (d.avg != null ? `, weighted average ${d.avg}%` : "")].join("\n");
+  return {title:"Transcript", html:`<a class="small" href="#academy">← Academy</a><h1>Transcript</h1><p class="muted" style="margin:0">${esc(P.title)}. Module marks are 40% lesson quizzes and 60% the best exam; ${P.distinction}% or more is a distinction.</p>
+<section class="card grid3"><div class="stat"><b>${d.cr}</b><span>of ${d.tot} credits</span></div><div class="stat"><b>${d.done}/${d.n}</b><span>modules passed</span></div><div class="stat"><b>${d.avg != null ? d.avg + "%" : "–"}</b><span>weighted average</span></div></section>
+${rows}<div class="chips" style="justify-content:center"><button class="btn ghost" type="button" id="cpTr">Copy transcript</button></div>
+<p class="tiny muted" style="text-align:center">A record of self-study in Anima, not an accredited qualification.</p>`,
+  after: root => { $("#cpTr", root).onclick = () => { try { navigator.clipboard.writeText(text).then(() => toast("Transcript copied"), () => toast("Couldn't copy here")); } catch(e){ toast("Couldn't copy here"); } }; }};
+};
 VIEWS.track = id => {
   const tr = A.tracks.find(t => t.id === id); if(!tr) return VIEWS.academy();
   const groups = tr.groups || [{title:null, lessons:tr.lessons}];
@@ -383,37 +468,30 @@ ${groups.map(g => `<section class="card">${g.title ? `<h2 style="font-size:20px"
 };
 VIEWS.lesson = id => {
   const l = A.lessons[id]; if(!l) return VIEWS.academy();
-  const tr = A.tracks.find(t => t.id === l.track), i = tr.lessons.indexOf(id);
+  const mod = PG() && PG().modOf[id];
+  const tr = mod ? {id:mod.id, title:mod.code + " " + mod.title, color:mod.color, lessons:mod.lessons, href:"#module/" + mod.id} : Object.assign({href:"#track/" + l.track}, A.tracks.find(t => t.id === l.track)), i = tr.lessons.indexOf(id);
   const secs = l.sections.filter(s => !s.lv || lvAtLeast(s.lv));
   const hidden = l.sections.length - secs.length;
   const ctxPart = ((l.refs || "").match(/ST (I-II|II-II|III|I)\b/) || [])[1];
-  return {title:l.title, html:`<a class="small" href="#track/${tr.id}">← ${esc(tr.title)}</a>
-<div class="kicker" style="color:${tr.color}">Lesson ${i+1} of ${tr.lessons.length} · ${l.mins} min</div><h1>${esc(l.title)}</h1><p style="margin:0"><span class="ref" style="background:var(--th-bg)">${stLinks(esc(l.refs))}</span></p>
+  return {title:l.title, html:`<a class="small" href="${tr.href}">← ${esc(tr.title)}</a>
+<div class="kicker" style="color:${tr.color}">${mod ? esc(mod.code) + " · " : ""}Lesson ${i+1} of ${tr.lessons.length} · ${l.mins} min</div><h1>${esc(l.title)}</h1><p style="margin:0"><span class="ref" style="background:var(--th-bg)">${stLinks(esc(l.refs))}</span></p>
 ${levelSeg()}
 ${hidden ? `<p class="tiny muted" style="margin:0">${hidden} more section${hidden > 1 ? "s" : ""} at the ${S.level === "plain" ? "Student and Clinical levels" : "Clinical level"}.</p>` : ""}
 ${secs.map(s => `<section class="card ${s.kind || ""} prose">${s.kind ? `<div class="kicker">${esc(({ev:"The evidence",th:"The Thomistic lens",cl:"In the clinic",pr:"Practice",deep:"Going deeper"})[s.kind])}</div>` : ""}<h2 style="font-size:21px;margin-bottom:6px">${esc(s.h)}</h2>${md(s.body, ctxPart)}</section>`).join("")}
 ${l.mem ? `<section class="card mem"><div class="kicker">Remember this</div><dl class="keys">${l.mem.keys.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl><h2 class="mem-h">Test yourself</h2><p class="small muted" style="margin:0 0 6px">Answer before you look. Your answers schedule each card for spaced review.</p>${l.mem.cards.map((c, i) => recallHTML(`L:${l.id}:${i}`, c[0], c[1])).join("")}</section>` : ""}
 ${l.sources ? `<section class="card"><div class="kicker">Sources</div><div class="small">${md(l.sources)}</div></section>` : ""}
 <section class="card quiz" aria-labelledby="qh"><h2 id="qh" style="font-size:21px">Check your understanding</h2><p class="small muted" style="margin-top:2px">${l.quiz.length} questions. Pass mark: ${Math.ceil(l.quiz.length*0.6)}.</p>
-<form id="quiz">${l.quiz.map((q, qi) => `<fieldset><legend>${qi+1}. ${inline(q.q)}</legend>${q.o.map((o, oi) => `<label class="opt"><input type="radio" name="q${qi}" value="${oi}"><span>${inline(o)}</span></label>`).join("")}<p class="why" id="why${qi}" hidden></p></fieldset>`).join("")}
+<form id="quiz">${l.quiz.map((q, qi) => `<fieldset><legend>${qi+1}. ${inline(q.q)}</legend>${optsHTML(q, qi, l.id + ":" + qi)}<p class="why" id="why${qi}" hidden></p></fieldset>`).join("")}
 <button class="btn" type="submit">Check answers</button></form><p id="qres" role="status" style="font-weight:700"></p></section>
-<div class="row small">${i > 0 ? `<a href="#lesson/${tr.lessons[i-1]}">← Previous lesson</a>` : "<span></span>"}${i < tr.lessons.length - 1 ? `<a href="#lesson/${tr.lessons[i+1]}">Next lesson →</a>` : `<a href="#track/${tr.id}">Back to the track</a>`}</div>`,
+<div class="row small">${i > 0 ? `<a href="#lesson/${tr.lessons[i-1]}">← Previous lesson</a>` : "<span></span>"}${i < tr.lessons.length - 1 ? `<a href="#lesson/${tr.lessons[i+1]}">Next lesson →</a>` : mod ? `<a href="#module/${mod.id}">${esc(mod.code)} exam →</a>` : `<a href="${tr.href}">Back to the track</a>`}</div>`,
   after: root => { bindLevel(root); bindRecall(root); $("#quiz", root).onsubmit = e => {
-    e.preventDefault(); let score = 0, answered = 0;
-    l.quiz.forEach((q, qi) => {
-      const c = $(`input[name=q${qi}]:checked`, root); const why = $("#why" + qi, root);
-      $$(`input[name=q${qi}]`, root).forEach(inp => inp.closest(".opt").classList.remove("right","wrong"));
-      if(!c){ why.hidden = false; why.textContent = "Choose an answer."; return; }
-      answered++; const ok = +c.value === q.a; if(ok) score++;
-      c.closest(".opt").classList.add(ok ? "right" : "wrong");
-      if(!ok) $$(`input[name=q${qi}]`, root)[q.a].closest(".opt").classList.add("right");
-      why.hidden = false; why.innerHTML = (ok ? "<b>Correct.</b> " : "<b>Not quite.</b> ") + inline(q.why);
-    });
+    e.preventDefault(); const {score, answered} = gradeQuiz(root, l.quiz);
     if(answered < l.quiz.length){ $("#qres", root).textContent = "Answer every question to finish the lesson."; return; }
     const pass = score >= Math.ceil(l.quiz.length * 0.6);
     const prev = S.lessons[id] || {}; S.lessons[id] = {done: prev.done || pass, score: Math.max(prev.score || 0, score), at: dkey()}; if(pass && !prev.done){ award(100, "lesson"); sfx("win"); confetti(); if(l.mem){ S.srs = S.srs || {}; l.mem.cards.forEach((c, ci) => { const cid = `L:${l.id}:${ci}`; if(!S.srs[cid]) S.srs[cid] = {b:0, d:dkey(addDays(new Date(), 1))}; }); } }
     if(pass) bumpStreak(); save();
     $("#qres", root).textContent = `You scored ${score} of ${l.quiz.length}. ` + (pass ? "Lesson complete." : "Have another look at the lesson and try again.");
+    if(pass && !prev.done && mod && examReady(mod)) setTimeout(() => toast(`All ${mod.code} lessons done: the module exam is open`), 1200);
   }; }};
 };
 VIEWS.series = arg => {
@@ -569,7 +647,7 @@ VIEWS.theories = () => {
 <section class="card"><ul class="clean list">${rs.map(r => `<li><a href="#reading/${r.id}/theory"><span class="grow"><span class="t">${esc(r.theory.name)}</span><span class="s">${esc(r.theory.who)} · in “${esc(r.title)}”</span></span>${I.chev}</a></li>`).join("")}</ul></section>`};
 };
 VIEWS.progress = () => {
-  const lessonsDone = Object.values(S.lessons).filter(x => x.done).length, totalL = A.tracks.filter(t => t.status === "open").reduce((n, t) => n + t.lessons.length, 0);
+  const lessonsDone = Object.values(S.lessons).filter(x => x.done).length, totalL = PG() ? PG().modules.reduce((n, m) => n + m.lessons.length, 0) : A.tracks.filter(t => t.status === "open").reduce((n, t) => n + t.lessons.length, 0);
   return {title:"Progress", html:`<h1>Your progress</h1><p class="muted" style="margin:0">Saved on this device only. Nothing is sent anywhere.</p>
 <div class="grid2"><div class="stat card"><b>${streakNow()} days</b><span>current streak</span></div><div class="stat card"><b>${S.streak.best || 0} days</b><span>best streak</span></div><div class="stat card"><b>${Object.keys(S.read).length} of ${A.readings.length}</b><span>daily readings</span></div><div class="stat card"><b>${lessonsDone} of ${totalL}</b><span>lessons passed</span></div></div>
 ${(() => { const v = Object.values(S.srs || {}); return `<section class="card"><h2 style="font-size:20px">Memory</h2><div class="grid3"><div class="stat"><b>${v.length}</b><span>cards in deck</span></div><div class="stat"><b>${srsDue().length}</b><span>due today</span></div><div class="stat"><b>${v.filter(x => x.b >= 4).length}</b><span>long-term (35+ days)</span></div></div><a class="small" href="#review">Review now</a> · <a class="small" href="#threads">Threads</a></section>`; })()}

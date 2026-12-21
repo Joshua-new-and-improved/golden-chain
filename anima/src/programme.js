@@ -1,0 +1,77 @@
+A.pack("academy", A => {
+/* The Academy as a degree: years → modules (code, credits, prerequisites, outcomes) → lessons.
+   Lesson ids are unchanged, so saved progress carries over. */
+A.programme = {
+  title: "Psychology and the Person",
+  award: "Anima certificate in Psychology and the Person",
+  passMark: 50, distinction: 75, examPass: 60, examSize: 12,
+  years: [
+    {n:1, title:"Year 1", sub:"Foundations", modules:[
+      {code:"PSY 101", title:"Psychology as a science", credits:12, color:"#5A2A55", prereq:[],
+       desc:"Where psychology came from, how psychologists know what they know, and the statistics you need to read research.",
+       outcomes:["Explain the main schools and perspectives in psychology and the biopsychosocial model","Evaluate research designs, reliability, validity and the replication crisis","Interpret descriptive statistics, p-values, effect sizes and confidence intervals"],
+       lessons:["psy-history","psy-methods","psy-stats","core-mindbrain"]},
+      {code:"PSY 102", title:"Mind, brain and behaviour", credits:12, color:"#1F5F6B", prereq:["PSY 101"],
+       desc:"Sensation, consciousness, learning, memory, thinking, language and intelligence.",
+       outcomes:["Describe the major theories of perception, learning and memory","Explain how language and thinking develop and where they go wrong","Evaluate theories and measurement of intelligence, including in South Africa"],
+       lessons:["core-sensation","core-consciousness","core-learning","core-cognition","core-thinking","core-language","core-intelligence"]},
+      {code:"PSY 103", title:"Motivation, emotion and health", credits:12, color:"#9C4A26", prereq:["PSY 101"],
+       desc:"Why we act, how emotions work and are regulated, and how stress gets under the skin.",
+       outcomes:["Compare drive, incentive and evolutionary theories of motivation","Evaluate the major theories of emotion and emotion regulation","Apply stress, coping and adherence research to South African health problems"],
+       lessons:["core-motivation","core-emotion","core-health"]},
+      {code:"PHI 101", title:"The soul and its powers", credits:12, color:"#6B4E16", prereq:[],
+       desc:"Thomistic anthropology I: soul, powers, the inner senses and the intellect.",
+       outcomes:["Explain Aquinas's account of the soul as the form of the body","Map the powers of the soul, including the inner senses and cogitative power","Relate the Thomistic account of knowing to cognitive psychology"],
+       lessons:["th-soul","th-powers","th-inner","th-intellect"]}
+    ]},
+    {n:2, title:"Year 2", sub:"The person in development and society", modules:[
+      {code:"PSY 201", title:"Developmental psychology", credits:16, color:"#34664A", prereq:["PSY 102"],
+       desc:"Lifespan development and the great stage theories, attachment and moral growth.",
+       outcomes:["Compare Piaget, Vygotsky and Erikson and evaluate the evidence for each","Explain attachment theory and its research base","Evaluate theories of moral development alongside Aquinas's account of conscience and prudence"],
+       lessons:["core-development","dev-theories","core-attachment","dev-moral"]},
+      {code:"PSY 202", title:"Theories of personality", credits:16, color:"#5A2A55", prereq:["PSY 101"],
+       desc:"Psychodynamic, humanistic and existential, trait and social-cognitive theories, and the evidence for each.",
+       outcomes:["Explain and critique psychodynamic, humanistic, trait and social-cognitive theories","Evaluate personality research using replication and meta-analytic evidence","Relate personality theory to Aquinas on passions, habits and the last end"],
+       lessons:["pers-psychodynamic","pers-humanistic","pers-traits","pers-social-cognitive"]},
+      {code:"PSY 203", title:"Social psychology", credits:16, color:"#1F5F6B", prereq:["PSY 101"],
+       desc:"Social influence, attitudes and persuasion, prejudice and intergroup relations in South Africa.",
+       outcomes:["Explain conformity, obedience and their replication record","Apply attitude, persuasion and dissonance theories","Evaluate theories and interventions for prejudice in South African contexts"],
+       lessons:["core-social","soc-attitudes","soc-prejudice"]},
+      {code:"PHI 201", title:"Will, passions and virtue", credits:16, color:"#6B4E16", prereq:["PHI 101"],
+       desc:"Thomistic anthropology II: free choice, the eleven passions, habits and the virtues.",
+       outcomes:["Explain intellect, will and free choice in Aquinas","Analyse the eleven passions and compare them with modern emotion theory","Explain how habits and virtues form character"],
+       lessons:["th-will","th-passions","th-eleven","th-habits","th-virtue"]}
+    ]},
+    {n:3, title:"Year 3", sub:"Psychopathology and intervention", modules:[
+      {code:"PSY 301", title:"Psychopathology", credits:16, color:"#7A2E3A", prereq:["PSY 202"],
+       desc:"What counts as a disorder, how disorders are classified, and six conditions in depth.",
+       outcomes:["Evaluate definitions and classification systems, including DSM-5-TR, ICD-11 and HiTOP","Describe the presentation and assessment of anxiety, depression, ADHD, PTSD, bipolar disorder and autism","Build a biopsychosocial formulation that includes culture"],
+       lessons:["path-models","anx-what","anx-assess","dep-what","dep-assess","adhd-what","adhd-assess","ptsd-what","bp-what","asd-what","asd-school"]},
+      {code:"PSY 302", title:"Psychological interventions", credits:16, color:"#2C5A7A", prereq:["PSY 301"],
+       desc:"How therapy works and what the evidence shows for each condition.",
+       outcomes:["Explain the mechanisms of CBT, behavioural activation, exposure and EMDR","Summarise treatment evidence for the six conditions studied","Explain common factors and the alliance in therapy outcome"],
+       lessons:["tx-cbt","tx-ba","tx-exposure","tx-emdr","anx-treat","dep-treat","adhd-treat","ptsd-treat","bp-treat","tx-outcome"]},
+      {code:"PSY 303", title:"Assessment and professional ethics", credits:16, color:"#4A4A6A", prereq:["PSY 101"],
+       desc:"Psychometrics in South Africa and the HPCSA's ethical rules.",
+       outcomes:["Evaluate tests for reliability, validity and fairness in South Africa","Apply the HPCSA ethical rules to practice dilemmas"],
+       lessons:["tx-psychometrics","tx-ethics"]},
+      {code:"PSY 304", title:"Community and critical psychology", credits:16, color:"#34664A", prereq:["PSY 203"],
+       desc:"Prevention, ecology and empowerment; liberation and decolonial psychology in South Africa.",
+       outcomes:["Apply ecological and prevention frameworks to South African problems","Explain empowerment and participatory action research","Evaluate critical, liberation and decolonial critiques of psychology"],
+       lessons:["com-community","com-critical"]}
+    ]},
+    {n:4, title:"Honours", sub:"Integration seminar", modules:[
+      {code:"INT 401", title:"Psychology and the Catholic vision of the person", credits:32, color:"#B08A1E", prereq:["PHI 201","PSY 302"],
+       desc:"Integrating psychology with Thomistic anthropology and pastoral practice.",
+       outcomes:["Explain the Catholic Christian Meta-Model of the Person","Assess the contributions of Allers, Baars and Terruwe, and Vitz","Apply integration to scrupulosity, spiritual direction and work with Catholic clients"],
+       lessons:["int-metamodel","int-pioneers","int-scrupulosity","int-direction","int-clients"]}
+    ]}
+  ]
+};
+const P = A.programme;
+P.modules = [];
+P.years.forEach(y => y.modules.forEach(m => { m.id = m.code.replace(/\s/g, "").toLowerCase(); m.year = y.n; P.modules.push(m); }));
+P.byCode = Object.fromEntries(P.modules.map(m => [m.code, m]));
+P.byId = Object.fromEntries(P.modules.map(m => [m.id, m]));
+P.modOf = {}; P.modules.forEach(m => m.lessons.forEach(l => { P.modOf[l] = m; }));
+});
