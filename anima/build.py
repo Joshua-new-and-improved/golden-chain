@@ -8,7 +8,7 @@ from summa_lib import extract, question, clean, P as SUMMA_PARTS
 ROOT = pathlib.Path(__file__).resolve().parent
 SRC, PACKS = ROOT / "src", ROOT / "packs"
 GROUPS = {"readings": ["readings1.js", "readings2.js", "readings3.js", "deep-advent.js","deep-christmas.js","deep-ordinary.js","deep-lent.js","deep-easter.js","memory.js","theory1.js","theory2.js", "fields.js"],
-          "academy": ["academy1.js", "academy2.js", "academy3.js", "academy4.js", "academy-core-deep.js", "academy-core-new.js", "academy-theory1.js", "academy-theory2.js", "academy-depth1.js", "academy-depth2.js", "academy-y1a.js", "academy-y1b.js", "programme.js"],
+          "academy": ["academy1.js", "academy2.js", "academy3.js", "academy4.js", "academy-core-deep.js", "academy-core-new.js", "academy-theory1.js", "academy-theory2.js", "academy-depth1.js", "academy-depth2.js", "academy-y1a.js", "academy-y1b.js", "academy-y1c.js", "academy-y1d.js", "academy-y1e.js", "programme.js"],
           "series": ["series.js"], "terms": ["terms.js"], "questions": ["questions.js"]}
 h8 = lambda b: hashlib.sha256(b).hexdigest()[:10]
 
@@ -50,7 +50,7 @@ for part, q in sorted(need):
     except FileNotFoundError: continue
     out = {"p": part, "q": q, "t": d.get("title", ""), "i": clean(" ".join(d.get("outer", {}).get("text", [])[:1])), "a": {}}
     for k, art in d.get("article", {}).items():
-        out["a"][k] = {"t": clean(art["title"][0]),
+        out["a"][k] = {"t": clean((art.get("title") or [""])[0]),
                        "o": [clean(" ".join(o["text"])) for o in art.get("objections", {}).values()],
                        "c": clean(" ".join(art.get("counter", []))),
                        "b": [clean(x) for x in art.get("body", [])],

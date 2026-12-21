@@ -2341,6 +2341,1026 @@ mem:{keys:[["Mind–body positions","Dualism (two substances), materialism (iden
 });
 
 A.pack("academy", A => {
+/* Year 1 at degree depth, part 3: PSY 102 sensation, perception, consciousness, learning (Weiten chs 4–6). */
+const L = o => { A.lessons[o.id] = Object.assign({track:"core"}, o); };
+
+L({id:"core-sensation", title:"Sensation: how the senses work", refs:"Weiten ch. 4 · Fechner · Hubel & Wiesel (1959) · Melzack & Wall (1965) · ST I q.78 a.3; q.17 a.2", mins:24,
+outcomes:["Distinguish sensation from perception and explain transduction","Explain absolute and difference thresholds, Weber's law, signal-detection theory and sensory adaptation","Describe the eye, the retina (rods and cones) and visual pathways, including feature detectors","Explain trichromatic and opponent-process theories of colour vision","Describe hearing, including place and frequency theories, and the skin, chemical and body senses","Explain gate-control theory of pain","Explain Aquinas's account of the external senses and why the senses are not deceived about their proper objects"],
+sections:[
+ {h:"Sensation and perception", body:`**Sensation** is the stimulation of sense organs and the conversion of physical energy into neural signals. **Perception** is the selection, organisation and interpretation of those signals into meaningful experience. In practice they blend, but the distinction helps: your eyes register patterns of light (sensation); your brain sees a friend's face (perception).
+
+Every sense performs **transduction**: converting one form of energy (light, sound waves, pressure, chemicals) into the electrochemical language of neurons. Specialised **receptor** cells do this, and each sense has its own pathway to the brain. Johannes Müller's 'doctrine of specific nerve energies' observed that what we experience depends on which nerve is stimulated, not on how: pressing on your closed eye produces flashes of light.`},
+ {h:"Psychophysics: measuring the senses", body:`**Psychophysics**, founded by Gustav Fechner, studies how physical stimuli relate to psychological experience.
+
+- The **absolute threshold** is the minimum stimulus intensity detected 50% of the time. Human senses are remarkably sensitive: on a clear dark night we could, in principle, see a candle flame far away.
+- The **difference threshold** or **just noticeable difference (JND)** is the smallest change we can detect. **Weber's law** states that the JND is a constant **proportion** of the original stimulus. If you can notice adding 1 kg to 50 kg, you need about 2 kg to notice a change in 100 kg. We notice relative, not absolute, change.
+- **Signal-detection theory** recognises that detection depends not only on sensitivity but on **decision criteria**: expectations, motivation and fatigue. A radiologist scanning X-rays makes **hits**, **misses**, **false alarms** and **correct rejections**; a cautious one makes more false alarms but fewer misses. The theory is widely used in medical diagnosis and security screening.
+- **Sensory adaptation** is the gradual decline in sensitivity to unchanging stimulation: you stop noticing the smell of your own house. It frees attention for change, which is usually what matters.
+
+**Subliminal perception**, the registration of stimuli below awareness, is real in the laboratory: very brief images can subtly influence judgements. But claims that hidden messages in advertising or music powerfully control behaviour are not supported.`},
+ {h:"Vision", body:`Light enters through the **cornea** and **pupil**, whose size is adjusted by the **iris**. The **lens** focuses the image on the **retina**, the light-sensitive layer at the back of the eye, a process called **accommodation**. Nearsightedness and farsightedness arise when the image is focused in front of or behind the retina.
+
+The retina contains two kinds of receptors:
+
+- **Cones**: concentrated in the **fovea**, the centre of sharpest vision; responsible for colour and fine detail; work best in bright light.
+- **Rods**: spread through the periphery; very sensitive in dim light, but not to colour. This is why you see faint stars better out of the corner of your eye, and why colours fade at dusk. **Dark adaptation** takes about 30 minutes as rods regain sensitivity.
+
+Signals pass to **bipolar** and **ganglion cells**, whose axons form the **optic nerve**. Where it leaves the eye there are no receptors: the **blind spot**, which the brain fills in. At the **optic chiasm**, fibres from the inner half of each retina cross, so each hemisphere receives information from the opposite visual field. Signals travel via the **thalamus** to the **primary visual cortex** in the occipital lobe.
+
+David Hubel and Torsten Wiesel (1959), recording from single cells in cats' visual cortex, discovered **feature detectors**: neurons responding selectively to lines of a particular orientation, movement or edges. Information then flows along two streams: a **'what' pathway** (to the temporal lobe, recognising objects) and a **'where/how' pathway** (to the parietal lobe, location and action).`},
+ {h:"Colour vision", body:`Two theories, once seen as rivals, both turned out to be right at different stages:
+
+- **Trichromatic theory** (Young and Helmholtz): the retina has three types of cones, most sensitive to short (blue), medium (green) and long (red) wavelengths; all colours arise from their combined activity. **Colour blindness**, usually red–green and far more common in males because the relevant genes are on the X chromosome, results from missing or abnormal cones.
+- **Opponent-process theory** (Hering): colour is coded in opposing pairs, red versus green, blue versus yellow and black versus white. It explains **afterimages**: stare at a red patch and then look at a white wall, and you see green.
+
+The modern synthesis: trichromatic coding happens in the cones; opponent coding happens later, in retinal ganglion cells and the thalamus.`},
+ {h:"Hearing and the other senses", body:`**Sound** is vibration travelling through a medium as waves. **Amplitude** is experienced as **loudness** (measured in decibels); **frequency** as **pitch** (measured in hertz; humans hear roughly 20 to 20,000 Hz); and complexity of the wave as **timbre**.
+
+Sound waves are funnelled by the outer ear to the **eardrum**, transmitted through three tiny bones (hammer, anvil, stirrup) to the **cochlea**, a fluid-filled coil in the inner ear. Waves in the fluid move the **basilar membrane**, bending **hair cells** that transduce vibration into neural signals. How is pitch coded? **Place theory** (Helmholtz, refined by Békésy) holds that different frequencies vibrate different places on the membrane. **Frequency theory** holds that the firing rate matches the sound's frequency. Both operate: frequency coding for low pitches, place coding for high. Prolonged exposure to loud noise damages hair cells permanently, a real risk with earphones.
+
+**Taste** (gustation) has five basic qualities, sweet, sour, salty, bitter and umami, detected by taste buds, though flavour depends heavily on **smell** (olfaction), which is why food is bland with a cold. Smell is unusual in projecting directly to the limbic system, which may explain its strong links with memory and emotion.
+
+The **skin senses** register pressure, temperature and pain. The **kinaesthetic** system monitors the position of body parts, and the **vestibular** system in the inner ear monitors balance; conflicts between vestibular and visual signals cause motion sickness.`},
+ {h:"Pain", body:`Pain signals travel along two kinds of fibres: fast, myelinated **A-delta fibres** (sharp, immediate pain) and slow, unmyelinated **C fibres** (dull, aching pain). But pain is not a simple readout of tissue damage. Soldiers with severe wounds sometimes report little pain; people can feel pain in a limb that has been amputated (**phantom limb pain**); and anxiety, attention and meaning powerfully affect how much it hurts.
+
+Ronald Melzack and Patrick Wall's **gate-control theory** (1965) proposed that incoming pain signals pass through a 'gate' in the spinal cord that can be opened or closed by other input: rubbing an injury stimulates other fibres that partly close the gate, and signals descending from the brain, shaped by attention, mood and expectation, can close or open it. The brain also releases **endorphins** that dampen pain. Gate-control theory transformed pain treatment, supporting psychological interventions such as CBT for chronic pain, and it shows clearly that pain is a biopsychosocial experience.`},
+ {h:"Applying it", kind:"pr", body:`- Why does a hospital radiologist's error rate depend partly on how worried they are about missing a tumour? (**Signal-detection theory**: the decision criterion shifts; a cautious criterion means fewer misses but more false alarms.)
+- Why do you notice a clock ticking only when it stops? (**Sensory adaptation** and our sensitivity to change.)
+- A chronic pain patient says, 'If it's psychological, it isn't real.' How would you answer? (Gate-control theory: pain is always real and always involves the brain; psychological factors open or close the gate, so psychological treatment can genuinely reduce pain.)
+
+**Self-test:** which receptors would you rely on to see a faint star, and where on the retina are they most concentrated?`},
+ {h:"What the senses cannot get wrong", kind:"th", body:`Aquinas held that each sense has a **proper object**: colour for sight, sound for hearing. About its proper object a sense is not deceived, except by accident, as when the organ is diseased; error arises mainly in judgements about what the coloured thing is, or where it is (ST I q.17 a.2). Modern perception science largely agrees: most 'illusions' are errors of interpretation, not of raw sensation.
+
+This is the root of Thomistic **realism**: through the senses we are really in contact with the world, not merely with our own sensations.`}
+],
+theo:{h:"The senses receive form without matter", body:`**The five external senses (ST I q.78 a.3).** Aquinas asks whether the five external senses are suitably distinguished. He answers that senses are distinguished by the kind of change (*immutatio*) the sense organ undergoes from its object. In sight, the change is most 'spiritual': the eye does not become coloured, yet it receives colour. In hearing and smell there is also a physical change in the object (sound requires vibration; smell some alteration in the body). Touch and taste involve the most physical change. He ranks sight as the most 'spiritual' and therefore the noblest sense, the one that shows us the most differences between things.
+
+**Form without matter.** Following Aristotle, Aquinas teaches that a sense receives the **form** of a sensible object **without its matter**, as wax receives the shape of a signet ring without its gold or iron. When you see a red apple, the apple's redness is present in your seeing in a new way, called **intentional being** (*esse intentionale*), not as a physical coating on your eye. Transduction is a remarkable modern parallel: physical energy is turned into a neural code that carries information about the object without being the object.
+
+**Truth and the senses (ST I q.17 a.2).** Aquinas asks whether falsity is in the senses. Because each sense is naturally ordered to its proper object, it is not deceived about it except by accident (a fevered tongue tastes sweet things as bitter). Falsity in the strict sense is found in **judgement**, the act of the intellect affirming or denying, which is why perception can be trained and corrected by reason.
+
+**Why it matters.** The Church has consistently defended a **realist** philosophy that holds we can know reality, not only appearances. St John Paul II's *Fides et Ratio* calls for a philosophy of 'genuinely metaphysical range', capable of transcending empirical data to reach truth (§83). For a psychologist this is practical: clients are not trapped in their perceptions, because perception is open to correction by evidence and reason, the assumption behind every cognitive therapy.`,
+ terms:[["Proper object (proper sensible)","What a single sense alone perceives: colour for sight, sound for hearing."],["Intentional being (esse intentionale)","The way a form exists in a knower, as information about the object, rather than physically."],["Immutatio","The change undergone by a sense organ in sensing; Aquinas distinguishes 'spiritual' and 'natural' changes."],["Realism","The view that we know the world as it is, through the senses and intellect, not just our ideas of it."]],
+ read:"ST I q.78 a.3; ST I q.17 a.2; Fides et Ratio 83"},
+terms:[["Sensation and perception","Converting energy into neural signals, versus organising and interpreting them."],["Transduction","Conversion of physical energy into neural impulses by receptors."],["Absolute threshold","The minimum stimulus detected 50% of the time."],["Weber's law","The JND is a constant proportion of the original stimulus."],["Signal-detection theory","Detection depends on sensitivity and decision criteria."],["Rods and cones","Receptors for dim light and peripheral vision, versus colour and detail."],["Feature detectors","Neurons responding to specific features such as lines and edges."],["Trichromatic and opponent-process theories","Three cone types; opposing colour pairs explain afterimages."],["Place and frequency theories","Pitch coded by location on the basilar membrane or by firing rate."],["Gate-control theory","Pain signals are modulated by a spinal 'gate' influenced by other input and the brain."]],
+sources:`Weiten, W. (2017) *Psychology: Themes and Variations*, 10th edn. Boston: Cengage, ch. 4. Hubel, D.H. & Wiesel, T.N. (1959) Receptive fields of single neurones in the cat's striate cortex. *Journal of Physiology*, 148(3), 574–591. Melzack, R. & Wall, P.D. (1965) Pain mechanisms: a new theory. *Science*, 150(3699), 971–979. Goldstein, E.B. & Brockmole, J.R. (2017) *Sensation and Perception*, 10th edn. Boston: Cengage. John Paul II (1998) *Fides et Ratio*. Aquinas, *Summa Theologiae* I q.17 a.2; I q.78 a.3.`,
+quiz:[
+ {q:"Converting light into neural signals is called:", o:["Perception","Transduction","Adaptation","Accommodation"], a:1, why:"Performed by receptors."},
+ {q:"Weber's law states that the JND is:", o:["A constant amount","A constant proportion of the stimulus","Zero for strong stimuli","Unrelated to intensity"], a:1, why:"Relative, not absolute, change."},
+ {q:"Signal-detection theory adds which factor to sensitivity?", o:["Receptor type","Decision criteria such as expectation and motivation","Wavelength","Myelin"], a:1, why:"Hits, misses, false alarms, correct rejections."},
+ {q:"Which receptors work best in dim light?", o:["Cones","Rods","Hair cells","Taste buds"], a:1, why:"Rods; cones need bright light."},
+ {q:"Hubel and Wiesel discovered:", o:["The blind spot","Feature detectors in the visual cortex","Opponent cells","The cochlea"], a:1, why:"Neurons tuned to orientation and movement."},
+ {q:"Seeing a green afterimage after staring at red supports:", o:["Trichromatic theory","Opponent-process theory","Place theory","Gate-control theory"], a:1, why:"Red–green opposition."},
+ {q:"Pitch is mainly coded by:", o:["Amplitude","Frequency and place on the basilar membrane","The eardrum's colour","Timbre"], a:1, why:"Both frequency and place theories operate."},
+ {q:"Which sense projects most directly to the limbic system?", o:["Vision","Hearing","Smell","Touch"], a:2, why:"Hence strong links with emotion and memory."},
+ {q:"Gate-control theory proposes that pain:", o:["Is a direct readout of tissue damage","Is modulated by a spinal gate influenced by other input and the brain","Has no psychological component","Is only in the mind"], a:1, why:"Melzack and Wall (1965)."},
+ {q:"For Aquinas (ST I q.17 a.2), the senses are not deceived about:", o:["Everything","Their proper objects, except by accident","Distances","What things are"], a:1, why:"Error is mainly in judgement."},
+ {q:"Aquinas ranks which sense as most 'spiritual'?", o:["Touch","Taste","Sight","Smell"], a:2, why:"ST I q.78 a.3."}],
+mem:{keys:[["Psychophysics","Absolute threshold, JND and Weber's law, signal detection, adaptation."],["Colour vision","Trichromatic in cones; opponent processes in ganglion cells and thalamus."],["Form without matter","Senses receive the form of objects in intentional being (ST I q.78 a.3)."]],
+ cards:[["What is the fovea?","The centre of the retina, packed with cones, where vision is sharpest."],["Why is red–green colour blindness more common in males?","The relevant genes are on the X chromosome."],["Name the five basic tastes.","Sweet, sour, salty, bitter, umami."],["Where does falsity lie for Aquinas?","Mainly in judgement, not in the senses' grasp of their proper objects."]]}
+});
+
+L({id:"core-perception", title:"Perception: organising and interpreting the world", refs:"Weiten ch. 4 · Wertheimer · Gregory · Simons & Chabris (1999) · ST I q.16 a.2; q.85 a.6", mins:23,
+outcomes:["Explain bottom-up and top-down processing and the role of perceptual sets","Describe Gestalt principles of organisation and figure–ground perception","Explain binocular and monocular depth cues","Describe perceptual constancies and explain classic illusions","Explain selective attention, inattentional blindness and change blindness","Discuss cultural influences on perception","Explain Aquinas's account of truth as conformity of intellect and reality"],
+sections:[
+ {h:"Bottom-up and top-down", body:`Perception combines two kinds of processing:
+
+- **Bottom-up processing** builds perception from basic features: lines, edges and colours detected by feature detectors are assembled into objects.
+- **Top-down processing** uses knowledge, expectations and context to interpret the input. You can read 'Th1s s3nt3nc3' because you expect English words.
+
+A **perceptual set** is a readiness to perceive in a particular way. The same ambiguous figure is seen as a young woman or an old woman depending on what one was shown first; a smudge on an X-ray is read differently by a radiologist told to look for a tumour. Perceptual sets explain both expertise and prejudice: we tend to see what we expect.`},
+ {h:"Gestalt organisation", body:`The Gestalt psychologists argued that perception is organised into wholes. Their principles still describe how the visual system groups elements:
+
+- **Figure and ground**: we separate an object (figure) from its background (ground). Reversible figures, such as the vase that is also two faces, show the brain switching interpretations.
+- **Proximity**: things close together are grouped.
+- **Similarity**: similar things are grouped.
+- **Continuity**: we follow smooth, continuous lines.
+- **Closure**: we fill in gaps to perceive complete shapes.
+- **Simplicity (Prägnanz)**: we perceive the simplest organisation that fits the input.
+- **Common fate**: things that move together are grouped.
+
+Designers use these principles constantly: a well-designed form or app groups related items by proximity and similarity.`},
+ {h:"Depth perception", body:`The retina is a two-dimensional surface, yet we see a three-dimensional world. The brain uses cues:
+
+**Binocular cues** (requiring both eyes):
+
+- **Retinal disparity**: each eye sees a slightly different image; the greater the difference, the closer the object. 3D films exploit this.
+- **Convergence**: the eyes turn inwards more for near objects.
+
+**Monocular (pictorial) cues** (available to one eye, used by artists):
+
+- **Linear perspective**: parallel lines appear to converge in the distance.
+- **Texture gradient**: texture becomes finer with distance.
+- **Interposition**: a nearer object partly blocks a farther one.
+- **Relative size** and **height in the plane**: smaller objects and those higher in the visual field appear farther away.
+- **Light and shadow**.
+- **Motion parallax**: when you move, near objects pass quickly and far objects slowly.
+
+Research with the **visual cliff** (Gibson and Walk) showed that crawling infants avoid an apparent drop, suggesting depth perception develops early, though experience with crawling sharpens it.`},
+ {h:"Constancies and illusions", body:`**Perceptual constancy** is the tendency to experience a stable object despite changing sensory input. A door looks rectangular as it swings open even though its retinal image becomes a trapezoid (**shape constancy**); a friend walking away does not seem to shrink (**size constancy**); white paper looks white in shade or sunlight (**brightness and colour constancy**).
+
+**Illusions** are revealing because they show the brain's normally useful assumptions misfiring:
+
+- In the **Müller-Lyer illusion**, two equal lines look different lengths depending on whether their ends have inward or outward 'fins'. Richard Gregory proposed that we read the fins as depth cues, like the corners of a room or building, and apply size constancy. Cross-cultural research in the 1960s, including some in southern Africa, found that people raised in less 'carpentered' environments were less susceptible, though later studies complicate this.
+- In the **Ponzo illusion**, converging lines make the upper of two equal bars look longer.
+- The **moon illusion**: the moon looks larger near the horizon, probably because distance cues make it seem farther away.
+
+Illusions do not show perception is unreliable; they show it relies on intelligent inference that is usually right.`},
+ {h:"Attention", body:`We cannot process everything at once. **Selective attention** focuses on some inputs and filters out others, as at a noisy party where you follow one conversation, yet notice your own name spoken across the room (the **cocktail party effect**).
+
+Two striking demonstrations show how much we miss:
+
+- **Inattentional blindness**: in Simons and Chabris's (1999) study, about half of participants counting basketball passes failed to notice a person in a gorilla suit walking through the scene.
+- **Change blindness**: people often fail to notice large changes in a scene, even a change in the person they are talking to, if the change happens during a brief interruption.
+
+These findings matter far beyond the lab: eyewitness testimony, driving while using a phone (which impairs attention to the road even hands-free), and clinical observation all depend on what we attend to.
+
+**Culture** also shapes perception and attention. Research suggests that people from East Asian cultures attend more to context and relationships in a scene, and people from Western cultures more to focal objects, a pattern linked to holistic and analytic styles of thought.`},
+ {h:"Applying it", kind:"pr", body:`- An eyewitness is certain she saw a knife. What perceptual factors might have shaped her report? (**Top-down expectations**, **weapon focus** narrowing attention, stress, and possible **inattentional blindness** to other details.)
+- Why is texting while driving dangerous even if your eyes return to the road quickly? (Attention is limited; inattentional and change blindness increase.)
+- A client with social anxiety 'sees' disapproval on neutral faces. Which concept applies? (**Perceptual set** and top-down processing; therapy tests these interpretations.)
+
+**Self-test:** name two binocular and four monocular depth cues.`},
+ {h:"Seeing truly", kind:"th", body:`For Aquinas, the senses reach their proper objects reliably, but **truth and falsity** belong properly to the intellect's **judgement**: affirming that something is so. Most perceptual errors, from illusions to eyewitness mistakes, are errors of interpretation and inference, which can be corrected by better attention, evidence and reasoning.
+
+That is an encouraging view for a psychologist: perception is not a sealed box but an activity we can learn to perform better.`}
+],
+theo:{h:"Truth as conformity of mind and reality", body:`**Where truth is (ST I q.16 a.2).** Aquinas asks whether truth resides only in the intellect composing and dividing, that is, in judgement. He answers that truth is the **conformity** (*adaequatio*) of intellect and thing. The senses and the simple grasp of what something is (apprehension) can be 'true' in a sense, but truth is properly **known** only in judgement, when the intellect affirms that things are as it understands them. Thus 'truth is the adequation of thing and intellect' (*veritas est adaequatio rei et intellectus*), a definition Aquinas takes from Isaac Israeli and develops throughout his works.
+
+**Can the intellect be false? (ST I q.85 a.6).** About **what** a thing essentially is, the intellect is not deceived in itself, just as sight is not deceived about colour; but in **composing and dividing**, judging that this is that or attributing properties, it can be deceived, especially when it judges hastily or from appearances.
+
+**Attention and the will.** Aquinas also recognises that the will directs the intellect's attention: we consider what we choose to consider. This is why he treats **curiosity** (in the bad sense) and **studiousness** as moral matters (ST II-II q.166–167). Where we look shapes what we come to believe.
+
+**Why it matters.** Christianity treats truth as something we can and must seek. Jesus says, 'You will know the truth, and the truth will make you free' (John 8:32), and *Veritatis Splendor* (1993) teaches that freedom depends on truth. Perception research shows how expectation and attention distort judgement. The Thomistic answer is not scepticism but discipline: suspend hasty judgement, attend carefully, and test interpretations against reality, exactly the habits taught in good science and in cognitive therapy.`,
+ terms:[["Adaequatio rei et intellectus","Truth as the conformity of the intellect to the thing known."],["Apprehension","The intellect's simple grasp of what something is, before judging."],["Judgement (composition and division)","Affirming or denying something of something; where truth and falsity properly lie."],["Curiosity (vitium curiositatis)","For Aquinas, a disordered desire to know, opposed to studiousness."]],
+ read:"ST I q.16 a.1–2; ST I q.85 a.6; ST II-II q.167 a.1"},
+terms:[["Bottom-up / top-down processing","Building perception from features, versus interpreting through expectations and knowledge."],["Perceptual set","A readiness to perceive in a particular way."],["Gestalt principles","Proximity, similarity, continuity, closure, simplicity, common fate, figure–ground."],["Retinal disparity","Difference between the two eyes' images, a binocular depth cue."],["Motion parallax","Near objects move faster across the visual field than far ones when we move."],["Perceptual constancy","Perceiving stable size, shape and colour despite changing input."],["Müller-Lyer illusion","Equal lines appear unequal because of inward or outward fins."],["Inattentional blindness","Failing to notice an unexpected object while attending elsewhere."],["Change blindness","Failing to notice large changes in a scene."]],
+sources:`Weiten, W. (2017) *Psychology: Themes and Variations*, 10th edn. Boston: Cengage, ch. 4. Simons, D.J. & Chabris, C.F. (1999) Gorillas in our midst: sustained inattentional blindness for dynamic events. *Perception*, 28(9), 1059–1074. Gregory, R.L. (1997) *Eye and Brain*, 5th edn. Oxford: Oxford University Press. Segall, M.H., Campbell, D.T. & Herskovits, M.J. (1966) *The Influence of Culture on Visual Perception*. Indianapolis: Bobbs-Merrill. Nisbett, R.E. & Masuda, T. (2003) Culture and point of view. *PNAS*, 100(19), 11163–11170. Aquinas, *Summa Theologiae* I q.16 a.2; I q.85 a.6; II-II q.166–167.`,
+quiz:[
+ {q:"Reading 'Th1s s3nt3nc3' easily depends mainly on:", o:["Bottom-up processing","Top-down processing","Sensory adaptation","Retinal disparity"], a:1, why:"Expectations fill in the meaning."},
+ {q:"Perceiving a complete circle despite gaps is the Gestalt principle of:", o:["Proximity","Closure","Similarity","Common fate"], a:1, why:"We fill in gaps."},
+ {q:"Which is a binocular depth cue?", o:["Linear perspective","Retinal disparity","Interposition","Texture gradient"], a:1, why:"Requires two eyes."},
+ {q:"When you move, near objects pass quickly and far ones slowly. This cue is:", o:["Convergence","Motion parallax","Relative size","Closure"], a:1, why:"A monocular cue."},
+ {q:"A door looks rectangular as it opens. This is:", o:["Size constancy","Shape constancy","An illusion","Change blindness"], a:1, why:"Despite a trapezoid retinal image."},
+ {q:"Gregory explained the Müller-Lyer illusion as:", o:["Damaged cones","Misapplied depth cues and size constancy","Colour opponency","Inattention"], a:1, why:"The fins are read as corners."},
+ {q:"Missing a person in a gorilla suit while counting passes shows:", o:["Change blindness","Inattentional blindness","Sensory adaptation","Weber's law"], a:1, why:"Simons and Chabris (1999)."},
+ {q:"The visual cliff studies suggested that depth perception:", o:["Is absent in infants","Is present early in crawling infants","Requires language","Is learned only in adulthood"], a:1, why:"Gibson and Walk."},
+ {q:"Research on culture and perception suggests East Asian participants attend more to:", o:["Focal objects only","Context and relationships","Colour only","Nothing different"], a:1, why:"Holistic attention."},
+ {q:"For Aquinas, truth is properly known in:", o:["Sensation","Judgement, when the intellect affirms conformity with reality","Imagination","Emotion"], a:1, why:"ST I q.16 a.2."},
+ {q:"'Veritas est adaequatio rei et intellectus' means truth is:", o:["Whatever is useful","The conformity of intellect and thing","Agreement among people","Feeling certain"], a:1, why:"The classic Thomistic definition."}],
+mem:{keys:[["Gestalt principles","Figure–ground, proximity, similarity, continuity, closure, simplicity, common fate."],["Depth cues","Binocular: disparity, convergence. Monocular: perspective, texture, interposition, size, height, shadow, motion parallax."],["Truth","Conformity of intellect and reality, known in judgement (ST I q.16 a.2)."]],
+ cards:[["What is a perceptual set?","A readiness to perceive in a particular way, shaped by expectation and context."],["Explain size constancy.","Perceiving an object as the same size despite changes in its retinal image with distance."],["What does change blindness show?","We miss large changes when attention is interrupted; perception is selective."],["Why are most perceptual errors 'judgement' errors for Aquinas?","The senses grasp proper objects reliably; falsity arises in interpretation and affirmation."]]}
+});
+
+L({id:"core-consciousness", title:"Consciousness: sleep, dreams, hypnosis, meditation and drugs", refs:"Weiten ch. 5 · Walker & Stickgold (2006) · Hobson & McCarley (1977) · ST I q.84 a.8 · ST II-II q.150 a.2", mins:25,
+outcomes:["Define consciousness and describe how it is studied with EEG","Explain circadian rhythms and the effects of disrupting them","Describe the stages of sleep, the sleep cycle and changes across the lifespan","Explain why we sleep, the effects of sleep deprivation and the main sleep disorders","Compare theories of dreaming","Evaluate hypnosis and meditation","Classify psychoactive drugs and explain their effects, risks and dependence","Explain Aquinas on sleep and judgement, and the Church's teaching on drunkenness and drug use"],
+sections:[
+ {h:"What consciousness is", body:`**Consciousness** is the awareness of internal and external stimuli: your surroundings, your body, your thoughts and feelings. William James described it as a continuous, shifting **stream**. Consciousness varies in **levels**, from alert attention through drowsiness to sleep, coma and anaesthesia.
+
+Much mental processing happens **outside awareness**: we walk, drive a familiar route or understand grammar without conscious attention. The **electroencephalograph (EEG)** records brain-wave patterns that distinguish states: **beta** waves in alert thinking, **alpha** waves in relaxed wakefulness, **theta** in light sleep and **delta** in deep sleep. EEG made it possible to study sleep scientifically.`},
+ {h:"Biological rhythms", body:`**Circadian rhythms** are roughly 24-hour cycles in body temperature, hormone release and alertness. They are regulated by the **suprachiasmatic nucleus** (SCN) in the hypothalamus, which responds to light through the retina and controls the release of **melatonin** from the pineal gland, rising in darkness and promoting sleep.
+
+Disrupting circadian rhythms has costs:
+
+- **Jet lag**: crossing time zones desynchronises the body clock; flying east is usually harder than flying west because the day is shortened.
+- **Shift work**: associated with poorer sleep, accidents and long-term health risks.
+- **Evening screen use**: bright, blue-enriched light can delay melatonin release and sleep onset.
+
+Adolescents naturally shift to later sleep times, which is why very early school start times conflict with their biology.`},
+ {h:"The architecture of sleep", body:`A night's sleep cycles through stages about every **90 minutes**:
+
+- **Stage 1** (N1): light sleep, theta waves; you may experience sudden jerks (hypnic jerks).
+- **Stage 2** (N2): sleep spindles and K-complexes appear; about half of total sleep.
+- **Stage 3** (N3): **slow-wave sleep** (SWS), dominated by delta waves; deep, restorative sleep, hardest to wake from; more common early in the night.
+- **REM sleep** (rapid eye movement): brain activity resembles wakefulness, the eyes dart, vivid dreaming is common, and the body's major muscles are paralysed (atonia). REM periods lengthen towards morning.
+
+Across the lifespan, total sleep and REM decline: newborns sleep about 16 hours with half in REM; older adults have less slow-wave sleep and more awakenings. Sleep needs vary, but most adults need around 7 to 9 hours.`},
+ {h:"Why we sleep, and what goes wrong", body:`Several functions are supported by evidence:
+
+- **Restoration and energy conservation**.
+- **Memory consolidation**: slow-wave sleep supports consolidation of facts and events, and REM may support emotional and procedural memory. Walker and Stickgold's (2006) review summarised evidence that sleep after learning strengthens and reorganises memories, which is why Anima's night readings and morning recall are spaced across sleep.
+- **Brain clearance**: sleep may help clear metabolic waste from the brain.
+- **Emotional regulation**: sleep loss heightens emotional reactivity.
+
+**Sleep deprivation** impairs attention, memory, mood and immune function, and increases accident risk: severe sleepiness impairs driving in ways similar to alcohol. Chronic short sleep is linked to obesity, diabetes and depression.
+
+**Sleep disorders**:
+
+- **Insomnia**: chronic difficulty falling or staying asleep. The first-line treatment is **CBT for insomnia (CBT-I)**, which outperforms sleeping pills in the long term.
+- **Narcolepsy**: sudden, irresistible sleep attacks, sometimes with cataplexy (loss of muscle tone triggered by emotion).
+- **Sleep apnoea**: repeated pauses in breathing during sleep, linked to obesity and cardiovascular disease.
+- **Nightmares**, **night terrors** (abrupt awakenings in terror from slow-wave sleep, mainly in children) and **sleepwalking** (also from slow-wave sleep).`},
+ {h:"Dreams", body:`Dreams occur mainly, though not only, in REM sleep. Theories include:
+
+- **Freud's wish-fulfilment theory**: dreams disguise unconscious wishes; the remembered **manifest content** conceals the hidden **latent content**. There is little empirical support for the specific claims.
+- **Activation-synthesis theory** (Hobson and McCarley, 1977): dreams are the cortex's attempt to make sense of random activity from the brainstem during REM. Later versions give the forebrain a greater role.
+- **Cognitive or threat-simulation theories**: dreams reflect our concerns, rehearse threats and help process emotion and memory. Content analyses show dreams often relate to waking worries (the **continuity hypothesis**).
+
+Dreaming is also shaped by culture: in many African and other traditions, dreams are understood as meaningful communication, including from ancestors. A culturally competent psychologist asks what a dream means **to the client**.`},
+ {h:"Hypnosis and meditation", body:`**Hypnosis** is a procedure in which a person responds to suggestions for changes in perception, memory or behaviour. People vary greatly in **hypnotic susceptibility**. Two views compete:
+
+- **State theories** (Hilgard's neodissociation theory): hypnosis produces an altered state in which consciousness is split, with a 'hidden observer' aware of what the hypnotised part is not.
+- **Social-cognitive theories**: hypnotised people are enacting a role, guided by expectations and motivation, without a special state.
+
+Hypnosis can help with pain and some anxiety problems, but it does **not** reliably recover accurate memories; it increases confidence in false ones, so courts treat hypnotically 'refreshed' testimony with great caution.
+
+**Meditation** refers to practices that train attention and awareness. **Mindfulness** training, in which attention is focused on present experience without judgement, has a substantial research base: meta-analyses report moderate benefits for anxiety, depression and stress, though effects are often smaller against active comparison treatments, and study quality varies.`},
+ {h:"Psychoactive drugs", body:`**Psychoactive drugs** alter mental functioning. Main classes:
+
+- **Depressants** slow central nervous system activity: **alcohol**, **sedatives** (benzodiazepines, barbiturates). Alcohol enhances GABA and impairs judgement, coordination and memory; it is involved in a large share of South African violence, road deaths and FASD.
+- **Stimulants** increase activity: **caffeine**, **nicotine**, **cocaine**, **amphetamines** (including methamphetamine, 'tik', a serious problem in the Western Cape). Most increase dopamine and noradrenaline activity.
+- **Opioids** relieve pain and produce euphoria: morphine, heroin (in South Africa often in the mixture called **nyaope** or whoonga), fentanyl. They act on endorphin receptors and carry a high overdose risk.
+- **Hallucinogens** distort perception: LSD, psilocybin. Psychedelic-assisted therapy is under research but not established practice.
+- **Cannabis** (dagga): relaxation, altered perception and appetite; private adult use was decriminalised by the Constitutional Court in 2018. Heavy use, especially in adolescence, is associated with greater risk of psychosis.
+
+Key concepts: **tolerance** (needing more for the same effect), **withdrawal** (unpleasant symptoms when stopping), and **dependence**, physical and psychological. Drugs that act quickly and strongly on the brain's dopamine reward system carry the greatest risk of addiction.`},
+ {h:"Applying it", kind:"pr", body:`A first-year student pulls all-nighters before tests and drinks energy drinks to cope. Using today's lesson:
+
+- **Memory**: sleep after study consolidates learning; an all-nighter undermines the very memories she is trying to build.
+- **Circadian rhythms and caffeine**: late caffeine delays sleep and reduces slow-wave sleep.
+- **Better plan**: spaced study across days, sleep after each session, and recall practice in the morning.
+
+**Self-test:** in which sleep stages do sleepwalking and vivid dreaming usually occur?`},
+ {h:"Sleep and the suspension of judgement", kind:"th", body:`Aquinas asks whether the intellect's judgement is hindered when the senses are suspended, and answers yes: in sleep the senses are 'bound', so we cannot fully judge, which is why we accept absurd things in dreams as real (ST I q.84 a.8). As sleep lightens, judgement partly returns, and sometimes we even know we are dreaming.
+
+His account fits the modern picture: in REM sleep, prefrontal regions involved in judgement are relatively less active, while emotional and visual areas are highly active.`}
+],
+theo:{h:"Reason, sleep and the moral use of substances", body:`**Sleep and judgement (ST I q.84 a.8).** Aquinas teaches that the intellect needs the senses not only for its material but also for **judgement**, since we judge things by comparing them with what the senses report. In sleep the external senses are suspended, so judgement is impaired. He notes that the more the senses are freed as sleep becomes lighter, the better the judgement, so that a sleeper may sometimes judge that what he sees is a dream. Dreams, being outside deliberate control, are not in themselves morally imputable.
+
+**Rest as a good.** Sleep is part of the natural order God made. Aquinas lists sleep and bathing among remedies for sorrow (ST I-II q.38 a.5), and the Sabbath commandment teaches that rest is holy: 'Remember the Sabbath day, to keep it holy' (Exodus 20:8; CCC 2172, 2184–2185). Chronic sleep deprivation, often driven by overwork or screens, is not a badge of virtue.
+
+**Drunkenness (ST II-II q.150 a.1–2).** Aquinas asks whether drunkenness is a sin. It is, when a person knowingly and willingly drinks to the point of losing the use of reason, because reason is what makes us human and directs us to the good. He distinguishes drinking without knowing the wine's strength (no sin) from knowingly drinking to excess. Drinking itself is not wrong; it falls under the virtue of **temperance** and the mean of reason.
+
+**The Church on drugs and meditation.** The *Catechism* teaches that 'the use of drugs inflicts very grave damage on human health and life'; except on strictly therapeutic grounds, it is a grave offence, and clandestine production and trafficking are scandalous (CCC 2291). It also calls us to avoid every kind of excess in food, alcohol, tobacco or medicine (CCC 2290). Addiction, however, diminishes freedom and responsibility (CCC 1735), so the Church calls for treatment and compassion, not only condemnation.
+
+On meditation, the Congregation for the Doctrine of the Faith's *Letter on Some Aspects of Christian Meditation* (1989) teaches that methods from other traditions may be used where they help, but Christian prayer is a personal dialogue with God, not merely a technique for producing a psychological state. A Christian psychologist can use mindfulness as a clinical skill while recognising that it is not the same as prayer.`,
+ terms:[["Temperance","The virtue moderating desires for bodily pleasures, including food and drink, according to reason."],["Imputability","The degree to which an act can be attributed to a person as morally responsible."],["Sabbath rest","The commandment and gift of rest consecrated to God; for Christians, fulfilled on Sunday (CCC 2175)."],["Christian meditation","Prayerful reflection, especially on Scripture, as personal dialogue with God."]],
+ read:"ST I q.84 a.8; ST II-II q.150 a.1–2; ST I-II q.38 a.5; CCC 2290–2291; CDF, Orationis Formas (1989)"},
+terms:[["Consciousness","Awareness of internal and external stimuli."],["Circadian rhythm","A roughly 24-hour biological cycle regulated by the suprachiasmatic nucleus."],["Melatonin","Pineal hormone released in darkness that promotes sleep."],["Slow-wave sleep","Deep sleep (N3) dominated by delta waves."],["REM sleep","Sleep with rapid eye movements, wake-like brain activity, vivid dreams and muscle atonia."],["Activation-synthesis theory","Dreams as the cortex's interpretation of random brainstem activity."],["Hypnosis","A procedure in which a person responds to suggestions for changes in experience."],["Mindfulness","Attending to present experience without judgement."],["Tolerance / withdrawal","Needing more of a drug for the same effect / symptoms when stopping."],["Depressants, stimulants, opioids, hallucinogens","The main classes of psychoactive drugs."]],
+sources:`Weiten, W. (2017) *Psychology: Themes and Variations*, 10th edn. Boston: Cengage, ch. 5. Walker, M.P. & Stickgold, R. (2006) Sleep, memory, and plasticity. *Annual Review of Psychology*, 57, 139–166. Hobson, J.A. & McCarley, R.W. (1977) The brain as a dream state generator. *American Journal of Psychiatry*, 134(12), 1335–1348. Hilgard, E.R. (1986) *Divided Consciousness*. New York: Wiley. Minister of Justice v Prince [2018] ZACC 30. Congregation for the Doctrine of the Faith (1989) *Letter on Some Aspects of Christian Meditation (Orationis Formas)*. *Catechism of the Catholic Church*, 2290–2291. Aquinas, *Summa Theologiae* I q.84 a.8; I-II q.38 a.5; II-II q.150.`,
+quiz:[
+ {q:"Circadian rhythms are regulated mainly by the:", o:["Hippocampus","Suprachiasmatic nucleus","Cerebellum","Amygdala"], a:1, why:"In the hypothalamus, responding to light."},
+ {q:"Melatonin levels rise:", o:["In bright light","In darkness","During exercise","After meals"], a:1, why:"Promoting sleep."},
+ {q:"A sleep cycle lasts about:", o:["30 minutes","90 minutes","3 hours","8 hours"], a:1, why:"Repeated through the night."},
+ {q:"Delta waves dominate:", o:["REM sleep","Slow-wave sleep (N3)","Stage 1","Alert wakefulness"], a:1, why:"Deep sleep."},
+ {q:"In REM sleep:", o:["Muscles are tense and active","Brain activity resembles wakefulness and major muscles are paralysed","There are no dreams","Delta waves dominate"], a:1, why:"Vivid dreams with atonia."},
+ {q:"The first-line treatment for chronic insomnia is:", o:["Long-term sleeping pills","CBT for insomnia","Alcohol at bedtime","Hypnosis"], a:1, why:"CBT-I outperforms pills long term."},
+ {q:"Activation-synthesis theory explains dreams as:", o:["Disguised wishes","The cortex interpreting random brainstem activity","Messages from the future","Memory deletion"], a:1, why:"Hobson and McCarley (1977)."},
+ {q:"Hypnosis used to 'recover' memories tends to:", o:["Produce accurate memories","Increase confidence in false memories","Have no effect","Erase memories"], a:1, why:"Courts treat it cautiously."},
+ {q:"Methamphetamine ('tik') is a:", o:["Depressant","Stimulant","Opioid","Hallucinogen"], a:1, why:"Increases dopamine and noradrenaline."},
+ {q:"For Aquinas (ST I q.84 a.8), judgement is impaired in sleep because:", o:["The soul leaves the body","The senses are suspended","Dreams are sinful","The will is asleep"], a:1, why:"Judgement relies on the senses."},
+ {q:"For Aquinas, drunkenness is sinful when:", o:["Any alcohol is drunk","Someone knowingly drinks to the point of losing reason","Wine is strong","It happens accidentally"], a:1, why:"ST II-II q.150."}],
+mem:{keys:[["Sleep architecture","N1, N2, N3 (slow-wave), REM; ~90-minute cycles; REM lengthens towards morning."],["Drug classes","Depressants, stimulants, opioids, hallucinogens, cannabis; tolerance, withdrawal, dependence."],["Reason and substances","Judgement needs the senses (ST I q.84 a.8); drunkenness wrong when reason is knowingly lost (ST II-II q.150); drugs gravely harmful (CCC 2291)."]],
+ cards:[["Why does flying east cause worse jet lag?","It shortens the day, which the body clock adjusts to less easily."],["Name three functions of sleep.","Restoration, memory consolidation, emotional regulation (and brain clearance)."],["Compare state and social-cognitive theories of hypnosis.","An altered, divided state (Hilgard) versus role enactment guided by expectations."],["How does the Church distinguish mindfulness from prayer?","Techniques may help, but Christian prayer is personal dialogue with God (CDF, 1989)."]]}
+});
+
+L({id:"core-learning", title:"Learning: conditioning and observation", refs:"Weiten ch. 6 · Pavlov · Watson & Rayner (1920) · Skinner · Bandura (1961) · Garcia & Koelling (1966) · ST I-II q.51 a.2–3", mins:25,
+outcomes:["Define learning and explain classical conditioning, including acquisition, extinction, spontaneous recovery, generalisation and discrimination","Explain how phobias can be acquired and treated through conditioning","Explain operant conditioning: reinforcement, punishment, shaping and schedules of reinforcement","Distinguish positive and negative reinforcement and punishment, and avoidance learning","Explain biological constraints on learning, cognitive processes and observational learning","Apply learning principles to clinical and educational problems","Explain Aquinas's account of how habits are formed and strengthened by acts"],
+sections:[
+ {h:"What learning is", body:`**Learning** is a relatively durable change in behaviour or knowledge that is due to experience. Psychologists study three basic kinds: **classical conditioning** (learning associations between stimuli), **operant conditioning** (learning from consequences) and **observational learning** (learning by watching others). Together they explain much of how habits, fears, preferences and skills develop, and they underpin many therapies.`},
+ {h:"Classical conditioning", body:`Ivan Pavlov, a Russian physiologist studying digestion, noticed that dogs began to salivate before food arrived, at the sight of the assistant or the sound of footsteps. He systematised this:
+
+- An **unconditioned stimulus (UCS)**, such as food, naturally produces an **unconditioned response (UCR)**, salivation.
+- A **neutral stimulus**, such as a tone, is repeatedly paired with the UCS.
+- The tone becomes a **conditioned stimulus (CS)** that on its own produces a **conditioned response (CR)**, salivation.
+
+Key processes:
+
+- **Acquisition**: the CS–UCS association is formed; it is strongest when the CS comes just before the UCS.
+- **Extinction**: when the CS is repeatedly presented without the UCS, the CR weakens.
+- **Spontaneous recovery**: after a rest, an extinguished CR can briefly reappear. Extinction is new learning that suppresses the old, not erasure.
+- **Generalisation**: responding to stimuli similar to the CS.
+- **Discrimination**: learning to respond only to the CS and not to similar stimuli.
+- **Higher-order conditioning**: a CS can itself be used to condition a new stimulus.
+
+Classical conditioning shapes emotional responses: advertisers pair products with attractive images (evaluative conditioning); drug users can experience cravings and even withdrawal-like responses to drug-associated cues; and conditioned responses to cues may contribute to overdose when a drug is taken in an unfamiliar setting.`},
+ {h:"Conditioned fear and its treatment", body:`In 1920, John Watson and Rosalie Rayner conditioned fear in an 11-month-old infant, 'Little Albert', by pairing a white rat with a loud noise. Albert came to fear the rat and generalised the fear to other furry objects. The study is ethically unacceptable today and methodologically weak, but it illustrated that **phobias** can be learned.
+
+O. Hobart Mowrer's **two-factor theory** explains why fears persist: they are acquired by **classical conditioning** and maintained by **operant** avoidance, because avoiding the feared object brings relief (negative reinforcement) and prevents extinction.
+
+This led to effective treatments:
+
+- **Systematic desensitisation** (Joseph Wolpe, a South African psychiatrist working in Johannesburg in the 1950s): gradually pairing a hierarchy of feared stimuli with relaxation.
+- **Exposure therapy**: repeated, prolonged confrontation with feared stimuli without escape, allowing new safety learning. It is among the most effective treatments in all of psychology for phobias, panic, OCD and PTSD (PSY 302).
+
+Not all fears are equally easy to learn. Martin Seligman proposed **preparedness**: we are biologically prepared to fear things that threatened our ancestors, such as snakes, spiders and heights, more readily than cars or electrical sockets.`},
+ {h:"Operant conditioning", body:`Edward Thorndike's **law of effect** stated that behaviours followed by satisfying consequences become more likely. B.F. Skinner developed this into **operant conditioning**, studying animals in an operant chamber (the 'Skinner box').
+
+The four basic consequences:
+
+- **Positive reinforcement**: adding a pleasant stimulus increases behaviour (praise for finishing homework).
+- **Negative reinforcement**: removing an unpleasant stimulus increases behaviour (taking a painkiller removes a headache).
+- **Positive punishment**: adding an unpleasant stimulus decreases behaviour (a scolding).
+- **Negative punishment**: removing a pleasant stimulus decreases behaviour (losing phone privileges).
+
+'Negative' means removal, not 'bad'. Negative reinforcement always **strengthens** behaviour; it is not punishment. It explains **escape** and **avoidance** learning, and why avoidance maintains anxiety.
+
+Other key ideas:
+
+- **Primary reinforcers** satisfy biological needs (food, warmth); **secondary reinforcers** acquire value through association (money, grades, praise).
+- **Shaping**: reinforcing successive approximations of a target behaviour, used in teaching new skills and in therapy for autism.
+- **Extinction**: a behaviour that is no longer reinforced declines, often after a temporary **extinction burst** (a tantrum gets worse before it stops when parents stop giving in).
+
+**Punishment** can suppress behaviour, but it has drawbacks: it shows what not to do rather than what to do, can produce fear and aggression, models aggression, and often works only when the punisher is present. Reinforcing alternative behaviours is usually more effective.`},
+ {h:"Schedules of reinforcement", body:`How often behaviour is reinforced matters as much as whether it is:
+
+- **Continuous reinforcement**: every response is reinforced; learning is fast, but extinction is also fast.
+- **Partial (intermittent) reinforcement**: only some responses are reinforced, producing greater **resistance to extinction**.
+
+Four partial schedules:
+
+- **Fixed ratio (FR)**: after a set number of responses (paid per item made). High rates, with pauses after reinforcement.
+- **Variable ratio (VR)**: after an unpredictable number of responses (slot machines, social media likes). Very high, steady rates and extreme resistance to extinction; this is why gambling and some app designs are so compelling.
+- **Fixed interval (FI)**: the first response after a set time (a weekly test). A 'scalloped' pattern: little effort early, a rush near the deadline.
+- **Variable interval (VI)**: the first response after unpredictable times (checking for messages, pop quizzes). Slow, steady responding.`},
+ {h:"Cognition, biology and observational learning", body:`Pure conditioning theories proved too simple.
+
+- **Biological constraints**: John Garcia and Robert Koelling (1966) found that rats easily learned to avoid a taste paired with nausea, even with hours between them, but not a light or sound paired with nausea. **Conditioned taste aversion** shows that evolution prepares some associations. Wild coyotes have been deterred from attacking sheep by meat laced with nausea-inducing chemicals.
+- **Instinctive drift**: trained animals drift back towards instinctive behaviours (raccoons 'washing' coins instead of depositing them).
+- **Cognitive processes**: Robert Rescorla showed that conditioning depends on the CS **predicting** the UCS, not mere pairing. Edward Tolman found rats formed **cognitive maps** of mazes and showed **latent learning**, learning without reinforcement that appears when a reward is introduced.
+- **Observational learning**: Albert Bandura's **Bobo doll** studies (1961) showed that children imitate aggression they watch. Bandura identified four processes: **attention**, **retention**, **reproduction** and **motivation**. Vicarious reinforcement (seeing a model rewarded) increases imitation. Observational learning explains how we acquire skills, norms and fears from parents, peers and media, and is central to Bandura's later social-cognitive theory and the concept of **self-efficacy**.`},
+ {h:"Applying it", kind:"pr", body:`**Classify each example:**
+
+- A child cleans her room to stop her mother's nagging. (**Negative reinforcement**.)
+- A teenager loses data for a week after breaking curfew. (**Negative punishment**.)
+- Checking your phone repeatedly because messages arrive at unpredictable times. (**Variable interval** schedule.)
+- A learner who was stung develops a fear of all flying insects. (**Classical conditioning with generalisation**.)
+
+**Clinical case:** a seven-year-old refuses school, cries until allowed to stay home, and then spends the day on a tablet. Analyse: crying is reinforced by escape from school (negative reinforcement) and access to screens (positive reinforcement). Intervention: graded return to school (exposure), praise and rewards for attendance, and making home on school days less rewarding.`},
+ {h:"Habit and second nature", kind:"th", body:`What psychologists call learning, Aquinas largely discusses as the formation of **habits** (*habitus*): stable dispositions that make acting easier, more reliable and more pleasant. Habits are formed by **repeated acts**, and destroyed or weakened by contrary acts and by ceasing to act (ST I-II q.51–53).
+
+Conditioning research gives this ancient idea experimental precision: practice, reinforcement and extinction are the mechanics of habituation. But for Aquinas, the most important habits, the virtues, are formed not by external reinforcement alone but by **acts chosen for their goodness**.`}
+],
+theo:{h:"How habits are caused and how virtue is formed", body:`**What a habit is (ST I-II q.49 a.1–2).** A habit is a quality that disposes a power to act well or badly, readily and with some stability. Aquinas calls it 'second nature': once formed, it inclines us almost as nature does.
+
+**How habits are caused (ST I-II q.51 a.2–3).** Aquinas asks whether a habit can be caused by acts, and answers yes. When a power is moved by an active principle, it receives a disposition; repeated acts deepen that disposition until it becomes a habit. Some habits of the **sensitive** powers (such as the memory or the sensory appetite) need **many** acts, because these powers do not receive a stable form from a single act. A habit of the intellect, by contrast, can be caused by a single strong act: one clear demonstration can produce firm knowledge. This parallels the psychology of learning: emotional and motor habits require repetition, while understanding can arrive in a moment of insight.
+
+**Where habits are (ST I-II q.50 a.3).** Habits can exist in the sensitive powers insofar as these act at the command of reason. That is why emotional habits can be educated: the passions are not blind mechanisms but can be trained to 'listen to reason', as Aquinas says following Aristotle.
+
+**Acquired and infused virtue.** The *Catechism* teaches that human virtues 'are acquired by education, by deliberate acts and by a perseverance ever-renewed in repeated efforts' (CCC 1804), and are purified and elevated by grace (CCC 1810). The **theological** virtues of faith, hope and charity are **infused** by God, not acquired by practice (CCC 1813), and Aquinas teaches that God also infuses moral virtues with charity (ST I-II q.63 a.3).
+
+**Why it matters for a psychologist.** Behaviour therapy changes habits by changing contingencies; virtue ethics adds that a person can choose acts for their goodness and so form character from within. In therapy, the two meet: exposure is a practice of courage, behavioural activation a practice of perseverance. Learning principles describe the path; the person, by grace and freedom, walks it.`,
+ terms:[["Habitus","A stable disposition of a power to act readily in a certain way; virtues and vices are habits."],["Second nature","Aquinas's description of habit, which inclines us almost as nature does."],["Acquired virtue","Moral virtue formed by repeated good acts and education (CCC 1804)."],["Infused virtue","Virtue given by God's grace, notably faith, hope and charity (CCC 1813)."]],
+ read:"ST I-II q.49 a.1–2; q.50 a.3; q.51 a.2–3; q.63 a.3; CCC 1803–1813"},
+terms:[["Learning","A relatively durable change in behaviour or knowledge due to experience."],["UCS, UCR, CS, CR","Unconditioned stimulus and response; conditioned stimulus and response."],["Extinction and spontaneous recovery","Weakening of a response without reinforcement; its brief return after rest."],["Generalisation and discrimination","Responding to similar stimuli, versus responding only to the specific one."],["Positive / negative reinforcement","Adding a pleasant or removing an unpleasant stimulus to strengthen behaviour."],["Positive / negative punishment","Adding an unpleasant or removing a pleasant stimulus to weaken behaviour."],["Shaping","Reinforcing successive approximations of a target behaviour."],["Variable-ratio schedule","Reinforcement after an unpredictable number of responses; highly resistant to extinction."],["Conditioned taste aversion","Learned avoidance of a taste paired with illness, showing biological preparedness."],["Observational learning","Learning by watching models; attention, retention, reproduction, motivation."]],
+sources:`Weiten, W. (2017) *Psychology: Themes and Variations*, 10th edn. Boston: Cengage, ch. 6. Watson, J.B. & Rayner, R. (1920) Conditioned emotional reactions. *Journal of Experimental Psychology*, 3(1), 1–14. Garcia, J. & Koelling, R.A. (1966) Relation of cue to consequence in avoidance learning. *Psychonomic Science*, 4(3), 123–124. Bandura, A., Ross, D. & Ross, S.A. (1961) Transmission of aggression through imitation of aggressive models. *Journal of Abnormal and Social Psychology*, 63(3), 575–582. Wolpe, J. (1958) *Psychotherapy by Reciprocal Inhibition*. Stanford: Stanford University Press. *Catechism of the Catholic Church*, 1803–1813. Aquinas, *Summa Theologiae* I-II q.49–53, q.63.`,
+quiz:[
+ {q:"In Pavlov's studies, the tone after conditioning is the:", o:["Unconditioned stimulus","Conditioned stimulus","Unconditioned response","Neutral response"], a:1, why:"It now elicits salivation."},
+ {q:"The reappearance of an extinguished response after a rest is:", o:["Generalisation","Spontaneous recovery","Shaping","Discrimination"], a:1, why:"Extinction is new learning, not erasure."},
+ {q:"Mowrer's two-factor theory says phobias are maintained by:", o:["Positive punishment","Avoidance that is negatively reinforced","Extinction","Shaping"], a:1, why:"Relief from avoidance prevents extinction."},
+ {q:"Taking a painkiller to remove a headache is:", o:["Positive reinforcement","Negative reinforcement","Positive punishment","Negative punishment"], a:1, why:"Removing an unpleasant stimulus strengthens the behaviour."},
+ {q:"Losing phone privileges for misbehaving is:", o:["Negative reinforcement","Negative punishment","Positive punishment","Extinction"], a:1, why:"Removing a pleasant stimulus to reduce behaviour."},
+ {q:"Which schedule produces the most resistance to extinction?", o:["Continuous","Fixed interval","Variable ratio","Fixed ratio"], a:2, why:"Slot machines."},
+ {q:"Garcia and Koelling showed that rats easily associate nausea with:", o:["Lights","Sounds","Tastes","Shocks"], a:2, why:"Biological preparedness."},
+ {q:"Tolman's rats learning a maze without reward showed:", o:["Shaping","Latent learning","Extinction","Instinctive drift"], a:1, why:"And cognitive maps."},
+ {q:"Bandura's four processes of observational learning are attention, retention, reproduction and:", o:["Punishment","Motivation","Extinction","Generalisation"], a:1, why:"Vicarious reinforcement affects motivation."},
+ {q:"Systematic desensitisation was developed by:", o:["Skinner","Wolpe","Pavlov","Freud"], a:1, why:"Joseph Wolpe, working in Johannesburg."},
+ {q:"For Aquinas (ST I-II q.51), habits of the sensitive powers are caused by:", o:["A single act","Many repeated acts","Nature alone","Grace alone"], a:1, why:"An intellectual habit can come from one strong act."}],
+mem:{keys:[["Classical conditioning","UCS → UCR; CS paired with UCS → CR; extinction, spontaneous recovery, generalisation, discrimination."],["Operant consequences","Reinforcement (positive/negative) increases behaviour; punishment (positive/negative) decreases it."],["Habit","Formed by repeated acts, a second nature (ST I-II q.51); virtues acquired by deliberate repeated effort (CCC 1804)."]],
+ cards:[["What did Little Albert show, and what is wrong with the study?","Fear can be conditioned and generalised; unethical and methodologically weak."],["Why is punishment often less effective than reinforcement?","It doesn't teach an alternative, can produce fear and aggression, and works mainly when the punisher is present."],["Describe the four partial reinforcement schedules.","FR (set number), VR (unpredictable number), FI (set time), VI (unpredictable time)."],["How do acquired and infused virtues differ?","Acquired by repeated acts and education; infused by God's grace (faith, hope, charity)."]]}
+});
+
+});
+
+A.pack("academy", A => {
+/* Year 1 at degree depth, part 4: PSY 102 memory, thinking, language, intelligence (Weiten chs 7–9). */
+const L = o => { A.lessons[o.id] = Object.assign({track:"core"}, o); };
+
+L({id:"core-memory", title:"Memory: encoding, storage, retrieval and forgetting", refs:"Weiten ch. 7 · Atkinson & Shiffrin (1968) · Baddeley & Hitch (1974) · Loftus & Palmer (1974) · Roediger & Karpicke (2006) · ST I q.79 a.6–7", mins:25,
+outcomes:["Explain encoding, storage and retrieval, and levels-of-processing theory","Describe the multi-store model and Baddeley's working-memory model","Distinguish explicit (episodic, semantic) and implicit (procedural, priming) memory","Explain theories of forgetting: decay, interference, retrieval failure, motivated forgetting","Explain memory as reconstructive, including misinformation and false memories","Describe the biology of memory and types of amnesia","Apply evidence-based study techniques","Explain Aquinas's distinction between sensory and intellectual memory, and memory in the liturgy"],
+sections:[
+ {h:"Three processes", body:`Memory involves three basic processes:
+
+- **Encoding**: forming a memory code, usually requiring attention.
+- **Storage**: maintaining encoded information over time.
+- **Retrieval**: recovering stored information when needed.
+
+Failure at any stage feels like 'forgetting'. Much forgetting is really failure to encode: you cannot remember the design of a coin you handle daily because you never attended to it.
+
+**Levels-of-processing theory** (Craik and Lockhart, 1972) proposed that deeper processing produces more durable memory. Processing can be **structural** (what a word looks like), **phonemic** (how it sounds) or **semantic** (what it means). Semantic processing yields the best recall. Encoding is further enriched by **elaboration** (linking new information to what you know), **visual imagery** (Paivio's dual-coding theory: concrete words that can be imagined are remembered better) and **self-reference** (relating information to yourself).`},
+ {h:"Memory stores", body:`Richard Atkinson and Richard Shiffrin's (1968) **multi-store model** proposed three stores:
+
+- **Sensory memory** holds sensory information very briefly: visual traces (iconic memory) for a fraction of a second, auditory traces (echoic) for a few seconds.
+- **Short-term memory (STM)** holds a limited amount of information for about 20 seconds without rehearsal. George Miller described its capacity as 'the magical number seven, plus or minus two' items, though later work suggests about four **chunks**. **Chunking** (grouping items into meaningful units, like 083 287 7582) expands effective capacity, and **rehearsal** keeps items active.
+- **Long-term memory (LTM)** stores information for long periods with apparently unlimited capacity.
+
+Alan Baddeley and Graham Hitch (1974) replaced the idea of a single STM with **working memory**, a system for temporarily holding and manipulating information while we think. It has a **phonological loop** (verbal and auditory information), a **visuospatial sketchpad**, a **central executive** that directs attention, and later an **episodic buffer** linking them with long-term memory. Working-memory capacity predicts reasoning and reading comprehension, and is often impaired in ADHD.`},
+ {h:"Kinds of long-term memory", body:`Long-term memory is not one system:
+
+- **Explicit (declarative) memory**: memories we can consciously recall and state.
+  - **Episodic memory**: personal experiences tied to time and place (your first day at university).
+  - **Semantic memory**: general knowledge and facts (Pretoria is the administrative capital).
+- **Implicit (non-declarative) memory**: memories expressed in performance without conscious recall.
+  - **Procedural memory**: skills and habits (riding a bicycle, typing).
+  - **Priming**: prior exposure making later processing easier, without awareness.
+  - **Classically conditioned** responses.
+
+Knowledge in semantic memory is organised in networks: **schemas** (organised clusters of knowledge about objects or events) and **semantic networks**, in which concepts are linked so that activating one spreads activation to related ones.
+
+Retrieval is helped by **cues**. The **encoding specificity principle** (Tulving) states that memory is best when retrieval conditions match encoding conditions: **context-dependent** memory (divers who learned words underwater recalled them better underwater) and **state-dependent** memory (mood or physiological state at encoding and retrieval). The **tip-of-the-tongue** phenomenon shows information can be stored but temporarily inaccessible.`},
+ {h:"Forgetting", body:`Hermann Ebbinghaus, testing himself on nonsense syllables in the 1880s, produced the **forgetting curve**: forgetting is rapid at first and then levels off.
+
+Why do we forget?
+
+- **Ineffective encoding**: the information was never properly stored.
+- **Decay**: memory traces fade with time; hard to test, and probably a minor factor in long-term memory.
+- **Interference**: other learning competes. **Proactive interference**: old learning disrupts new (calling a new partner by an old partner's name). **Retroactive interference**: new learning disrupts old.
+- **Retrieval failure**: the memory is there but cues are inadequate.
+- **Motivated forgetting**: Freud's **repression**, the pushing of painful memories out of awareness. The idea of fully repressed and later 'recovered' memories of trauma is controversial: most people remember traumatic events all too well, and some 'recovered' memories have been shown to be false.
+
+How memory is measured matters: **recognition** (multiple choice) is easier than **recall** (essay), and **relearning** something you have 'forgotten' is faster than learning it the first time, which shows that something was retained.`},
+ {h:"Memory is reconstructive", body:`Memory is not a video recording. We **reconstruct** events from fragments, filling gaps with schemas and later information.
+
+- In Elizabeth Loftus and John Palmer's (1974) study, participants watched a film of a car accident. Those asked how fast the cars were going when they 'smashed' into each other estimated higher speeds than those asked about cars that 'hit', and a week later were more likely to falsely remember broken glass. This is the **misinformation effect**.
+- **Source monitoring errors**: remembering information but misattributing its source (was it something you saw, read or were told?).
+- **False memories** can be implanted: in 'lost in the mall' studies, a minority of participants came to recall a fictitious childhood event suggested by a relative.
+- **Flashbulb memories** of dramatic events feel vivid and certain, but studies show they change substantially over time while confidence stays high.
+
+The implications are serious. In South Africa and elsewhere, mistaken eyewitness identification is a leading factor in wrongful convictions. Interviewers of children and trauma survivors must avoid leading questions, a lesson you will meet again in forensic and clinical work.`},
+ {h:"The biology of memory and amnesia", body:`- **Synaptic changes**: **long-term potentiation (LTP)**, a lasting increase in synaptic strength after repeated stimulation, is a leading candidate for the cellular basis of learning. 'Neurons that fire together wire together' (Hebb).
+- **The hippocampus** and surrounding medial temporal lobe are crucial for **consolidating** new explicit memories. The patient **H.M.** (Henry Molaison), whose medial temporal lobes were removed in 1953 to control epilepsy, could no longer form new explicit long-term memories, though he could learn new motor skills (procedural memory), showing that memory systems are separate.
+- Long-term memories are thought to be stored across the **cortex**, while the **cerebellum** and **basal ganglia** support procedural memory, and the **amygdala** strengthens emotional memories.
+
+Types of amnesia:
+
+- **Retrograde amnesia**: loss of memories from before an injury.
+- **Anterograde amnesia**: inability to form new memories after it, as in H.M.
+- In **Alzheimer's disease**, anterograde problems come first, with older memories lost later.`},
+ {h:"Study like a psychologist", kind:"pr", body:`The research translates directly into how to study:
+
+- **Retrieval practice**: Roediger and Karpicke (2006) found that students who tested themselves on prose passages remembered far more after a week than those who reread, even though rereaders felt more confident. Test yourself; don't just reread.
+- **Spacing**: distribute study over days rather than cramming.
+- **Deep processing**: explain ideas in your own words and link them to examples (elaboration and self-reference).
+- **Sleep**: sleep after learning consolidates memory.
+- **Interleaving**: mix topics during practice.
+- **Minimise interference**: avoid studying very similar material back to back.
+
+This is exactly how Anima's three daily readings are built. **Self-test:** what is the difference between proactive and retroactive interference?`},
+ {h:"Two kinds of memory", kind:"th", body:`Aquinas distinguished the **sensitive memory**, an internal sense that retains particular experiences and recognises them **as past**, from the **intellect's** capacity to retain the concepts and knowledge it has acquired (ST I q.79 a.6). Animals have the first; only rational beings have the second.
+
+The distinction anticipates the modern contrast between episodic memory, tied to particular times and places, and semantic memory, our store of general knowledge.`}
+],
+theo:{h:"Memory in Aquinas, Augustine and the liturgy", body:`**Is memory in the intellect? (ST I q.79 a.6).** Some argued that memory belongs only to the senses, since it concerns past particulars. Aquinas answers with a distinction. If memory means the power to **retain** what has been received, then the intellect has memory, because once it understands something, the intelligible species remains in it, even when we are not actively thinking about it, which is why we can think of it again at will. But if memory means grasping the past **as past**, it belongs properly to the sensitive part, which perceives particulars in time. Even so, the intellect understands that it has understood, and so knows its own past acts.
+
+**Is intellectual memory a separate power? (ST I q.79 a.7).** No: it is the same intellect, retaining as well as understanding. Aquinas would have found the idea of multiple memory 'systems' congenial, but would insist they serve one knowing person.
+
+**Memory as an image of God.** St Augustine, in *De Trinitate*, found an image of the Trinity in the mind's **memory, understanding and will**: the mind remembers itself, understands itself and loves itself. Aquinas adopts and refines this, holding that the image of the Trinity in us is found chiefly in our acts of knowing and loving, especially when we know and love God (ST I q.93 a.7).
+
+**Memory in worship.** In the liturgy the Church 'remembers' Christ's saving acts. The *Catechism* explains that this **anamnesis** (memorial) is not merely recalling past events: in the liturgy these events become present and actual (CCC 1103, 1363). 'Do this in memory of me' (Luke 22:19). Memory, for the Christian, is not only reconstruction of the past but participation in a living reality.
+
+**Why it matters.** The reconstructive nature of memory is a call to humility in judging others and in clinical interviews. It also explains why the Church repeats the same truths and feasts every year: memory is strengthened by spaced, repeated retrieval, as the liturgical year has always known.`,
+ terms:[["Intelligible species","The form of a thing as received and retained in the intellect, by which it understands."],["Sensitive memory","The internal sense that retains particular experiences and recognises them as past."],["Imago Trinitatis","The image of the Trinity in the human mind: memory, understanding and will (Augustine; ST I q.93)."],["Anamnesis","The liturgical memorial by which Christ's saving acts are made present (CCC 1103, 1363)."]],
+ read:"ST I q.79 a.6–7; ST I q.93 a.7; CCC 1103, 1362–1366"},
+terms:[["Encoding, storage, retrieval","Forming, maintaining and recovering memories."],["Levels of processing","Deeper (semantic) processing produces more durable memory."],["Working memory","Baddeley's system for holding and manipulating information: phonological loop, visuospatial sketchpad, central executive, episodic buffer."],["Chunking","Grouping items into meaningful units to expand short-term capacity."],["Episodic and semantic memory","Memory for personal events versus general knowledge."],["Procedural memory","Implicit memory for skills and habits."],["Encoding specificity","Memory is best when retrieval conditions match encoding conditions."],["Proactive and retroactive interference","Old learning disrupting new, and new disrupting old."],["Misinformation effect","Misleading post-event information distorting memory."],["Anterograde and retrograde amnesia","Inability to form new memories, versus loss of old ones."]],
+sources:`Weiten, W. (2017) *Psychology: Themes and Variations*, 10th edn. Boston: Cengage, ch. 7. Atkinson, R.C. & Shiffrin, R.M. (1968) Human memory: a proposed system and its control processes. In K.W. Spence & J.T. Spence (eds) *The Psychology of Learning and Motivation*, vol. 2. New York: Academic Press. Baddeley, A.D. & Hitch, G. (1974) Working memory. In G.H. Bower (ed.) *The Psychology of Learning and Motivation*, vol. 8. New York: Academic Press. Craik, F.I.M. & Lockhart, R.S. (1972) Levels of processing. *Journal of Verbal Learning and Verbal Behavior*, 11(6), 671–684. Loftus, E.F. & Palmer, J.C. (1974) Reconstruction of automobile destruction. *Journal of Verbal Learning and Verbal Behavior*, 13(5), 585–589. Roediger, H.L. & Karpicke, J.D. (2006) Test-enhanced learning. *Psychological Science*, 17(3), 249–255. doi:10.1111/j.1467-9280.2006.01693.x. Augustine, *De Trinitate*, Books X and XIV. *Catechism of the Catholic Church*, 1103, 1362–1366. Aquinas, *Summa Theologiae* I q.79 a.6–7; I q.93 a.7.`,
+quiz:[
+ {q:"Which processing produces the best recall?", o:["Structural","Phonemic","Semantic","Visual only"], a:2, why:"Levels-of-processing theory."},
+ {q:"Grouping digits as 083 287 7582 is an example of:", o:["Priming","Chunking","Decay","Interference"], a:1, why:"Expands effective STM capacity."},
+ {q:"In Baddeley's model, the component that directs attention is the:", o:["Phonological loop","Visuospatial sketchpad","Central executive","Iconic store"], a:2, why:"It coordinates the subsystems."},
+ {q:"Knowing that Pretoria is the administrative capital is:", o:["Episodic memory","Semantic memory","Procedural memory","Priming"], a:1, why:"General knowledge."},
+ {q:"Divers recalling words better underwater, where they learned them, illustrates:", o:["Retroactive interference","Context-dependent memory","Flashbulb memory","Decay"], a:1, why:"Encoding specificity."},
+ {q:"Calling a new partner by an old partner's name reflects:", o:["Retroactive interference","Proactive interference","Repression","Priming"], a:1, why:"Old learning interferes with new."},
+ {q:"In Loftus and Palmer (1974), the word 'smashed' led to:", o:["Lower speed estimates","Higher speed estimates and false memories of broken glass","No effect","Better accuracy"], a:1, why:"The misinformation effect."},
+ {q:"After surgery, H.M. could not:", o:["Remember his childhood","Form new explicit long-term memories","Learn motor skills","Speak"], a:1, why:"Anterograde amnesia; procedural learning was spared."},
+ {q:"Roediger and Karpicke (2006) found that, after a week, students who:", o:["Reread the passages remembered most","Tested themselves remembered more","Did both equally well","Slept less remembered more"], a:1, why:"The testing effect."},
+ {q:"Long-term potentiation is:", o:["A lasting increase in synaptic strength","A type of amnesia","A sleep stage","A memory test"], a:0, why:"A cellular basis of learning."},
+ {q:"For Aquinas (ST I q.79 a.6), grasping the past as past belongs properly to:", o:["The intellect","The sensitive memory","The will","The external senses"], a:1, why:"The intellect retains concepts."}],
+mem:{keys:[["Memory stores","Sensory → short-term/working memory (about 4 chunks) → long-term."],["Reconstruction","Memory is rebuilt from fragments; misinformation and false memories (Loftus)."],["Memory in Aquinas","Sensitive memory recognises the past as past; the intellect retains concepts (ST I q.79 a.6)."]],
+ cards:[["Distinguish explicit and implicit memory.","Explicit: consciously recalled (episodic, semantic). Implicit: shown in performance (procedural, priming)."],["Name four theories of forgetting.","Ineffective encoding, decay, interference, retrieval failure (and motivated forgetting)."],["What does H.M. show about memory systems?","Explicit and procedural memory are separate; the hippocampus is needed to consolidate new explicit memories."],["What is liturgical anamnesis?","A memorial in which Christ's saving acts are made present (CCC 1103, 1363)."]]}
+});
+
+L({id:"core-thinking", title:"Thinking: problem solving, reasoning and decision making", refs:"Weiten ch. 8 · Tversky & Kahneman (1974, 1981) · Simon · Kahneman (2011) · ST I q.79 a.8 · ST II-II q.49", mins:24,
+outcomes:["Describe types of problems and common barriers to problem solving (functional fixedness, mental set, irrelevant information)","Compare algorithms, heuristics and insight as strategies","Explain bounded rationality and theories of decision making","Explain the availability, representativeness and anchoring heuristics, framing effects and confirmation bias","Describe dual-process theory (System 1 and System 2) and its limits","Explain Aquinas's distinction between understanding and reasoning, and the integral parts of prudence"],
+sections:[
+ {h:"Problem solving", body:`**Problem solving** is active effort to discover what must be done to achieve a goal that is not readily attainable. Problems differ in kind:
+
+- **Problems of inducing structure**: discovering relations among elements (analogies, series completion).
+- **Problems of arrangement**: arranging elements to satisfy a criterion (anagrams, puzzles).
+- **Problems of transformation**: carrying out a sequence of steps to reach a goal (the Tower of Hanoi).
+
+Common barriers:
+
+- **Irrelevant information**: we assume all given information must be used.
+- **Functional fixedness**: seeing objects only in terms of their usual function. In Karl Duncker's candle problem, people struggle to see that the box holding the tacks can be pinned to the wall as a shelf.
+- **Mental set**: persisting with strategies that worked before. In Luchins's water-jar problems, people continued using a complex formula when a simpler one would do.
+- **Unnecessary constraints**: assuming limits that are not there, as in the nine-dot problem, solvable only by drawing lines outside the imagined square.`},
+ {h:"Strategies", body:`- **Trial and error**: trying possible solutions until one works; feasible only when options are few.
+- **Algorithms**: step-by-step procedures that guarantee a solution if followed, such as a formula; reliable but sometimes slow.
+- **Heuristics**: rules of thumb that are efficient but do not guarantee success. Useful heuristics include **forming subgoals**, **working backwards** from the goal, **searching for analogies** with problems already solved, and **changing the representation** of the problem (drawing a diagram).
+- **Insight**: the sudden reorganisation of a problem, the 'aha' experience, studied by Gestalt psychologist Wolfgang Köhler in chimpanzees. **Incubation**, setting a problem aside for a while, sometimes helps, possibly by releasing a mental set.
+
+Culture shapes problem solving too: research suggests people from cultures with holistic styles attend more to context and relationships, while those from analytic cultures focus on objects and rules.`},
+ {h:"Decision making", body:`Classical economics assumed people make **rational** choices that maximise their expected benefit. Herbert Simon argued instead for **bounded rationality**: people are only partly rational, limited by time, information and cognitive capacity, so they often **satisfice**, choosing the first option that is good enough rather than the best.
+
+Strategies for choosing among alternatives include:
+
+- **Additive strategies**: rating each option on each attribute and adding the scores.
+- **Elimination by aspects**: discarding options that fail on an important attribute, one attribute at a time.
+
+Risky decisions involve probabilities. People rely on **expected value** less than theory predicts, and their choices are shaped by how options are presented. Barry Schwartz and others have argued that too much choice can reduce satisfaction, though the size of the 'choice overload' effect is debated.`},
+ {h:"Heuristics and biases", body:`Amos Tversky and Daniel Kahneman (1974) showed that people use shortcuts that work much of the time but produce systematic errors:
+
+- **Availability heuristic**: judging how likely something is by how easily examples come to mind. After news coverage of a plane crash, people overestimate flying's danger, though driving is far riskier.
+- **Representativeness heuristic**: judging probability by similarity to a prototype, neglecting **base rates**. Told that Linda is bright, outspoken and concerned with social justice, most people judge 'Linda is a bank teller and active in the feminist movement' more probable than 'Linda is a bank teller', which is logically impossible (the **conjunction fallacy**).
+- **Anchoring and adjustment**: starting from an initial value and adjusting too little. Arbitrary numbers can influence estimates and even sentencing decisions.
+- **Gambler's fallacy**: believing that after a run of reds, black is 'due'.
+
+Other well-documented biases:
+
+- **Framing effects** (Tversky and Kahneman, 1981): in the 'Asian disease' problem, people prefer a sure option when outcomes are framed as **lives saved**, but a risky option when the same outcomes are framed as **lives lost**. Losses loom larger than equivalent gains (**loss aversion**, part of Kahneman and Tversky's prospect theory).
+- **Confirmation bias**: seeking and favouring evidence that supports what we already believe.
+- **Overconfidence**: being more certain than our accuracy warrants.
+- **Sunk-cost effect**: continuing an investment because of what has already been spent.
+
+Gerd Gigerenzer has argued that heuristics are often 'ecologically rational': in real environments with limited information, simple rules can outperform complex calculation. Both views are partly right.`},
+ {h:"Two systems", body:`Kahneman popularised **dual-process theory**: **System 1** is fast, automatic, intuitive and effortless; **System 2** is slow, deliberate, analytical and effortful. Most biases arise when System 1 answers quickly and System 2 fails to check it. ('A bat and ball cost R110 together; the bat costs R100 more than the ball. How much is the ball?' System 1 says R10; the answer is R5.)
+
+The framework is useful but simplified: intuition can be highly accurate when it is trained by experience in a regular environment with good feedback (expert chess players, experienced nurses), and deliberation is not always better. Some striking dual-process findings, such as claims that unconscious thought produces better complex decisions, have not replicated well.
+
+**Clinical relevance**: cognitive therapy targets biased thinking such as **catastrophising** (an availability-like overestimate of disaster), **overgeneralisation** and **mind reading**. Clinicians themselves are vulnerable to biases, such as anchoring on a first diagnosis, which is why structured assessment matters.`},
+ {h:"Applying it", kind:"pr", body:`Identify the heuristic or bias:
+
+- After a friend is mugged, you believe your neighbourhood is far more dangerous than crime statistics suggest. (**Availability**.)
+- A doctor, after seeing three flu cases this morning, diagnoses the fourth patient's fever as flu without further questions. (**Anchoring / availability**; a premature closure error.)
+- A surgery with '90% survival' is chosen more often than one with '10% mortality'. (**Framing**.)
+- You keep watching a bad film because you paid for the ticket. (**Sunk cost**.)
+
+**Self-test:** what is the base-rate fallacy, and which heuristic produces it?`},
+ {h:"Understanding and reasoning", kind:"th", body:`Aquinas distinguishes **understanding** (*intellectus*), the simple grasp of an intelligible truth, from **reasoning** (*ratio*), moving step by step from one truth to another (ST I q.79 a.8). They are not two powers but one intellect acting in two ways: at rest in insight, in motion in discursive thought.
+
+The insight experience, the sudden 'seeing' of a solution, is close to what Aquinas calls understanding. Reasoning is the slower path that checks and extends it.`}
+],
+theo:{h:"Reason, counsel and the parts of prudence", body:`**One intellect, two acts (ST I q.79 a.8).** Aquinas asks whether reason is a power distinct from intellect. He answers no. Understanding is grasping intelligible truth simply; reasoning is advancing from one thing understood to another. Reasoning begins from understanding (first principles) and ends in understanding (the conclusion now seen). Humans, as embodied knowers, must reason, while angels, he says, understand without discursive steps.
+
+**Deliberation (ST I-II q.14).** In practical matters, uncertainty calls for **counsel** (*consilium*), an inquiry into the means to an end. Aquinas notes that counsel is needed in matters that are uncertain and important, and that it proceeds by analysis, working backwards from the end to the first step to be taken (q.14 a.5), the very 'working backwards' heuristic of problem-solving research.
+
+**The integral parts of prudence (ST II-II q.49).** Aquinas lists eight components of good practical reasoning:
+
+- **Memory** (*memoria*) of past experience, which must be true to what happened.
+- **Understanding** (*intellectus*) of the present situation and principles.
+- **Docility** (*docilitas*): openness to being taught by others.
+- **Shrewdness** (*solertia*): quick, accurate conjecture about means.
+- **Reasoning** (*ratio*): drawing conclusions well.
+- **Foresight** (*providentia*): ordering means to a future end.
+- **Circumspection**: attending to all the circumstances.
+- **Caution**: avoiding obstacles and evils.
+
+Read against heuristics research, this list is strikingly practical: docility counters overconfidence, circumspection counters framing and irrelevant information, caution counters the planning fallacy, and true memory counters hindsight bias.
+
+**Faith and reason.** The *Catechism* teaches that faith seeks understanding (CCC 158) and that human reason can know God from created things (CCC 36, from Vatican I). Thinking well is therefore not opposed to faith; it is a form of reverence for truth.`,
+ terms:[["Intellectus and ratio","Understanding (simple grasp) and reasoning (step-by-step movement); one intellect in two modes."],["Counsel (consilium)","Inquiry into the means to an end in uncertain matters."],["Integral parts of prudence","Memory, understanding, docility, shrewdness, reasoning, foresight, circumspection, caution."],["Docility","Readiness to learn from others; a part of prudence."]],
+ read:"ST I q.79 a.8; ST I-II q.14 a.1–5; ST II-II q.49 a.1–8; CCC 36, 158"},
+terms:[["Functional fixedness","Seeing objects only in their usual function."],["Mental set","Persisting with previously successful strategies."],["Algorithm / heuristic","A procedure that guarantees a solution, versus a rule of thumb."],["Insight","Sudden reorganisation leading to a solution."],["Bounded rationality","Rationality limited by time, information and capacity; satisficing."],["Availability heuristic","Judging likelihood by how easily examples come to mind."],["Representativeness heuristic","Judging probability by similarity to a prototype, neglecting base rates."],["Anchoring","Insufficient adjustment from an initial value."],["Framing effect","Choices change with how equivalent options are described."],["Dual-process theory","Fast intuitive System 1 and slow deliberate System 2."]],
+sources:`Weiten, W. (2017) *Psychology: Themes and Variations*, 10th edn. Boston: Cengage, ch. 8. Tversky, A. & Kahneman, D. (1974) Judgment under uncertainty: heuristics and biases. *Science*, 185(4157), 1124–1131. Tversky, A. & Kahneman, D. (1981) The framing of decisions and the psychology of choice. *Science*, 211(4481), 453–458. Kahneman, D. (2011) *Thinking, Fast and Slow*. New York: Farrar, Straus & Giroux. Simon, H.A. (1957) *Models of Man*. New York: Wiley. Gigerenzer, G. & Gaissmaier, W. (2011) Heuristic decision making. *Annual Review of Psychology*, 62, 451–482. *Catechism of the Catholic Church*, 36, 158. Aquinas, *Summa Theologiae* I q.79 a.8; I-II q.14; II-II q.49.`,
+quiz:[
+ {q:"Failing to see a box as a possible shelf is:", o:["Mental set","Functional fixedness","Insight","Anchoring"], a:1, why:"Duncker's candle problem."},
+ {q:"A step-by-step procedure guaranteed to solve a problem is a(n):", o:["Heuristic","Algorithm","Insight","Schema"], a:1, why:"Reliable but sometimes slow."},
+ {q:"Simon's concept of choosing the first good-enough option is:", o:["Maximising","Satisficing","Anchoring","Framing"], a:1, why:"Bounded rationality."},
+ {q:"Overestimating the danger of flying after a crash is in the news reflects:", o:["Representativeness","Availability","Anchoring","Sunk cost"], a:1, why:"Ease of recall."},
+ {q:"Judging 'feminist bank teller' as more likely than 'bank teller' is the:", o:["Gambler's fallacy","Conjunction fallacy","Framing effect","Confirmation bias"], a:1, why:"From the representativeness heuristic."},
+ {q:"Preferring a sure option when framed as lives saved, but a risky one when framed as lives lost, shows:", o:["Anchoring","Framing effects and loss aversion","Availability","Insight"], a:1, why:"Tversky and Kahneman (1981)."},
+ {q:"Seeking only evidence that supports your belief is:", o:["Confirmation bias","Overconfidence","Satisficing","Incubation"], a:0, why:"A pervasive bias."},
+ {q:"In dual-process theory, System 1 is:", o:["Slow and deliberate","Fast and intuitive","Always accurate","Only used by experts"], a:1, why:"System 2 is slow and effortful."},
+ {q:"A bat and ball cost R110; the bat costs R100 more than the ball. The ball costs:", o:["R10","R5","R1","R100"], a:1, why:"R5 + R105 = R110."},
+ {q:"For Aquinas (ST I q.79 a.8), understanding and reasoning are:", o:["Two separate powers","One intellect acting in two ways","Both sensory","Unrelated"], a:1, why:"Rest and motion of one power."},
+ {q:"Which part of prudence most directly counters overconfidence?", o:["Shrewdness","Docility","Foresight","Caution"], a:1, why:"Openness to being taught."}],
+mem:{keys:[["Barriers","Irrelevant information, functional fixedness, mental set, unnecessary constraints."],["Heuristics","Availability, representativeness (base-rate neglect), anchoring; framing and loss aversion."],["Prudence's parts","Memory, understanding, docility, shrewdness, reasoning, foresight, circumspection, caution (ST II-II q.49)."]],
+ cards:[["Name four problem-solving heuristics.","Subgoals, working backwards, analogies, changing the representation."],["What is the base-rate fallacy?","Ignoring how common something is in favour of similarity; from representativeness."],["When is intuition trustworthy?","When trained by experience in a regular environment with good feedback."],["How does Aquinas describe counsel?","Inquiry into means for an end in uncertain matters, working back from the end (ST I-II q.14)."]]}
+});
+
+L({id:"core-language", title:"Language: structure, development and thought", refs:"Weiten ch. 8 · Chomsky (1959) · Berlin & Kay (1969) · Bialystok · ST I q.13 a.1 · ST I q.34 a.1", mins:24,
+outcomes:["Describe the properties and structure of language: phonemes, morphemes, semantics and syntax","Outline milestones of language development from babbling to sentences","Compare behaviourist, nativist and interactionist theories of language acquisition","Discuss critical periods, bilingualism and multilingual education in South Africa","Evaluate linguistic relativity","Explain Aquinas's account of how words signify things through concepts, and the theology of the Word"],
+sections:[
+ {h:"What language is", body:`**Language** is a system of symbols and rules for combining them that is used to communicate thoughts and feelings. It has four key properties:
+
+- **Symbolic**: words stand for objects, actions, events and ideas.
+- **Semantic**: it conveys meaning.
+- **Generative**: a limited number of symbols can be combined into an infinite number of messages.
+- **Structured**: rules govern how symbols are arranged.
+
+Its building blocks form a hierarchy:
+
+- **Phonemes**: the smallest units of sound (English has about 40; isiXhosa and isiZulu include click consonants absent in English).
+- **Morphemes**: the smallest units of meaning ('un-happi-ness' has three).
+- **Semantics**: the meanings of words and sentences.
+- **Syntax**: the rules for combining words into sentences. 'Dog bites man' and 'man bites dog' use the same words with different meanings.
+- **Pragmatics**: using language appropriately in social context, such as knowing when to be formal.
+
+Noam Chomsky distinguished a sentence's **surface structure** (its actual words and order) from its **deep structure** (its underlying meaning): 'The shooting of the hunters was terrible' has one surface structure and two possible deep structures.`},
+ {h:"How children learn language", body:`Children everywhere follow a similar timetable:
+
+- **Prelinguistic period**: newborns can distinguish the phonemes of all languages, but by about 10 to 12 months they lose sensitivity to sounds not used in their native language. **Babbling** begins around 6 months, gradually narrowing to the sounds of the surrounding language.
+- **One-word stage** (around 12 months): first words, often names of familiar people, animals and objects. **Holophrases** express whole ideas ('Up!').
+- **Vocabulary spurt** (18 to 24 months): children learn new words rapidly, using **fast mapping**, attaching a word to a concept after a single exposure.
+- **Two-word stage** (around 18 to 24 months): **telegraphic speech** that omits non-essential words ('Daddy go').
+- **Combining words into sentences**: grammar develops rapidly from age 2 to 5.
+
+Children make characteristic errors: **overextensions** (calling all four-legged animals 'dog'), **underextensions** (using 'dog' only for the family pet), and **overregularisations** ('I goed', 'two mouses'). Overregularisations are revealing: children have never heard 'goed', so they must be applying rules, not just imitating. **Metalinguistic awareness**, the ability to reflect on language itself (understanding puns, for example), develops later in childhood.`},
+ {h:"Theories of acquisition", body:`- **Behaviourist theory** (Skinner, 1957): children learn language through imitation, reinforcement and shaping. This cannot explain overregularisations, the speed of learning, or the generation of entirely new sentences.
+- **Nativist theory** (Chomsky, whose 1959 review of Skinner was a landmark of the cognitive revolution): humans have an innate **language acquisition device (LAD)**, an inborn capacity to learn the rules of any language, with a **universal grammar** underlying all languages. Children need only exposure to trigger it. Critics argue that the LAD is vague and that children receive more structured input than Chomsky allowed.
+- **Interactionist theories**: biology and experience both matter. **Cognitive** theories link language to general cognitive development; **social communication** theories emphasise children's motivation to communicate and the role of caregivers who simplify and expand their speech (**child-directed speech**, 'motherese').
+
+Most researchers now accept an interactionist view: humans are biologically prepared for language, but rich social interaction is needed to realise it.
+
+**Critical periods**: tragic cases of severely neglected children, such as 'Genie', who was isolated until age 13, suggest that grammar is hard to acquire fully if language exposure begins very late. Second-language learning is also typically easier and more native-like when it begins early, though adults can learn languages well.`},
+ {h:"Bilingualism and South Africa", body:`Most of the world's people, and most South Africans, use more than one language. South Africa has twelve official languages since **South African Sign Language** was added in 2023.
+
+Older research claimed bilingualism caused confusion; better-designed studies show bilingual children develop language normally, though they may know fewer words in each language at first while having as many or more words overall. Claims of a general **cognitive advantage** of bilingualism in executive function (associated with Ellen Bialystok's research) are now contested: large studies and meta-analyses with corrections for publication bias have found small or no advantages. The safest conclusion is that bilingualism is a substantial benefit in itself and carries no cognitive cost.
+
+Education research supports **mother-tongue-based bilingual education**: children learn to read and understand concepts best in a language they know well, and then add other languages. In South Africa, many learners switch to English as the medium of instruction in Grade 4, often before they are fluent, which contributes to low reading comprehension. Language is therefore an equity issue, not only a cognitive one.`},
+ {h:"Language and thought", body:`Does the language we speak shape how we think? The **linguistic relativity hypothesis**, associated with Benjamin Lee Whorf, holds that it does. In its strong form, language **determines** thought; this has little support. A famous claim that Inuit languages have dozens of words for snow, implying different perception, was exaggerated.
+
+Research on **colour** is the classic test. Brent Berlin and Paul Kay (1969) found that languages have between two and eleven basic colour terms, added in a predictable order, suggesting universal perceptual foundations. Eleanor Rosch found that the Dani of New Guinea, with only two colour terms, could still remember focal colours well.
+
+Yet a **weak** form of relativity is supported: language can influence attention, memory and categorisation. Speakers of languages that distinguish light and dark blue with separate words discriminate those shades slightly faster; languages that describe space in absolute directions (north, south) rather than relative ones (left, right) shape how speakers remember spatial layouts. Language is a tool that makes some distinctions easier to notice and think about, without imprisoning thought.`},
+ {h:"Applying it", kind:"pr", body:`- A two-year-old says 'I runned home'. Is this a problem? (No: an **overregularisation**, evidence that she is learning grammatical rules.)
+- A Grade 4 learner in rural KwaZulu-Natal reads English words fluently but cannot explain what she read. What might be happening? (A switch to English instruction before adequate proficiency; decoding without comprehension. Mother-tongue literacy would help.)
+- Does having no word for a concept mean a person cannot think it? (No: strong determinism is not supported, though language can make concepts more accessible.)
+
+**Self-test:** how many morphemes are in 'rethinking'?`},
+ {h:"Words, concepts and things", kind:"th", body:`Aquinas, following Aristotle, held that **words signify concepts, and concepts signify things** (ST I q.13 a.1). We name things as we know them. Language is therefore not a closed system of signs referring only to other signs: through concepts, it reaches reality.
+
+This view sits between strong linguistic determinism and the idea that language is irrelevant to thought: the concept comes first, but naming helps us grasp, remember and share it.`}
+],
+theo:{h:"The semantic triangle and the Word of God", body:`**How names signify (ST I q.13 a.1).** In the question on the names of God, Aquinas begins with a principle from Aristotle's *On Interpretation*: words are signs of ideas, and ideas are likenesses of things. So words refer to things **through** the intellect's conception of them. We can name something only insofar as we understand it. This is why we can speak truly of God, though imperfectly: we name God from creatures, and our names signify divine perfections in a way that falls short of their reality. He develops this into the doctrine of **analogy** (ST I q.13 a.5): terms such as 'good' and 'wise' are said of God and creatures neither in exactly the same sense (univocally) nor in unrelated senses (equivocally), but analogically.
+
+**The inner word.** For Aquinas, when the intellect understands, it forms within itself a **concept**, which Augustine and Aquinas call the **inner word** (*verbum mentis*): the mind 'speaks' what it understands to itself before any spoken word. Spoken language expresses this inner word to others.
+
+**The Word in God (ST I q.34 a.1).** Aquinas uses this to explain the Trinity. Just as our intellect conceives an inner word in understanding, the Father, knowing himself perfectly, eternally 'speaks' a perfect Word, equal to himself: the Son. 'In the beginning was the Word, and the Word was with God, and the Word was God' (John 1:1). Aquinas argues that 'Word' is a personal name of the Son. And 'the Word became flesh' (John 1:14): God's self-expression entered human language and history.
+
+**Why it matters.** Language is not a trivial tool. For the Christian, the human capacity to conceive and speak meaning reflects, however dimly, the life of God. It also grounds a respect for every language, since all can express truth: the Church celebrates the liturgy in many tongues, and Pentecost, when each heard the apostles 'in his own language' (Acts 2:6), reverses the confusion of Babel. A psychologist who honours a client's home language honours something close to the person's inner word.`,
+ terms:[["Semantic triangle","Words signify concepts; concepts signify things (Aristotle; ST I q.13 a.1)."],["Analogy","Predicating terms of God and creatures in related but not identical senses (ST I q.13 a.5)."],["Verbum mentis","The inner word or concept the intellect forms in understanding."],["Logos","The Word of God, the second Person of the Trinity (John 1:1; ST I q.34)."]],
+ read:"ST I q.13 a.1, a.5; ST I q.34 a.1; John 1:1–14; Acts 2:1–11"},
+terms:[["Phoneme and morpheme","Smallest units of sound and of meaning."],["Syntax and semantics","Rules for combining words, and meanings."],["Pragmatics","Using language appropriately in social context."],["Telegraphic speech","Two-word utterances omitting non-essential words."],["Fast mapping","Linking a word to a concept after one exposure."],["Overregularisation","Applying grammatical rules to irregular words ('goed')."],["Language acquisition device","Chomsky's proposed innate capacity for learning grammar."],["Child-directed speech","Simplified, expressive speech adults use with children."],["Linguistic relativity","The hypothesis that language influences thought; strong form unsupported, weak form partly supported."],["Metalinguistic awareness","The ability to reflect on language itself."]],
+sources:`Weiten, W. (2017) *Psychology: Themes and Variations*, 10th edn. Boston: Cengage, ch. 8. Chomsky, N. (1959) A review of B.F. Skinner's *Verbal Behavior*. *Language*, 35(1), 26–58. Berlin, B. & Kay, P. (1969) *Basic Color Terms*. Berkeley: University of California Press. Bialystok, E., Craik, F.I.M. & Luk, G. (2012) Bilingualism: consequences for mind and brain. *Trends in Cognitive Sciences*, 16(4), 240–250. Lehtonen, M. et al. (2018) Is bilingualism associated with enhanced executive functioning in adults? A meta-analytic review. *Psychological Bulletin*, 144(4), 394–425. Constitution Eighteenth Amendment Act (2023), recognising South African Sign Language. Aquinas, *Summa Theologiae* I q.13 a.1, a.5; I q.34 a.1.`,
+quiz:[
+ {q:"The smallest unit of meaning in language is a:", o:["Phoneme","Morpheme","Syllable","Syntax"], a:1, why:"Phonemes are units of sound."},
+ {q:"'Dog bites man' versus 'man bites dog' shows the importance of:", o:["Phonemes","Syntax","Pragmatics","Fast mapping"], a:1, why:"Word order rules."},
+ {q:"By about 10 to 12 months, infants:", o:["Distinguish all phonemes equally","Lose sensitivity to phonemes not in their native language","Speak in sentences","Stop babbling forever"], a:1, why:"Perceptual narrowing."},
+ {q:"'Daddy go' is an example of:", o:["Babbling","Telegraphic speech","Overregularisation","Metalinguistic awareness"], a:1, why:"Two-word stage."},
+ {q:"A child saying 'two mouses' shows:", o:["Imitation","Overregularisation of a rule","Overextension","A language disorder"], a:1, why:"Applying the plural rule to an irregular word."},
+ {q:"Chomsky proposed that children acquire language through:", o:["Reinforcement only","An innate language acquisition device","Imitation only","Reading"], a:1, why:"Universal grammar."},
+ {q:"Most researchers today favour which view of language acquisition?", o:["Pure behaviourist","Pure nativist","Interactionist","None"], a:2, why:"Biology plus social interaction."},
+ {q:"Recent meta-analyses of the bilingual executive-function advantage suggest:", o:["A large advantage","Small or no advantage after correcting for bias","A large disadvantage","Advantage only in children"], a:1, why:"Bilingualism has no cognitive cost, though."},
+ {q:"Berlin and Kay's research on colour terms suggested:", o:["Strong linguistic determinism","Universal foundations of colour perception","No colour terms in some languages","Colour is learned only"], a:1, why:"Terms added in a predictable order."},
+ {q:"For Aquinas (ST I q.13 a.1), words signify things:", o:["Directly, without concepts","Through the intellect's concepts","Only by convention, with no link to reality","Not at all"], a:1, why:"The semantic triangle."},
+ {q:"Aquinas uses the 'inner word' to explain:", o:["How animals communicate","The Son as the Word of the Father","Linguistic relativity","Grammar rules"], a:1, why:"ST I q.34 a.1."}],
+mem:{keys:[["Structure","Phonemes → morphemes → words; semantics, syntax, pragmatics; surface vs deep structure."],["Acquisition","Behaviourist, nativist (LAD), interactionist; overregularisation shows rule learning."],["Words and the Word","Words signify things through concepts (ST I q.13 a.1); the Son as the Father's Word (ST I q.34)."]],
+ cards:[["List the stages of language development.","Babbling (~6 mo), one-word (~12 mo), vocabulary spurt and two-word (18–24 mo), sentences (2–5 y)."],["Why does Grade 4 language switching matter in SA?","Learners switch to English before fluency, harming comprehension; mother-tongue literacy helps."],["What is the weak form of linguistic relativity?","Language influences attention, memory and categorisation without determining thought."],["What is analogy in naming God?","Terms like 'good' apply to God and creatures in related, not identical, senses."]]}
+});
+
+L({id:"core-intelligence", title:"Intelligence and psychological testing", refs:"Weiten ch. 9 · Binet · Wechsler · Spearman · Gardner · Pietschnig & Voracek (2015) · ST I q.85 a.7; q.93 a.4", mins:25,
+outcomes:["Explain the principles of psychological testing: standardisation, norms, reliability and validity","Trace the history of intelligence testing from Binet to Wechsler and explain the deviation IQ","Describe what IQ scores predict and their limits","Compare theories of intelligence: g, fluid and crystallised, CHC, Gardner, Sternberg and emotional intelligence","Explain heredity and environment in intelligence, the Flynn effect and the ethics of group comparisons","Discuss intellectual disability, giftedness and fair testing in South Africa","Explain why human dignity does not depend on intelligence, from Aquinas and the Catechism"],
+sections:[
+ {h:"Psychological testing", body:`A **psychological test** is a standardised measure of a sample of a person's behaviour. Tests measure mental abilities (intelligence, aptitude, achievement) or personality.
+
+Good tests share three features:
+
+- **Standardisation**: uniform procedures for administering and scoring.
+- **Norms**: information about where a score falls relative to a **standardisation group**. A test must be normed on people similar to those being tested; norms from another country or era can mislead badly.
+- **Reliability and validity**, as studied in PSY 101.
+
+In South Africa, the **Employment Equity Act** (section 8) prohibits psychological testing of employees unless the test is scientifically valid and reliable, can be applied fairly to all employees, and is not biased against any group. The HPCSA classifies tests, and only registered professionals may use most of them.`},
+ {h:"From Binet to the deviation IQ", body:`- **Alfred Binet** and Théodore Simon (1905) developed the first useful intelligence test in France, to identify children who needed special education. Binet introduced the idea of **mental age**: the age level at which a child performs. He warned that intelligence was complex and could be improved, and that his test should not be used to rank children permanently.
+- **Lewis Terman** at Stanford revised the test (the **Stanford-Binet**, 1916) and popularised the **intelligence quotient**: IQ = mental age ÷ chronological age × 100. A 10-year-old performing like a 12-year-old scores 120. This formula breaks down in adulthood.
+- **David Wechsler** developed tests for adults and children (the WAIS and WISC) with separate **verbal** and **performance** (non-verbal) scales, now refined into index scores such as verbal comprehension, perceptual reasoning, working memory and processing speed. He introduced the **deviation IQ**: scores are based on the normal distribution, with a **mean of 100 and SD of 15**.
+
+In the United States, early intelligence testing was misused to restrict immigration and to justify the sterilisation of people judged 'feeble-minded', a sobering reminder that tests are powerful tools that can be used unjustly.`},
+ {h:"What IQ predicts", body:`IQ tests are among the most reliable psychological measures (reliability coefficients around .90) and have substantial validity:
+
+- They correlate moderately to strongly with **school performance** (around .50).
+- They predict **years of education**, **occupational attainment** and job performance, especially in complex jobs, and modestly predict health and longevity.
+
+But they leave much unexplained. Motivation, conscientiousness, opportunity, health and social circumstances also matter. IQ tests measure a narrow, academically oriented form of intelligence, and do not directly assess creativity, practical wisdom, social skill or character.`},
+ {h:"Theories of intelligence", body:`- **Charles Spearman** observed that scores on different mental tests are positively correlated and proposed a **general factor**, **g**, plus specific abilities. Factor analysis consistently finds a g factor.
+- **Louis Thurstone** argued instead for several **primary mental abilities** (verbal comprehension, numerical ability, spatial ability and others).
+- **Raymond Cattell** and John Horn distinguished **fluid intelligence** (Gf: reasoning with new problems, peaking in early adulthood) from **crystallised intelligence** (Gc: accumulated knowledge and skills, which can grow into old age). The **Cattell-Horn-Carroll (CHC)** model combines g with broad and narrow abilities and guides most modern tests.
+- **Howard Gardner** proposed **multiple intelligences**: linguistic, logical-mathematical, spatial, musical, bodily-kinaesthetic, interpersonal, intrapersonal and naturalist. The theory has been popular in education, but there is little evidence that the 'intelligences' are independent or that teaching to 'learning styles' improves outcomes.
+- **Robert Sternberg**'s **triarchic** (later 'successful intelligence') theory distinguishes **analytical**, **creative** and **practical** intelligence.
+- **Emotional intelligence** (Salovey and Mayer; popularised by Goleman): the ability to perceive, understand, use and manage emotions. Ability measures show some validity; many popular claims are exaggerated.`},
+ {h:"Heredity, environment and group differences", body:`- **Heredity**: twin and adoption studies indicate substantial heritability of IQ, increasing from childhood to adulthood. Remember from PSY 101 that heritability describes populations, depends on environments, and does not mean unchangeable.
+- **Environment**: adoption into better-resourced homes raises IQ; schooling raises IQ; malnutrition, lead exposure, FASD and chronic stress lower it.
+- **The Flynn effect**: IQ scores rose across the twentieth century. In a meta-analysis of 271 samples with nearly 4 million participants from 31 countries spanning 1909 to 2013, Pietschnig and Voracek (2015) estimated gains of about **0.28 full-scale IQ points per year**, larger for fluid than crystallised intelligence, and slowing in recent decades. Gains far too rapid to be genetic show the power of environment: nutrition, education, health and more complex environments are candidate causes.
+- **Group differences**: average differences between groups in test scores exist in many societies, including South Africa, but they track differences in schooling quality, language of testing, poverty and historical injustice. Heritability within groups does not explain differences between them. Tests normed on one group may be invalid for another.
+- **Stereotype threat**: Steele and Aronson (1995) found that reminding people of a negative stereotype about their group's ability could lower their test performance. The effect is real in some studies, but replications have been mixed and there is evidence of publication bias (Flore and Wicherts's 2015 meta-analysis of studies with schoolgirls found a small average effect, d about −0.22, likely inflated by bias).`},
+ {h:"The extremes", body:`**Intellectual disability** (DSM-5-TR: intellectual developmental disorder) involves significant limitations in **intellectual functioning** (typically IQ around 70 or below, with measurement error considered) **and** in **adaptive functioning** in conceptual, social and practical domains, beginning in the developmental period. Severity (mild, moderate, severe, profound) is now judged by adaptive functioning, not IQ alone. Causes include genetic conditions (Down syndrome, fragile X), prenatal factors (FASD), birth complications and severe deprivation; in many cases the cause is unknown. You will study it in PSY 305.
+
+**Giftedness** is usually defined as IQ above about 130 combined with outstanding achievement or potential. Terman's long-term study of gifted children found they were, on average, healthy and well adjusted, contrary to stereotypes, though high IQ alone did not guarantee eminence. Exceptional achievement also requires deliberate practice, motivation and opportunity.`},
+ {h:"Applying it", kind:"pr", body:`A company in Pretoria plans to use an overseas-normed IQ test to screen job applicants. What would you advise?
+
+- **Legal**: under section 8 of the Employment Equity Act, the test must be valid, reliable, fair to all employees and unbiased.
+- **Norms**: overseas norms may not represent South African applicants; local norms and evidence of fairness are needed.
+- **Language**: testing in a second language measures language proficiency as well as ability.
+- **Validity**: does the test actually predict performance in this job?
+
+**Calculate:** with a mean of 100 and SD of 15, approximately what percentage of people score above 130? (About 2%.)`},
+ {h:"Why one person understands better", kind:"th", body:`Aquinas taught that one person can understand better than another, partly because of a better-disposed body and better-functioning imagination, memory and cogitative power (ST I q.85 a.7). He would accept that intelligence varies and is partly biological.
+
+But for Aquinas this never touches **dignity**. Every human being has a rational nature and is made in God's image, whatever their measured ability.`}
+],
+theo:{h:"The image of God and the dignity of every mind", body:`**Differences in understanding (ST I q.85 a.7).** Aquinas asks whether one person can understand the same thing better than another. He distinguishes two senses. In the sense of grasping more or less truth about the object, no: understanding a thing as it is admits no degrees. But in the sense of understanding **more perfectly**, more clearly and penetratingly, yes, for two reasons: on the side of the intellect, because a better-disposed body receives a better-disposed soul (he notes that people of finer bodily constitution are often more able); and on the side of the lower powers, because imagination, memory and the cogitative power serve the intellect better in some than in others. This is a medieval account of individual differences grounded in biology.
+
+**The image of God in all (ST I q.93 a.4).** Aquinas asks whether the image of God is found in every human being. He answers that it is, in three degrees: first, by **nature**, every human has a natural aptitude to know and love God, simply by having a rational nature; second, by **grace**, the just actually know and love God imperfectly; third, by **glory**, the blessed know and love him perfectly. The first degree belongs to **all** human beings. A person's dignity rests on what they are, a rational creature, not on what they can currently do.
+
+**The Church on disability and dignity.** The *Catechism* teaches that 'those whose lives are diminished or weakened deserve special respect' and that sick or disabled persons should be helped to lead lives as normal as possible (CCC 2276). It condemns eugenics and practices that select human beings according to genetic qualities (CCC 2275; and the Congregation for the Doctrine of the Faith's *Dignitas Personae*, 2008, §27). Pope Francis's *Fratelli Tutti* (2020) warns against a 'throwaway' culture that discards those considered less useful. The Church's long tradition of schools and homes for people with intellectual disabilities, such as L'Arche, expresses this.
+
+**Why it matters for a psychologist.** IQ testing is a valuable tool for understanding needs and planning support, and it was originally designed by Binet to help children, not to rank their worth. The history of eugenics shows what happens when ability is confused with value. A Thomist psychologist tests carefully, interprets humbly, and never forgets that the person in front of them bears the image of God.`,
+ terms:[["Imago Dei","The image of God in human beings, found in the rational capacity to know and love (ST I q.93)."],["Three degrees of the image","By nature (all humans), by grace (the just), by glory (the blessed)."],["Eugenics","The attempt to 'improve' humanity by controlling reproduction according to traits; condemned by the Church."],["Dignitas Personae","The 2008 CDF instruction on bioethics, including genetic selection."]],
+ read:"ST I q.85 a.7; ST I q.93 a.4; CCC 2276; Dignitas Personae 27; Fratelli Tutti 18–21"},
+terms:[["Standardisation and norms","Uniform procedures, and comparison with a standardisation group."],["Mental age","The age level of a child's performance (Binet)."],["Deviation IQ","IQ based on the normal distribution, mean 100 and SD 15 (Wechsler)."],["g factor","Spearman's general intelligence underlying correlations among tests."],["Fluid and crystallised intelligence","Reasoning with new problems, versus accumulated knowledge."],["CHC model","Cattell-Horn-Carroll hierarchical model of abilities."],["Multiple intelligences","Gardner's theory of eight relatively independent intelligences."],["Flynn effect","Rising IQ scores across generations."],["Stereotype threat","Performance lowered by awareness of a negative group stereotype."],["Intellectual disability","Significant limitations in intellectual and adaptive functioning beginning in development."]],
+sources:`Weiten, W. (2017) *Psychology: Themes and Variations*, 10th edn. Boston: Cengage, ch. 9. Pietschnig, J. & Voracek, M. (2015) One century of global IQ gains: a formal meta-analysis of the Flynn effect (1909–2013). *Perspectives on Psychological Science*, 10(3), 282–306. doi:10.1177/1745691615577701. Steele, C.M. & Aronson, J. (1995) Stereotype threat and the intellectual test performance of African Americans. *Journal of Personality and Social Psychology*, 69(5), 797–811. Flore, P.C. & Wicherts, J.M. (2015) Does stereotype threat influence performance of girls in stereotyped domains? A meta-analysis. *Journal of School Psychology*, 53(1), 25–44. doi:10.1016/j.jsp.2014.10.002. Foxcroft, C. & Roodt, G. (eds) (2018) *Introduction to Psychological Assessment in the South African Context*, 5th edn. Cape Town: Oxford University Press. Republic of South Africa (1998) *Employment Equity Act 55 of 1998*, s 8. *Catechism of the Catholic Church*, 2276. Aquinas, *Summa Theologiae* I q.85 a.7; I q.93 a.4.`,
+quiz:[
+ {q:"Binet's original purpose for intelligence testing was to:", o:["Rank adults for jobs","Identify children needing special education","Restrict immigration","Measure creativity"], a:1, why:"He warned against permanent ranking."},
+ {q:"Using Terman's formula, a 10-year-old with a mental age of 12 has an IQ of:", o:["100","120","83","140"], a:1, why:"12 ÷ 10 × 100."},
+ {q:"The deviation IQ uses a mean and SD of:", o:["50 and 10","100 and 15","100 and 10","0 and 1"], a:1, why:"Wechsler's approach."},
+ {q:"IQ correlates with school performance at about:", o:[".10",".50",".95","0"], a:1, why:"Moderate to strong."},
+ {q:"Spearman's g refers to:", o:["Musical intelligence","A general factor underlying different mental tests","Emotional intelligence","Gender differences"], a:1, why:"From positive correlations among tests."},
+ {q:"Knowledge that continues to grow into old age is:", o:["Fluid intelligence","Crystallised intelligence","g","Practical intelligence"], a:1, why:"Cattell and Horn."},
+ {q:"A major criticism of Gardner's theory is that:", o:["It includes too few intelligences","The intelligences are not well supported as independent","It was never applied in schools","It ignores language"], a:1, why:"And learning-styles teaching lacks support."},
+ {q:"Pietschnig and Voracek (2015) estimated Flynn-effect gains of about:", o:["0.28 full-scale IQ points per year","10 points per year","0 points","3 points per year"], a:0, why:"271 samples, ~4 million people."},
+ {q:"Heritability of IQ within groups:", o:["Explains differences between groups","Says nothing certain about differences between groups","Proves group differences are genetic","Is zero"], a:1, why:"A key logical point."},
+ {q:"DSM-5-TR judges the severity of intellectual disability mainly by:", o:["IQ alone","Adaptive functioning","Age","Brain scans"], a:1, why:"Conceptual, social and practical domains."},
+ {q:"For Aquinas (ST I q.93 a.4), the image of God by nature is found in:", o:["Only the intelligent","All human beings","Only the baptised","Only the saints"], a:1, why:"Every rational nature."}],
+mem:{keys:[["Testing principles","Standardisation, norms, reliability, validity; EEA s 8 requires fair, valid, unbiased tests in SA."],["Theories","g (Spearman), primary abilities (Thurstone), Gf/Gc and CHC, Gardner, Sternberg, EI."],["Dignity","Understanding varies with bodily disposition (ST I q.85 a.7); the image of God by nature is in all (ST I q.93 a.4)."]],
+ cards:[["What does the Flynn effect show?","IQ scores rose too fast to be genetic, showing environmental influence."],["Define intellectual disability.","Significant limits in intellectual and adaptive functioning, beginning in the developmental period."],["What did Terman find about gifted children?","On average healthy and well adjusted; IQ alone did not guarantee eminence."],["How does the Church respond to eugenics?","It condemns selecting humans by genetic qualities; disabled persons deserve special respect (CCC 2276)."]]}
+});
+
+});
+
+A.pack("academy", A => {
+/* Year 1 at degree depth, part 5: PSY 103 motivation, emotion, stress and health (Weiten chs 10, 13). */
+const L = o => { A.lessons[o.id] = Object.assign({track:"core"}, o); };
+
+L({id:"core-motivation", title:"Motivation: needs, drives, hunger and achievement", refs:"Weiten ch. 10 · Maslow (1943) · Deci & Ryan (2000) · McClelland · ST I-II q.1 a.6; q.2; q.3 a.8", mins:25,
+outcomes:["Define motivation and compare drive, incentive, arousal, evolutionary and humanistic theories","Explain self-determination theory and intrinsic versus extrinsic motivation","Describe the biological, environmental and cultural regulation of hunger, and the causes of obesity","Describe sexual motivation and the human sexual response at an introductory level","Explain achievement motivation and goal-setting","Explain Aquinas's account of the last end and why happiness is not found in created goods"],
+sections:[
+ {h:"What motivation is", body:`**Motivation** refers to goal-directed behaviour: the processes that energise, direct and sustain action. Psychologists explain it in several ways:
+
+- **Drive theories** (Clark Hull): biological needs create internal tension (drives) that push us to restore **homeostasis**, a state of physiological balance. Hunger drives eating; thirst drives drinking. Drive theory struggles to explain why we eat when not hungry or seek out excitement.
+- **Incentive theories**: external goals **pull** us. Expectancy-value models say motivation depends on how much we value a goal and how likely we think we are to reach it.
+- **Arousal theory**: people seek an **optimal level of arousal**. The **Yerkes-Dodson law** describes an inverted-U relationship between arousal and performance: too little and too much arousal impair performance, and the optimal level is lower for complex tasks.
+- **Evolutionary theories**: motives such as affiliation, dominance and sexual desire exist because they increased reproductive fitness.
+
+Psychologists distinguish **biological motives** (hunger, thirst, sex, temperature) from **social motives** (achievement, affiliation, autonomy, power), which are largely learned.`},
+ {h:"Maslow and self-determination", body:`**Abraham Maslow**'s **hierarchy of needs** (1943) proposed that needs are arranged in levels: **physiological**, **safety**, **belongingness and love**, **esteem**, and at the top **self-actualisation**, the realisation of one's potential. Lower needs must be largely met before higher needs become prominent. The hierarchy is intuitive and widely taught, but research has found little support for a strict order: people pursue belonging and meaning even in deprivation, and the ordering varies across cultures.
+
+**Self-determination theory** (Edward Deci and Richard Ryan, 2000) has much stronger empirical support. It proposes three basic psychological needs:
+
+- **Autonomy**: experiencing one's actions as self-endorsed.
+- **Competence**: feeling effective.
+- **Relatedness**: feeling connected to others.
+
+When these needs are supported, people show more **intrinsic motivation** (doing something for its own sake), well-being and persistence. **Extrinsic motivation** (doing something for rewards or to avoid punishment) can be internalised when people understand and endorse the value of an activity. A controversial finding, the **overjustification effect**, is that tangible rewards for an activity people already enjoy can reduce intrinsic motivation, especially when the rewards feel controlling.`},
+ {h:"Hunger", body:`Hunger is regulated by an interplay of biological, environmental and cultural factors.
+
+**Biological factors**:
+
+- **The brain**: the **hypothalamus** integrates signals about energy needs. Early lesion studies pointed to a 'hunger centre' (lateral hypothalamus) and a 'satiety centre' (ventromedial hypothalamus); the modern view emphasises circuits including the **arcuate nucleus** and paraventricular nucleus.
+- **Glucose**: blood sugar levels are monitored, and drops are associated with hunger.
+- **Hormones**: **ghrelin**, released by the empty stomach, stimulates hunger; **leptin**, released by fat cells, signals the body's energy stores and reduces appetite over the long term; **insulin** regulates glucose uptake. Many people with obesity become resistant to leptin's effects.
+- **Digestive signals**: stomach distension and hormones such as CCK signal fullness.
+
+**Environmental and cultural factors**: we eat by habit, time of day and social occasion; the sight and smell of food, portion size and variety increase intake; stress and boredom trigger eating; culture teaches what is food and how much is appropriate. **Learned preferences** develop through repeated exposure and association.
+
+**Obesity** has risen worldwide. In South Africa, adult obesity is high, especially among women. Contributors include **genetic predisposition** (heritability of weight is substantial), an environment of cheap, energy-dense processed foods, reduced physical activity, and poverty. The concept of a **set point** (a weight the body defends) or the more flexible **settling point** helps explain why lost weight is often regained. Obesity is not simply a failure of willpower, though behaviour matters.`},
+ {h:"Sexual motivation", body:`Sexual motivation has biological, psychological and social dimensions. William Masters and Virginia Johnson described a **human sexual response cycle** with phases of **excitement**, **plateau**, **orgasm** and **resolution**; later models emphasise desire and the role of emotional intimacy, especially in women's sexuality.
+
+Evolutionary psychologists propose that men and women evolved somewhat different mating strategies because of differences in parental investment (Trivers): women, investing more in each child, would be choosier. David Buss's cross-cultural survey of 37 cultures (1989) found that men tended to rate physical attractiveness and youth more highly, and women financial prospects and ambition, though both sexes valued kindness and intelligence most. Critics argue that social roles and economic inequality explain much of the difference; where gender equality is greater, the differences shrink.
+
+**Sexual orientation** refers to a person's enduring pattern of attraction. Research suggests it arises from a combination of genetic, prenatal hormonal and other factors not yet well understood, and that it is not chosen in the ordinary sense. You will meet sexuality again in developmental and social psychology, and the Church's teaching on sexual morality in PHI 201.`},
+ {h:"Achievement motivation", body:`**Achievement motivation** is the need to master difficult challenges, outperform others and meet high standards. David McClelland measured it with the **Thematic Apperception Test**, asking people to tell stories about ambiguous pictures and scoring achievement themes. People high in achievement motivation tend to choose **moderately difficult** tasks (where success is uncertain but possible), persist longer and work harder.
+
+John Atkinson added that behaviour depends also on the **fear of failure**, the **probability of success** and the **incentive value** of success.
+
+Two further ideas are widely used:
+
+- **Goal-setting theory** (Locke and Latham): specific, challenging goals with feedback produce better performance than vague 'do your best' goals, as long as people are committed and have the ability.
+- **Achievement goals**: **mastery goals** (aiming to learn and improve) are associated with deeper learning and persistence; **performance goals** (aiming to look competent or outperform others) can motivate but also increase anxiety and avoidance of challenge.
+
+Carol Dweck's claims about 'growth mindset' interventions have attracted attention, but large studies have found the effects on achievement to be small on average, larger for some struggling students.`},
+ {h:"Applying it", kind:"pr", body:`A first-year student says, 'I'm only studying for the marks; I don't care about the subject.' Using today's lesson:
+
+- **Self-determination theory**: support autonomy (choose topics that connect to her own interests), competence (achievable steps and feedback) and relatedness (a study group).
+- **Goal-setting**: replace 'study more' with 'complete three retrieval sessions on chapter 4 this week'.
+- **Mastery goals**: focus on understanding rather than comparing marks.
+- **Yerkes-Dodson**: high exam anxiety may be pushing her past the optimal level of arousal for complex tasks.
+
+**Self-test:** which hormone signals hunger from the stomach, and which signals long-term energy stores?`},
+ {h:"What all motivation seeks", kind:"th", body:`Aquinas begins his treatment of human action not with drives but with **ends**. Every agent acts for an end, and every human desire is, in the end, a desire for **happiness**, the complete good that satisfies (ST I-II q.1 a.6). Maslow's 'self-actualisation' is a modern echo, but Aquinas asks a further question: what could actually fulfil a rational being?
+
+His answer, argued step by step, is that no created good can, only God (ST I-II q.2–3).`}
+],
+theo:{h:"The last end: why only God fulfils the human heart", body:`**Everything is desired for the sake of happiness (ST I-II q.1 a.6).** Aquinas argues that whatever a person desires, they desire it as good, and either as their complete good or as leading to it. There must be a **last end**, otherwise desire would go on infinitely and nothing would ever be chosen. In this sense, all human motivation is ordered, consciously or not, to happiness (*beatitudo*).
+
+**Where happiness is not (ST I-II q.2).** In eight articles, Aquinas examines candidates for happiness and rejects each:
+
+- **Wealth** (a.1): it is only a means, sought for something else.
+- **Honours** (a.2) and **fame** (a.3): they depend on others and follow excellence rather than constituting it.
+- **Power** (a.4): it can be used for good or evil, so it is not the highest good.
+- **Bodily goods** such as health (a.5): the soul is greater than the body.
+- **Pleasure** (a.6): pleasure follows the possession of a good; it is not the good itself.
+- **Goods of the soul** such as virtue and knowledge (a.7): they are themselves participations, not the infinite good.
+- **Any created good** (a.8): the will's object is **universal good**, so only an infinite good can satisfy it.
+
+**Where happiness is (ST I-II q.3 a.8).** Perfect happiness consists in the vision of the divine essence: knowing God as he is. Imperfect happiness is possible in this life through virtue, but the restless longing of the heart is a sign that we are made for more. Augustine's line, 'You have made us for yourself, O Lord, and our heart is restless until it rests in you' (*Confessions* I.1), is the theme. The *Catechism* opens with the same truth: 'The desire for God is written in the human heart' (CCC 27), and the Beatitudes 'respond to the natural desire for happiness' (CCC 1718).
+
+**Natural and non-natural desires (ST I-II q.30 a.3).** Aquinas distinguishes **natural** desires (for food, drink, rest, shared by all) from **non-natural** desires that arise from reason's apprehension, and notes that natural desires are limited, while desires for things apprehended as good can become **infinite**, as with the desire for wealth. This explains why consumer culture never satisfies.
+
+**Why it matters for a psychologist.** Self-determination theory's needs for autonomy, competence and relatedness map onto goods Aquinas recognised: freedom, virtue and friendship. But Aquinas adds a horizon: these goods are fulfilling because they are partial participations in the Good. A client chasing achievement, wealth or approval to fill an emptiness is living out Aquinas's analysis. Therapy can help reorder means and ends; faith names the end itself.`,
+ terms:[["Last end (finis ultimus)","The final goal for which everything else is desired: happiness."],["Beatitudo","Happiness in the full sense: perfect in the vision of God, imperfect in this life through virtue."],["Natural and non-natural desire","Desires rooted in bodily nature, versus desires arising from reason's apprehension, which can become unlimited (ST I-II q.30 a.3)."],["Universal good","The good as such, the object of the will, which no finite good fully satisfies."]],
+ read:"ST I-II q.1 a.6; q.2 a.1–8; q.3 a.8; q.30 a.3; CCC 27, 1718–1724"},
+terms:[["Motivation","Processes that energise, direct and sustain goal-directed behaviour."],["Homeostasis","Physiological equilibrium that drives restore."],["Yerkes-Dodson law","Performance is best at moderate arousal; optimal arousal is lower for complex tasks."],["Hierarchy of needs","Maslow's ordering from physiological needs to self-actualisation."],["Self-determination theory","Autonomy, competence and relatedness as basic needs supporting intrinsic motivation."],["Overjustification effect","External rewards reducing intrinsic interest."],["Ghrelin and leptin","Stomach hormone that stimulates hunger; fat-cell hormone signalling energy stores."],["Set point / settling point","The weight the body tends to defend."],["Achievement motivation","The need to master challenges and meet high standards."],["Mastery and performance goals","Aiming to learn versus aiming to look competent."]],
+sources:`Weiten, W. (2017) *Psychology: Themes and Variations*, 10th edn. Boston: Cengage, ch. 10. Maslow, A.H. (1943) A theory of human motivation. *Psychological Review*, 50(4), 370–396. Ryan, R.M. & Deci, E.L. (2000) Self-determination theory and the facilitation of intrinsic motivation, social development, and well-being. *American Psychologist*, 55(1), 68–78. Buss, D.M. (1989) Sex differences in human mate preferences. *Behavioral and Brain Sciences*, 12(1), 1–49. Locke, E.A. & Latham, G.P. (2002) Building a practically useful theory of goal setting and task motivation. *American Psychologist*, 57(9), 705–717. Augustine, *Confessions* I.1. *Catechism of the Catholic Church*, 27, 1718–1724. Aquinas, *Summa Theologiae* I-II q.1–3, q.30.`,
+quiz:[
+ {q:"Drive theories explain motivation in terms of:", o:["External incentives","Restoring homeostasis","Self-actualisation","Social comparison"], a:1, why:"Hull's drive reduction."},
+ {q:"The Yerkes-Dodson law states that performance is best at:", o:["Very low arousal","Moderate arousal, lower for complex tasks","Maximum arousal","No arousal"], a:1, why:"An inverted U."},
+ {q:"At the top of Maslow's hierarchy is:", o:["Esteem","Safety","Self-actualisation","Belonging"], a:2, why:"Realising one's potential."},
+ {q:"Self-determination theory's three basic needs are:", o:["Food, safety, love","Autonomy, competence, relatedness","Power, achievement, affiliation","Pleasure, wealth, honour"], a:1, why:"Deci and Ryan."},
+ {q:"Rewarding children for drawing they already enjoy may reduce their interest. This is:", o:["Drive reduction","The overjustification effect","Homeostasis","Mastery orientation"], a:1, why:"Controlling rewards undermine intrinsic motivation."},
+ {q:"Which hormone, released by the empty stomach, stimulates hunger?", o:["Leptin","Ghrelin","Insulin","Melatonin"], a:1, why:"Leptin signals energy stores."},
+ {q:"People high in achievement motivation tend to choose:", o:["Very easy tasks","Moderately difficult tasks","Impossible tasks","No tasks"], a:1, why:"Success uncertain but possible."},
+ {q:"Goal-setting theory recommends goals that are:", o:["Vague","Specific and challenging, with feedback","Easy","Set by others only"], a:1, why:"Locke and Latham."},
+ {q:"For Aquinas (ST I-II q.1 a.6), all human desire is ultimately for:", o:["Pleasure","Happiness, the last end","Wealth","Survival only"], a:1, why:"There must be a last end."},
+ {q:"Aquinas rejects pleasure as happiness because:", o:["Pleasure is evil","Pleasure follows the possession of a good rather than being the good itself","Pleasure is bodily only","Animals feel pleasure"], a:1, why:"ST I-II q.2 a.6."},
+ {q:"For Aquinas, perfect happiness consists in:", o:["Self-actualisation","The vision of God","Virtue alone","Honour"], a:1, why:"ST I-II q.3 a.8."}],
+mem:{keys:[["Theories of motivation","Drive (homeostasis), incentive, arousal (Yerkes-Dodson), evolutionary, humanistic (Maslow), SDT (autonomy, competence, relatedness)."],["Hunger","Hypothalamus, glucose, ghrelin (hunger), leptin (stores), plus environment and culture."],["Last end","All desire seeks happiness (ST I-II q.1); no created good satisfies (q.2); only God (q.3 a.8)."]],
+ cards:[["Why is Maslow's hierarchy questioned?","Little evidence for a strict order; people seek higher needs in deprivation; varies by culture."],["Why is weight regain common after dieting?","The body defends a set or settling point, through hormones and metabolism."],["Distinguish mastery and performance goals.","Learning and improving, versus appearing competent or outperforming others."],["What are natural and non-natural desires?","Bodily desires that are limited, versus reason-driven desires that can become infinite (ST I-II q.30 a.3)."]]}
+});
+
+L({id:"core-emotion", title:"Emotion: components, theories and regulation", refs:"Weiten ch. 10 · James–Lange · Schachter & Singer (1962) · Lazarus · Wagenmakers et al. (2016) · Webb et al. (2012) · ST I-II q.22–25", mins:25,
+outcomes:["Describe the cognitive, physiological and behavioural components of emotion","Explain the role of the autonomic nervous system and the amygdala, and the limits of the polygraph","Compare the James-Lange, Cannon-Bard, Schachter-Singer two-factor and appraisal theories","Evaluate evidence on facial expression, universality and the facial feedback hypothesis","Explain the process model of emotion regulation and what meta-analysis shows about strategies","Describe research on happiness","Explain Aquinas's account of the passions and their moral value"],
+sections:[
+ {h:"The components of emotion", body:`An **emotion** is a subjective conscious experience (the **cognitive** component) accompanied by bodily arousal (the **physiological** component) and characteristic overt expressions (the **behavioural** component).
+
+- **Cognitive**: emotions involve **appraisals**, evaluations of what an event means for us. Whether you feel fear or excitement before a presentation depends partly on how you interpret your racing heart.
+- **Physiological**: the **autonomic nervous system** (sympathetic arousal in fear and anger), hormones such as adrenaline, and brain circuits. The **amygdala** plays a central role in detecting threat and in fear learning; Joseph LeDoux described a fast 'low road' from the thalamus to the amygdala, which triggers fear before full cortical analysis, and a slower 'high road' through the cortex.
+- **Behavioural**: facial expressions, posture and tone of voice. Paul Ekman's research suggested that a small set of **basic emotions** (happiness, sadness, anger, fear, surprise, disgust) have facial expressions recognised across cultures, though recognition is better within one's own culture, and cultures have different **display rules** about when it is appropriate to show emotion.
+
+The **polygraph** ('lie detector') records autonomic arousal, not lying. Because innocent people can be anxious and guilty people calm, error rates are substantial, which is why polygraph results are generally not accepted as proof in courts.`},
+ {h:"Classic theories", body:`- **James-Lange theory** (1880s): emotion **follows** bodily changes. We perceive a bear, our body reacts (heart pounding, running), and our awareness of these changes **is** the emotion. 'We feel afraid because we tremble.'
+- **Cannon-Bard theory** (1920s): Walter Cannon objected that bodily changes are too slow and too similar across emotions to explain them. He proposed that the thalamus sends signals **simultaneously** to the cortex (producing the feeling) and to the body (producing arousal).
+- **Schachter-Singer two-factor theory** (1962): emotion depends on **physiological arousal plus a cognitive label**. In their famous experiment, participants injected with adrenaline who were not told its effects seemed to take on the mood (euphoria or anger) of a confederate, while informed participants did not. The study has replication and methodological problems, but its idea, that we interpret arousal in context, has been influential: **misattribution of arousal**.
+- **Appraisal theories** (Magda Arnold, Richard Lazarus): emotions arise from appraisals of an event's significance for our goals and well-being. **Primary appraisal** asks: is this relevant, harmful or beneficial? **Secondary appraisal** asks: can I cope? Different appraisal patterns produce different emotions (anger when someone is blamed for a harm; sadness when a loss is irrevocable).
+
+Modern research partly vindicates James: bodily signals do contribute to emotional experience (**interoception**), and people with spinal cord injuries sometimes report changes in emotional intensity. But appraisal is now seen as central, and theories increasingly integrate body, brain and meaning.`},
+ {h:"Faces, feedback and universality", body:`The **facial feedback hypothesis** proposes that facial expressions influence emotional experience. In Strack, Martin and Stepper's (1988) study, people holding a pen in their teeth (forcing a smile) rated cartoons funnier than those holding it with their lips. But a **registered replication** across 17 laboratories found essentially no effect: a difference of 0.03 units on a 10-point scale, compared with 0.82 in the original (Wagenmakers et al., 2016). A later meta-analysis of 286 effect sizes from 138 studies found that facial feedback effects are **small and variable** overall (Coles et al., 2019). The lesson: popular 'smile to feel happy' claims are much weaker than once thought.
+
+**Universality** is debated too. **Basic emotion theory** (Ekman) holds that some emotions are biologically hard-wired with universal expressions. **Constructionist** theories (Lisa Feldman Barrett) argue that emotions are constructed by the brain from core affect (pleasantness and arousal) and culturally learned concepts, and that facial expressions vary much more across contexts and cultures than basic emotion theory allows. Most researchers accept some universal foundations and substantial cultural shaping.`},
+ {h:"Regulating emotion", body:`**Emotion regulation** refers to the processes by which we influence which emotions we have, when, and how we experience and express them. James Gross's **process model** identifies points at which regulation can occur:
+
+1. **Situation selection** (avoiding or approaching situations).
+2. **Situation modification** (changing the situation).
+3. **Attentional deployment** (distraction, concentration).
+4. **Cognitive change** (reappraisal: changing the meaning of a situation).
+5. **Response modulation** (suppressing or changing expression).
+
+A meta-analysis of 306 experimental comparisons (Webb, Miles and Sheeran, 2012) found:
+
+- **Cognitive change** had the largest effect overall (d = 0.36), with **reappraising the stimulus** and **perspective-taking** especially effective.
+- **Attentional deployment** had no overall effect (d = 0.00): **distraction** helped (d = 0.27), but **concentrating** on one's feelings made things worse (d = −0.26).
+- **Suppressing the expression** of emotion had some effect on outcomes (d = 0.32), but **suppressing the experience** or thoughts of the event did not (d = −0.04 and −0.12).
+
+Habitual reliance on suppression is associated with poorer relationships and well-being, while reappraisal is associated with better outcomes. Difficulty regulating emotion is a **transdiagnostic** factor in many disorders, from anxiety and depression to borderline personality disorder.`},
+ {h:"Happiness", body:`Research on **subjective well-being** (life satisfaction plus positive and low negative feelings) finds:
+
+- **Weak predictors**: money (beyond meeting basic needs, income has diminishing effects on happiness), age, gender, parenthood, intelligence and attractiveness.
+- **Moderate predictors**: health, social activity, religiosity (religious involvement is modestly associated with well-being, perhaps through community, meaning and hope).
+- **Strong predictors**: close **relationships** (including marriage), **work** satisfaction, and **personality** (extraversion and low neuroticism).
+
+Two further findings: **hedonic adaptation**, people adapt to many good and bad events, returning towards a baseline (though not fully after events such as unemployment or disability); and objective circumstances matter less than **subjective** appraisals and social comparisons.`},
+ {h:"Applying it", kind:"pr", body:`A student panics before an oral exam: heart racing, hands shaking, thinking 'I'm going to fail'.
+
+- **Two-factor and appraisal view**: arousal is being labelled as danger; **reappraisal** ('this is my body getting ready to perform') is the most effective strategy in the Webb meta-analysis.
+- **Avoid**: trying to suppress the feeling, or concentrating on the symptoms.
+- **Helpful**: brief **distraction** before going in, slow breathing to engage the parasympathetic system, and preparation (situation modification).
+
+**Self-test:** according to James-Lange, does the racing heart cause the fear or the fear cause the racing heart?`},
+ {h:"The passions, ordered by reason", kind:"th", body:`Aquinas devotes 27 questions of the *Summa* to the **passions** (ST I-II q.22–48), the most extensive treatment of emotion in medieval thought. Passions are movements of the sensory appetite in response to an apprehended good or evil, always accompanied by **bodily change** (q.22 a.3). He would recognise both James's emphasis on the body and Lazarus's emphasis on appraisal: the passion follows an apprehension and is felt in the body.
+
+And he insists that passions are not bad in themselves: they become morally good when governed by reason (q.24 a.2).`}
+],
+theo:{h:"The passions: their nature, order and moral value", body:`**What a passion is (ST I-II q.22).** A passion (*passio*) is a movement of the **sensitive appetite** following on the perception of something as good or bad, together with a bodily change. Aquinas says passion is found properly where there is bodily transmutation (q.22 a.3), so passions belong to the soul–body composite.
+
+**Eleven passions in two families (ST I-II q.23).** The **concupiscible** passions concern good and evil simply: **love** and **hatred**, **desire** and **aversion**, **joy** and **sorrow**. The **irascible** passions concern good and evil as **difficult** (arduous): **hope** and **despair**, **courage** (daring) and **fear**, and **anger**. This is a sophisticated appraisal taxonomy: anger, for example, arises from a present evil that is difficult and that one is moved to resist.
+
+**The order of the passions (ST I-II q.25).** **Love** is the first of all passions, the root of all the others: we desire, hope, rejoice or grieve, fear or are angry only because we love some good. Psychology's notion that emotions arise from what we care about (our goals and values) is a modern restatement.
+
+**Are passions good or evil? (ST I-II q.24 a.2).** The Stoics held that all passions are evils, disturbances to be eliminated. Aquinas sides with the Peripatetics (Aristotle's followers): passions are morally good when **moderated by reason** and evil when they escape its control. He even says it belongs to the perfection of moral good that a person be moved to the good not only by the will but also by the sensitive appetite (q.24 a.3), that is, to feel rightly.
+
+**The Church's teaching.** The *Catechism* follows Aquinas closely: passions are natural components of the human psyche, a passageway between the life of the senses and the life of the mind (CCC 1764); in themselves they are neither good nor evil (CCC 1767); and moral perfection consists in being moved to the good by both will and 'heart' (CCC 1770, quoting Psalm 84:2: 'My heart and flesh sing for joy to the living God').
+
+**Why it matters for a psychologist.** Aquinas's view supports emotion regulation without emotion suppression: the goal is not to feel nothing, which the evidence shows is ineffective and costly, but to feel rightly, which is what reappraisal and therapy aim at. He describes reason's rule over the passions as **political, not despotic** (ST I q.81 a.3 ad 2): reason persuades and educates the emotions; it cannot simply command them.`,
+ terms:[["Passion (passio)","A movement of the sensitive appetite in response to perceived good or evil, with bodily change."],["Concupiscible and irascible","Passions concerning good and evil simply, versus good and evil as difficult."],["Stoic and Peripatetic views","Passions as disturbances to be eliminated, versus passions as good when governed by reason."],["Political rule","Reason governs the passions by persuasion and education, not by force (ST I q.81 a.3 ad 2)."]],
+ read:"ST I-II q.22 a.3; q.23 a.4; q.24 a.2–3; q.25 a.2; ST I q.81 a.3; CCC 1762–1770"},
+terms:[["Emotion","A subjective experience with physiological arousal and characteristic expression."],["James-Lange theory","Emotion results from perceiving bodily changes."],["Cannon-Bard theory","Emotion and arousal arise simultaneously from the thalamus."],["Two-factor theory","Emotion is arousal plus a cognitive label (Schachter and Singer)."],["Appraisal","Evaluation of an event's significance for one's goals and coping."],["Display rules","Cultural norms about when and how emotions are expressed."],["Facial feedback hypothesis","Facial expressions influence emotional experience; effects are small and variable."],["Process model of emotion regulation","Situation selection, modification, attention, cognitive change, response modulation."],["Reappraisal","Changing the meaning of a situation to change its emotional impact."],["Hedonic adaptation","Returning towards baseline happiness after good or bad events."]],
+sources:`Weiten, W. (2017) *Psychology: Themes and Variations*, 10th edn. Boston: Cengage, ch. 10. Schachter, S. & Singer, J. (1962) Cognitive, social, and physiological determinants of emotional state. *Psychological Review*, 69(5), 379–399. Wagenmakers, E.-J. et al. (2016) Registered replication report: Strack, Martin, & Stepper (1988). *Perspectives on Psychological Science*, 11(6), 917–928. doi:10.1177/1745691616674458. Coles, N.A., Larsen, J.T. & Lench, H.C. (2019) A meta-analysis of the facial feedback literature. *Psychological Bulletin*, 145(6), 610–651. doi:10.1037/bul0000194. Webb, T.L., Miles, E. & Sheeran, P. (2012) Dealing with feeling: a meta-analysis of the effectiveness of strategies derived from the process model of emotion regulation. *Psychological Bulletin*, 138(4), 775–808. doi:10.1037/a0027600. Gross, J.J. (2015) Emotion regulation: current status and future prospects. *Psychological Inquiry*, 26(1), 1–26. Barrett, L.F. (2017) *How Emotions Are Made*. Boston: Houghton Mifflin Harcourt. *Catechism of the Catholic Church*, 1762–1770. Aquinas, *Summa Theologiae* I-II q.22–25; I q.81 a.3.`,
+quiz:[
+ {q:"The three components of emotion are:", o:["Id, ego, superego","Cognitive, physiological, behavioural","Love, hate, fear","Attention, memory, language"], a:1, why:"Experience, arousal, expression."},
+ {q:"The polygraph directly measures:", o:["Lying","Autonomic arousal","Brain waves of truth","Memory"], a:1, why:"Hence substantial error rates."},
+ {q:"'We feel afraid because we tremble' expresses:", o:["Cannon-Bard theory","James-Lange theory","Two-factor theory","Appraisal theory"], a:1, why:"Emotion follows bodily change."},
+ {q:"Cannon-Bard theory holds that feeling and arousal occur:", o:["In sequence, arousal first","Simultaneously","Only in the cortex","Only after appraisal"], a:1, why:"Via the thalamus."},
+ {q:"Schachter and Singer's two-factor theory says emotion is:", o:["Arousal alone","Arousal plus a cognitive label","Facial expression alone","Unconscious"], a:1, why:"Misattribution of arousal."},
+ {q:"The 17-lab replication of the pen-in-mouth study found:", o:["A large effect","Essentially no effect","A reversed effect","An effect only in men"], a:1, why:"0.03 vs 0.82 rating difference."},
+ {q:"In Webb et al. (2012), the most effective family of strategies was:", o:["Attentional deployment","Cognitive change","Response modulation","Situation selection"], a:1, why:"d = 0.36."},
+ {q:"Concentrating on one's feelings in Webb et al. (2012):", o:["Helped a lot","Made outcomes worse","Had no effect","Was not studied"], a:1, why:"d = −0.26."},
+ {q:"Which is a strong predictor of happiness?", o:["Income beyond basic needs","Close relationships","Intelligence","Attractiveness"], a:1, why:"Also work satisfaction and personality."},
+ {q:"For Aquinas, the first and root of all passions is:", o:["Fear","Anger","Love","Joy"], a:2, why:"ST I-II q.25."},
+ {q:"For Aquinas (ST I-II q.24 a.2), passions are morally good when:", o:["Eliminated","Moderated by reason","Intense","Suppressed"], a:1, why:"Against the Stoics."}],
+mem:{keys:[["Theories","James-Lange (body first), Cannon-Bard (simultaneous), two-factor (arousal + label), appraisal (meaning)."],["Regulation evidence","Reappraisal works best; concentration worsens; suppressing experience doesn't work (Webb et al., 2012)."],["Passions in Aquinas","Eleven passions, love first; good when governed by reason; reason rules politically (ST I-II q.22–25)."]],
+ cards:[["What did the facial feedback replication show?","17 labs found no effect; later meta-analysis: small and variable effects."],["Distinguish basic emotion and constructionist theories.","Hard-wired universal emotions, versus emotions constructed from core affect and cultural concepts."],["Name the five points in Gross's process model.","Situation selection, situation modification, attentional deployment, cognitive change, response modulation."],["What is the difference between concupiscible and irascible passions?","Good and evil simply, versus good and evil as difficult to attain or avoid."]]}
+});
+
+L({id:"core-health", title:"Stress, coping and health psychology", refs:"Weiten ch. 13 · Selye · Lazarus & Folkman (1984) · Cohen et al. (1991) · DiMatteo (2004) · ST II-II q.25 a.5 · CCC 2288–2290", mins:25,
+outcomes:["Define health psychology and the biopsychosocial model of health","Explain stress as a transaction, including appraisal, and types of stressors (frustration, conflict, change, pressure)","Describe Selye's general adaptation syndrome and the physiological stress response","Evaluate evidence linking stress to illness, including Cohen et al.'s (1991) experiment","Compare coping strategies and the role of social support","Explain health-impairing behaviours, adherence and models of behaviour change, with South African examples","Explain the Christian understanding of caring for the body and of suffering"],
+sections:[
+ {h:"Health psychology", body:`**Health psychology** studies how psychological factors relate to the promotion and maintenance of health and to the causation, prevention and treatment of illness. It grew as the major causes of death shifted from infectious diseases towards chronic diseases (heart disease, cancer, diabetes, stroke) strongly shaped by **lifestyle**: smoking, diet, physical activity, alcohol and stress. Engel's **biopsychosocial model** replaced the purely biomedical view.
+
+South Africa faces a **quadruple burden of disease**: HIV and tuberculosis, maternal and child mortality, non-communicable diseases, and injury and violence. Each has large behavioural and social components, which makes health psychology especially relevant here.`},
+ {h:"What stress is", body:`**Stress** is any circumstance that threatens or is perceived to threaten one's well-being and thereby taxes one's coping abilities. Richard Lazarus and Susan Folkman's **transactional model** (1984) emphasised that stress lies in the relationship between person and environment, depending on **appraisal**: **primary appraisal** (is this threatening?) and **secondary appraisal** (can I cope?).
+
+Types of stressors:
+
+- **Major life events**: Holmes and Rahe's **Social Readjustment Rating Scale** assigned values to life changes (death of a spouse at the top), finding that high totals predicted illness; later work showed negative events matter more than change per se.
+- **Daily hassles**: minor everyday irritations, which may predict health as well as or better than major events.
+- **Frustration**: blocked goals.
+- **Conflict**: approach–approach (two attractive options), avoidance–avoidance (two unattractive options) and approach–avoidance (one option with good and bad features), the most stressful.
+- **Pressure**: expectations to perform or conform.
+- **Chronic stressors**: poverty, violence, discrimination and unemployment, which are pervasive in South Africa and have cumulative effects.`},
+ {h:"The body under stress", body:`- **Emotional responses**: anxiety, anger, sadness. Moderate arousal can help performance; very high arousal impairs it.
+- **Fight-or-flight** (Cannon): sympathetic activation and adrenaline release.
+- **General adaptation syndrome** (Hans Selye): under prolonged stress, the body passes through **alarm** (initial mobilisation), **resistance** (sustained arousal as the body adapts) and **exhaustion** (resources depleted, vulnerability to disease).
+- Two pathways: the **sympathetic–adrenal medullary** system (rapid adrenaline response) and the **HPA axis** (slower cortisol release). Cortisol mobilises energy and suppresses inflammation short-term; chronic elevation is linked to impaired immunity, memory problems, abdominal fat and depression.
+- **Psychoneuroimmunology** studies links between the mind, nervous and endocrine systems and the immune system.
+
+Shelley Taylor proposed that, especially in women, stress can also produce a **'tend-and-befriend'** response: protecting offspring and seeking social support, linked to oxytocin.`},
+ {h:"Does stress make us ill?", body:`Stress is associated with heart disease, depression, impaired immunity and slower wound healing. The strongest causal evidence comes from experiments.
+
+In Cohen, Tyrrell and Smith's (1991) study, **394** healthy volunteers completed stress questionnaires and were then given nasal drops containing a common cold virus (26 more received saline) and quarantined. Rates of both infection and clinical colds rose in a **dose-response** manner with psychological stress: infection rates ranged from about 74% to 90%, and clinical colds from about 27% to 47%, across stress levels. The effects held after controlling for age, sex, education, allergies, weight, season and other factors.
+
+Other findings: **hostility**, a component of the old 'Type A' pattern, is the aspect most consistently linked to coronary heart disease; depression is a risk factor for heart disease and for worse outcomes after a heart attack; and chronic stress accelerates biological ageing markers. Effects are generally modest and interact with genes and behaviour, which is why stress is best seen as one cause among many.`},
+ {h:"Coping", body:`**Coping** refers to efforts to master, reduce or tolerate the demands created by stress. Coping can be:
+
+- **Problem-focused**: changing the stressful situation (planning, seeking information, acting). Useful when the situation is controllable.
+- **Emotion-focused**: managing the emotional response (reappraisal, seeking support, relaxation, acceptance). Useful when the situation cannot be changed.
+
+Some patterns are generally less adaptive: **giving up**, **aggression**, **self-indulgence** (overeating, drinking, overspending, which can become addictive), **self-blame**, and **defensive coping** that distorts reality. Others are generally constructive: confronting problems directly, realistic appraisal, **positive reinterpretation**, finding meaning, humour, relaxation, exercise, and **forgiveness**, which research links to lower stress and better well-being.
+
+**Social support**, emotional, practical and informational help from others, is one of the most consistent buffers: people with strong social ties have lower mortality, and support reduces the impact of stress. **Religious coping** can be protective (positive religious coping such as seeking God's help and support from a congregation) or harmful (negative religious coping such as feeling punished or abandoned by God).
+
+**Resilience** factors include **optimism** (expecting good outcomes), a sense of control, and **hardiness** (commitment, control and challenge).`},
+ {h:"Health behaviour and adherence", body:`Many leading causes of death are linked to behaviour: smoking, poor diet, inactivity, alcohol misuse and unsafe sex. In South Africa, **HIV** remains a major challenge; behavioural factors in prevention and treatment (condom use, testing, partner reduction, and taking antiretrovirals consistently) are central.
+
+**Adherence** is the degree to which patients follow medical advice. DiMatteo's (2004) meta-analysis of 569 studies over 50 years found an average **non-adherence rate of 24.8%**. Adherence was highest in HIV, arthritis, gastrointestinal disease and cancer, and lowest in pulmonary disease, diabetes and sleep disorders. Non-adherence includes not filling prescriptions, missing doses, stopping early and not following lifestyle changes. Reasons include poor understanding, side effects, cost and access, complex regimens, poor communication with health workers, and beliefs about illness.
+
+Models of health behaviour change:
+
+- The **health belief model**: action depends on perceived susceptibility, severity, benefits and barriers, and cues to action.
+- The **transtheoretical (stages of change) model** (Prochaska and DiClemente): precontemplation, contemplation, preparation, action and maintenance, which guides **motivational interviewing**.
+- **Self-efficacy** (Bandura): confidence in one's ability to change predicts success.`},
+ {h:"Applying it", kind:"pr", body:`A patient in a Pretoria clinic keeps missing antiretroviral doses. Using today's lesson:
+
+- **Assess barriers**: side effects, transport costs, stigma at home, food insecurity, depression.
+- **Health belief model**: does she believe treatment works and that she is at risk without it?
+- **Stage of change**: is she ambivalent? Motivational interviewing explores ambivalence without confrontation.
+- **Practical supports**: simpler regimens, reminders, treatment buddies, adherence clubs and community health workers.
+
+**Self-test:** classify 'choosing between two excellent bursary offers' as a type of conflict.`},
+ {h:"Loving the body rightly", kind:"th", body:`For Aquinas, charity extends to our own bodies: we are to love our body as a creature of God, made for resurrection, while hating the disorder that sin brings to it (ST II-II q.25 a.5). Care of health is therefore not vanity but stewardship.
+
+At the same time, the Christian does not make health an idol. Suffering that cannot be avoided can be united with Christ's and given meaning, a resource that research on meaning-making and religious coping partly confirms.`}
+],
+theo:{h:"Stewardship of the body and the meaning of suffering", body:`**Loving one's body (ST II-II q.25 a.5).** Aquinas asks whether we should love our bodies out of charity. He answers that the nature of our body was created by God and is not evil, as the Manichaeans claimed; so we should love it with charity, since it is a means to happiness and will share in the glory of the resurrection. What we should not love is the **corruption** and **rebellion** in the body that come from sin. Care of the body is part of loving God's creation.
+
+**The Church's teaching on health.** The *Catechism* teaches that 'life and physical health are precious gifts entrusted to us by God. We must take reasonable care of them, taking into account the needs of others and the common good' (CCC 2288). It also warns against the opposite error: a **cult of the body** that sacrifices everything to it, idolises physical perfection and success at sports (CCC 2289). The virtue of **temperance** disposes us to avoid excess of food, alcohol, tobacco and medicine (CCC 2290). The common good includes access to food, housing, health care and education (CCC 2288), which is why health is also a matter of justice in a country as unequal as South Africa.
+
+**Fortitude and patience.** Coping, in Thomistic terms, involves the virtue of **fortitude**, whose principal act Aquinas says is not attacking but **enduring** (*sustinere*) difficulties steadfastly (ST II-II q.123 a.6), and **patience**, which preserves the good of reason against sorrow (ST II-II q.136 a.1). These map onto acceptance-based and emotion-focused coping.
+
+**The meaning of suffering.** St John Paul II's apostolic letter *Salvifici Doloris* (1984) teaches that suffering, while an evil, can be given redemptive meaning when united with Christ's suffering: 'In the Cross of Christ not only is the Redemption accomplished through suffering, but also human suffering itself has been redeemed.' This does not mean seeking suffering or refusing treatment; the Church supports medical care and pain relief (CCC 2279). It means that suffering need not be meaningless.
+
+**Why it matters for a psychologist.** Research on positive religious coping and meaning-making suggests faith can buffer stress, while negative religious coping (believing God has abandoned or is punishing one) predicts worse outcomes. A Christian psychologist can help clients draw on the healthy resources of their faith and gently address distorted images of God, ideally in collaboration with pastoral care.`,
+ terms:[["Stewardship","Responsible care for goods entrusted by God, including our bodies and health (CCC 2288)."],["Cult of the body","Idolising physical perfection and health at the expense of other goods (CCC 2289)."],["Fortitude","The virtue of firmness in difficulty, whose chief act is endurance (ST II-II q.123 a.6)."],["Salvifici Doloris","St John Paul II's 1984 apostolic letter on the Christian meaning of human suffering."]],
+ read:"ST II-II q.25 a.5; ST II-II q.123 a.6; ST II-II q.136 a.1; CCC 2288–2291; Salvifici Doloris 19"},
+terms:[["Health psychology","The study of psychological factors in health and illness."],["Transactional model of stress","Stress depends on appraisal of demands and coping resources (Lazarus and Folkman)."],["Approach–avoidance conflict","A single goal with both attractive and unattractive features."],["General adaptation syndrome","Selye's alarm, resistance and exhaustion stages."],["HPA axis","Hypothalamic–pituitary–adrenal stress pathway releasing cortisol."],["Psychoneuroimmunology","The study of links between psychological factors and the immune system."],["Problem- and emotion-focused coping","Changing the situation versus managing the emotional response."],["Social support","Emotional, practical and informational help that buffers stress."],["Adherence","Following medical advice; average non-adherence about 25% (DiMatteo, 2004)."],["Transtheoretical model","Stages of change from precontemplation to maintenance."]],
+sources:`Weiten, W. (2017) *Psychology: Themes and Variations*, 10th edn. Boston: Cengage, ch. 13. Lazarus, R.S. & Folkman, S. (1984) *Stress, Appraisal, and Coping*. New York: Springer. Cohen, S., Tyrrell, D.A. & Smith, A.P. (1991) Psychological stress and susceptibility to the common cold. *New England Journal of Medicine*, 325(9), 606–612. doi:10.1056/NEJM199108293250903. DiMatteo, M.R. (2004) Variations in patients' adherence to medical recommendations: a quantitative review of 50 years of research. *Medical Care*, 42(3), 200–209. doi:10.1097/01.mlr.0000114908.90348.f9. Selye, H. (1956) *The Stress of Life*. New York: McGraw-Hill. Prochaska, J.O. & DiClemente, C.C. (1983) Stages and processes of self-change of smoking. *Journal of Consulting and Clinical Psychology*, 51(3), 390–395. John Paul II (1984) *Salvifici Doloris*. *Catechism of the Catholic Church*, 2288–2291. Aquinas, *Summa Theologiae* II-II q.25 a.5; q.123 a.6; q.136 a.1.`,
+quiz:[
+ {q:"In Lazarus and Folkman's model, asking 'Can I cope?' is:", o:["Primary appraisal","Secondary appraisal","Resistance","Daily hassle"], a:1, why:"Primary asks whether it is threatening."},
+ {q:"Choosing a job with good pay but a long commute is an example of:", o:["Approach–approach conflict","Avoidance–avoidance conflict","Approach–avoidance conflict","Frustration"], a:2, why:"One option with good and bad features."},
+ {q:"Selye's three stages are:", o:["Fight, flight, freeze","Alarm, resistance, exhaustion","Appraisal, coping, adaptation","Excitement, plateau, resolution"], a:1, why:"General adaptation syndrome."},
+ {q:"In Cohen et al. (1991), as psychological stress increased:", o:["Cold rates fell","Infection and cold rates rose in a dose-response manner","No change occurred","Only saline participants got colds"], a:1, why:"394 virus-exposed volunteers."},
+ {q:"The component of 'Type A' behaviour most consistently linked to heart disease is:", o:["Ambition","Hostility","Time urgency","Competitiveness"], a:1, why:"Hostility."},
+ {q:"Taking active steps to change a controllable stressor is:", o:["Emotion-focused coping","Problem-focused coping","Defensive coping","Giving up"], a:1, why:"Changing the situation."},
+ {q:"DiMatteo (2004) found the average non-adherence rate to be about:", o:["5%","25%","50%","75%"], a:1, why:"569 studies; 24.8%."},
+ {q:"Motivational interviewing is most closely linked to the:", o:["General adaptation syndrome","Transtheoretical (stages of change) model","Two-factor theory","Social Readjustment Rating Scale"], a:1, why:"Working with ambivalence."},
+ {q:"Taylor's 'tend-and-befriend' response involves:", o:["Fighting","Protecting offspring and seeking support","Freezing","Denial"], a:1, why:"Linked to oxytocin."},
+ {q:"For Aquinas (ST II-II q.25 a.5), we should love our bodies because:", o:["They are evil but useful","God created them and they share in the resurrection","They are more important than the soul","Health is the highest good"], a:1, why:"Against the Manichaeans."},
+ {q:"CCC 2289 warns against:", o:["All exercise","A cult of the body","Medical treatment","Rest"], a:1, why:"Idolising physical perfection."}],
+mem:{keys:[["Stress","A transaction depending on appraisal; stressors include life events, hassles, frustration, conflict, pressure, chronic adversity."],["Evidence","Cohen et al. (1991): more stress, more colds after viral exposure (dose-response)."],["Body and suffering","Love the body as God's creation (ST II-II q.25 a.5); stewardship not cult (CCC 2288–2289); suffering can be redemptive (Salvifici Doloris)."]],
+ cards:[["Name the three types of conflict.","Approach–approach, avoidance–avoidance, approach–avoidance."],["When is emotion-focused coping most useful?","When the stressor cannot be changed."],["List the stages of change.","Precontemplation, contemplation, preparation, action, maintenance."],["What is the principal act of fortitude for Aquinas?","Endurance of difficulties (ST II-II q.123 a.6)."]]}
+});
+
+});
+
+A.pack("academy", A => {
 /* The Academy as a degree: years → modules (code, credits, prerequisites, outcomes) → lessons.
    Lesson ids are unchanged, so saved progress carries over. */
 A.programme = {
@@ -2353,13 +3373,13 @@ A.programme = {
        desc:"Where psychology came from, how psychologists know what they know, the statistics to read research, and the biology of behaviour. Covers the ground of UP SLK 110 and the biological part of SLK 120 (Weiten, chapters 1–3).",
        outcomes:["Explain the main schools and perspectives in psychology and the biopsychosocial model","Evaluate research designs, reliability, validity and the replication crisis","Interpret descriptive statistics, p-values, effect sizes and confidence intervals","Explain neural transmission, brain structure and function, and the endocrine system","Explain heredity, heritability, gene–environment interplay and evolutionary approaches","Evaluate positions on the mind–brain question, including Aquinas's hylomorphism"],
        lessons:["psy-history","psy-methods","psy-stats","bio-neurons","bio-brain","bio-genes","core-mindbrain"]},
-      {code:"PSY 102", title:"Mind, brain and behaviour", credits:12, color:"#1F5F6B", prereq:["PSY 101"],
-       desc:"Sensation, consciousness, learning, memory, thinking, language and intelligence.",
-       outcomes:["Describe the major theories of perception, learning and memory","Explain how language and thinking develop and where they go wrong","Evaluate theories and measurement of intelligence, including in South Africa"],
-       lessons:["core-sensation","core-consciousness","core-learning","core-cognition","core-thinking","core-language","core-intelligence"]},
+      {code:"PSY 102", title:"Mind, brain and behaviour: sensation, cognition and learning", credits:16, color:"#1F5F6B", prereq:["PSY 101"],
+       desc:"How we sense, perceive, attend, sleep, learn, remember, think, speak and reason, and how intelligence is measured. Covers the cognitive part of UP SLK 120 and learning from SLK 110 (Weiten, chapters 4–9).",
+       outcomes:["Explain sensation and perception, including psychophysics, vision, hearing, pain, Gestalt organisation and attention","Describe consciousness, sleep, dreams, hypnosis, meditation and psychoactive drugs","Explain classical and operant conditioning and observational learning, and apply them to clinical problems","Explain memory processes, systems, forgetting and reconstruction, and apply evidence-based study methods","Evaluate problem solving, heuristics and biases, and language acquisition and relativity","Evaluate intelligence testing, theories of intelligence and fair testing in South Africa"],
+       lessons:["core-sensation","core-perception","core-consciousness","core-learning","core-memory","core-thinking","core-language","core-intelligence"]},
       {code:"PSY 103", title:"Motivation, emotion and health", credits:12, color:"#9C4A26", prereq:["PSY 101"],
-       desc:"Why we act, how emotions work and are regulated, and how stress gets under the skin.",
-       outcomes:["Compare drive, incentive and evolutionary theories of motivation","Evaluate the major theories of emotion and emotion regulation","Apply stress, coping and adherence research to South African health problems"],
+       desc:"Why we act, what we feel, and how stress, coping and behaviour shape health. Covers Weiten, chapters 10 and 13 (UP SLK 110 and 120).",
+       outcomes:["Compare theories of motivation and explain hunger, sexual and achievement motivation","Compare theories of emotion and evaluate evidence on emotion regulation and happiness","Explain stress, coping and health behaviour, including adherence in South African health care","Explain Aquinas's account of the last end and of the passions"],
        lessons:["core-motivation","core-emotion","core-health"]},
       {code:"PHI 101", title:"The soul and its powers", credits:12, color:"#6B4E16", prereq:[],
        desc:"Thomistic anthropology I: soul, powers, the inner senses and the intellect.",
