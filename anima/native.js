@@ -5,7 +5,7 @@
 {
 const RMQ = matchMedia("(prefers-reduced-motion: reduce)");
 const RM = { get matches(){ return RMQ.matches || document.documentElement.hasAttribute("data-calm"); } };
-const ROOTS = new Set(["today","academy","map","series","search"]);
+const ROOTS = new Set(["today","plan","academy","review","search"]);
 const html = document.documentElement;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const ss = { get(k){ try { return JSON.parse(sessionStorage.getItem(k)); } catch(e){ return null; } }, set(k, v){ try { sessionStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };

@@ -131,6 +131,8 @@ const I = {
   glossary:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h12a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4z"/><path d="M8 9h8M8 13h6"/></svg>',
   search:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>',
   questions:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg>',
+  plan:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7.5 13.5h3M7.5 17h6"/></svg>',
+  review:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="15" rx="2.5"/><path d="M7 3h11.5A2.5 2.5 0 0 1 21 5.5V17"/></svg>',
   progress:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
   moon:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
   sun:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>',
@@ -151,8 +153,8 @@ const BADGE = {
 const badge = (type, contested) => { const b = BADGE[type] || BADGE.theory; return `<span class="badge ${b[0]}">${b[2]}${b[1]}</span>` + (contested ? ' <span class="badge b-contest">Contested</span>' : ""); };
 
 /* ---------- shell ---------- */
-const NAV = [["today","Today"],["academy","Academy"],["map","Map"],["series","Series"],["search","Search"]];
-const SIDENAV = [["today","Today"],["journey","Your journey","journey"],["map","World map","map"],["arena","Boss arena","arena"],["academy","Academy"],["series","Weekly series"],["readings","All readings","series"],["field","Field of psychology","academy"],["theories","Theories"],["threads","Threads"],["review","Review"],["questions","Life's questions"],["glossary","Glossary"],["search","Search"],["progress","Progress"]];
+const NAV = [["today","Today"],["plan","Plan"],["academy","Degree"],["review","Review"],["search","Search"]];
+const SIDENAV = [["today","Today"],["plan","Your plan","series"],["academy","Degree"],["review","Review","glossary"],["journey","Your journey","journey"],["map","World map","map"],["arena","Boss arena","arena"],["series","Weekly series"],["readings","All readings","series"],["field","Field of psychology","academy"],["theories","Theories"],["threads","Threads"],["review","Review"],["questions","Life's questions"],["glossary","Glossary"],["search","Search"],["progress","Progress"]];
 function shell(){
   document.body.innerHTML = `<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="top-in">
@@ -237,7 +239,7 @@ async function route(){
   window._routed = true;
   updateHUD(); if(A._ok && A._ok.readings) checkAch();
 }
-function navOf(v){ return ({boss:"arena",theories:"theories",thread:"threads",field:"field",st:"today",reading:"today",readings:"readings",track:"academy",lesson:"academy",module:"academy",exam:"academy",transcript:"academy",term:"glossary",q:"questions",help:"today",about:"today"})[v] || v; }
+function navOf(v){ return ({boss:"arena",theories:"theories",thread:"threads",field:"field",st:"today",reading:"today",readings:"readings",office:"today",track:"academy",lesson:"academy",module:"academy",exam:"academy",transcript:"academy",term:"glossary",q:"questions",help:"today",about:"today"})[v] || v; }
 
 /* ---------- level switch ---------- */
 const LEVELS = [["plain","Plain"],["student","Student"],["clinical","Clinical"]];
@@ -391,7 +393,7 @@ ${rememberHTML(r)}
 <p class="tiny muted" style="text-align:center">Anima is education, not therapy or diagnosis.</p>`,
   after: root => { bindDots(root, r); bindRecall(root); if(anchor){ const el = document.getElementById(anchor); if(el) setTimeout(() => el.scrollIntoView({block:"start"}), 50); }
     bindLevel(root);
-    $("#markRead", root).onclick = () => { if(!S.read[r.id]){ S.read[r.id] = dkey(); srsEnqueue(r); bumpStreak(); save(); if(todaysReading() && todaysReading().id === r.id) quest("read"); award(50, "read", $("#markRead", root)); sfx("good"); toast("+50 XP · recall cards added to your review"); setTimeout(route, 700); } };
+    $("#markRead", root).onclick = () => { if(!S.read[r.id]){ S.read[r.id] = dkey(); srsEnqueue(r); bumpStreak(); save(); if(window.officeHook) officeHook("read", r.id); if(todaysReading() && todaysReading().id === r.id) quest("read"); award(50, "read", $("#markRead", root)); sfx("good"); toast("+50 XP · recall cards added to your review"); setTimeout(route, 700); } };
     $("#share", root).onclick = () => shareCard({kicker:"Anima · " + L.name, line:r.share, ref:r.shareRef, color:L.color});
     $("#remind", root).onclick = () => icsReminder(r.practice.title, r.practice.text);
   }};
@@ -439,7 +441,7 @@ VIEWS.exam = id => {
     const {score, answered} = gradeQuiz(root, qs);
     if(answered < qs.length){ $("#qres", root).textContent = `Answer every question to submit (${answered} of ${qs.length} answered).`; return; }
     const pct = Math.round(100 * score / qs.length), pass = pct >= P.examPass, prev = exOf(m) || {}, first = pass && !prev.pass;
-    S.exams = S.exams || {}; S.exams[m.id] = {best: Math.max(prev.best || 0, pct), pass: !!(prev.pass || pass), n: (prev.n || 0) + 1, at: dkey()}; save();
+    S.exams = S.exams || {}; S.exams[m.id] = {best: Math.max(prev.best || 0, pct), pass: !!(prev.pass || pass), n: (prev.n || 0) + 1, at: dkey()}; save(); if(window.officeHook) officeHook("exam", m.id);
     $("#qres", root).textContent = `You scored ${score} of ${qs.length} (${pct}%). ` + (pass ? (first ? `${m.code} passed: ${m.credits} credits earned.` : "Passed again.") : `The pass mark is ${P.examPass}%. Review the lessons and try again; you'll get a new set of questions.`);
     const nx = nextStep();
     $("#qnext", root).innerHTML = `<div class="chips" style="margin-top:10px"><a class="btn" href="#module/${m.id}">Back to ${esc(m.code)}</a>${pass && nx ? `<a class="btn ghost" href="${nx.exam ? "#exam/" + nx.m.id : "#lesson/" + nx.id}">Next: ${esc(nx.m.code)}</a>` : ""}<a class="btn ghost" href="#transcript">Transcript</a></div>`;
@@ -670,7 +672,7 @@ VIEWS.help = () => ({title:"Need help now", html:`<h1>Need help now</h1><section
 <p>In South Africa, psychologists, registered counsellors and psychiatrists must be registered with the Health Professions Council of South Africa (HPCSA). You can check a practitioner's registration on the HPCSA's online register before you book.</p>
 <p>SADAG (www.sadag.org) lists support groups and free helplines, including WhatsApp and SMS options.</p>
 <p>Catholics can also ask their parish priest for pastoral care. A priest is not a substitute for medical or psychological care, and good care often uses both.</p></section>`});
-VIEWS.about = () => ({title:"About", html:`<h1>About Anima</h1><section class="card prose"><p><i>Anima</i> is Latin for soul. Anima puts the science of the mind beside the Catholic philosophy of the soul, chiefly St Thomas Aquinas, so you can see where they agree and where they don't.</p>
+VIEWS.about = () => ({title:"About", html:`<h1>About Anima</h1><section class="card prose"><p><i>Anima</i> is Latin for soul. Anima puts the science of the mind beside the Catholic philosophy of the soul, chiefly St Thomas Aquinas, so you can see where they agree and where they don't.</p></section><section class="card prose"><h2 style="font-size:20px">How you study: three readings a day</h2><p>Like the Church's Liturgy of the Hours, Anima is prayed, or rather studied, in three short sittings: <b>Morning</b> (recall yesterday, then learn today's idea), <b>Midday</b> (apply it and test yourself) and <b>Night</b> (the Thomistic lens, the key ideas and spaced review before sleep). Each day covers one lesson of the degree; after each module comes an exam day, and each Sunday is a Lord's Day of rest and review.</p><p>The design follows the evidence on learning. Testing yourself produces better long-term retention than rereading, even though rereading feels more effective (Roediger &amp; Karpicke, 2006, <a href="https://doi.org/10.1111/j.1467-9280.2006.01693.x" target="_blank" rel="noopener">doi</a>). Spreading study over time beats massing it (Cepeda et al., 2006, a meta-analysis of 317 experiments, <a href="https://doi.org/10.1037/0033-2909.132.3.354" target="_blank" rel="noopener">doi</a>). And sleeping between two learning sessions halved the practice needed to relearn and improved retention at six months (Mazza et al., 2016, <a href="https://doi.org/10.1177/0956797616659930" target="_blank" rel="noopener">doi</a>), which is why each morning begins by recalling the night before. Practice testing and distributed practice are the two techniques rated highest in Dunlosky et al.'s (2013) review (<a href="https://doi.org/10.1177/1529100612453266" target="_blank" rel="noopener">doi</a>).</p>
 <p><b>Anima is education, not therapy or diagnosis.</b> Nothing here replaces a doctor, psychologist or priest. If you are struggling, use the <a href="#help">Need help now</a> page.</p>
 <h2 class="ab-h">How the evidence is chosen</h2><p>Anima prefers meta-analyses, randomised trials and clinical guidelines (APA, NICE, WHO), and uses DSM-5-TR and ICD-11 terms. Every study is cited with author and year and, where one exists, a DOI. Numbers are taken from the published abstract. Diagnostic criteria and test items are summarised in Anima's own words and never copied. Anything uncertain or disputed is marked <b>Contested</b>.</p>
 <h2 class="ab-h">How Aquinas is cited</h2><p>References to the <i>Summa Theologiae</i> give part, question and article (for example ST I-II q.40 a.1 is the First Part of the Second Part, question 40, article 1). Tap any reference to read the full article. Quotations in quotation marks are copied automatically from the public-domain English Dominican translation (Benziger Bros., 1947), so their wording is exact; everything else about Aquinas is a paraphrase in Anima's own words.</p>
@@ -1031,11 +1033,204 @@ VIEWS.journey = () => {
 <ul class="clean achs">${ACH.map(([id, t, d]) => { const on = S.ach[id]; return `<li class="${on ? "on" : ""}">${achSVG(!!on)}<div><b>${esc(t)}</b><span class="small muted">${esc(d)}${on ? ` · ${esc(on)}` : ""}</span></div></li>`; }).join("")}</ul></section>
 <section class="card"><h2 style="font-size:20px;margin:0 0 8px">Ranks</h2><ol class="clean ranks">${RANKS.map(x => `<li class="${lv >= x[0] ? "on" : ""}">${badgeSVG(x[0], 26)}<span><b>${esc(x[1])}</b> <i class="small muted">${esc(x[2])}</i></span><span class="small muted">level ${x[0]}</span></li>`).join("")}</ol>
 <p class="small muted" style="margin:8px 0 0">The ranks follow the medieval university where St Thomas taught: from novice to master and doctor of sacred theology.</p></section>
-<section class="card"><h2 style="font-size:20px;margin:0 0 8px">How to earn XP</h2><ul class="small" style="margin:0;padding-left:18px"><li>Daily reading: 50</li><li>Recalling a card: 10 (5 for an honest "not yet")</li><li>Opening a depth dot for the first time: 5</li><li>Boss hit: 10 plus a combo bonus; victory: 150</li><li>Academy lesson passed: 100 · Series day: 30 · Daily chest: 75</li></ul>
+<section class="card"><h2 style="font-size:20px;margin:0 0 8px">How to earn XP</h2><ul class="small" style="margin:0;padding-left:18px"><li>Each of the three daily readings: 40, and 30 more for finishing the day</li><li>Seasonal reading: 50</li><li>Recalling a card: 10 (5 for an honest "not yet")</li><li>Opening a depth dot for the first time: 5</li><li>Boss hit: 10 plus a combo bonus; victory: 150</li><li>Academy lesson passed: 100 · Series day: 30 · Daily chest: 75</li></ul>
 <p class="small muted" style="margin:8px 0 0">You never lose XP. Missing a day costs nothing but the streak counter.</p></section>
 <section class="card"><h2 style="font-size:20px;margin:0 0 8px">Sound effects</h2><button class="btn ghost small" type="button" id="snd" aria-pressed="${!!S.sound}">${S.sound ? "Sound on" : "Sound off"}</button></section>`,
   after: root => { $("#snd", root).onclick = () => { S.sound = !S.sound; save(); sfx("good"); route(); }; }};
 };
+/* ================= THE DAILY OFFICE =================
+   Anima is studied through three readings a day, like the Liturgy of the Hours:
+   Morning (learn), Midday (apply and test), Night (reflect and remember).
+   The degree programme is the curriculum: one lesson per day, an exam day after each module,
+   and a Lord's Day of review each Sunday. Progress is never lost: an unfinished day simply waits.
+   Design grounded in the testing effect (Roediger & Karpicke, 2006), distributed practice
+   (Cepeda et al., 2006) and sleep between learning sessions (Mazza et al., 2016). */
+const SLOTS = [
+ {k:"m", name:"Morning", hour:"Lauds", verb:"Learn", desc:"Recall yesterday, then learn today's idea"},
+ {k:"d", name:"Midday", hour:"Sext", verb:"Apply and test", desc:"Put it to work and test yourself"},
+ {k:"n", name:"Night", hour:"Compline", verb:"Reflect and remember", desc:"The Thomistic lens, key ideas and review"}];
+const SLOT_IC = {
+ m:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 6V3M5.6 9.6 4 8M18.4 9.6 20 8M2 14h2M20 14h2"/></svg>',
+ d:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',
+ n:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M17 4.5v3M15.5 6h3"/></svg>'};
+const OK_IC = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const EXAMEN = [
+ "Where did today's idea show up in your own day, in yourself or in someone else?",
+ "What would change in how you treat one person if you took today's idea seriously?",
+ "Which part of today's reading did you resist or doubt? Why might that be?",
+ "Where did you see grace building on nature today?",
+ "If you had to teach today's idea to a first-year student tomorrow, what example would you use?",
+ "What is one habit, small and concrete, that today's reading suggests you begin?",
+ "Give thanks for one good thing today, and name one thing to entrust to God tonight."];
+function times(){ S.times = Object.assign({m:"06:30", d:"12:30", n:"20:30"}, S.times || {}); return S.times; }
+function tmin(t){ const [h, m] = t.split(":").map(Number); return h * 60 + m; }
+function slotNow(){ const t = times(), now = new Date(), n = now.getHours() * 60 + now.getMinutes();
+  const a = (tmin(t.m) + tmin(t.d)) / 2, b = (tmin(t.d) + tmin(t.n)) / 2; return n < a ? "m" : n < b ? "d" : "n"; }
+function planItems(){ const P = PG(); if(!P) return []; return P.modules.flatMap(m => [...m.lessons.map(id => ({kind:"L", ref:id, m})), {kind:"X", ref:m.id, m}]); }
+function itemDone(it){ return it.kind === "L" ? lDone(it.ref) : modDone(it.m); }
+function nextItem(){ return planItems().find(it => !itemDone(it)) || null; }
+function sabbathReading(){ const L = liturgical(), k = L.key === "triduum" ? "lent" : L.key;
+  const set = A.readings.filter(r => r.season === k).sort((a, b) => a.n - b.n);
+  return set.find(r => !S.read[r.id]) || A.readings.find(r => !S.read[r.id]) || todaysReading(); }
+function ofDone(o){ return !!(o && o.slots.m && o.slots.d && o.slots.n); }
+/* the current day of the office: carried over until all three readings are done */
+function office(){
+  const today = dkey(); S.ofLog = S.ofLog || [];
+  let o = S.of;
+  if(o && !ofDone(o)) return o;
+  if(o && ofDone(o) && o.date === today) return o;
+  const lastSab = S.ofLog.filter(x => x.kind === "S").map(x => x.date).pop();
+  if(new Date().getDay() === 0 && lastSab !== today && A._ok.readings){ const r = sabbathReading(); o = {date:today, kind:"S", ref:r ? r.id : null, slots:{m:false, d:false, n:false}}; }
+  else { const it = nextItem(); if(!it) return null; o = {date:today, kind:it.kind, ref:it.ref, slots:{m:false, d:false, n:false}}; }
+  S.of = o; save(); return o;
+}
+function ofDay(){ const n = (S.ofLog || []).length; return S.of && ofDone(S.of) ? n : n + 1; }
+function ofTitle(o){ if(!o) return ""; if(o.kind === "L") return A.lessons[o.ref].title; if(o.kind === "X"){ const m = PG().byId[o.ref]; return `${m.code} exam day`; } const r = A.readings.find(x => x.id === o.ref); return r ? r.title : "The Lord's Day"; }
+function ofMod(o){ return o.kind === "L" ? PG().modOf[o.ref] : o.kind === "X" ? PG().byId[o.ref] : null; }
+const words = s => String(s || "").split(/\s+/).filter(Boolean).length;
+const mins = w => Math.max(2, Math.round(w / 190));
+function lessonParts(l){
+  const th = l.sections.filter(s => s.kind === "th"), ap = l.sections.filter(s => s.kind === "pr" || s.kind === "cl"), learn = l.sections.filter(s => !th.includes(s) && !ap.includes(s));
+  return {learn, ap, th};
+}
+function slotMins(o, k){
+  if(o.kind === "L"){ const l = A.lessons[o.ref], p = lessonParts(l);
+    if(k === "m") return mins(p.learn.reduce((t, s) => t + words(s.body), 0)) + 1;
+    if(k === "d") return mins(p.ap.reduce((t, s) => t + words(s.body), 0)) + Math.ceil(l.quiz.length * 0.4) + 1;
+    return mins(p.th.reduce((t, s) => t + words(s.body), 0)) + 3; }
+  if(o.kind === "X") return k === "m" ? 8 : k === "d" ? 5 : 12;
+  if(k === "m"){ const r = A.readings.find(x => x.id === o.ref); return r ? r.mins : 8; } return k === "d" ? 5 : 5;
+}
+function slotState(o, k){ if(o.slots[k]) return "done"; const i = SLOTS.findIndex(s => s.k === k); if(i > 0 && !o.slots[SLOTS[i - 1].k]) return "wait"; return "open"; }
+function secHTML(s, ctx){ return `<section class="card ${s.kind || ""} prose">${s.kind ? `<div class="kicker">${esc(({ev:"The evidence",th:"The Thomistic lens",cl:"In the clinic",pr:"Practice",deep:"Going deeper"})[s.kind])}</div>` : ""}<h2 style="font-size:21px;margin-bottom:6px">${esc(s.h)}</h2>${md(s.body, ctx)}</section>`; }
+function cardsHTML(list, label, note){ if(!list.length) return ""; return `<section class="card mem"><div class="kicker">${esc(label)}</div>${note ? `<p class="small muted" style="margin:2px 0 6px">${note}</p>` : ""}${list.map(c => recallHTML(c.id, c.q, c.a, c.src)).join("")}</section>`; }
+function lessonCards(id, n){ const l = A.lessons[id]; return l && l.mem ? l.mem.cards.slice(0, n || 9).map((c, i) => ({id:`L:${id}:${i}`, q:c[0], a:c[1], src:esc(l.title)})) : []; }
+function prevLesson(){ const log = (S.ofLog || []).filter(x => x.kind === "L"); return log.length ? log[log.length - 1].ref : null; }
+function ofFinish(k, btn, stay){
+  const o = S.of; if(!o || o.slots[k]) return; const first = !o.slots.m && !o.slots.d && !o.slots.n;
+  o.slots[k] = true; if(first) bumpStreak();
+  if(k === "n" && o.kind === "L"){ const p = S.lessons[o.ref] || {}; S.lessons[o.ref] = Object.assign(p, {done:true, at:dkey()}); const l = A.lessons[o.ref]; if(l.mem){ S.srs = S.srs || {}; l.mem.cards.forEach((c, ci) => { const cid = `L:${l.id}:${ci}`; if(!S.srs[cid]) S.srs[cid] = {b:0, d:dkey(addDays(new Date(), 1))}; }); } }
+  const all = ofDone(o); if(all){ S.ofLog = S.ofLog || []; S.ofLog.push({date:dkey(), kind:o.kind, ref:o.ref}); }
+  save(); award(40, "office", btn); sfx("good");
+  const s = SLOTS.find(x => x.k === k);
+  if(all){ setTimeout(() => { award(30, "day"); confetti(); celebrate("Day complete", `Day ${S.ofLog.length} of your degree`, o.kind === "L" ? `“${A.lessons[o.ref].title}” is done. Sleep now does part of the work: tomorrow's morning reading begins by recalling it.` : o.kind === "X" ? "Exam day finished." : "A Lord's Day of rest and review. Tomorrow the course continues.", achSVG(true, 64)); const mod = ofMod(o); if(o.kind === "L" && mod && examReady(mod)) setTimeout(() => toast(`All ${mod.code} lessons done: tomorrow is exam day`), 600); }, 500); }
+  else toast(`${s.name} reading done · ${SLOTS[SLOTS.indexOf(s) + 1].name.toLowerCase()} reading is next`);
+  if(!stay) setTimeout(() => { location.hash = "#today"; }, all ? 300 : 650);
+}
+window.officeHook = (kind, id) => { const o = S.of; if(!o || ofDone(o)) return;
+  if(kind === "read" && o.kind === "S" && o.ref === id && !o.slots.m){ o.slots.m = true; bumpStreak(); save(); toast("Morning reading done"); }
+  if(kind === "exam" && o.kind === "X" && o.ref === id && o.slots.d && !o.slots.n) setTimeout(() => ofFinish("n", $("#qres"), true), 1200); };
+
+VIEWS.today = () => {
+  const L = liturgical(), now = new Date(), ds = now.toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long"});
+  const o = office(), cur = slotNow(), st = streakNow(), d = degreeStats(), due = srsDue().length;
+  if(!o) return {title:"Today", html:`<div><div class="small muted">${esc(ds)} · ${esc(L.label)}</div><h1>${greeting()}</h1></div><section class="card"><div class="kicker">Complete</div><h2>You have finished the whole course</h2><p>Every lesson read and every module passed. Keep your memory fresh with <a href="#review">review</a>, or return to the <a href="#readings">seasonal readings</a>.</p><a class="btn" href="#transcript">See your transcript</a></section>`};
+  const mod = ofMod(o), all = ofDone(o), carried = o.date !== dkey();
+  const nx = all ? nextItem() : null, items = planItems(), pos = items.filter(itemDone).length;
+  const kick = o.kind === "S" ? "The Lord's Day · rest and review" : o.kind === "X" ? `${esc(mod.code)} · ${exOf(mod) && exOf(mod).n && exOf(mod).at !== o.date ? "resit day" : "exam day"}` : `${esc(mod.code)} · lesson ${mod.lessons.indexOf(o.ref) + 1} of ${mod.lessons.length}`;
+  return {title:"Today", html:`
+<div><div class="small muted">${esc(ds)} · ${esc(L.label)}</div><h1>${greeting()}</h1></div>
+<section class="card office" style="--mc:${mod ? mod.color : "var(--season)"}">
+<div class="of-head"><div class="kicker">Day ${ofDay()}${carried ? " · carried over" : ""} · ${kick}</div>
+<div class="ser of-title">${esc(ofTitle(o))}</div>
+${o.kind === "L" ? `<p class="small muted" style="margin:4px 0 0"><span class="ref">${stLinks(esc(A.lessons[o.ref].refs))}</span></p>` : ""}</div>
+<ol class="clean slots">${SLOTS.map(s => { const state = slotState(o, s.k), now = !all && state === "open"; return `<li class="slot s-${state}${now ? " s-now" : ""}">${state === "wait" ? `<div class="slot-a" aria-disabled="true">` : `<a class="slot-a" href="#office/${s.k}">`}
+<span class="slot-ic">${state === "done" ? OK_IC : SLOT_IC[s.k]}</span>
+<span class="grow"><span class="slot-n">${s.name} <span class="muted">· ${s.hour} · ${times()[s.k]}</span>${now ? `<span class="slot-badge">${s.k === cur ? "Now" : "Next"}</span>` : ""}</span><span class="slot-t">${esc(s.verb)}</span><span class="slot-s">${state === "done" ? "Done" : state === "wait" ? `After the ${SLOTS[SLOTS.indexOf(s) - 1].name.toLowerCase()} reading` : esc(s.desc)} · ${slotMins(o, s.k)} min</span></span>
+${state === "wait" ? "" : I.chev}${state === "wait" ? "</div>" : "</a>"}</li>`; }).join("")}</ol>
+${all ? `<div class="of-done"><b>Today's readings are complete.</b> ${nx ? `Tomorrow: ${esc(nx.kind === "L" ? A.lessons[nx.ref].title : nx.m.code + " exam day")}${new Date(addDays(now, 1)).getDay() === 0 ? " (after the Lord's Day)" : ""}.` : ""} Rest well: sleeping between study sessions strengthens what you learned.</div>` : ""}
+</section>
+<div class="grid3">
+<div class="stat card" style="padding:12px"><b>${st}</b><span>day streak${S.streak.best ? ` · best ${S.streak.best}` : ""}</span></div>
+<a class="stat card" style="padding:12px;text-decoration:none;color:inherit" href="#plan"><b>${pos}/${items.length}</b><span>course steps</span></a>
+<a class="stat card" style="padding:12px;text-decoration:none;color:inherit" href="#academy"><b>${d.cr}</b><span>of ${d.tot} credits</span></a>
+</div>
+<section class="season-band"><div class="kicker">${esc(L.season.name)}</div><div class="ser" style="font-size:20px;margin-top:2px;line-height:1.25">${esc(L.season.theme)}</div><div class="small" style="opacity:.9;margin-top:2px">${esc(L.season.blurb)}</div></section>
+<a class="tile" href="#plan"><div class="row small"><span class="kicker">Your plan</span><span class="muted">${esc(finishText())}</span></div><div class="bar" style="margin-top:8px"><i style="width:${Math.round(100 * pos / items.length)}%"></i></div><p class="small muted" style="margin:8px 0 0">One lesson a day in three readings, an exam day after each module, and a Lord's Day of review each Sunday.</p></a>
+${due > 8 ? `<p class="small muted" style="margin:0;text-align:center">${due} memory cards are waiting. Tonight's reading reviews the most urgent; <a href="#review">review more</a> if you like.</p>` : ""}
+<nav class="card more" aria-label="More"><div class="kicker">Beyond the readings</div><div class="chips" style="margin-top:6px"><a class="chip" href="#academy">Degree</a><a class="chip" href="#review">Review</a><a class="chip" href="#readings">Seasonal readings</a><a class="chip" href="#series">Weekly series</a><a class="chip" href="#journey">Your journey</a><a class="chip" href="#map">World map</a><a class="chip" href="#arena">Boss arena</a><a class="chip" href="#glossary">Glossary</a><a class="chip" href="#questions">Life's questions</a></div></nav>
+<p class="tiny muted" style="text-align:center">Anima is education, not therapy or diagnosis. <a href="#about">About Anima</a></p>`};
+};
+function finishText(){ const left = planItems().filter(it => !itemDone(it)).length; if(!left) return "Course complete";
+  let d = new Date(), n = left; if(S.of && ofDone(S.of) && S.of.date === dkey()) d = addDays(d, 1); while(n > 0){ if(d.getDay() !== 0) n--; if(n > 0) d = addDays(d, 1); }
+  return `${left} days to go · finish about ${d.toLocaleDateString("en-GB", {day:"numeric", month:"short", year:"numeric"})}`; }
+
+VIEWS.office = k => {
+  const o = office(), s = SLOTS.find(x => x.k === k); if(!o || !s) return VIEWS.today();
+  const state = slotState(o, k); if(state === "wait") return VIEWS.today();
+  const mod = ofMod(o), done = state === "done", seen = new Set();
+  const head = `<a class="small" href="#today">← Today</a><div class="kicker of-k">${SLOT_IC[k]}${s.name} reading · ${s.hour} · Day ${ofDay()}${mod ? " · " + esc(mod.code) : ""} · ${slotMins(o, k)} min</div><h1>${esc(ofTitle(o))}</h1>`;
+  const foot = done ? `<div class="chips"><span class="btn" aria-disabled="true">${s.name} reading done ✓</span><a class="btn ghost" href="#today">Back to Today</a></div>` : `<button class="btn of-fin" type="button" id="ofFin">Finish the ${s.name.toLowerCase()} reading</button>`;
+  let body = "", after = null, needQuiz = false;
+  if(o.kind === "L"){
+    const l = A.lessons[o.ref], p = lessonParts(l), ctx = ((l.refs || "").match(/ST (I-II|II-II|III|I)\b/) || [])[1];
+    if(k === "m"){ const pv = prevLesson(), warm = pv ? lessonCards(pv, 2) : []; warm.forEach(c => seen.add(c.id));
+      body = `${warm.length ? cardsHTML(warm, "Warm-up · recall yesterday", "Before reading anything new, try to recall yesterday's lesson. Retrieval after a night's sleep is one of the strongest ways to make learning last.") : ""}
+<p class="small muted" style="margin:0">Read slowly. At midday you'll apply this and test yourself; tonight you'll see it through St Thomas's eyes.</p>${p.learn.map(x => secHTML(x, ctx)).join("")}`; }
+    else if(k === "d"){ needQuiz = !done;
+      body = `${p.ap.map(x => secHTML(x, ctx)).join("")}
+<section class="card"><div class="kicker">Explain it in your own words</div><p class="small muted" style="margin:2px 0 8px">In two or three sentences, explain this morning's main idea as you would to a friend. Explaining is a powerful way to learn; it stays on this device.</p><label class="vh" for="selfx">Your explanation</label><textarea id="selfx" class="ta" rows="4" placeholder="The main idea is…">${esc((S.notes || {})[l.id] || "")}</textarea></section>
+<section class="card quiz" aria-labelledby="qh"><h2 id="qh" style="font-size:21px">Test yourself</h2><p class="small muted" style="margin-top:2px">${l.quiz.length} questions on this morning's reading. Testing a few hours after reading is better for memory than rereading.</p>
+<form id="quiz">${l.quiz.map((q, qi) => `<fieldset><legend>${qi + 1}. ${inline(q.q)}</legend>${optsHTML(q, qi, l.id + ":" + qi)}<p class="why" id="why${qi}" hidden></p></fieldset>`).join("")}
+<button class="btn" type="submit">Check answers</button></form><p id="qres" role="status" style="font-weight:700"></p></section>`;
+      after = root => { const ta = $("#selfx", root); ta.oninput = () => { S.notes = S.notes || {}; S.notes[l.id] = ta.value; save(); };
+        const fin = $("#ofFin", root); if(fin) fin.disabled = true;
+        $("#quiz", root).onsubmit = e => { e.preventDefault(); const {score, answered} = gradeQuiz(root, l.quiz);
+          if(answered < l.quiz.length){ $("#qres", root).textContent = "Answer every question first."; return; }
+          const prev = S.lessons[l.id] || {}; S.lessons[l.id] = Object.assign(prev, {score: Math.max(prev.score || 0, score), at:dkey()}); save(); G(); S.gs.correct += score;
+          const pass = score >= Math.ceil(l.quiz.length * 0.6);
+          $("#qres", root).textContent = `You scored ${score} of ${l.quiz.length}. ` + (pass ? "Well done." : "Read the explanations above; tonight's reading will help it settle.");
+          if(fin) fin.disabled = false; sfx(pass ? "good" : "bad"); }; }; }
+    else { const due = srsDue().filter(c => !c.id.startsWith(`L:${l.id}:`)).slice(0, 6).map(c => ({id:c.id, q:c.q, a:c.a, src:esc(c.title)}));
+      const ex = EXAMEN[(ofDay() - 1) % EXAMEN.length];
+      body = `${p.th.length ? p.th.map(x => secHTML(x, ctx)).join("") : `<section class="card th prose"><div class="kicker">The Thomistic lens</div><p>Look back at today's reading and ask: what does this show about the human person as St Thomas understood him, a unity of body and soul, with intellect, will and passions ordered to the good?</p></section>`}
+${l.mem ? `<section class="card mem"><div class="kicker">Remember this</div><dl class="keys">${l.mem.keys.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl><p class="small muted" style="margin:8px 0 0">Today's recall cards join your deck tonight and return tomorrow morning, then at growing intervals.</p></section>` : ""}
+${cardsHTML(due, "Review · before you sleep", "Cards from earlier lessons that are due. A minute of honest recall now protects weeks of learning.")}
+<section class="card pr"><div class="kicker">Examen</div><p class="ser" style="font-size:19px;margin:4px 0 0">${esc(ex)}</p></section>
+${l.sources ? `<details class="card"><summary class="kicker" style="cursor:pointer">Sources</summary><div class="small">${md(l.sources)}</div></details>` : ""}`; }
+  } else if(o.kind === "X"){
+    const m = PG().byId[o.ref], e = exOf(m);
+    if(k === "m") body = `<p class="muted" style="margin:0">Today you consolidate ${esc(m.code)} ${esc(m.title)}. Read the key ideas of every lesson, then try to say each one aloud without looking.</p>${m.lessons.map(id => { const l = A.lessons[id]; return `<section class="card mem"><div class="kicker">${esc(l.title)}</div>${l.mem ? `<dl class="keys">${l.mem.keys.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>` : ""}</section>`; }).join("")}`;
+    else if(k === "d"){ const pool = shuf(m.lessons.flatMap(id => lessonCards(id)), m.id + ":" + dkey()).slice(0, 8); body = `<p class="muted" style="margin:0">Mixed recall from across the module. Answer before you look.</p>${cardsHTML(pool, "Mixed recall")}`; }
+    else { const ready = examReady(m); body = `<section class="card exam-card"><div class="kicker">Module exam</div><h2 style="font-size:20px">${PG().examSize} questions from across ${esc(m.code)}</h2><p class="small muted">Pass mark ${PG().examPass}%. ${e && e.n ? `Best so far ${e.best}%.` : ""} Finishing the exam completes tonight's reading. If you don't pass, tomorrow becomes a resit day.</p>${ready ? `<a class="btn" href="#exam/${m.id}">Start the exam</a>` : `<p>The exam opens once ${m.prereq.length ? "the prerequisites are passed and " : ""}every lesson is complete.</p>`}</section>`;
+      after = root => { const f = $("#ofFin", root); if(f){ f.textContent = e && e.at === dkey() ? "Finish the night reading" : "Take the exam to finish"; f.disabled = !(e && e.at === dkey()); } }; }
+  } else {
+    const r = A.readings.find(x => x.id === o.ref);
+    if(k === "m") body = r ? `<p class="muted" style="margin:0">On Sundays the course rests. The morning reading is from the Church's season: ${esc(SEASONS[r.season].name)}.</p><a class="tile" href="#reading/${r.id}"><div class="kicker" style="color:var(--brand)">Seasonal reading · ${r.mins} min</div><div class="ser" style="font-size:22px;font-weight:600;margin-top:4px">${esc(r.title)}</div><p class="small muted" style="margin:6px 0 0">${esc(r.hook)}</p><span class="btn" style="margin-top:12px;width:100%">${S.read[r.id] ? "Read again" : "Open the reading"}</span></a><p class="small muted" style="margin:0">Mark it as read at the end and this reading is complete.</p>` : "";
+    else if(k === "d"){ const week = (S.ofLog || []).filter(x => x.kind === "L").slice(-6).map(x => x.ref), pool = shuf(week.flatMap(id => lessonCards(id)), "wk" + dkey()).slice(0, 8);
+      body = `<p class="muted" style="margin:0">Recall from this week's lessons, mixed together. Mixing topics is harder, and that is why it works.</p>${pool.length ? cardsHTML(pool, "This week") : `<section class="card"><p style="margin:0">Your first week's cards will appear here next Sunday.</p></section>`}`; }
+    else { const week = (S.ofLog || []).filter(x => x.kind === "L").slice(-6).map(x => A.lessons[x.ref]);
+      body = `${week.length ? `<section class="card"><div class="kicker">This week you learned</div><ul>${week.map(l => `<li><a href="#lesson/${l.id}">${esc(l.title)}</a></li>`).join("")}</ul></section>` : ""}
+<section class="card pr"><div class="kicker">Sunday examen</div><p class="ser" style="font-size:19px;margin:4px 0 0">Looking back over the week: which idea changed how you see yourself or others? Offer the week to God, and ask for the grace to keep learning well.</p></section>`; }
+    if(k === "m") after = root => { const f = $("#ofFin", root); if(f && !S.read[o.ref]){ f.textContent = "Mark the reading as read to finish"; f.disabled = true; } };
+  }
+  return {title:`${s.name} reading`, html:`${head}${body}${foot}`, after: root => { bindRecall(root); if(after) after(root); const f = $("#ofFin", root); if(f) f.onclick = () => { if(!f.disabled) ofFinish(k, f); }; }};
+};
+
+VIEWS.plan = () => {
+  const items = planItems(), t = times(), log = S.ofLog || [];
+  let d = new Date(); if(S.of && ofDone(S.of) && S.of.date === dkey()) d = addDays(d, 1);
+  const est = new Map(); items.filter(it => !itemDone(it)).forEach(it => { if(d.getDay() === 0) d = addDays(d, 1); est.set(it, d); d = addDays(d, 1); });
+  const fmt = x => x.toLocaleDateString("en-GB", {weekday:"short", day:"numeric", month:"short"});
+  const cur = S.of && !ofDone(S.of) ? S.of : null;
+  return {title:"Plan", html:`<h1>Your plan</h1><p class="muted" style="margin:0">Every lesson in the degree, one per day, each in three readings. A day only moves on when its three readings are done, so a missed day costs nothing but the streak. Sundays are for rest and review.</p>
+<section class="card set"><h2 style="font-size:20px">Reading times</h2><p class="small muted" style="margin:2px 0 8px">Today highlights the reading that fits the time of day.</p>
+${SLOTS.map(s => `<div class="set-row"><span><b>${s.name}</b><span class="tiny muted">${s.hour} · ${esc(s.verb)}</span></span><input class="tm" type="time" data-time="${s.k}" value="${t[s.k]}" aria-label="${s.name} reading time"></div>`).join("")}
+<button class="btn ghost small" type="button" id="ics3" style="margin-top:12px">Add daily reminders to my calendar</button></section>
+<section class="card"><h2 style="font-size:20px">Progress</h2><p class="small muted" style="margin:2px 0 0">${esc(finishText())}</p><div class="bar" style="margin-top:8px"><i style="width:${Math.round(100 * items.filter(itemDone).length / items.length)}%"></i></div><p class="small" style="margin:8px 0 0">${log.length} day${log.length === 1 ? "" : "s"} of readings completed${log.filter(x => x.kind === "S").length ? `, including ${log.filter(x => x.kind === "S").length} Lord's Day${log.filter(x => x.kind === "S").length > 1 ? "s" : ""}` : ""}.</p></section>
+${PG().years.map(y => `<section class="card"><h2 style="font-size:19px">${esc(y.title)} · ${esc(y.sub)}</h2>${y.modules.map(m => `<h3 class="pl-m" style="--mc:${m.color}">${esc(m.code)} ${esc(m.title)}</h3><ol class="clean pl">${items.filter(it => it.m === m).map(it => { const dn = itemDone(it), isCur = cur && cur.ref === it.ref && cur.kind === it.kind, e = est.get(it); return `<li class="${dn ? "dn" : ""}${isCur ? " cur" : ""}"><a href="${it.kind === "L" ? "#lesson/" + it.ref : "#module/" + m.id}">${dn ? I.done : isCur ? I.half : I.todo}<span class="grow"><span class="t">${esc(it.kind === "L" ? A.lessons[it.ref].title : "Exam day")}</span><span class="s">${dn ? "Done" : isCur ? "Today" : e ? fmt(e) : ""}</span></span></a></li>`; }).join("")}</ol>`).join("")}</section>`).join("")}`,
+  after: root => {
+    $$("[data-time]", root).forEach(i => i.onchange = () => { if(!i.value) return; times()[i.dataset.time] = i.value; save(); toast("Reading time saved"); });
+    $("#ics3", root).onclick = () => icsDaily(); }};
+};
+function icsDaily(){
+  const t = times(), f = x => x.getFullYear() + String(x.getMonth() + 1).padStart(2, "0") + String(x.getDate()).padStart(2, "0") + "T" + String(x.getHours()).padStart(2, "0") + String(x.getMinutes()).padStart(2, "0") + "00";
+  const ev = SLOTS.map((s, i) => { const [h, m] = t[s.k].split(":").map(Number), d = new Date(); d.setHours(h, m, 0, 0); const e = new Date(d.getTime() + 15 * 60000);
+    return ["BEGIN:VEVENT", `UID:anima-${s.k}-${Date.now()}-${i}@anima`, "DTSTAMP:" + f(new Date()), "DTSTART:" + f(d), "DTEND:" + f(e), "RRULE:FREQ=DAILY", `SUMMARY:Anima · ${s.name} reading`, `DESCRIPTION:${s.hour}: ${s.desc}.`, "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", `DESCRIPTION:Anima · ${s.name} reading`, "END:VALARM", "END:VEVENT"].join("\r\n"); });
+  dl(new Blob([["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Anima//EN", ...ev, "END:VCALENDAR"].join("\r\n")], {type:"text/calendar"}), "anima-daily-readings.ics"); toast("Open the file to add three daily reminders");
+}
+NEEDS.today = ["readings","academy","terms"]; NEEDS.office = ["readings","academy","terms"]; NEEDS.plan = ["readings","academy"];
+
 NEEDS.map = ["readings"]; NEEDS.arena = ["readings"]; NEEDS.boss = ["readings"]; NEEDS.journey = ["readings","academy"];
 
 shell(); applySeason();
