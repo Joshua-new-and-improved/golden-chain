@@ -2478,6 +2478,49 @@ body.adw-lock{overflow:hidden}
 [data-theme="dark"] .hh-open p:first-child::first-letter,[data-theme="dark"] .hh-ok,[data-theme="dark"] .hh-sit span,[data-theme="dark"] .hh-carry{color:#f0a3b0}
 [data-theme="dark"] .hh-who img,[data-theme="dark"] .hh-mono{box-shadow:0 0 0 3px #22131a,0 0 0 4px #7a3b46}
 [data-theme="dark"] .hh-pray{background:#3a1820}
+/* The Academy year */
+.yr{max-width:760px;margin:0 auto}
+.yr-hero h1{font-family:var(--f-title);margin:.1em 0 .3em}
+.yr-hero p{color:var(--muted);line-height:1.65}
+.yr-meter{height:8px;border-radius:8px;background:var(--soft);overflow:hidden;margin:14px 0 6px}.yr-meter span{display:block;height:100%;background:var(--accent)}
+.yr-today,.yr-ac{display:block;text-decoration:none;color:#f4efe4;background:radial-gradient(120% 120% at 0 0,rgba(184,146,58,.35),transparent 60%),linear-gradient(135deg,#1f2c55,#243b80);border-radius:18px;padding:18px 20px;margin:18px 0;position:relative;box-shadow:0 10px 30px rgba(36,59,128,.25)}
+.yr-today .label,.yr-ac .label{color:#e9cf8f}
+.yr-today b,.yr-ac b{display:block;font:600 1.5rem/1.2 var(--f-title);margin:.2em 0}
+.yr-today em,.yr-ac em{font-style:normal;opacity:.85;font-size:.95rem}
+.yr-today{padding-right:84px}.yr-go{position:absolute;right:18px;top:50%;transform:translateY(-50%);color:#e9cf8f;font-weight:600}
+.yr-months{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.yr-months a{padding:6px 10px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--ink);font:500 .85rem var(--f-ui);min-height:36px;display:inline-flex;align-items:center}
+.yr-months a.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.yr-mh{font-family:var(--f-title);margin:.6em 0 0}.yr-ms{margin:.2em 0 .8em}
+.yr-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.yr-row{display:grid;grid-template-columns:2.4em 4.6em 8.5em 1fr 1.6em;gap:8px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:44px}
+.yr-row:first-child{border-top:0}.yr-row.today{background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.yr-dn{font:600 .8rem var(--f-ui);color:var(--muted);text-align:right}.yr-dd{font:500 .82rem var(--f-ui);color:var(--muted)}
+.yr-k{font:600 .68rem var(--f-ui);letter-spacing:.08em;text-transform:uppercase;padding:3px 7px;border-radius:6px;justify-self:start;white-space:nowrap}
+.k-book{background:#e6ebf7;color:#243b80}.k-walshe{background:#f3e6e3;color:#8a2d22}.k-lesson{background:#f1ead8;color:#6b4f12}.k-sunday{background:#ece6f2;color:#5a3d7a}.k-review{background:#e5efe8;color:#2f5f3e}
+.yr-tt{font-size:.95rem;line-height:1.35}.yr-ck{color:#2f7a4a;font-weight:700;text-align:center}
+.yr-row.done .yr-tt{color:var(--muted)}
+@media (max-width:560px){.yr-row{grid-template-columns:2em 1fr 1.4em;grid-template-areas:"n k c" "n t c" "n d c";row-gap:2px}.yr-dn{grid-area:n}.yr-k{grid-area:k}.yr-tt{grid-area:t}.yr-dd{grid-area:d}.yr-ck{grid-area:c}}
+.yr-dh h1{font-family:var(--f-title);font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.1;margin:.3em 0 .25em}
+.yr-book{color:var(--ink);margin:0 0 1em}
+.yr-body{font-family:var(--f-read);font-size:1.07rem;line-height:1.78}
+.yr-body p{margin:0 0 1em}
+.yr-aim{font:italic 1.1rem/1.6 var(--f-read);color:var(--muted);border-left:3px solid var(--leaf);padding-left:14px}
+.yr-q{margin:1.2em 0;padding:16px 20px;border-left:3px solid var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent);border-radius:0 12px 12px 0;font:italic 500 1.18rem/1.55 var(--f-title)}
+.yr-q cite{display:block;margin-top:8px;font:500 .8rem var(--f-ui);font-style:normal;color:var(--muted)}
+.yr-terms,.yr-src,.yr-think,.yr-recap{margin:1.6em 0 0;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.yr-terms h3,.yr-src h3,.yr-think h3,.yr-recap h3{font:600 .75rem var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 .6em}
+.yr-terms dt{font-weight:700;margin-top:.5em}.yr-terms dd{margin:0 0 .2em}
+.yr-think ol,.yr-src ul{margin:0;padding-left:1.3em}.yr-think li,.yr-src li{margin:.4em 0}
+.yr-take{margin:1.6em 0 0;text-align:center;font:italic 600 1.2rem var(--f-title);color:var(--accent)}
+.yr-lesson{display:block;margin:1.2em 0;padding:16px 18px;border-radius:14px;background:#f1ead8;color:#3b2a08;text-decoration:none;border:1px solid #e2d3a8}
+.yr-lesson b{display:block;font:600 1.2rem var(--f-title);margin:.2em 0}.yr-lesson span:last-child{font-weight:600;color:#6b4f12}
+.yr-rc{display:block;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}.yr-rc:first-of-type{border-top:0}.yr-rc span{display:block;color:var(--muted);font-size:.95rem}.yr-rc.done b::after{content:" ✓";color:#2f7a4a}
+.yr-foot{text-align:center;margin:24px 0 8px}
+.yr-mark{min-height:46px;padding:0 22px;border-radius:999px;border:1px solid var(--accent);background:var(--accent);color:#fff;font:600 1rem var(--f-ui);cursor:pointer}
+.yr-mark.on{background:transparent;color:#2f7a4a;border-color:#2f7a4a}
+.yr-nav{display:flex;justify-content:space-between;align-items:center;margin:18px 0 30px;font:500 .95rem var(--f-ui)}.yr-nav a{min-height:44px;display:inline-flex;align-items:center}
+[data-theme="dark"] .k-book{background:#26305a;color:#c9d3f5}[data-theme="dark"] .k-walshe{background:#4a2420;color:#f1c3bb}[data-theme="dark"] .k-lesson{background:#3f3418;color:#ecd9a6}[data-theme="dark"] .k-sunday{background:#352a45;color:#dccbf0}[data-theme="dark"] .k-review{background:#21382a;color:#bfe3cb}
+[data-theme="dark"] .yr-lesson{background:#3a3020;color:#f0e2c0;border-color:#5a4a2a}[data-theme="dark"] .yr-lesson span:last-child{color:#e9cf8f}
 /* ===================== end Design 2026 ===================== */
 
 </style>
@@ -2511,6 +2554,7 @@ body.adw-lock{overflow:hidden}
   <section class="view" id="v-calendar" hidden></section>
   <section class="view" id="v-saints" hidden></section>
   <section class="view" id="v-advent" hidden></section>
+  <section class="view" id="v-year" hidden></section>
   <section class="view" id="v-weeks" hidden></section>
   <section class="view" id="v-catechism" hidden></section>
   <section class="view" id="v-support-thanks" hidden></section>
