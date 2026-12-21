@@ -7,10 +7,10 @@ A.programme = {
   passMark: 50, distinction: 75, examPass: 60, examSize: 12,
   years: [
     {n:1, title:"Year 1", sub:"Foundations", modules:[
-      {code:"PSY 101", title:"Psychology as a science", credits:12, color:"#5A2A55", prereq:[],
-       desc:"Where psychology came from, how psychologists know what they know, and the statistics you need to read research.",
-       outcomes:["Explain the main schools and perspectives in psychology and the biopsychosocial model","Evaluate research designs, reliability, validity and the replication crisis","Interpret descriptive statistics, p-values, effect sizes and confidence intervals"],
-       lessons:["psy-history","psy-methods","psy-stats","core-mindbrain"]},
+      {code:"PSY 101", title:"Psychology as a science: history, methods and biological bases", credits:16, color:"#5A2A55", prereq:[],
+       desc:"Where psychology came from, how psychologists know what they know, the statistics to read research, and the biology of behaviour. Covers the ground of UP SLK 110 and the biological part of SLK 120 (Weiten, chapters 1–3).",
+       outcomes:["Explain the main schools and perspectives in psychology and the biopsychosocial model","Evaluate research designs, reliability, validity and the replication crisis","Interpret descriptive statistics, p-values, effect sizes and confidence intervals","Explain neural transmission, brain structure and function, and the endocrine system","Explain heredity, heritability, gene–environment interplay and evolutionary approaches","Evaluate positions on the mind–brain question, including Aquinas's hylomorphism"],
+       lessons:["psy-history","psy-methods","psy-stats","bio-neurons","bio-brain","bio-genes","core-mindbrain"]},
       {code:"PSY 102", title:"Mind, brain and behaviour", credits:12, color:"#1F5F6B", prereq:["PSY 101"],
        desc:"Sensation, consciousness, learning, memory, thinking, language and intelligence.",
        outcomes:["Describe the major theories of perception, learning and memory","Explain how language and thinking develop and where they go wrong","Evaluate theories and measurement of intelligence, including in South Africa"],

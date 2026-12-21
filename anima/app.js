@@ -1,6 +1,6 @@
 /* Anima — core engine. Content arrives in lazy-loaded packs (packs/*.js) that call A.pack(). */
 "use strict";
-const PACK_FILES = /*PACKS*/{"readings":"packs/readings.f6f509c72c.js","academy":"packs/academy.6ff1e8ee5f.js","series":"packs/series.e08c995293.js","terms":"packs/terms.ef152100d7.js","questions":"packs/questions.a5d125abf2.js"}/*END*/;
+const PACK_FILES = /*PACKS*/{"readings":"packs/readings.f6f509c72c.js","academy":"packs/academy.31cf9083d5.js","series":"packs/series.e08c995293.js","terms":"packs/terms.ef152100d7.js","questions":"packs/questions.a5d125abf2.js"}/*END*/;
 const A = window.A = {readings:[],tracks:[],lessons:{},series:[],terms:[],questions:[],_ok:{},_p:{},_res:{}};
 A.pack = (name, fn) => { try { fn(A); } finally { A._ok[name] = true; (A._res[name] || (() => {}))(); } };
 
@@ -479,8 +479,8 @@ VIEWS.lesson = id => {
 <div class="kicker" style="color:${tr.color}">${mod ? esc(mod.code) + " · " : ""}Lesson ${i+1} of ${tr.lessons.length} · ${l.mins} min</div><h1>${esc(l.title)}</h1><p style="margin:0"><span class="ref" style="background:var(--th-bg)">${stLinks(esc(l.refs))}</span></p>
 ${levelSeg()}
 ${hidden ? `<p class="tiny muted" style="margin:0">${hidden} more section${hidden > 1 ? "s" : ""} at the ${S.level === "plain" ? "Student and Clinical levels" : "Clinical level"}.</p>` : ""}
-${secs.map(s => `<section class="card ${s.kind || ""} prose">${s.kind ? `<div class="kicker">${esc(({ev:"The evidence",th:"The Thomistic lens",cl:"In the clinic",pr:"Practice",deep:"Going deeper"})[s.kind])}</div>` : ""}<h2 style="font-size:21px;margin-bottom:6px">${esc(s.h)}</h2>${md(s.body, ctxPart)}</section>`).join("")}
-${l.mem ? `<section class="card mem"><div class="kicker">Remember this</div><dl class="keys">${l.mem.keys.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl><h2 class="mem-h">Test yourself</h2><p class="small muted" style="margin:0 0 6px">Answer before you look. Your answers schedule each card for spaced review.</p>${l.mem.cards.map((c, i) => recallHTML(`L:${l.id}:${i}`, c[0], c[1])).join("")}</section>` : ""}
+${outcomesHTML(l)}${secs.map(s => `<section class="card ${s.kind || ""} prose">${s.kind ? `<div class="kicker">${esc(({ev:"The evidence",th:"The Thomistic lens",cl:"In the clinic",pr:"Practice",deep:"Going deeper"})[s.kind])}</div>` : ""}<h2 style="font-size:21px;margin-bottom:6px">${esc(s.h)}</h2>${md(s.body, ctxPart)}</section>`).join("")}
+${theoHTML(l, ctxPart)}${termsHTML(l)}${l.mem ? `<section class="card mem"><div class="kicker">Remember this</div><dl class="keys">${l.mem.keys.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl><h2 class="mem-h">Test yourself</h2><p class="small muted" style="margin:0 0 6px">Answer before you look. Your answers schedule each card for spaced review.</p>${l.mem.cards.map((c, i) => recallHTML(`L:${l.id}:${i}`, c[0], c[1])).join("")}</section>` : ""}
 ${l.sources ? `<section class="card"><div class="kicker">Sources</div><div class="small">${md(l.sources)}</div></section>` : ""}
 <section class="card quiz" aria-labelledby="qh"><h2 id="qh" style="font-size:21px">Check your understanding</h2><p class="small muted" style="margin-top:2px">${l.quiz.length} questions. Pass mark: ${Math.ceil(l.quiz.length*0.6)}.</p>
 <form id="quiz">${l.quiz.map((q, qi) => `<fieldset><legend>${qi+1}. ${inline(q.q)}</legend>${optsHTML(q, qi, l.id + ":" + qi)}<p class="why" id="why${qi}" hidden></p></fieldset>`).join("")}
@@ -1095,13 +1095,16 @@ function lessonParts(l){
 }
 function slotMins(o, k){
   if(o.kind === "L"){ const l = A.lessons[o.ref], p = lessonParts(l);
-    if(k === "m") return mins(p.learn.reduce((t, s) => t + words(s.body), 0)) + 1;
+    if(k === "m") return mins(p.learn.reduce((t, s) => t + words(s.body), 0) + (l.terms ? l.terms.length * 18 : 0)) + 1;
     if(k === "d") return mins(p.ap.reduce((t, s) => t + words(s.body), 0)) + Math.ceil(l.quiz.length * 0.4) + 1;
-    return mins(p.th.reduce((t, s) => t + words(s.body), 0)) + 3; }
+    return mins(p.th.reduce((t, s) => t + words(s.body), 0) + (l.theo ? words(l.theo.body) + 60 : 0)) + 3; }
   if(o.kind === "X") return k === "m" ? 8 : k === "d" ? 5 : 12;
   if(k === "m"){ const r = A.readings.find(x => x.id === o.ref); return r ? r.mins : 8; } return k === "d" ? 5 : 5;
 }
 function slotState(o, k){ if(o.slots[k]) return "done"; const i = SLOTS.findIndex(s => s.k === k); if(i > 0 && !o.slots[SLOTS[i - 1].k]) return "wait"; return "open"; }
+function outcomesHTML(l){ return l.outcomes ? `<section class="card lo"><div class="kicker">By the end of today you should be able to</div><ul>${l.outcomes.map(x => `<li>${inline(x)}</li>`).join("")}</ul></section>` : ""; }
+function termsHTML(l){ return l.terms ? `<section class="card"><div class="kicker">Key terms</div><dl class="keys terms">${l.terms.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${inline(b)}</dd>`).join("")}</dl></section>` : ""; }
+function theoHTML(l, ctx){ const t = l.theo; if(!t) return ""; return `<section class="card th prose theo"><div class="kicker">The theology explained</div><h2 style="font-size:21px;margin-bottom:6px">${esc(t.h)}</h2>${md(t.body, ctx)}${t.terms ? `<h3 class="theo-h">Terms</h3><dl class="keys terms">${t.terms.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${inline(b)}</dd>`).join("")}</dl>` : ""}${t.read ? `<p class="small" style="margin:10px 0 0"><b>Read it yourself:</b> ${stLinks(esc(t.read), ctx)}</p>` : ""}</section>`; }
 function secHTML(s, ctx){ return `<section class="card ${s.kind || ""} prose">${s.kind ? `<div class="kicker">${esc(({ev:"The evidence",th:"The Thomistic lens",cl:"In the clinic",pr:"Practice",deep:"Going deeper"})[s.kind])}</div>` : ""}<h2 style="font-size:21px;margin-bottom:6px">${esc(s.h)}</h2>${md(s.body, ctx)}</section>`; }
 function cardsHTML(list, label, note){ if(!list.length) return ""; return `<section class="card mem"><div class="kicker">${esc(label)}</div>${note ? `<p class="small muted" style="margin:2px 0 6px">${note}</p>` : ""}${list.map(c => recallHTML(c.id, c.q, c.a, c.src)).join("")}</section>`; }
 function lessonCards(id, n){ const l = A.lessons[id]; return l && l.mem ? l.mem.cards.slice(0, n || 9).map((c, i) => ({id:`L:${id}:${i}`, q:c[0], a:c[1], src:esc(l.title)})) : []; }
@@ -1166,7 +1169,7 @@ VIEWS.office = k => {
     const l = A.lessons[o.ref], p = lessonParts(l), ctx = ((l.refs || "").match(/ST (I-II|II-II|III|I)\b/) || [])[1];
     if(k === "m"){ const pv = prevLesson(), warm = pv ? lessonCards(pv, 2) : []; warm.forEach(c => seen.add(c.id));
       body = `${warm.length ? cardsHTML(warm, "Warm-up · recall yesterday", "Before reading anything new, try to recall yesterday's lesson. Retrieval after a night's sleep is one of the strongest ways to make learning last.") : ""}
-<p class="small muted" style="margin:0">Read slowly. At midday you'll apply this and test yourself; tonight you'll see it through St Thomas's eyes.</p>${p.learn.map(x => secHTML(x, ctx)).join("")}`; }
+${outcomesHTML(l)}<p class="small muted" style="margin:0">Read slowly. At midday you'll apply this and test yourself; tonight you'll see it through St Thomas's eyes.</p>${p.learn.map(x => secHTML(x, ctx)).join("")}${termsHTML(l)}`; }
     else if(k === "d"){ needQuiz = !done;
       body = `${p.ap.map(x => secHTML(x, ctx)).join("")}
 <section class="card"><div class="kicker">Explain it in your own words</div><p class="small muted" style="margin:2px 0 8px">In two or three sentences, explain this morning's main idea as you would to a friend. Explaining is a powerful way to learn; it stays on this device.</p><label class="vh" for="selfx">Your explanation</label><textarea id="selfx" class="ta" rows="4" placeholder="The main idea is…">${esc((S.notes || {})[l.id] || "")}</textarea></section>
@@ -1184,6 +1187,7 @@ VIEWS.office = k => {
     else { const due = srsDue().filter(c => !c.id.startsWith(`L:${l.id}:`)).slice(0, 6).map(c => ({id:c.id, q:c.q, a:c.a, src:esc(c.title)}));
       const ex = EXAMEN[(ofDay() - 1) % EXAMEN.length];
       body = `${p.th.length ? p.th.map(x => secHTML(x, ctx)).join("") : `<section class="card th prose"><div class="kicker">The Thomistic lens</div><p>Look back at today's reading and ask: what does this show about the human person as St Thomas understood him, a unity of body and soul, with intellect, will and passions ordered to the good?</p></section>`}
+${theoHTML(l, ctx)}
 ${l.mem ? `<section class="card mem"><div class="kicker">Remember this</div><dl class="keys">${l.mem.keys.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl><p class="small muted" style="margin:8px 0 0">Today's recall cards join your deck tonight and return tomorrow morning, then at growing intervals.</p></section>` : ""}
 ${cardsHTML(due, "Review · before you sleep", "Cards from earlier lessons that are due. A minute of honest recall now protects weeks of learning.")}
 <section class="card pr"><div class="kicker">Examen</div><p class="ser" style="font-size:19px;margin:4px 0 0">${esc(ex)}</p></section>
