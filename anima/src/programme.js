@@ -19,10 +19,10 @@ A.programme = {
        desc:"Why we act, what we feel, and how stress, coping and behaviour shape health. Covers Weiten, chapters 10 and 13 (UP SLK 110 and 120).",
        outcomes:["Compare theories of motivation and explain hunger, sexual and achievement motivation","Compare theories of emotion and evaluate evidence on emotion regulation and happiness","Explain stress, coping and health behaviour, including adherence in South African health care","Explain Aquinas's account of the last end and of the passions"],
        lessons:["core-motivation","core-emotion","core-health"]},
-      {code:"PHI 101", title:"The soul and its powers", credits:12, color:"#6B4E16", prereq:[],
-       desc:"Thomistic anthropology I: soul, powers, the inner senses and the intellect.",
-       outcomes:["Explain Aquinas's account of the soul as the form of the body","Map the powers of the soul, including the inner senses and cogitative power","Relate the Thomistic account of knowing to cognitive psychology"],
-       lessons:["th-soul","th-powers","th-inner","th-intellect"]}
+      {code:"PHI 101", title:"Philosophy of the person I: the soul, its powers and knowing", credits:16, color:"#6B4E16", prereq:[],
+       desc:"Thomistic anthropology at university level: how to read Aquinas, the soul as form of the body, the powers, the inner senses and the intellect, with the Church's teaching at each step.",
+       outcomes:["Read and cite the Summa Theologiae and explain its method and vocabulary","Explain the soul as form of the body, its subsistence and immortality, and the Church's teaching on death and resurrection","Map the powers of the soul and the inner senses, and relate them to modern psychology","Explain abstraction, realism, synderesis and conscience, with the Church's teaching on conscience"],
+       lessons:["th-intro","th-soul","th-powers","th-inner","th-intellect"]}
     ]},
     {n:2, title:"Year 2", sub:"The person in development and society", modules:[
       {code:"PSY 201", title:"Developmental psychology", credits:16, color:"#34664A", prereq:["PSY 102"],
@@ -37,10 +37,10 @@ A.programme = {
        desc:"The self, social cognition, influence, attitudes, helping, aggression, relationships and intergroup relations in South Africa.",
        outcomes:["Explain self-concept, self-esteem and self-regulation, including the ego-depletion replication","Apply attribution theory and its biases across cultures","Explain conformity, obedience and their replication record","Apply attitude, persuasion and dissonance theories","Evaluate bystander, aggression and relationship research","Evaluate theories and interventions for prejudice in South African contexts"],
        lessons:["core-social","soc-self","soc-cognition","soc-attitudes","soc-helping","soc-aggression","soc-relationships","soc-prejudice"]},
-      {code:"PHI 201", title:"Will, passions and virtue", credits:16, color:"#6B4E16", prereq:["PHI 101"],
-       desc:"Thomistic anthropology II: free choice, the eleven passions, habits and the virtues.",
-       outcomes:["Explain intellect, will and free choice in Aquinas","Analyse the eleven passions and compare them with modern emotion theory","Explain how habits and virtues form character"],
-       lessons:["th-will","th-passions","th-eleven","th-habits","th-virtue"]}
+      {code:"PHI 201", title:"Philosophy of the person II: will, passions, virtue, law and grace", credits:16, color:"#7A5A1E", prereq:["PHI 101"],
+       desc:"Thomistic moral psychology at university level: free choice and the human act, the morality of acts, the passions one by one, habits, virtue, natural law and grace.",
+       outcomes:["Explain the will, free choice, the voluntary and the structure of the human act","Apply object, end and circumstances, intrinsic evil and double effect to ethical cases","Explain the eleven passions and their moral value, and apply Aquinas's remedies and categories clinically","Explain habit, virtue, the mean and the connection of the virtues, compared with positive psychology","Explain natural law and grace, and how grace and psychotherapy relate"],
+       lessons:["th-will","th-act","th-passions","th-eleven","th-habits","th-virtue","th-law-grace"]}
     ]},
     {n:3, title:"Year 3", sub:"Psychopathology and intervention", modules:[
       {code:"PSY 301", title:"Adult psychopathology", credits:16, color:"#7A2E3A", prereq:["PSY 202"],

@@ -3361,6 +3361,1006 @@ mem:{keys:[["Stress","A transaction depending on appraisal; stressors include li
 });
 
 A.pack("academy", A => {
+/* PHI 101 at degree depth: Thomistic philosophy of the human person I — the soul, its powers and knowing.
+   Format for philosophy modules: morning = the doctrine; midday = where it meets psychology + quiz;
+   night = a reflection + "The theology explained" (Church teaching and how the key article argues). */
+const L = o => { A.lessons[o.id] = Object.assign({track:"thomist"}, o); };
+
+L({id:"th-intro", title:"Reading Aquinas: the man, the Summa and the method", refs:"ST I q.1 a.1, a.8 · Aeterni Patris (1879) · Fides et Ratio 43–44 · Optatam Totius 16", mins:23,
+outcomes:["Outline the life and context of St Thomas Aquinas","Explain the structure of the Summa Theologiae and how to cite it","Read an article: objections, sed contra, respondeo and replies","Explain Aquinas's main sources: Aristotle, Augustine, Scripture and the Fathers","Explain the basic metaphysical vocabulary used in this course: act and potency, substance and accident, matter and form, the four causes","Explain why the Church recommends Aquinas, and how Thomistic psychology developed"],
+sections:[
+ {h:"Who Aquinas was", body:`Thomas Aquinas was born around **1225** at Roccasecca, near Naples, into a noble family. Placed as a boy at the Benedictine abbey of Monte Cassino, he joined the new **Dominican** order of preachers at about nineteen, against his family's fierce opposition; his brothers famously held him captive for over a year. He studied under **St Albert the Great** in Paris and Cologne, became a master of theology at the **University of Paris**, and taught in Paris, Naples, Rome and elsewhere.
+
+He wrote an enormous amount in a short life: commentaries on Scripture and on Aristotle, disputed questions (*De Veritate*, *De Malo*, *De Anima*), the *Summa contra Gentiles* and, above all, the **Summa Theologiae**, left unfinished. In December 1273, after an experience at Mass, he stopped writing, saying that all he had written seemed 'like straw' compared with what he had seen. He died on 7 March **1274** on his way to the Council of Lyons, aged about 49. He was canonised in 1323 and declared a **Doctor of the Church** in 1567; he is called the 'Angelic Doctor'.
+
+His era matters. The rediscovery of Aristotle's works in Latin, often with Arabic and Jewish commentators such as **Avicenna**, **Averroes** and **Maimonides**, posed a challenge: could Christian faith absorb a powerful philosophy that seemed to contradict it on points such as the eternity of the world and the individual soul? Aquinas's answer was a confident synthesis: truth cannot contradict truth, so a sound philosophy can be welcomed, corrected and put at the service of faith.`},
+ {h:"The structure of the Summa", body:`The *Summa Theologiae* was written as a textbook for **beginners** in theology. It has three parts:
+
+- **Part I (Prima Pars)**: God, creation, angels, and the **human being** (questions 75–102, the core of this module).
+- **Part II**: the human journey to God, divided into **I-II** (Prima Secundae: happiness, human acts, passions, habits, virtues, law and grace) and **II-II** (Secunda Secundae: the particular virtues and vices).
+- **Part III (Tertia Pars)**: Christ, the sacraments; unfinished at Aquinas's death.
+
+Each part is divided into **questions**, each question into **articles**. A reference such as **ST I-II q.24 a.2 ad 3** means: Summa Theologiae, First Part of the Second Part, question 24, article 2, the reply to the third objection. The overall plan follows an *exitus–reditus* (going out and return) pattern: all things come forth from God and return to him, the rational creature returning through knowledge and love.`},
+ {h:"How an article works", body:`Every article follows the form of a university **disputation**:
+
+1. **The question**, phrased 'Whether…' (*Utrum*): for example, 'Whether the soul is a body?'
+2. **Objections**: usually three or more arguments for the position Aquinas will reject, stated fairly and often strongly.
+3. **Sed contra** ('On the contrary'): a brief authority, often Scripture, Augustine or Aristotle, pointing the other way.
+4. **Respondeo** ('I answer that'): Aquinas's own reasoned answer, the heart of the article.
+5. **Replies to the objections** (*ad 1, ad 2…*): each objection answered, frequently by drawing a distinction that shows what was true in it.
+
+This form trains a habit worth having in psychology: state the opposing view at its strongest, argue for your own, and show what the other side got right. Reading only the respondeo misses half the learning; the replies often contain the subtlest points.`},
+ {h:"Aquinas's sources", body:`- **Scripture** is the highest authority in theology.
+- **Aristotle** ('the Philosopher') provides the philosophical framework: logic, physics, metaphysics, ethics and especially *De Anima* (On the Soul), the first systematic psychology.
+- **Augustine** is the most cited theologian, especially on the mind, love, sin and grace.
+- **Pseudo-Dionysius**, **John Damascene**, **Boethius** and the Fathers; and the Islamic and Jewish philosophers, whom Aquinas reads respectfully while disagreeing.
+
+Aquinas distinguishes **philosophy**, which proceeds from principles known by natural reason, from **sacred doctrine** (theology), which proceeds from principles known by revelation (ST I q.1 a.1). Much of what this module studies, the nature of the soul, its powers and knowing, Aquinas argues from reason and experience, so it can be discussed with anyone, believer or not.`},
+ {h:"The vocabulary you will need", body:`Thomistic psychology uses a small set of metaphysical concepts from Aristotle:
+
+- **Act and potency**: *potency* is the capacity to be or do something; *act* is its realisation. A seed is potentially a tree; an acorn actualised is an oak. All change is the passage from potency to act. A power of the soul is a potency; its operation is an act.
+- **Substance and accident**: a *substance* exists in itself (a person, a dog); an *accident* exists in a substance (your height, your mood, your knowledge). Habits and passions are accidents of a human substance.
+- **Matter and form** (*hylomorphism*): physical substances are composed of *matter*, which can become many things, and *form*, which makes it this kind of thing. The soul is the form of a living body.
+- **The four causes**: the **material** cause (what something is made of), the **formal** cause (what makes it what it is), the **efficient** cause (what brings it about) and the **final** cause (what it is for). Modern science focuses on material and efficient causes; Thomistic psychology insists that final causes, goals and purposes, are real, which fits a psychology of motivation and meaning.
+- **Essence and existence**: what a thing is, and that it is. In creatures they are distinct; in God, essence is existence.
+
+You do not need to master metaphysics to follow this module, but these terms will recur constantly.`},
+ {h:"Where this meets psychology", kind:"ev", body:`Thomistic psychology is not a museum piece. In the twentieth century, Catholic universities developed a tradition of 'rational psychology' alongside experimental psychology. **Cardinal Mercier** founded the Louvain institute; **Robert Brennan**'s *Thomistic Psychology* (1941) was widely used; Dutch Catholic psychiatrists **Anna Terruwe** and **Conrad Baars** built a theory of emotional health and treatment on Aquinas's account of the passions; and in recent years Thomistic authors have engaged cognitive science and therapy directly, for example in the Catholic Christian meta-model of the person developed at Divine Mercy University.
+
+Several modern ideas have close Thomistic parallels: cognitive appraisal (the cogitative power), emotion regulation by reason (political rule of the passions), habit formation (habitus), character strengths (virtues) and positive psychology's focus on flourishing (beatitudo). The Integration seminar (INT 401) returns to these at Honours level.`},
+ {h:"Practice", kind:"pr", body:`Find the parts of this short article, paraphrased from ST I q.75 a.1:
+
+- 'It seems that the soul is a body, because the soul moves the body, and nothing moves unless it is moved.' (**Objection 1**)
+- 'Augustine says that the soul is simple in comparison with the body, because it does not occupy space.' (**Sed contra**)
+- 'The soul is the first principle of life. If a body as such were alive, every body would be alive…' (**Respondeo**)
+- 'There is a mover that is not moved, as the desired object moves the desire…' (**Reply to objection 1**)
+
+**Cite it:** how would you write 'First Part of the Second Part, question 94, article 2, reply to the second objection'? (ST I-II q.94 a.2 ad 2.)`},
+ {h:"Learning as Thomas did", kind:"th", body:`Aquinas's prayer before study asks God for 'a sharp mind to understand, a retentive memory, a method and ease in learning, insight in interpretation, and abundant grace in speaking'. He reportedly said he had learned more at prayer than from books. For this module, try praying it before your morning reading: study, for a Thomist, is a form of worship.`}
+],
+theo:{h:"Why the Church recommends Aquinas, and what that does not mean", body:`**Sacred doctrine as a science (ST I q.1 a.1–2).** The first question of the Summa asks whether, besides philosophy, any further doctrine is needed. Aquinas answers that it is: humans are directed to an end, God, that exceeds the grasp of reason, so it was necessary for salvation that certain truths be made known by revelation. Even truths reason can reach about God would otherwise be known 'by a few, and that after a long time, and with the admixture of many errors'. Theology is a science in the sense that it proceeds from principles, here the articles of faith, known through God's own knowledge.
+
+**Grace perfects nature (ST I q.1 a.8 ad 2).** Aquinas states the principle that governs this whole course: 'grace does not destroy nature but perfects it' (*gratia non tollit naturam, sed perficit*). Faith does not replace reason; it presupposes and completes it. In the same way, theology does not replace psychology, but can situate and perfect it.
+
+**The Church's recommendation.** In the encyclical **Aeterni Patris** (1879), Pope Leo XIII called for the restoration of Christian philosophy 'according to the mind of St Thomas', sparking the **Thomistic revival**. The Second Vatican Council asked that seminarians learn to penetrate the mysteries of salvation 'with St Thomas as teacher' (*Optatam Totius* 16), and the Code of Canon Law repeats this (can. 252 §3). St John Paul II's **Fides et Ratio** (1998) praised Aquinas for his 'radical newness' in harmonising faith and reason, and for an 'openness to truth, wherever it comes from', making him a model for how to do philosophy and theology (§43–44).
+
+**What it does not mean.** The same encyclical insists that 'the Church has no philosophy of her own nor does she canonise any one particular philosophy in preference to others' (§49). Aquinas's medieval physics and biology were often wrong (his embryology, for instance), and the Church does not ask us to defend them. What she recommends is his **method** and his **principles**: the harmony of faith and reason, metaphysical realism, the dignity of the human person, and fearless openness to truth. That is precisely the spirit in which this course reads him alongside modern psychology.`,
+ terms:[["Doctor of the Church","A title given to saints whose teaching is of outstanding value for the whole Church; Aquinas is the 'Angelic Doctor'."],["Aeterni Patris","Leo XIII's 1879 encyclical calling for the renewal of philosophy according to St Thomas."],["Gratia perficit naturam","'Grace perfects nature': the principle that faith presupposes and completes reason (ST I q.1 a.8 ad 2)."],["Exitus–reditus","The going-out of all things from God and their return to him; the plan of the Summa."]],
+ read:"ST I q.1 a.1, a.8; Fides et Ratio 43–49; Optatam Totius 16; Aeterni Patris"},
+terms:[["Summa Theologiae","Aquinas's three-part theological textbook: I, I-II, II-II, III."],["Article","The basic unit of the Summa: question, objections, sed contra, respondeo, replies."],["Respondeo","Aquinas's own answer."],["Act and potency","Realisation versus capacity; all change is passage from potency to act."],["Substance and accident","What exists in itself, versus what exists in another."],["Matter and form","The potential and the determining principles of a physical substance."],["Four causes","Material, formal, efficient and final."],["Final cause","The end or purpose for which something exists or acts."]],
+sources:`Torrell, J.-P. (2005) *Saint Thomas Aquinas, vol. 1: The Person and His Work*, rev. edn. Washington, DC: Catholic University of America Press. Brennan, R.E. (1941) *Thomistic Psychology*. New York: Macmillan. Feser, E. (2009) *Aquinas: A Beginner's Guide*. Oxford: Oneworld. Leo XIII (1879) *Aeterni Patris*. Second Vatican Council (1965) *Optatam Totius*. John Paul II (1998) *Fides et Ratio*. Aquinas, *Summa Theologiae* I q.1 a.1, a.8; I q.75 a.1.`,
+quiz:[
+ {q:"Aquinas belonged to which religious order?", o:["Benedictines","Dominicans","Franciscans","Jesuits"], a:1, why:"The order of preachers, against his family's wishes."},
+ {q:"'ST I-II q.24 a.2 ad 3' refers to:", o:["Part III, question 24","The reply to the third objection of article 2, question 24, First Part of the Second Part","Article 3 of question 24","The sed contra of question 24"], a:1, why:"'ad 3' = reply to objection 3."},
+ {q:"In an article, Aquinas's own answer is the:", o:["Objection","Sed contra","Respondeo","Utrum"], a:2, why:"'I answer that'."},
+ {q:"Which part of the Summa treats the passions, habits and virtues in general?", o:["Part I","I-II","II-II","Part III"], a:1, why:"The Prima Secundae."},
+ {q:"Aquinas usually calls Aristotle:", o:["The Commentator","The Philosopher","The Doctor","The Master"], a:1, why:"Averroes is 'the Commentator'."},
+ {q:"The capacity to become or do something is:", o:["Act","Potency","Form","Accident"], a:1, why:"Act is its realisation."},
+ {q:"A person's mood is, metaphysically, a(n):", o:["Substance","Accident","Essence","Final cause"], a:1, why:"It exists in a substance."},
+ {q:"The cause that answers 'What is it for?' is the:", o:["Material cause","Formal cause","Efficient cause","Final cause"], a:3, why:"Purpose or end."},
+ {q:"'Grace does not destroy nature but perfects it' comes from:", o:["ST I q.1 a.8 ad 2","Aeterni Patris","The Catechism","Augustine's Confessions"], a:0, why:"A governing principle of Thomism."},
+ {q:"Fides et Ratio states that the Church:", o:["Canonises Thomism as the only philosophy","Has no philosophy of her own but recommends Aquinas as a model","Rejects Aquinas","Requires belief in medieval science"], a:1, why:"§43–49."},
+ {q:"Which Leo XIII encyclical launched the Thomistic revival?", o:["Rerum Novarum","Aeterni Patris","Humani Generis","Pascendi"], a:1, why:"1879."}],
+mem:{keys:[["The Summa","Three parts (I, I-II, II-II, III); questions → articles; objections, sed contra, respondeo, replies."],["Core vocabulary","Act/potency, substance/accident, matter/form, four causes, essence/existence."],["The Church and Aquinas","Recommended as model and teacher (Aeterni Patris, Optatam Totius 16, Fides et Ratio 43–44), but no philosophy canonised (FR 49)."]],
+ cards:[["When did Aquinas live and die?","c. 1225 – 7 March 1274."],["Why read the replies to objections?","They often contain the subtlest distinctions and show what was true in opposing views."],["Distinguish philosophy and sacred doctrine.","Reasoning from naturally known principles, versus from revealed principles (ST I q.1 a.1)."],["Name two twentieth-century Thomistic psychologists.","Robert Brennan; Anna Terruwe and Conrad Baars."]]}
+});
+
+L({id:"th-soul", title:"The soul: life, form and immortality", refs:"ST I q.75 a.1–6; q.76 a.1, a.3–4 · Council of Vienne (1312) · Lateran V (1513) · CCC 362–368, 997", mins:25,
+outcomes:["Explain the soul as the first principle of life and distinguish vegetative, sensitive and rational souls","Explain Aquinas's argument that the human soul is subsistent and incorruptible","Explain why the human person is not the soul alone, and why the soul is the form of the body","Explain the unity of substantial form and its implications","Compare hylomorphism with dualism and materialism","Explain the Church's teaching on the soul, death and resurrection"],
+sections:[
+ {h:"Soul as the principle of life", body:`For Aristotle and Aquinas, *soul* (Greek *psyche*, Latin *anima*) is not a religious extra but a biological concept: the **first principle of life** in living things (ST I q.75 a.1). Living things move themselves: they grow, nourish themselves, reproduce, and in higher forms sense, desire, move and think. What makes a body alive is not a further body but its **form**, its organising principle, which Aristotle defined as 'the first actuality of a natural body that has life potentially'.
+
+There are three grades of soul:
+
+- **Vegetative** (plants): nutrition, growth, reproduction.
+- **Sensitive** (animals): all the vegetative powers, plus sensation, appetite and locomotion.
+- **Rational** (humans): all of the above, plus intellect and will.
+
+A higher soul includes the powers of the lower 'virtually': the human soul is one soul that does everything a plant and an animal soul do, and more. This is why, for Aquinas, the same principle that digests your food also understands this sentence.`},
+ {h:"The human soul is subsistent", body:`Most souls exist only as forms of bodies: when a dog dies, its soul ceases. Is the human soul different?
+
+Aquinas argues that it is **subsistent**: it has an act of existing of its own, communicated to the body (ST I q.75 a.2). The argument, introduced in PSY 101, runs:
+
+1. The intellect can know the natures of **all** bodies.
+2. Whatever can know certain things cannot have those things in its own nature as a physical constitution, since that would block knowledge of others (as a fevered tongue tastes everything as bitter).
+3. So the intellect's operation is not the operation of any bodily organ.
+4. Whatever has an operation of its own has existence of its own, since a thing acts insofar as it exists.
+5. Therefore the human soul is subsistent.
+
+From this Aquinas argues that the human soul is **incorruptible** (ST I q.75 a.6). Things corrupt either in themselves, by losing their form, or accidentally, when the composite they belong to dissolves. But a form cannot lose itself, and a subsistent form does not depend on the body for its existence. Hence the human soul survives the death of the body. He adds an argument from desire: every intellectual being naturally desires to exist always, and a natural desire cannot be in vain.`},
+ {h:"But a person is not a soul", body:`If the soul survives death, is the soul the real person, as Plato thought? Aquinas firmly says **no** (ST I q.75 a.4). A human being is not a soul using a body, 'as a sailor in a ship', because **sensing** is an operation of a human being, and sensing is not an operation of the soul alone but of the body–soul composite. 'It is one and the same man who perceives himself both to understand and to sense' (ST I q.76 a.1). So the person is the **whole**: body and soul together.
+
+This has a striking consequence. The separated soul after death is not a complete human person; it exists in an unnatural state, naturally ordered to its body. Aquinas says, commenting on St Paul, *anima mea non est ego*: 'my soul is not I'. This is why the Christian hope is not merely the immortality of the soul but the **resurrection of the body**.`},
+ {h:"The soul as form of the body", body:`Aquinas holds that the intellectual soul is the **substantial form** of the human body (ST I q.76 a.1). It is not merely united to the body like a motor to a machine; it makes the body to be a living human body at all. A corpse is not a human body in the full sense: its matter remains, but the form that made it this living whole is gone, which is why its organs quickly cease to be organs.
+
+Further, there is **only one substantial form** in a human being (ST I q.76 a.3–4). Some medieval thinkers proposed a plurality of forms: a form of bodiliness, a vegetative soul, a sensitive soul and a rational soul stacked on top of one another. Aquinas argued that this would destroy the unity of the person: something is 'one' by having one form. The one rational soul gives the human body its existence, life, sensation and intellect. This was controversial in his day (his position was even condemned locally at Oxford in 1277), but it became central to Thomism and to Catholic teaching.
+
+Practical consequence: there is no purely 'mechanical' level of the human body that is not personal. Your heartbeat, hormones and neurons are the life of a person.`},
+ {h:"Three views compared", body:`- **Dualism** (Plato, Descartes): the person is a soul or mind joined to a body. It explains the mind's distinctiveness but struggles with interaction and with how deeply the body affects the mind. It tends to treat the body as an instrument.
+- **Materialism**: the person is only a physical system. It honours neuroscience but struggles with consciousness, intentionality, universal concepts and free choice, and makes personal survival of death impossible.
+- **Hylomorphism**: the person is one substance, a living body whose form is a rational soul. It honours the dependence of mind on brain (all our activities are those of a living body), while explaining why intellect and will transcend matter and why the person can survive death, though incompletely, awaiting resurrection.
+
+Contemporary philosophers of mind, including non-Catholics, have revived hylomorphic approaches as an alternative to both dualism and reductionism.`},
+ {h:"Where this meets psychology", kind:"ev", body:`- **Psychosomatic unity**: hylomorphism predicts what health psychology finds: mental states have bodily expressions and bodily states shape mental life. Stress affects immunity; exercise improves mood.
+- **Levels of explanation**: because one soul is the form of the whole body, biological, psychological and spiritual descriptions are descriptions of one person, not of separate parts.
+- **Embodied cognition**: research showing that perception and thinking are shaped by bodily action fits hylomorphism better than Cartesian dualism.
+- **Death and grief**: Christian hope in the resurrection affects bereavement. Research on continuing bonds with the deceased and on religious coping in grief is relevant in clinical work.`},
+ {h:"For clinicians", kind:"cl", body:`A client with a chronic illness says, 'My body has betrayed me; I'm not my body.' A hylomorphic view suggests a gentle reframe: you are not merely your body, but you are not separate from it either. Your body is you, living; caring for it is caring for yourself. Conversely, a client who says 'I'm just my brain chemistry' can be helped to see that brain processes are the life of a person who also thinks, chooses and loves. Both reframes are therapeutic and philosophically sound.`},
+ {h:"My soul is not I", kind:"th", body:`Each night before sleep, the Church prays Compline: 'Into your hands, Lord, I commend my spirit.' The prayer entrusts the whole self to God. For Aquinas, death separates soul and body, but God keeps the person for the resurrection, when soul and body will be reunited. Our bodies are not prisons we escape, but part of who we are, destined for glory.`}
+],
+theo:{h:"The soul, death and resurrection in Church teaching", body:`**Defined teaching on the soul.** The Council of Vienne (1312) taught that the rational or intellectual soul is truly, of itself and essentially, the **form of the human body**, condemning anyone who denied it. The Fifth Lateran Council (1513) condemned the view, associated with some Averroists, that the intellectual soul is mortal or one for all humans, defining that the soul is **immortal** and **individual**, multiplied in individual bodies.
+
+**The Catechism.** The *Catechism* teaches that the human person, created in the image of God, is 'a being at once corporeal and spiritual' (CCC 362). 'Soul' refers to the spiritual principle in man, the innermost aspect and what is of greatest value in him (CCC 363). The unity of soul and body is so profound that the soul is the **form** of the body; spirit and matter in man are not two natures united, but their union forms a single nature (CCC 365). Every spiritual soul is created immediately by God, is immortal, does not perish when it separates from the body at death, and will be **reunited with the body at the final resurrection** (CCC 366).
+
+**Death and resurrection.** 'In death, the separation of the soul from the body, the human body decays and the soul goes to meet God, while awaiting its reunion with its glorified body' (CCC 997). The Creed professes the 'resurrection of the body' (*carnis resurrectionem*). The Church rejects reincarnation (CCC 1013).
+
+**How Aquinas argues in ST I q.75 a.6.** The objections are serious: Ecclesiastes says 'the death of man and of beasts is one'; the soul seems to need the body for every act; and whatever begins seems to end. In the respondeo, Aquinas distinguishes corruption *per se* (losing one's own form) from corruption *per accidens* (the dissolution of a composite one belongs to). A subsistent form cannot be corrupted *per se*, since being belongs to a form by itself; and it is not corrupted *per accidens*, since it does not exist only through the composite. To the objection from Ecclesiastes, he replies that Solomon is speaking in the person of the foolish, or about the body only.
+
+**Why it matters for a psychologist.** Christian anthropology sees each client as an embodied spiritual person whose life has eternal significance. This grounds respect for every life, hope in the face of death, and the refusal to reduce suffering to biology or to treat the body as disposable.`,
+ terms:[["Subsistent","Having its own act of existing; the human soul is subsistent because it has an operation not exercised through an organ."],["Incorruptible","Not subject to decay or dissolution; Aquinas argues the human soul is incorruptible (ST I q.75 a.6)."],["Unity of substantial form","Aquinas's thesis that a human being has only one substantial form, the rational soul."],["Resurrection of the body","The Christian belief that at the end of time the soul will be reunited with the glorified body (CCC 997)."]],
+ read:"ST I q.75 a.2, a.4, a.6; ST I q.76 a.1, a.3–4; CCC 362–368, 988–1004"},
+terms:[["Soul (anima)","The first principle of life in a living thing; its substantial form."],["Vegetative, sensitive, rational souls","The three grades of soul: plant, animal, human."],["Virtual containment","The higher soul possesses the powers of lower souls."],["Substantial form","The form that makes something the kind of substance it is."],["Dualism","The view that the person is a mind or soul joined to a body."],["Materialism","The view that only matter exists and the person is a physical system."],["Hylomorphism","The view that substances are composites of matter and form."],["Separated soul","The human soul after death, existing in an incomplete state awaiting resurrection."]],
+sources:`Aquinas, *Summa Theologiae* I q.75–76; *Quaestiones Disputatae de Anima*. Aristotle, *De Anima* II.1. Feser, E. (2006) *Philosophy of Mind*. Oxford: Oneworld. Jaworski, W. (2016) *Structure and the Metaphysics of Mind: How Hylomorphism Solves the Mind-Body Problem*. Oxford: Oxford University Press. Denzinger, H. & Hünermann, P. (2012) *Enchiridion Symbolorum*, 43rd edn. San Francisco: Ignatius, §902 (Vienne), §1440 (Lateran V). *Catechism of the Catholic Church*, 362–368, 988–1019.`,
+quiz:[
+ {q:"For Aquinas, the soul is primarily:", o:["A ghost in the body","The first principle of life","The brain","A religious metaphor"], a:1, why:"ST I q.75 a.1."},
+ {q:"The human soul includes the powers of plants and animals because:", o:["Humans have three souls","The higher soul contains the lower powers virtually","Plants are rational","It doesn't"], a:1, why:"One soul, all powers."},
+ {q:"Aquinas argues the human soul is subsistent because:", o:["It is located in the heart","Its intellectual operation is not the act of a bodily organ","Animals have souls","It can be seen"], a:1, why:"ST I q.75 a.2."},
+ {q:"Aquinas says the human soul is incorruptible because:", o:["It is made of fine matter","As a subsistent form it cannot lose its being per se or through the composite","God refreshes it daily","Plato said so"], a:1, why:"ST I q.75 a.6."},
+ {q:"Is the human person the soul alone, for Aquinas?", o:["Yes","No: sensing is an act of the composite, so the person is body and soul","Only after death","Only in sleep"], a:1, why:"ST I q.75 a.4."},
+ {q:"How many substantial forms does a human being have, for Aquinas?", o:["One","Two","Three","Four"], a:0, why:"Unity of substantial form (ST I q.76 a.3–4)."},
+ {q:"Which council defined the soul as the form of the body?", o:["Nicaea","Vienne (1312)","Trent","Vatican I"], a:1, why:"Also Lateran V on immortality."},
+ {q:"Lateran V (1513) condemned the view that the intellectual soul is:", o:["Created by God","Mortal or one for all humans","The form of the body","Spiritual"], a:1, why:"It is immortal and individual."},
+ {q:"According to CCC 997, in death:", o:["The person ceases entirely","The soul goes to meet God awaiting reunion with its glorified body","The soul is reincarnated","The body ascends"], a:1, why:"Resurrection hope."},
+ {q:"'Anima mea non est ego' means:", o:["My soul is everything","My soul is not I","I have no soul","My soul is mortal"], a:1, why:"The person is body and soul."},
+ {q:"Which view best explains both mind–brain dependence and survival of death?", o:["Materialism","Cartesian dualism","Hylomorphism","Behaviourism"], a:2, why:"One person; subsistent soul."}],
+mem:{keys:[["Grades of soul","Vegetative, sensitive, rational; the human soul contains the lower powers."],["Subsistent and incorruptible","Intellect's operation is not an organ's (ST I q.75 a.2); so the soul survives death (a.6)."],["Form of the body","One substantial form (ST I q.76); the person is body and soul; resurrection (CCC 366, 997)."]],
+ cards:[["Why isn't a person a soul using a body (ST I q.75 a.4)?","Because sensing is an act of the person, and sensing is an act of the composite."],["What is the unity of substantial form?","The one rational soul gives the body its existence, life, sensation and intellect."],["Name the two councils defining teaching on the soul.","Vienne (1312): form of the body; Lateran V (1513): immortal and individual."],["How does hylomorphism inform therapy with chronically ill clients?","You are not merely your body, nor separate from it: caring for the body is caring for yourself."]]}
+});
+
+L({id:"th-powers", title:"The powers of the soul", refs:"ST I q.77 a.1–8; q.78 a.1–3 · CCC 362–368", mins:23,
+outcomes:["Explain why the soul acts through powers distinct from its essence","Explain how powers are distinguished by their acts and objects","Describe the five genera of powers and the three vegetative powers","Explain the order among the powers and which powers belong to the soul alone or the composite","Map Thomistic powers onto modern psychological constructs, and note where the map fails","Explain the theological meaning of the unity and hierarchy of human powers"],
+sections:[
+ {h:"Why the soul has powers", body:`The soul is always present in a living person, yet you are not always seeing, thinking or desiring. So the soul does not act directly by its essence; it acts through **powers** (*potentiae*), capacities for particular kinds of activity (ST I q.77 a.1).
+
+Aquinas's argument: in creatures, essence and operation are distinct. The soul's essence is a first act, the act of being alive; but its operations, such as seeing, are second acts that come and go. Since power and act belong to the same genus, the soul's operations must flow from powers that are themselves accidents of the soul (properties flowing from its essence), not the essence itself. Only in God are essence, power and act identical.
+
+This idea anticipates the modern notion of mental **faculties** or **capacities**: memory, attention and language are not little beings inside us but abilities of one person.`},
+ {h:"How powers are distinguished", body:`How do we know how many powers there are? Aquinas answers: powers are distinguished by their **acts**, and acts by their **objects** (ST I q.77 a.3). Sight is a distinct power because its act, seeing, has a distinct object, colour. Hearing has sound. The intellect has being and truth as such; the will has good as such.
+
+This principle is a disciplined method for building a psychology: identify a distinct kind of activity with a distinct kind of object, and you have identified a power. It is the medieval equivalent of construct validation: a psychological capacity is real when it has a distinctive pattern of operation.`},
+ {h:"Five genera of powers", body:`Aquinas lists five genera of powers (ST I q.78 a.1), arranged by the scope of their objects:
+
+1. **Vegetative**: acts only on the body to which the soul is united. Three powers (q.78 a.2): **nutritive** (maintaining the body), **augmentative** (growth) and **generative** (reproduction).
+2. **Sensitive**: receives the forms of all sensible bodies: the five external senses and the four internal senses (q.78 a.3–4).
+3. **Appetitive**: inclines towards things known as good. In animals and humans, the **sensory appetite** (with its concupiscible and irascible parts); in humans also the **will**, the rational appetite.
+4. **Locomotive**: moves the body towards or away from things.
+5. **Intellectual**: knows all being, not only sensible bodies.
+
+He groups them also into three **grades of life**: vegetative (plants), sensitive (animals) and intellectual (humans), and into **knowing** powers (senses, intellect) and **appetitive** powers (sensory appetite, will). The knowing–desiring distinction runs through all of Thomistic psychology: we tend towards what we know, and we come to know more of what we love.`},
+ {h:"Order and subject", body:`The powers are **ordered** (ST I q.77 a.4, 7):
+
+- **In the order of nature and perfection**, the intellectual powers are highest and the others serve them; the senses exist for the sake of the intellect.
+- **In the order of generation and time**, the lower powers come first: a child grows and senses before it reasons.
+- **The lower flows from the higher**: the soul's essence gives rise to the intellect first, and through it to the senses, as the more perfect is the principle of the less.
+
+As studied in PSY 101, the **subject** of the powers differs (q.77 a.5–6): intellect and will are in the soul alone; the vegetative and sensitive powers are in the composite. So when the body dies, the sensitive powers remain in the separated soul only 'virtually', as in their root, but are not exercised (q.77 a.8).
+
+**Interaction**: one power can impede another, because all flow from one soul. Intense sense pain or passion can block understanding; deep concentration can make us oblivious to pain (q.77 a.6 and elsewhere). This is Aquinas's version of limited attentional resources.`},
+ {h:"Where this meets psychology", kind:"ev", body:`A rough map from Thomistic powers to modern constructs:
+
+- **Nutritive, augmentative, generative** → Physiology, growth, reproduction
+- **External senses** → Sensory systems
+- **Common sense** → Multisensory integration, perceptual binding
+- **Imagination** → Mental imagery, working memory (visuospatial)
+- **Cogitative power** → Appraisal, social cognition, salience
+- **Sensitive memory** → Episodic memory
+- **Concupiscible appetite** → Approach/avoidance motivation, reward
+- **Irascible appetite** → Effort, challenge, threat-response motivation
+- **Intellect** → Abstract reasoning, conceptual knowledge
+- **Will** → Volition, executive control directed by values
+
+Where the map fails: modern psychology does not distinguish sense from intellect by object (universal versus particular), and it typically treats volition as an executive brain process rather than a rational appetite. Thomists see these as philosophical, not empirical, differences.`},
+ {h:"For students", kind:"pr", body:`Classify each activity by its Thomistic power:
+
+- Recognising that the dog growling at you is dangerous. (**Cogitative/estimative power**.)
+- Picturing your grandmother's kitchen. (**Imagination**.)
+- Understanding what 'justice' means. (**Intellect**.)
+- Deciding to forgive someone despite anger. (**Will**, against the **irascible appetite**.)
+- Wanting chocolate when you see it. (**Concupiscible appetite**.)
+
+**Explain:** why does Aquinas say powers are distinguished by objects rather than by organs?`},
+ {h:"One person, many gifts", kind:"th", body:`The diversity of powers reflects, Aquinas says, the human being's place in creation: a 'horizon' or boundary between the material and the spiritual world, sharing life with plants, sensation with animals and understanding with angels. The human person sums up creation in miniature.
+
+This invites gratitude: every power, from digestion to contemplation, is God's gift and finds its fulfilment in leading the whole person to him.`}
+],
+theo:{h:"The human being as microcosm and the image of God", body:`**Essence and powers (ST I q.77 a.1).** The key objection is that Augustine says memory, understanding and will are 'one life, one mind, one essence', which seems to identify the soul with its powers. Aquinas replies that Augustine speaks of the mind as a whole including its powers, as when we say a person is 'all eyes', and that he means they are of one essence, not that they are the essence. The respondeo rests on the distinction between first act (being) and second act (operation): only in God are they the same.
+
+**The human being as microcosm.** Following the Fathers, Aquinas calls the human being a **little world** (*minor mundus*) because all creation is in some way found in him (ST I q.91 a.1). The *Catechism* similarly teaches that God created the human being 'as a being at once corporeal and spiritual', in whom the visible and invisible worlds meet (CCC 355, 362), and that 'man is the only creature on earth that God has willed for its own sake' (CCC 356, quoting *Gaudium et Spes* 24).
+
+**The image in the higher powers.** The image of God is found primarily in the intellect and will, by which we can know and love God (ST I q.93 a.6). The lower powers bear only a 'trace' (*vestigium*) of God, as all creatures do. Yet because one soul is the form of the whole body, the body too shares in the dignity of the image: the *Catechism* states that the human body shares in the dignity of the 'image of God' because it is animated by a spiritual soul (CCC 364).
+
+**Order disrupted and restored.** Aquinas teaches that in the original state of justice, the lower powers were perfectly subject to reason and reason to God (ST I q.95 a.1). Original sin disrupted this harmony; the lower powers now often resist reason, a condition called **concupiscence** (CCC 405, 1264). Grace begins to restore the right order. This theological account of inner conflict matches the everyday experience therapy works with: knowing the good and struggling to do it (Romans 7:19).
+
+**Why it matters.** The hierarchy of powers is not a contempt for the body or emotions but an account of integration: each power flourishes when it serves the whole person's journey to truth and love.`,
+ terms:[["Power (potentia)","A capacity of the soul for a kind of operation, distinct from its essence."],["First and second act","Being (the soul's existence) versus operation (its activities)."],["Microcosm (minor mundus)","The human being as a little world containing all levels of creation."],["Concupiscence","The disordered inclination of the lower powers resulting from original sin (CCC 405)."]],
+ read:"ST I q.77 a.1, a.3–8; ST I q.78 a.1–2; ST I q.91 a.1; ST I q.93 a.6; CCC 355–368, 405"},
+terms:[["Power distinguished by object","Powers are known by their acts, and acts by their objects (ST I q.77 a.3)."],["Five genera of powers","Vegetative, sensitive, appetitive, locomotive, intellectual."],["Nutritive, augmentative, generative","The three vegetative powers."],["Knowing and appetitive powers","Senses and intellect, versus sensory appetite and will."],["Sensory appetite","Concupiscible and irascible; tends to sensed good."],["Will","The rational appetite, tending to good understood by reason."],["Order of perfection and generation","Higher powers are nobler; lower powers develop first."],["Subject of a power","Soul alone (intellect, will) or composite (vegetative, sensitive)."]],
+sources:`Aquinas, *Summa Theologiae* I q.77–78; I q.91, 93, 95. Brennan, R.E. (1941) *Thomistic Psychology*. New York: Macmillan. Pasnau, R. (2002) *Thomas Aquinas on Human Nature*. Cambridge: Cambridge University Press. Kenny, A. (1993) *Aquinas on Mind*. London: Routledge. *Catechism of the Catholic Church*, 355–368, 405. Second Vatican Council (1965) *Gaudium et Spes* 24.`,
+quiz:[
+ {q:"Why does the soul act through powers rather than directly by its essence?", o:["The soul is weak","In creatures, essence and operation are distinct; operations come and go","Aristotle forbade it","Powers are separate beings"], a:1, why:"ST I q.77 a.1."},
+ {q:"For Aquinas, powers are distinguished by:", o:["Their organs","Their acts and objects","Their location","Their age"], a:1, why:"ST I q.77 a.3."},
+ {q:"Which is NOT one of the five genera of powers?", o:["Vegetative","Sensitive","Imaginative","Locomotive"], a:2, why:"Imagination is an internal sense within the sensitive genus."},
+ {q:"The three vegetative powers are:", o:["Seeing, hearing, touching","Nutritive, augmentative, generative","Intellect, will, memory","Love, hope, fear"], a:1, why:"ST I q.78 a.2."},
+ {q:"The will is:", o:["A sensory appetite","The rational appetite","An internal sense","A vegetative power"], a:1, why:"Tending to good as understood."},
+ {q:"In the order of generation, which powers come first?", o:["Intellectual","Lower (vegetative and sensitive)","Will","All at once"], a:1, why:"The child grows and senses before reasoning."},
+ {q:"Which powers have the soul alone as subject?", o:["Sight and hearing","Intellect and will","Nutrition and growth","Imagination and memory"], a:1, why:"ST I q.77 a.5."},
+ {q:"Appraising that a growling dog is dangerous belongs to the:", o:["Intellect","Cogitative power","Common sense","Will"], a:1, why:"Particular significance."},
+ {q:"Aquinas calls the human being a 'minor mundus' because:", o:["Humans are small","All levels of creation meet in the human being","Humans live on earth","Humans are angels"], a:1, why:"ST I q.91 a.1."},
+ {q:"According to CCC 364, the human body shares in the dignity of the image of God because:", o:["It is beautiful","It is animated by a spiritual soul","It is strong","It will decay"], a:1, why:"One person."},
+ {q:"The disordered resistance of lower powers to reason after original sin is called:", o:["Synderesis","Concupiscence","Docility","Prudence"], a:1, why:"CCC 405."}],
+mem:{keys:[["Powers","Capacities flowing from the soul's essence, distinguished by acts and objects (ST I q.77 a.1, a.3)."],["Five genera","Vegetative, sensitive, appetitive, locomotive, intellectual (ST I q.78 a.1)."],["Order","Higher powers nobler; lower first in time; harmony lost by sin (concupiscence), restored by grace."]],
+ cards:[["Why does deep concentration dull pain?","All powers flow from one soul, so intense activity of one impedes another."],["Distinguish knowing and appetitive powers.","Senses and intellect know; sensory appetite and will tend towards the known good."],["Where is the image of God chiefly found?","In intellect and will (ST I q.93 a.6), though the body shares its dignity (CCC 364)."],["What was the original state of justice?","Lower powers perfectly subject to reason and reason to God (ST I q.95 a.1)."]]}
+});
+
+L({id:"th-inner", title:"The inner senses and the cogitative power", refs:"ST I q.78 a.4; q.81 a.3 · ST II-II q.47 a.3 ad 3 · Fabro · Baars & Terruwe", mins:23,
+outcomes:["Explain why Aquinas posits inner senses and how he distinguishes four","Explain the estimative power in animals and the cogitative power in humans","Explain how the cogitative power is influenced by reason and by habit","Relate the inner senses to modern research on perception, imagery, appraisal and memory","Apply the cogitative power to cognitive therapy and character formation","Explain the theological significance of 'particular reason' for prudence and conscience"],
+sections:[
+ {h:"Why inner senses?", body:`The five external senses each grasp their own object: colour, sound, odour, taste, touch. But animal and human life requires more. We need to **unify** the deliverances of the senses into one experience, to **retain** images when objects are absent, to **perceive** what things mean for us, and to **remember** those meanings. Aquinas therefore posits four **internal senses** (ST I q.78 a.4), working through the brain.
+
+His principle: since nature does not fail in what is necessary, an animal must have the powers its life requires. A sheep that saw colours and shapes but could not perceive danger would not survive.`},
+ {h:"The four inner senses", body:`1. **Common sense** (*sensus communis*): the root and centre of the external senses. It distinguishes between the objects of different senses (telling white from sweet) and makes us aware **that** we are sensing. Compare multisensory integration and perceptual awareness.
+2. **Imagination** (*phantasia, imaginatio*): a 'storehouse' of forms received through the senses, able to retain them in their absence and combine them (Aquinas's example: from gold and a mountain, imagining a golden mountain). Its images (**phantasms**) are the material from which the intellect abstracts.
+3. **Estimative power** in animals / **cogitative power** in humans: perceives **intentions** (meanings) not given by the external senses, such as harmful, useful, friendly or hostile. The sheep perceives the wolf as an enemy not because of its colour or shape but because it is naturally harmful.
+4. **Memorative power** (sensitive memory): a storehouse of these intentions, recalling the past **as past**.
+
+The structure is elegant: two powers **receive** (common sense receives forms; estimative/cogitative receives intentions) and two **retain** (imagination retains forms; memory retains intentions).`},
+ {h:"From estimation to cogitation", body:`In animals, the estimative power works by **natural instinct**: the sheep fears the wolf without learning or reasoning. In humans, the corresponding power is called **cogitative**, because it works 'by a certain comparison' (*per collationem quandam*). Aquinas also calls it **particular reason** (*ratio particularis*), since it compares particular intentions much as universal reason compares universal ideas.
+
+Two features make the human cogitative power distinctive:
+
+- It is **influenced by reason**. Because the sensitive powers in humans are joined to intellect, the cogitative power is 'moved and directed' by universal reason, by means of syllogism-like steps applied to particulars (ST I q.81 a.3). For example, the universal 'cruelty is to be resisted' can shape how I perceive this particular situation.
+- It is **formed by experience and habit**. The cogitative power learns from repeated experience, which is why an experienced nurse 'sees' that a patient is deteriorating before tests confirm it, and why trauma can make a person perceive harmless situations as threatening.
+
+Aquinas teaches that the sensory appetite (and so emotion) follows the judgement of the cogitative power. Change how the cogitative power perceives, and you change the passion.`},
+ {h:"Where this meets psychology", kind:"ev", body:`- **Appraisal theory**: Magda Arnold, a Catholic psychologist who built her theory of emotion partly on Aquinas, defined emotion as a felt tendency towards anything appraised as good, or away from anything appraised as bad. Her 'appraisal' is close to the cogitative power's estimation, and Lazarus later developed appraisal theory into a mainstream approach.
+- **Threat perception**: LeDoux's 'low road' to the amygdala resembles estimation by natural instinct; cortical reappraisal resembles reason guiding the cogitative power.
+- **Expertise and intuition**: research on expert intuition (recognition-primed decisions) matches the experienced, habituated cogitative power.
+- **Schemas**: cognitive therapy's core beliefs and schemas function as learned patterns of the cogitative power, shaping automatic thoughts.
+- **Imagery**: imagery rescripting in trauma therapy works with the imagination; Aquinas would add that changing the image can change the estimation attached to it.
+
+Cornelio Fabro and other twentieth-century Thomists argued that the cogitative power is the key link between sense and intellect, and therefore between emotion and reason, a point of growing interest in Thomistic dialogue with cognitive science.`},
+ {h:"Training the cogitative power", kind:"cl", body:`Conrad Baars and Anna Terruwe emphasised that emotions follow perceptions, and that a healthy emotional life requires that the cogitative power be guided by reason without the emotions being repressed.
+
+In practice, cognitive therapy can be described in Thomistic terms:
+
+- **Identify the estimation**: 'When she didn't reply, I felt rejected.' The cogitative power perceived rejection.
+- **Bring universal reason to bear**: 'What else might explain it? What do I know about her?'
+- **Repeat to form a new habit**: over time, the cogitative power learns to perceive differently, and the passion follows.
+
+Because the cogitative power is bodily and habitual, a single insight is rarely enough: practice, exposure and new experiences are needed. This is why, Aquinas would say, both understanding and repeated action matter.`},
+ {h:"For students", kind:"pr", body:`For each case, name the inner sense involved:
+
+- A man smells a perfume and immediately recalls his late mother. (**Memory**, retaining an intention linked to the image.)
+- A child perceives a stranger as 'scary'. (**Cogitative power**.)
+- An architect visualises a building that does not exist yet. (**Imagination**.)
+- You know you are both seeing and hearing the same drummer. (**Common sense**.)
+
+**Compare:** how does the human cogitative power differ from the animal estimative power?`},
+ {h:"Seeing with the eyes of the heart", kind:"th", body:`St Paul prays that 'the eyes of your heart' may be enlightened (Ephesians 1:18). In Thomistic terms, part of moral growth is the education of the cogitative power: learning to perceive the poor person not as a nuisance but as Christ, the enemy not as a threat but as a brother. Virtue changes not only what we do but what we see.`}
+],
+theo:{h:"Particular reason, prudence and moral perception", body:`**The text (ST I q.78 a.4).** Aquinas faces an objection: it seems superfluous to posit an estimative power, since the imagination already retains sensory forms. He replies that perceiving harm or usefulness is a different act from perceiving colour or shape, so it requires a distinct power. In the respondeo he notes that 'what in other animals is called the natural estimative power, in man is called the cogitative, which by some sort of comparison discovers these intentions', and that it is called 'particular reason', to which physicians assign a particular organ in the middle part of the head.
+
+**Reason's influence (ST I q.81 a.3).** Aquinas asks whether the irascible and concupiscible appetites obey reason. They do, in two ways: through the cogitative power, which is 'naturally moved and directed according to universal reason', and through the will, which commands movement. This is why the passions can be educated.
+
+**Prudence needs the cogitative power (ST II-II q.47 a.3 ad 3).** Prudence applies universal principles to particular actions. Aquinas says that prudence does not reside in the external senses but in the **interior sense**, perfected by memory and experience, so as to judge promptly of particular cases. Moral wisdom, therefore, is not only abstract knowledge; it includes trained perception. A prudent person sees what matters in a situation.
+
+**Conscience and perception.** The *Catechism* teaches that conscience must be **formed**, and that the education of conscience is a lifelong task, involving the Word of God, prayer, examination of conscience, the gifts of the Spirit, the witness and advice of others, and the teaching of the Church (CCC 1783–1785). Part of that formation, in Thomistic terms, is the education of the cogitative power, so that we perceive situations rightly before we reason about them.
+
+**Grace and perception.** The gifts of the Holy Spirit, especially **counsel** and **knowledge**, perfect human judgement in particular matters (ST II-II q.52; q.9). The saints perceive what others miss: the opportunity to serve, the hidden suffering of another. Grace perfects nature here too, educating the very way we see.`,
+ terms:[["Intentio (intention)","In the psychology of the inner senses, a meaning such as harmful or useful, not perceived by the external senses."],["Particular reason (ratio particularis)","Aquinas's name for the cogitative power, which compares particular intentions."],["Moral perception","Seeing what is morally relevant in a situation; for Aquinas, a work of the cogitative power formed by prudence."],["Formation of conscience","The lifelong education of moral judgement (CCC 1783–1785)."]],
+ read:"ST I q.78 a.4; ST I q.81 a.3; ST II-II q.47 a.3 ad 3; CCC 1783–1785"},
+terms:[["Internal senses","Common sense, imagination, estimative/cogitative power, memory."],["Common sense","Unifies external senses and gives awareness of sensing."],["Imagination","Retains and combines sensory forms (phantasms)."],["Estimative power","In animals, instinctive perception of harmful and useful."],["Cogitative power","In humans, the estimative power working by comparison and guided by reason."],["Memorative power","Retains intentions and recalls the past as past."],["Phantasm","A sense image from which the intellect abstracts."],["Appraisal (Arnold)","The evaluation of something as good or bad for oneself, which arouses emotion."]],
+sources:`Aquinas, *Summa Theologiae* I q.78 a.4; I q.81 a.3; II-II q.47 a.3. Arnold, M.B. (1960) *Emotion and Personality*. New York: Columbia University Press. Fabro, C. (1962) *Percezione e pensiero*. Brescia: Morcelliana. Lisska, A.J. (2016) *Aquinas's Theory of Perception*. Oxford: Oxford University Press. Baars, C.W. & Terruwe, A.A. (2002) *Healing the Unaffirmed*, rev. edn. New York: Alba House. *Catechism of the Catholic Church*, 1783–1785.`,
+quiz:[
+ {q:"Which inner sense makes us aware that we are sensing?", o:["Imagination","Common sense","Memory","Cogitative power"], a:1, why:"The root of the external senses."},
+ {q:"Imagining a golden mountain is an act of:", o:["Common sense","Imagination","Memory","Estimative power"], a:1, why:"Combining retained forms."},
+ {q:"The sheep's perception of the wolf as an enemy belongs to the:", o:["External senses","Estimative power","Intellect","Common sense"], a:1, why:"Perception of intentions."},
+ {q:"In humans, the estimative power is called the cogitative power because it:", o:["Is located in the heart","Works by comparison and is guided by reason","Is purely instinctive","Is not bodily"], a:1, why:"'Per collationem quandam'."},
+ {q:"Which pair of inner senses retains what is received?", o:["Common sense and cogitative","Imagination and memory","Memory and common sense","Imagination and cogitative"], a:1, why:"Imagination retains forms, memory intentions."},
+ {q:"Aquinas calls the cogitative power:", o:["Universal reason","Particular reason","Synderesis","Will"], a:1, why:"It compares particulars."},
+ {q:"Magda Arnold's appraisal theory resembles which Thomistic power?", o:["Common sense","Cogitative power","Vegetative power","Locomotive power"], a:1, why:"Evaluating something as good or bad for oneself."},
+ {q:"For Aquinas (ST I q.81 a.3), the passions obey reason partly through:", o:["The external senses","The cogitative power guided by universal reason","The vegetative powers","Nothing"], a:1, why:"And through the will."},
+ {q:"Why is one insight rarely enough to change an emotional pattern?", o:["Emotions are spiritual","The cogitative power is bodily and habitual, needing practice","Reason is weak","Aquinas didn't think emotions could change"], a:1, why:"New habits need repetition."},
+ {q:"According to ST II-II q.47 a.3 ad 3, prudence resides partly in the:", o:["External senses","Interior sense, perfected by memory and experience","Vegetative soul","Imagination alone"], a:1, why:"Judging particulars."},
+ {q:"CCC 1783–1785 teaches that conscience:", o:["Is fixed at birth","Must be formed throughout life","Needs no formation","Is the same as emotion"], a:1, why:"A lifelong task."}],
+mem:{keys:[["Four inner senses","Common sense, imagination, cogitative (estimative), memory: two receive, two retain."],["Cogitative power","Particular reason: perceives meanings by comparison, guided by reason, formed by habit (ST I q.78 a.4; q.81 a.3)."],["Moral perception","Prudence and conscience include trained perception of particulars (ST II-II q.47 a.3 ad 3; CCC 1783)."]],
+ cards:[["Why does Aquinas posit inner senses?","Animal life needs to unify, retain, evaluate and remember what is sensed."],["How does trauma relate to the cogitative power?","Experience can train it to perceive threat where there is none."],["Describe cognitive therapy in Thomistic terms.","Identify the estimation, bring universal reason to bear, repeat until a new habit forms."],["Which gifts of the Spirit perfect judgement in particulars?","Counsel and knowledge."]]}
+});
+
+L({id:"th-intellect", title:"The intellect: how we know", refs:"ST I q.79 a.2–3, 12–13; q.84 a.6–7; q.85 a.1–2; q.86 a.1; q.87 a.1 · GS 16 · CCC 1776–1802", mins:25,
+outcomes:["Distinguish the possible and agent intellect and explain abstraction","Explain why the intellect must turn to phantasms in this life","Explain how the intellect knows singulars and knows itself","Explain the 'id quo' principle and why it grounds realism","Explain synderesis and conscience","Relate Thomistic epistemology to cognitive psychology and metacognition","Explain the Church's teaching on conscience"],
+sections:[
+ {h:"Two aspects of one intellect", body:`The intellect is the power by which we understand: grasping **what things are** (their natures or essences), forming judgements and reasoning. Aquinas distinguishes two aspects:
+
+- The **possible intellect** (*intellectus possibilis*) is receptive: 'like a blank slate on which nothing is written' (Aristotle), in potency to understanding all things (ST I q.79 a.2). At birth we understand nothing; we have the capacity to understand everything.
+- The **agent intellect** (*intellectus agens*) is active: it 'illuminates' sense images and abstracts from them the intelligible content, making it actually understandable (ST I q.79 a.3).
+
+Why do we need an agent intellect? Because material things, as particulars, are only **potentially** intelligible: this dog, here, with these markings, is not yet the universal 'dog'. Something must make the universal actually present to the mind. Aquinas, against some Arab interpreters of Aristotle, insisted that the agent intellect is a power **in each human soul**, not a single separate intelligence shared by all.`},
+ {h:"Abstraction", body:`Knowledge begins in the senses (ST I q.84 a.6). The process runs:
+
+1. The external senses receive sensible forms.
+2. The internal senses unify, retain and evaluate them, producing **phantasms** (sense images).
+3. The agent intellect **abstracts** from the phantasm the **intelligible species**, the universal nature, leaving aside the individuating conditions of matter (ST I q.85 a.1).
+4. The possible intellect, informed by the species, **understands**: it forms a concept (the **inner word**) of what the thing is.
+
+Abstraction is not ignoring parts of an image; it is grasping, in the particular, what makes it the kind of thing it is. A child who has met several dogs grasps 'dog'; a student grasps 'triangle' from one drawn triangle, seeing in it what is true of every triangle.
+
+Crucially, the species is **that by which** (*id quo*) we understand, not **that which** (*id quod*) we understand (ST I q.85 a.2). What we know is the thing itself, not our ideas. Aquinas warns that if we knew only our own ideas, every opinion would be equally true, and science would be about the mind rather than the world. This principle grounds **realism**.`},
+ {h:"Always turning to images", body:`In this life, the intellect cannot actually understand anything, even what it already knows, without **turning to phantasms** (*conversio ad phantasmata*) (ST I q.84 a.7). Aquinas gives two signs:
+
+- If the imagination or memory is impeded by injury, frenzy or lethargy, a person cannot actually use knowledge they possess.
+- When we try to understand something, we form images as examples, and when we teach, we propose examples so the learner can form images.
+
+This is why examples, diagrams and stories help learning, and why brain disorders affect thought. It also explains the limits of our knowledge of immaterial things: we know them by analogy with what we sense, and by negation (God is not limited, not material).
+
+**Knowledge of singulars** (ST I q.86 a.1): the intellect directly knows universals; it knows singular things **indirectly**, by turning to the phantasms in which the universal was grasped. So I know 'this is Thandi' by uniting my concept of a human being with my perception of her.`},
+ {h:"Self-knowledge", body:`How does the intellect know itself (ST I q.87 a.1)? Not by directly intuiting its own essence, as angels do, but through its **acts**: it knows that it exists by perceiving that it understands, and it comes to know what it is only by careful reflection on those acts and their objects. Self-knowledge is therefore:
+
+- **Real**: I can know that I think and choose.
+- **Indirect**: I learn what I am by reflecting on what I do.
+- **Fallible and effortful**: knowing my nature and my habits requires diligent inquiry, and error is possible.
+
+This anticipates findings on the limits of introspection: people are often wrong about why they act, and self-knowledge is improved by observing one's behaviour and receiving feedback, the logic of self-monitoring in CBT.`},
+ {h:"Synderesis and conscience", body:`Aquinas applies his theory of the intellect to moral knowledge.
+
+- **Synderesis** is a natural **habit** of the practical intellect by which we grasp the first principles of action, above all 'good is to be done and pursued, and evil is to be avoided' (ST I q.79 a.12; I-II q.94 a.2). Synderesis cannot err in its first principles.
+- **Conscience** is not a power or habit but an **act**: the application of moral knowledge to a particular action (ST I q.79 a.13). It witnesses (I did this), binds or urges (I should do this) and excuses or accuses (I did well or badly).
+
+Because conscience is an act of judgement, it can err, by false premises or faulty application. An erroneous conscience still binds (one must not act against conscience), but if the error was culpable, acting on it does not excuse (ST I-II q.19 a.5–6). Hence the duty to **form** conscience well.`},
+ {h:"Where this meets psychology", kind:"ev", body:`- **Concept learning**: abstraction parallels research on how children form categories from examples (prototype and exemplar theories), though psychologists study mechanisms, while Aquinas asks what makes grasping a universal possible at all.
+- **Embodied and grounded cognition**: the claim that concepts are grounded in sensory and motor simulations resonates with the *conversio ad phantasmata*.
+- **Metacognition**: Aquinas's account of reflective self-knowledge fits research on metacognitive monitoring and its errors, such as the illusion of competence after rereading.
+- **Moral development**: Kohlberg's stages describe changes in moral reasoning; Aquinas would locate them in the formation of conscience, while holding that synderesis, the grasp of first principles, is present in all.
+- **Scrupulosity and moral injury**: clinical problems of conscience, studied in PSY 301 and INT 401.`},
+ {h:"For students", kind:"pr", body:`Order the stages of knowing: abstraction by the agent intellect, external sensation, phantasm in the imagination, concept in the possible intellect, internal senses unify and evaluate.
+
+(Answer: external sensation → internal senses → phantasm → abstraction → concept.)
+
+**Explain:** why does Aquinas say the intelligible species is 'that by which' and not 'that which' we know? What would follow if it were the other way round?`},
+ {h:"The light of the mind", kind:"th", body:`Aquinas, following Augustine, says the agent intellect is a participated likeness of the uncreated light of God: 'the intellectual light which is in us is nothing else than a participated likeness of the uncreated light' (ST I q.84 a.5). Every act of understanding, even in a physics lecture, shares in God's light. 'In your light we see light' (Psalm 36:9).`}
+],
+theo:{h:"Conscience in Church teaching, and the dignity of the mind", body:`**The texts.** In ST I q.79 a.12 Aquinas asks whether synderesis is a special power distinct from others. He answers that it is not a power but a **natural habit**, just as in speculative reasoning we naturally grasp first principles (such as 'the whole is greater than its part'). In a.13 he asks whether conscience is a power and answers that it is an **act**, since it is the application of knowledge to what we do, and that it is called a power or habit only loosely, by naming the act after its source.
+
+**The Church's teaching.** The Second Vatican Council describes conscience in a famous passage: 'Deep within his conscience man discovers a law which he has not laid upon himself but which he must obey… For man has in his heart a law written by God… Conscience is the most secret core and sanctuary of a man. There he is alone with God, whose voice echoes in his depths' (*Gaudium et Spes* 16). The *Catechism* defines moral conscience as 'a judgement of reason whereby the human person recognises the moral quality of a concrete act' (CCC 1778), echoing Aquinas exactly.
+
+The Church teaches that a person must always obey the certain judgement of conscience (CCC 1790), that conscience can be erroneous through ignorance, and that ignorance can be culpable (as when a person 'takes little trouble to find out what is true and good') or invincible, in which case the evil done cannot be imputed, though it remains an evil (CCC 1791–1793). Conscience must be **informed** and judgement **enlightened** (CCC 1783). St John Henry Newman called conscience 'the aboriginal Vicar of Christ', while warning against confusing it with mere preference.
+
+**The dignity of the intellect.** The *Catechism* teaches that by reason humans can know God with certainty from created things (CCC 36, following Vatican I's *Dei Filius*), and that the human person 'participates in the light and power of the divine Spirit' by reason (CCC 1704). Aquinas's account of the agent intellect as a participation in divine light grounds this.
+
+**Why it matters for a psychologist.** Respecting a client's conscience is not optional: it is respecting the 'sanctuary' where they meet God. At the same time, psychologists encounter consciences distorted by scrupulosity, guilt or rigid moralism, and others dulled by habit. Helping a person form an accurate, peaceful conscience, often in collaboration with a priest, is a work of both psychology and pastoral care.`,
+ terms:[["Synderesis","The natural habit of grasping the first principles of practical reason (ST I q.79 a.12)."],["Conscience","The act of applying moral knowledge to a particular action (ST I q.79 a.13; CCC 1778)."],["Invincible and vincible ignorance","Ignorance one could not overcome (excusing) versus ignorance one should have overcome (not excusing) (CCC 1791–1793)."],["Participated light","The agent intellect as a created share in God's uncreated light (ST I q.84 a.5)."]],
+ read:"ST I q.79 a.12–13; ST I q.84 a.5; ST I-II q.19 a.5–6; Gaudium et Spes 16; CCC 1776–1802"},
+terms:[["Possible intellect","The receptive aspect of the intellect, in potency to understanding all things."],["Agent intellect","The active aspect that abstracts intelligible species from phantasms."],["Abstraction","Grasping the universal nature in a particular, apart from individuating matter."],["Intelligible species","The form by which the intellect understands a thing."],["Id quo / id quod","That by which we know (the species) versus that which we know (the thing)."],["Conversio ad phantasmata","The intellect's need to turn to sense images in order to understand in this life."],["Knowledge of singulars","Known indirectly, by turning to phantasms (ST I q.86 a.1)."],["Reflective self-knowledge","Knowing oneself through one's acts (ST I q.87 a.1)."]],
+sources:`Aquinas, *Summa Theologiae* I q.79, 84–87; I-II q.19, 94. Kenny, A. (1993) *Aquinas on Mind*. London: Routledge. Pasnau, R. (2002) *Thomas Aquinas on Human Nature*. Cambridge: Cambridge University Press. Newman, J.H. (1875) *Letter to the Duke of Norfolk*. London: Pickering. Second Vatican Council (1965) *Gaudium et Spes* 16. *Catechism of the Catholic Church*, 36, 1704, 1776–1802.`,
+quiz:[
+ {q:"The receptive aspect of the intellect, 'like a blank slate', is the:", o:["Agent intellect","Possible intellect","Cogitative power","Synderesis"], a:1, why:"In potency to all intelligibles."},
+ {q:"The agent intellect is needed because material things are:", o:["Already actually intelligible","Only potentially intelligible","Not knowable","Spiritual"], a:1, why:"It makes universals actually intelligible."},
+ {q:"Aquinas held that the agent intellect is:", o:["One separate intelligence for all","A power in each human soul","God himself","The brain"], a:1, why:"Against some Averroist readings."},
+ {q:"For Aquinas, the intelligible species is:", o:["What we know","That by which we know the thing","An image","A feeling"], a:1, why:"ST I q.85 a.2: id quo, not id quod."},
+ {q:"Why must the intellect turn to phantasms in this life?", o:["It is a bodily organ","It naturally understands through sense images, as shown by injury and the use of examples","Aristotle said so","Phantasms are souls"], a:1, why:"ST I q.84 a.7."},
+ {q:"The intellect knows singular things:", o:["Directly","Indirectly, by turning to phantasms","Not at all","Only by faith"], a:1, why:"ST I q.86 a.1."},
+ {q:"The intellect knows itself:", o:["By directly seeing its essence","Through its acts and reflection on them","Not at all","Only through others"], a:1, why:"ST I q.87 a.1."},
+ {q:"Synderesis is:", o:["An act","A natural habit grasping first practical principles","An emotion","An inner sense"], a:1, why:"ST I q.79 a.12."},
+ {q:"Conscience, for Aquinas, is:", o:["A power","An act applying moral knowledge to a case","An infallible voice","A habit"], a:1, why:"ST I q.79 a.13; CCC 1778."},
+ {q:"Gaudium et Spes 16 calls conscience:", o:["A social convention","The most secret core and sanctuary of a person","An emotion","Optional"], a:1, why:"Where one is alone with God."},
+ {q:"According to CCC 1791–1793, evil done from invincible ignorance:", o:["Is fully imputable","Cannot be imputed, though it remains an evil","Becomes good","Is never possible"], a:1, why:"Culpable ignorance is different."}],
+mem:{keys:[["Two intellects","Possible (receptive) and agent (abstracts universals from phantasms), in each soul (ST I q.79 a.2–3)."],["Realism","The species is that by which we know things, not what we know (ST I q.85 a.2); always turning to phantasms (q.84 a.7)."],["Synderesis and conscience","Natural habit of first principles; act of applying them (ST I q.79 a.12–13; GS 16; CCC 1778)."]],
+ cards:[["List the stages of knowing.","External sensation → internal senses → phantasm → abstraction → concept."],["What two signs show the intellect needs phantasms?","Brain impairment blocks use of knowledge; we form and give examples to understand."],["Why is self-knowledge effortful for Aquinas?","We know our nature only by careful reflection on our acts."],["Does an erroneous conscience bind?","Yes; but culpable error does not excuse (ST I-II q.19 a.5–6; CCC 1790–1793)."]]}
+});
+
+});
+
+A.pack("academy", A => {
+/* PHI 201 at degree depth, part 1: will and the human act, the morality of acts, the passions, the eleven passions. */
+const L = o => { A.lessons[o.id] = Object.assign({track:"thomist"}, o); };
+
+L({id:"th-will", title:"The will, free choice and the structure of the human act", refs:"ST I q.80–83 · ST I-II q.6–17 · CCC 1730–1748 · Veritatis Splendor 35–53", mins:25,
+outcomes:["Distinguish sensory appetite from the will and explain the will's object","Explain why the will necessarily wills happiness but freely chooses particular goods","Explain Aquinas's argument for free choice","Explain the voluntary and the factors that diminish it: violence, fear, concupiscence and ignorance","Describe the stages of the human act: intention, counsel, consent, choice, command and use","Explain the Church's teaching on freedom and responsibility"],
+sections:[
+ {h:"Two appetites", body:`An **appetite** is an inclination towards a good. Everything has a **natural appetite**: a stone 'tends' downwards, a plant towards light. Knowing beings also have an **elicited** appetite, an inclination that follows knowledge (ST I q.80 a.1).
+
+Because there are two kinds of knowing, sense and intellect, there are two elicited appetites (ST I q.80 a.2):
+
+- The **sensory appetite** tends towards particular goods perceived by the senses: this food, this danger to flee. It is divided into the **concupiscible** and **irascible** appetites, whose movements are the passions.
+- The **will** (*voluntas*) is the **rational appetite**: it tends towards good as understood by the intellect. Its object is **good as such**, the universal good, which is why no finite good fully satisfies it.
+
+The will is not a feeling. You can will to stay at a friend's bedside while every feeling urges you to leave. Equally, a feeling is not yet a choice.`},
+ {h:"Necessity and freedom in the will", body:`Does the will will anything necessarily? Aquinas answers yes: it necessarily wills **happiness**, the complete good, just as the intellect necessarily assents to first principles (ST I q.82 a.1). No one can choose to be miserable as such.
+
+But the will does **not** necessarily will particular goods (q.82 a.2). Particular goods, such as studying, a relationship or a career, are good in some respects and lacking in others, so the intellect can always consider them under different aspects. Only a good that was seen to be complete and necessarily connected to happiness would compel the will, and in this life no such good is seen clearly; even God is not seen in this way.
+
+Intellect and will move each other (q.82 a.4): the intellect moves the will by presenting its object (**specification**: what to will), and the will moves the intellect and the other powers to act (**exercise**: whether to act at all). I can decide to think about something, or to stop thinking about it.`},
+ {h:"Free choice", body:`Humans have **free choice** (*liberum arbitrium*) (ST I q.83 a.1). Aquinas's argument contrasts three kinds of agents:
+
+- Things that act without judgement, like a falling stone.
+- Animals that act from judgement, but **natural** judgement: the sheep flees the wolf by instinct, not by comparing reasons.
+- Humans, who act from judgement of **reason**, comparing options. Because reason's judgement about particular goods is open to different conclusions, humans are free.
+
+He adds a practical sign: otherwise 'counsels, exhortations, commands, prohibitions, rewards and punishments would be in vain'. Free choice is not a separate power but the will itself, as it chooses means in light of reason's judgement (q.83 a.4).
+
+Freedom in this sense is compatible with strong influences. Passions, habits, temperament and circumstances incline, but do not determine, a person capable of reason. Aquinas also distinguishes **freedom of exercise** (to act or not) from **freedom of specification** (to do this or that).`},
+ {h:"The voluntary and its impediments", body:`A **voluntary** act proceeds from an internal principle with knowledge of the end (ST I-II q.6 a.1–2). Four factors can diminish voluntariness:
+
+- **Violence** (external force) makes an act **involuntary**: if I am pushed into you, I did not strike you (q.6 a.5). Violence cannot touch the will's own act, only external actions.
+- **Fear** produces **mixed** acts (q.6 a.6): the sailor who throws cargo overboard in a storm acts voluntarily, since he chooses it, yet involuntarily in a sense, since he would not choose it otherwise. Responsibility is reduced but not removed.
+- **Concupiscence** (strong desire) does not make an act involuntary; it makes it **more** voluntary in a sense, because the will is drawn to it (q.6 a.7). But intense passion can reduce responsibility if it clouds reason.
+- **Ignorance** (q.6 a.8): **concomitant** ignorance (I would have done it anyway) does not make an act involuntary; **consequent** ignorance (I chose not to know, or neglected to find out) does not excuse, since it is itself voluntary; **antecedent** ignorance (which I could not reasonably have overcome, and without which I would not have acted) makes the act involuntary.
+
+This analysis anticipates modern legal and clinical concepts: duress, diminished capacity, wilful blindness and reasonable mistake.`},
+ {h:"The structure of a human act", body:`Aquinas analyses a complete human act into stages of intellect and will (ST I-II q.8–17). Simplified:
+
+**Regarding the end**:
+
+1. The intellect apprehends a good; the will **wills** it (simple volition, q.8).
+2. The intellect judges it attainable; the will **intends** it (intention, q.12).
+
+**Regarding the means**:
+
+3. The intellect **deliberates** about means (**counsel**, q.14).
+4. The will **consents** to the possible means (q.15).
+5. The intellect judges which is best; the will **chooses** (*electio*, q.13).
+
+**Regarding execution**:
+
+6. The intellect **commands** (*imperium*, q.17): 'Do this.'
+7. The will **uses** the powers to carry it out (*usus*, q.16).
+8. The will **enjoys** the attained end (*fruitio*, q.11).
+
+Not every act passes consciously through every step; habits compress the process. But the analysis is strikingly close to modern models of goal pursuit: goal setting, planning, implementation and monitoring (such as Gollwitzer's distinction between deliberative and implemental mindsets).`},
+ {h:"Where this meets psychology", kind:"ev", body:`- **Volition and self-control**: modern research separates goal setting from goal striving, much as Aquinas separates intention from choice and use. Implementation intentions ('when X, I will Y') work at the level of command and use.
+- **Ambivalence**: motivational interviewing works with the stage of counsel and consent, exploring reasons before choice.
+- **Responsibility in clinical work**: Aquinas's account of fear and ignorance helps explain why trauma survivors often carry unwarranted guilt ('I should have known'), confusing antecedent ignorance with culpable ignorance.
+- **Free will debates**: as studied in PSY 101, experiments on arbitrary movements do not address choice in Aquinas's sense, which involves deliberation among reasons.`},
+ {h:"For clinicians", kind:"cl", body:`A client says: 'I froze when he attacked me. I should have fought back. It's my fault.' Aquinas's analysis offers clarity: a freeze response is not a choice made with deliberation; fear can make acts mixed or even remove voluntariness; and what one could not have known or done cannot be imputed. Gently distinguishing what was within the client's power from what was not is both philosophically accurate and therapeutic. Conversely, with a client who excuses everything ('I just couldn't help it'), the same framework supports gentle accountability for the voluntary elements.`},
+ {h:"Freedom for the good", kind:"th", body:`For Aquinas, freedom is not mere indifference between options but the capacity to move oneself towards the good through reason. The saints are not less free for being bound to God, but more. 'For freedom Christ has set us free' (Galatians 5:1). Each chosen act, small or large, shapes who we become.`}
+],
+theo:{h:"Freedom, truth and responsibility", body:`**The argument in ST I q.83 a.1.** The objections press hard: Romans 9:16 says 'it is not of him that wills, but of God that shows mercy'; Proverbs 21:1 says the king's heart is in God's hand; and whatever is moved by another seems not free. Aquinas replies that God moves the will in accordance with its nature, as a free cause; God's causality does not compete with human freedom but grounds it, since God is the cause of all being, including the free mode of free acts. This is a key Thomistic doctrine: divine causality and human freedom are not rivals on the same level.
+
+**The Catechism.** 'Freedom is the power, rooted in reason and will, to act or not to act, to do this or that, and so to perform deliberate actions on one's own responsibility' (CCC 1731). Freedom attains perfection when directed towards God; 'the more one does what is good, the freer one becomes. There is no true freedom except in the service of what is good and just' (CCC 1733). Choosing evil is an abuse of freedom that leads to 'the slavery of sin' (CCC 1733, citing Romans 6:17). Imputability and responsibility can be diminished or nullified by ignorance, inadvertence, duress, fear, habit, inordinate attachments and other psychological or social factors (CCC 1735).
+
+**Veritatis Splendor.** St John Paul II's 1993 encyclical warns against conceptions of freedom detached from truth, in which freedom becomes the absolute source of values (§32–35). True freedom, he teaches, is ordered to the truth about the good; the commandments do not limit freedom but protect it.
+
+**Grace and freedom.** The Council of Trent taught that free will, though weakened by original sin, was not extinguished, and that God's grace moves the will without compelling it, so that a person cooperates freely with grace (Decree on Justification, ch. 5; canon 4). Aquinas's account of God moving the will according to its nature is the background.
+
+**Why it matters for a psychologist.** Therapy assumes that clients can change; Christian anthropology explains why: they are free, if conditioned. It also explains why change is hard: freedom is weakened by habit, passion and wounds. Psychology works with the conditions; grace and freedom work with the person.`,
+ terms:[["Liberum arbitrium","Free choice: the will choosing means according to reason's judgement."],["Specification and exercise","Freedom regarding what to will, and whether to act at all."],["Imputability","The degree to which an act can be attributed to an agent as responsible (CCC 1735)."],["Divine and human causality","God moves free agents according to their nature, grounding rather than competing with freedom."]],
+ read:"ST I q.82 a.1–2, a.4; q.83 a.1, a.4; ST I-II q.6 a.5–8; CCC 1730–1748; Veritatis Splendor 32–35"},
+terms:[["Appetite","An inclination towards a good: natural, sensory or rational."],["Will","The rational appetite, whose object is good as such."],["Voluntary","Proceeding from an internal principle with knowledge of the end."],["Mixed act","An act done from fear, voluntary simply but involuntary in a respect."],["Antecedent, concomitant, consequent ignorance","Ignorance that causes the act and excuses; that does not change it; that is itself chosen or culpable."],["Intention","The will's movement towards an end as attainable."],["Counsel and choice","Deliberation about means, and the will's selection of one."],["Command and use","Reason's directive to act, and the will's moving of the powers to execute it."]],
+sources:`Aquinas, *Summa Theologiae* I q.80–83; I-II q.6–17. McInerny, R. (1997) *Aquinas on Human Action*. Washington, DC: Catholic University of America Press. Gollwitzer, P.M. (1999) Implementation intentions: strong effects of simple plans. *American Psychologist*, 54(7), 493–503. John Paul II (1993) *Veritatis Splendor*. Council of Trent (1547) *Decree on Justification*. *Catechism of the Catholic Church*, 1730–1748.`,
+quiz:[
+ {q:"The will's object is:", o:["Particular sensed goods","Good as such, understood by reason","Pleasure only","Survival"], a:1, why:"The universal good."},
+ {q:"The will necessarily wills:", o:["Every particular good","Happiness","Nothing","Pleasure"], a:1, why:"ST I q.82 a.1."},
+ {q:"Why is the will not compelled by particular goods?", o:["It ignores them","They can be considered as good in some respects and lacking in others","They are evil","The will is blind"], a:1, why:"ST I q.82 a.2."},
+ {q:"Aquinas's argument for free choice rests on humans acting from:", o:["Instinct","Judgement of reason comparing options","Random impulses","Fate"], a:1, why:"ST I q.83 a.1."},
+ {q:"A sailor throwing cargo overboard in a storm performs a(n):", o:["Involuntary act","Mixed act","Act of violence","Act of antecedent ignorance"], a:1, why:"Done from fear (ST I-II q.6 a.6)."},
+ {q:"Ignorance that one chose or neglected to overcome is:", o:["Antecedent","Concomitant","Consequent","Invincible"], a:2, why:"It does not excuse."},
+ {q:"Which stage involves deliberation about means?", o:["Intention","Counsel","Use","Enjoyment"], a:1, why:"ST I-II q.14."},
+ {q:"The will's moving of the powers to carry out an act is:", o:["Command","Use","Choice","Consent"], a:1, why:"ST I-II q.16."},
+ {q:"For Aquinas, God's causality and human freedom are:", o:["Rivals","Not rivals: God moves the will according to its free nature","Identical","Unrelated"], a:1, why:"ST I q.83 a.1 ad 3."},
+ {q:"CCC 1733 teaches that:", o:["Freedom is choosing anything","The more one does good, the freer one becomes","Freedom is an illusion","Freedom needs no truth"], a:1, why:"Freedom for the good."},
+ {q:"A trauma survivor blaming herself for freezing benefits from understanding that:", o:["She chose freely","Fear and lack of deliberation can remove voluntariness","Freezing is a sin","Guilt is always accurate"], a:1, why:"Mixed or involuntary acts."}],
+mem:{keys:[["Will","Rational appetite; necessarily wills happiness, freely chooses particular goods (ST I q.82)."],["Voluntary","Diminished by violence, fear (mixed acts), passion and ignorance (ST I-II q.6)."],["Human act","Will/intend the end; counsel, consent, choose means; command, use, enjoy (ST I-II q.8–17)."]],
+ cards:[["What is freedom according to CCC 1731?","The power, rooted in reason and will, to act or not act, to do this or that, on one's own responsibility."],["Distinguish freedom of exercise and specification.","Whether to act at all, versus what to do."],["Does concupiscence make an act involuntary?","No; it makes it in a sense more voluntary, though intense passion can reduce responsibility."],["How does Aquinas reconcile God's causality with freedom?","God moves the will according to its nature, as the cause of its free mode."]]}
+});
+
+L({id:"th-act", title:"The morality of human acts: object, end and circumstances", refs:"ST I-II q.18 a.2–6; q.19 a.5–6; q.20 · CCC 1749–1761 · Veritatis Splendor 71–83", mins:24,
+outcomes:["Explain why only human acts are morally good or evil","Explain the three sources of morality: object, end and circumstances","Explain the interior act of the will and the exterior act","Explain intrinsically evil acts and why good intentions do not justify evil means","Explain the principle of double effect","Apply the analysis to ethical dilemmas in psychology"],
+sections:[
+ {h:"Human acts and acts of a human", body:`Aquinas distinguishes **human acts** (*actus humani*), which proceed from deliberate reason and will, from **acts of a human** (*actus hominis*), such as reflexes, absent-minded scratching or digestion. Only human acts are morally good or evil, because only they are truly the person's own, done knowingly and freely (ST I-II q.1 a.1).
+
+The goodness of an act depends on whether it is ordered by reason towards the person's true good. Aquinas begins from a metaphysical principle: good and being are convertible, so an act has as much goodness as it has fullness of being; an act lacking what it ought to have is evil, as a deficiency (ST I-II q.18 a.1).`},
+ {h:"Three sources of morality", body:`An act's morality is judged by three elements (ST I-II q.18):
+
+1. **The object** (a.2): what is chosen, the act considered in its moral kind. Taking another's property against their reasonable will is theft; telling a falsehood intending to deceive is lying. The object gives the act its **primary** moral species. Aquinas says the object is to the act as form is to a natural thing.
+2. **The end** or **intention** (a.4, a.6): why the agent acts. The same act of giving money may be generosity or bribery depending on the purpose. A good act done for an evil end becomes evil (almsgiving for vainglory); an evil act is not made good by a good end.
+3. **The circumstances** (a.3, a.10–11): who, what, where, by what means, why, how and when. Circumstances can **increase or diminish** goodness or evil (stealing a large or small amount), and sometimes change the moral species (stealing a consecrated object becomes sacrilege).
+
+For an act to be good, **all three** must be good: 'good results from an entire cause, evil from any single defect' (*bonum ex integra causa, malum ex quocumque defectu*), a principle Aquinas takes from Pseudo-Dionysius.`},
+ {h:"Interior and exterior act", body:`The **interior act** of the will (intending, choosing) and the **exterior act** (what is done in the world) form one moral act (ST I-II q.20). The interior act gives the end; the exterior act has its own object. Their relationship explains several things:
+
+- A person who fully intends to commit a crime but is prevented has done wrong in the will, though not the exterior deed (Jesus: whoever looks at a woman lustfully has already committed adultery in his heart, Matthew 5:28).
+- The exterior act can add to the goodness or evil of the will, by intensifying or prolonging it, and through its consequences when foreseen (q.20 a.4–5).
+- Unforeseen consequences do not add to an act's moral character, though foreseen ones do.`},
+ {h:"Intrinsically evil acts", body:`Some objects are evil in themselves, so that no intention or circumstance can make choosing them good. These are called **intrinsically evil** acts (*intrinsece malum*). Examples in Catholic teaching include murder (the deliberate killing of an innocent person), torture, blasphemy, perjury, adultery and lying.
+
+The principle is ancient: St Paul rejects the claim that we may 'do evil that good may come' (Romans 3:8). It sets a limit on **consequentialism**, the view that the rightness of an act depends only on its consequences. Catholic moral theology holds that consequences matter, but that some actions are excluded whatever the outcome. St John Paul II's *Veritatis Splendor* defended this against moral theories that judge acts only by intentions and foreseeable consequences (§74–83).`},
+ {h:"Double effect", body:`What if a single act has two effects, one good and one bad? Aquinas discusses self-defence: killing an attacker may be lawful if the intention is to save one's own life, and the death is not intended as such but foreseen, and the force used is proportionate (ST II-II q.64 a.7). Later moral theologians developed this into the **principle of double effect**. An act with a bad side effect may be permissible if:
+
+1. The act itself is good or morally neutral in its object.
+2. The bad effect is **foreseen but not intended**.
+3. The bad effect is not the **means** to the good effect.
+4. There is a **proportionately grave reason** for permitting the bad effect.
+
+Examples: giving high doses of pain relief to a dying patient, foreseeing that it may shorten life (accepted in Catholic teaching when death is not intended, CCC 2279); removing a cancerous uterus from a pregnant woman, foreseeing the death of the unborn child.`},
+ {h:"Where this meets psychology", kind:"ev", body:`- **Moral psychology**: Jonathan Haidt's research shows moral judgements are often fast and intuitive; trolley-problem studies show people distinguish harm as a means from harm as a side effect, mirroring the double effect principle. Joshua Greene's dual-process model links consequentialist judgements to deliberation and deontological ones to emotion, though the interpretation is debated.
+- **Professional ethics**: the HPCSA's ethical rules, like Catholic moral reasoning, combine principles (do not exploit clients), intentions (act for the client's welfare) and circumstances (cultural context, competence).
+- **Guilt and responsibility**: the distinction between intended and foreseen effects helps clients who blame themselves for outcomes they never intended.`},
+ {h:"Ethical dilemmas", kind:"pr", body:`Analyse each using object, end and circumstances:
+
+- A psychologist exaggerates a client's diagnosis on a medical aid form so the client can get more sessions. (Object: falsifying information; good end does not justify it.)
+- A therapist breaks confidentiality to warn a person the client has credibly threatened to kill. (Object: disclosure to protect life, permitted by law and ethics; good end; proportionate circumstances.)
+- A researcher uses mild deception in an experiment, approved by an ethics committee, with full debriefing. (Debated: is the object a lie? Many Catholic ethicists distinguish deceptive cover stories in consented research from lying in the strict sense; others disagree.)
+
+**Explain:** why does a good intention not make lying acceptable?`},
+ {h:"Purity of heart", kind:"th", body:`Jesus locates morality in the heart: 'out of the heart come evil intentions' (Matthew 15:19), and 'blessed are the pure in heart, for they shall see God' (Matthew 5:8). Aquinas's analysis of interior and exterior act is a commentary on this: what we intend shapes who we are, even before we act.`}
+],
+theo:{h:"The sources of morality in Church teaching", body:`**How Aquinas argues in ST I-II q.18 a.2.** The question is whether the moral goodness or evil of an act depends on its object. One objection says the object is a thing, and things are not evil, so the act cannot be evil by its object. Aquinas replies that the object here is not a physical thing but the thing **as related to reason**: taking money is morally specified as theft or as receiving payment depending on how it stands to reason and justice. In the respondeo, he argues that as a natural thing gets its species from its form, an act gets its species from its object; so the primary goodness or evil of a moral act comes from its object.
+
+**The Catechism.** 'The morality of human acts depends on: the object chosen; the end in view or the intention; the circumstances of the action' (CCC 1750). 'A good intention (for example, that of helping one's neighbour) does not make behaviour that is intrinsically disordered, such as lying and calumny, good or just. The end does not justify the means' (CCC 1753). Circumstances 'contribute to increasing or diminishing the moral goodness or evil' of acts, but 'cannot make good or right an action that is in itself evil' (CCC 1754). 'There are acts which, in and of themselves, independently of circumstances and intentions, are always gravely illicit by reason of their object' (CCC 1756).
+
+**Veritatis Splendor.** St John Paul II affirmed that the morality of the human act depends primarily on the object rationally chosen by the deliberate will (§78), and that certain acts are intrinsically evil, listing, from *Gaudium et Spes* 27, such acts as homicide, genocide, torture, slavery and degrading conditions of work (§80). He rejected theories (proportionalism, consequentialism) that deny any act can be judged evil by its object alone (§75–76, 79).
+
+**Why it matters for a psychologist.** Moral reasoning is part of clinical life: confidentiality, informed consent, dual relationships, and the welfare of vulnerable clients. A Catholic psychologist reasons with both professional codes and the moral tradition, which largely agree, and must be prepared for rare conflicts. Clients, too, bring moral distress; the distinctions between object, intention and circumstance, and between intended and foreseen effects, often bring relief to people crushed by guilt for outcomes they never willed.`,
+ terms:[["Object of the act","What is chosen, considered in its moral species as related to reason."],["Intrinsically evil act","An act whose object is evil in itself, so no intention or circumstance can make it good (CCC 1756)."],["Bonum ex integra causa","An act is good only if object, end and circumstances are all good; evil from any single defect."],["Principle of double effect","Conditions under which an act with a foreseen bad side effect may be permitted."]],
+ read:"ST I-II q.18 a.1–6, a.10–11; q.20 a.1–5; ST II-II q.64 a.7; CCC 1749–1761; Veritatis Splendor 71–83"},
+terms:[["Human act / act of a human","Deliberate, free act versus non-deliberate behaviour."],["Sources of morality","Object, end (intention), circumstances."],["Interior and exterior act","The will's intending and choosing, versus the deed done."],["Consequentialism","The view that only consequences determine rightness."],["Foreseen vs intended","Effects one expects but does not aim at, versus effects one aims at."],["Proportionate reason","A sufficiently grave reason for permitting a bad side effect."]],
+sources:`Aquinas, *Summa Theologiae* I-II q.18–21; II-II q.64 a.7. Pinckaers, S. (1995) *The Sources of Christian Ethics*. Washington, DC: Catholic University of America Press. Haidt, J. (2001) The emotional dog and its rational tail: a social intuitionist approach to moral judgment. *Psychological Review*, 108(4), 814–834. Health Professions Council of South Africa (2008) *Ethical Rules of Conduct for Practitioners Registered under the Health Professions Act* (Annexure 12, Psychology). John Paul II (1993) *Veritatis Splendor*. *Catechism of the Catholic Church*, 1749–1761.`,
+quiz:[
+ {q:"Which is a human act in Aquinas's sense?", o:["A sneeze","Deliberately helping a stranger","Digestion","A reflex jerk"], a:1, why:"Proceeding from reason and will."},
+ {q:"The three sources of morality are:", o:["Feeling, habit, outcome","Object, end, circumstances","Law, custom, desire","Intention, consequences, emotion"], a:1, why:"CCC 1750."},
+ {q:"The primary moral species of an act comes from its:", o:["End","Object","Circumstances","Consequences"], a:1, why:"ST I-II q.18 a.2."},
+ {q:"Giving alms to be admired is:", o:["Good because the object is good","Made evil by its end","Neutral","Good if large"], a:1, why:"A good act for an evil end."},
+ {q:"'Bonum ex integra causa' means:", o:["Any good element makes an act good","An act is good only if all its elements are good","Intentions alone matter","Consequences alone matter"], a:1, why:"Evil from any single defect."},
+ {q:"Circumstances can:", o:["Make an intrinsically evil act good","Increase or diminish goodness or evil","Never matter","Only matter legally"], a:1, why:"CCC 1754."},
+ {q:"An intrinsically evil act is one that:", o:["Has bad consequences","Is evil by its object regardless of intention and circumstances","Is illegal","Feels wrong"], a:1, why:"CCC 1756."},
+ {q:"In the principle of double effect, the bad effect must be:", o:["Intended","Foreseen but not intended, and not the means to the good","Larger than the good","Hidden"], a:1, why:"With proportionate reason."},
+ {q:"High-dose pain relief that may shorten a dying patient's life is accepted in Catholic teaching when:", o:["Death is intended","Death is foreseen but not intended","The family asks","It is cheap"], a:1, why:"CCC 2279."},
+ {q:"Veritatis Splendor rejected theories that:", o:["Value intentions","Deny that any act can be evil by its object alone","Value consequences at all","Use reason"], a:1, why:"Proportionalism and consequentialism."},
+ {q:"Trolley-problem research shows people distinguish:", o:["Nothing","Harm as a means versus harm as a side effect","Only numbers","Only emotions"], a:1, why:"Mirroring double effect."}],
+mem:{keys:[["Sources of morality","Object (primary), end, circumstances; all must be good (ST I-II q.18; CCC 1750)."],["The end doesn't justify the means","Intrinsically evil acts remain evil whatever the intention (CCC 1753, 1756; VS 80)."],["Double effect","Good act; bad effect foreseen not intended; not the means; proportionate reason."]],
+ cards:[["Give three examples of intrinsically evil acts.","Murder of the innocent, torture, lying (also perjury, blasphemy, adultery)."],["How can circumstances change an act's species?","E.g. stealing a consecrated object becomes sacrilege."],["Why can foreseen consequences add to an act's morality?","Because the agent accepted them knowingly (ST I-II q.20 a.5)."],["How does double effect help guilt-ridden clients?","It distinguishes outcomes intended from outcomes unintended, easing unwarranted guilt."]]}
+});
+
+L({id:"th-passions", title:"The passions: emotion in Aquinas", refs:"ST I-II q.22–25; q.77 a.6 · ST I q.81 a.2–3 · CCC 1762–1775 · Baars & Terruwe", mins:24,
+outcomes:["Explain what a passion is and why it involves bodily change","Explain the distinction between concupiscible and irascible passions and their objects","Explain the order of the passions and why love comes first","Explain the moral status of the passions against the Stoics","Distinguish antecedent and consequent passion and their effect on responsibility","Apply Baars and Terruwe's account of repression and affirmation","Explain the Church's teaching on the passions"],
+sections:[
+ {h:"What a passion is", body:`For Aquinas, *passio* has a broad sense, any receiving, and a strict sense: a movement of the **sensitive appetite** caused by the apprehension of good or evil, accompanied by a **bodily change** (ST I-II q.22 a.1–3). Fear involves trembling and pallor, anger a 'boiling of blood around the heart', love a certain expansion. Passions belong to the soul–body composite, which is why Aquinas says they are found more properly in the sensitive appetite than in the will.
+
+Several features match modern emotion science:
+
+- Passions follow an **apprehension** (appraisal) of something as good or bad.
+- They involve the **body** (physiology).
+- They are **tendencies** towards or away from objects (action readiness).
+- They can be **regulated** by reason.
+
+The **will** also has acts like love, joy and desire, but these are not passions in the strict sense because they are not movements of the sensory appetite and involve no necessary bodily change. Spiritual joy can coexist with physical pain.`},
+ {h:"Two families", body:`The sensory appetite has two powers (ST I q.81 a.2; I-II q.23 a.1):
+
+- The **concupiscible** appetite tends towards sensible good simply as pleasant, and away from sensible evil simply as harmful.
+- The **irascible** appetite tends towards good or away from evil insofar as it is **arduous**: difficult to obtain or avoid. Its name comes from *ira*, anger.
+
+Why two? Because animals need not only to seek the pleasant and avoid the painful, but also to **overcome obstacles** and fight enemies, sometimes accepting pain for the sake of the good. The irascible passions, Aquinas says, are the 'champion and defender' of the concupiscible: they rise up to remove what blocks the concupiscible appetite from its good (I q.81 a.2). They begin and end in the concupiscible: we hope for what we love and, having attained it, rejoice.`},
+ {h:"Eleven passions", body:`From these two families and two kinds of object (good and evil), considered as absent or present, Aquinas derives **eleven** passions (ST I-II q.23 a.4):
+
+**Concupiscible (good or evil simply)**:
+
+- Towards good in itself: **love** (*amor*); towards evil in itself: **hatred** (*odium*).
+- Towards an absent good: **desire** (*desiderium*); away from an absent evil: **aversion** (*fuga*).
+- In a present good: **joy** or pleasure (*delectatio, gaudium*); in a present evil: **sorrow** (*tristitia*).
+
+**Irascible (good or evil as difficult)**:
+
+- Towards a difficult absent good thought attainable: **hope**; thought unattainable: **despair**.
+- Towards a difficult absent evil to be overcome: **daring** (*audacia*); to be fled: **fear** (*timor*).
+- Against a difficult present evil: **anger** (*ira*), which has no contrary.
+
+The structure is a precise appraisal taxonomy: whether something is good or bad, present or absent, easy or difficult, attainable or not, determines the emotion. Modern appraisal theories (Scherer, Roseman) arrive at similar dimensions.`},
+ {h:"Order and root", body:`There is an **order** among the passions (ST I-II q.25). **Love** is the first, the root of all others (q.25 a.2): all the other passions presuppose love of some good. We desire what we love when absent; rejoice in it when present; hate what opposes it; fear its loss; hope to attain it; are angry at what blocks it. Even hatred is caused by love (q.29 a.2).
+
+Of the concupiscible passions, **joy** is the end, since it rests in the good attained. Of the irascible passions, **hope** is first, since it is closest to the good.
+
+Clinically, this means every emotion can be traced back to what a person loves. Behind anxiety is a love threatened; behind anger, a love obstructed; behind grief, a love lost. Asking 'What do you love that this feeling is protecting?' is often illuminating.`},
+ {h:"Good or bad?", body:`The **Stoics** held that passions are diseases of the soul, to be eliminated; the wise man is free of them (*apatheia*). Aquinas sides with the **Peripatetics**: passions in themselves are neither good nor evil morally; they become good when **moderated by reason** and evil when they escape reason (ST I-II q.24 a.2).
+
+He goes further: it belongs to the **perfection** of moral good that a person be moved towards the good not only by the will but also by the sensitive appetite (q.24 a.3). The virtuous person not only does the right thing but **feels** rightly: grieves at what is sad, is angry at injustice, rejoices in the good. Jesus wept, felt anger in the Temple and sorrow in Gethsemane.
+
+**Antecedent and consequent passion** (q.24 a.3 ad 1; q.77 a.6):
+
+- **Antecedent** passion arises before reason's judgement and can cloud it. It **diminishes** responsibility, since it reduces deliberation, but it can also diminish the merit of a good act done only from feeling.
+- **Consequent** passion follows reason's judgement, either by overflow from an intense will or by deliberate choice. It **increases** the goodness or evil of an act, as when someone deliberately rouses compassion to help more generously.`},
+ {h:"Where this meets psychology", kind:"ev", body:`- **Appraisal theory and emotion structure**: as above, Aquinas's dimensions (good/bad, present/absent, easy/difficult, attainable/not) anticipate modern appraisal dimensions.
+- **Approach and avoidance**: the concupiscible–irascible division parallels systems of reward-seeking and threat- or obstacle-oriented motivation.
+- **Emotion regulation**: political rule of the passions corresponds to reappraisal and acceptance rather than suppression.
+- **Moral emotions**: Aquinas's view that virtue includes rightly ordered feeling fits research on empathy, guilt and moral emotions as motivators of good behaviour.`},
+ {h:"Baars and Terruwe", kind:"cl", body:`Dutch psychiatrists **Anna Terruwe** and **Conrad Baars** built a clinical theory on Aquinas. Their key ideas:
+
+- **Repression** of emotions, by fear or by misguided moral effort ('a good Christian never feels angry'), does not eliminate them but drives them underground, producing neurotic symptoms. Aquinas's 'political' rule means emotions should be acknowledged and guided, not suppressed.
+- **Affirmation**: human beings need to be affirmed, to receive from another the experience of being good and lovable. Without it, they described **emotional deprivation disorder**, marked by insecurity and an inability to feel loved. Healing comes through authentic, affirming relationships.
+
+Baars and Terruwe's specific diagnostic category is not recognised in DSM-5-TR, and their work has little controlled research behind it. But their central insight, that emotions must be integrated rather than repressed, matches mainstream evidence on emotion suppression and attachment, and it is a good model of Thomistic thought applied clinically.`},
+ {h:"The heart of Christ", kind:"th", body:`The Gospels show Christ with the full range of passions: compassion for the crowd, anger at hypocrisy, grief at Lazarus's tomb, anguish in Gethsemane. Aquinas teaches that Christ had true passions, perfectly subject to reason (ST III q.15 a.4–9). Devotion to the Sacred Heart honours a human heart that felt everything, rightly.`}
+],
+theo:{h:"The Church on the passions, and Christ's human emotions", body:`**The texts.** In ST I-II q.24 a.2, the objections invoke Stoic arguments: passions are 'diseases of the soul' (Cicero), and every movement contrary to reason is evil. Aquinas answers that the Stoics did not distinguish the senses and intellect, and so treated passions as movements of the will contrary to reason. If passions are considered as movements of the sensitive appetite, they are not evil in themselves, but are good or evil insofar as they are subject or not to reason. He concludes that the Peripatetic view is correct.
+
+**The Catechism.** The *Catechism* devotes an article to the passions, following Aquinas: 'The term "passions" refers to the affections or feelings. By his emotions man intuits the good and suspects evil' (CCC 1763). 'The passions are natural components of the human psyche; they form the passageway and ensure the connection between the life of the senses and the life of the mind' (CCC 1764). 'The most fundamental passion is love, aroused by the attraction of the good' (CCC 1765). 'In themselves passions are neither good nor evil' (CCC 1767). 'Strong feelings are not decisive for the morality or the holiness of persons; they are simply the inexhaustible reservoir of images and affections in which the moral life is expressed' (CCC 1768). 'Moral perfection consists in man's being moved to the good not by his will alone, but also by his "heart"' (CCC 1770).
+
+**Christ's passions.** Aquinas asks whether Christ had passions such as sorrow, fear and anger (ST III q.15 a.6–9). He answers yes, but with three differences from ours: in Christ they never tended towards anything unlawful, never preceded reason's judgement, and never drew reason after them. They were 'propassions', fully human but perfectly ordered. The Church celebrates this in the devotion to the **Sacred Heart**: Pius XII's *Haurietis Aquas* (1956) teaches that Christ's human heart is a symbol of his love, divine and human, including his human emotions.
+
+**Why it matters for a psychologist.** Christian faith does not ask for emotional numbness. It asks for integration: feelings acknowledged, understood and ordered by reason and love. That vision supports emotion-focused and acceptance-based therapies and warns against any spirituality that treats feelings as the enemy.`,
+ terms:[["Apatheia","The Stoic ideal of freedom from passion, rejected by Aquinas."],["Antecedent and consequent passion","Passion before reason's judgement (diminishes responsibility) versus after it (increases goodness or evil)."],["Propassion","Christ's passions, fully human but never preceding or overpowering reason (ST III q.15)."],["Sacred Heart","Devotion to Christ's human heart as symbol of his divine and human love (Haurietis Aquas, 1956)."]],
+ read:"ST I-II q.22 a.3; q.23 a.4; q.24 a.2–3; q.25 a.2; ST III q.15 a.4–9; CCC 1762–1775"},
+terms:[["Passion (strict sense)","A movement of the sensitive appetite caused by apprehension of good or evil, with bodily change."],["Concupiscible appetite","Tends to sensible good as pleasant and away from evil as harmful."],["Irascible appetite","Tends to good or away from evil as arduous; champion of the concupiscible."],["The eleven passions","Love, hatred, desire, aversion, joy, sorrow; hope, despair, daring, fear, anger."],["Love as first passion","All passions presuppose love of some good (ST I-II q.25 a.2)."],["Repression (Baars and Terruwe)","Driving emotions out of awareness by fear or misguided effort, causing symptoms."],["Affirmation","Receiving from another the experience of being good and lovable."]],
+sources:`Aquinas, *Summa Theologiae* I q.81; I-II q.22–25, q.77; III q.15. Lombardo, N.E. (2011) *The Logic of Desire: Aquinas on Emotion*. Washington, DC: Catholic University of America Press. Miner, R. (2009) *Thomas Aquinas on the Passions*. Cambridge: Cambridge University Press. Baars, C.W. & Terruwe, A.A. (2002) *Healing the Unaffirmed*, rev. edn. New York: Alba House. Pius XII (1956) *Haurietis Aquas*. *Catechism of the Catholic Church*, 1762–1775.`,
+quiz:[
+ {q:"A passion in the strict sense is a movement of the:", o:["Will","Sensitive appetite, with bodily change","Intellect","Vegetative power"], a:1, why:"ST I-II q.22."},
+ {q:"The irascible appetite concerns good or evil as:", o:["Pleasant","Arduous or difficult","Spiritual","Past"], a:1, why:"Champion of the concupiscible."},
+ {q:"How many passions does Aquinas list?", o:["Six","Eight","Eleven","Twelve"], a:2, why:"Six concupiscible, five irascible."},
+ {q:"Which passion has no contrary?", o:["Fear","Hope","Anger","Love"], a:2, why:"ST I-II q.23 a.3."},
+ {q:"Towards a difficult absent good thought unattainable, the passion is:", o:["Hope","Despair","Fear","Sorrow"], a:1, why:"An irascible passion."},
+ {q:"The first and root of all passions is:", o:["Joy","Fear","Love","Hope"], a:2, why:"ST I-II q.25 a.2."},
+ {q:"Against the Stoics, Aquinas held that passions:", o:["Are always evil","Are good when moderated by reason","Should be eliminated","Are irrelevant to morality"], a:1, why:"ST I-II q.24 a.2."},
+ {q:"Antecedent passion:", o:["Increases responsibility","Diminishes responsibility by clouding judgement","Follows reason","Is always sinful"], a:1, why:"ST I-II q.77 a.6."},
+ {q:"Baars and Terruwe warned against:", o:["Feeling emotions","Repressing emotions","Affirming others","Therapy"], a:1, why:"Repression drives emotions underground."},
+ {q:"CCC 1767 teaches that passions in themselves are:", o:["Good","Evil","Neither good nor evil","Sinful"], a:2, why:"Their moral quality depends on reason and will."},
+ {q:"For Aquinas, Christ's passions:", o:["Were absent","Were true but never preceded or overpowered reason","Were only apparent","Were sinful"], a:1, why:"'Propassions' (ST III q.15)."}],
+mem:{keys:[["Passion","Movement of sensitive appetite after appraisal of good or evil, with bodily change (ST I-II q.22)."],["Eleven passions","Concupiscible: love, hatred, desire, aversion, joy, sorrow. Irascible: hope, despair, daring, fear, anger."],["Moral value","Good when ruled by reason; virtue includes feeling rightly (ST I-II q.24; CCC 1767–1770)."]],
+ cards:[["Why does Aquinas posit an irascible appetite?","To overcome obstacles and fight what blocks the good, sometimes accepting pain."],["How can 'What do you love?' help in therapy?","Every emotion presupposes a love threatened, obstructed, attained or lost."],["Distinguish antecedent and consequent passion.","Before judgement (diminishes responsibility) versus after it (increases goodness or evil)."],["What is emotional deprivation disorder (Baars and Terruwe)?","A proposed condition from lack of affirmation; not in DSM-5-TR."]]}
+});
+
+L({id:"th-eleven", title:"The eleven passions, one by one", refs:"ST I-II q.26–48 · Lombardo (2011) · CCC 1765", mins:24,
+outcomes:["Explain Aquinas's account of love: its kinds, causes and effects","Explain pleasure and sorrow, including Aquinas's remedies for sorrow","Explain hope and despair, fear and daring","Explain anger, its causes and its relation to justice","Relate each passion to modern emotion research and clinical practice","Explain the theological virtues that perfect hope and love"],
+sections:[
+ {h:"Love, hatred, desire and aversion", body:`**Love** (q.26–28) is the first passion: the appetite's affinity or 'complacency' in a good. Aquinas distinguishes:
+
+- **Love of friendship** (*amor amicitiae*): willing good **to** someone for their own sake.
+- **Love of concupiscence** (*amor concupiscentiae*): loving something as good **for** oneself or another (q.26 a.4). We love wine with concupiscence; we love a friend with friendship. Love of concupiscence is not bad; it is ordered to love of friendship.
+
+The **causes** of love (q.27) are the **good** (the proper object), **knowledge** (we cannot love what we do not know in some way) and **likeness** (similarity, a.3). Love's **effects** (q.28) include **union**, **mutual indwelling** (the beloved is 'in' the lover's mind and will), **ecstasy** (being 'carried out of oneself') and **zeal** (intense love resists what opposes the beloved; jealousy is a form of it).
+
+**Hatred** (q.29) is dissonance with what is apprehended as contrary to the good one loves; it is caused by love and is always weaker than love. **Desire** (q.30) is love of an absent good; **natural desires** are limited, while desires arising from reason's apprehension can become infinite. **Aversion** (*fuga*) is the movement away from an absent evil.`},
+ {h:"Pleasure and sorrow", body:`**Pleasure** or **joy** (q.31–34) is rest of the appetite in a good attained. **Bodily** pleasure follows sensory goods; **spiritual** joy follows goods grasped by reason, and Aquinas says spiritual pleasures are greater in themselves, though bodily pleasures are more intensely felt because they are more familiar and are sought as remedies for pain (q.31 a.5). Pleasure is caused by operation, by the presence of a good, by hope and memory, by doing good to others and by wonder (q.32). Pleasure is good when it is rest in a true good (q.34).
+
+**Sorrow** (*tristitia*, q.35–39) is the appetite's reaction to a present evil. Sorrow is the passion that most harms the body (q.37 a.4). It can weigh down the mind, sometimes to the point of 'torpor', and when it causes despair it is especially dangerous.
+
+Aquinas offers five **remedies for sorrow** (q.38), remarkable for their psychological realism:
+
+1. **Any pleasure** relieves sorrow, as rest relieves weariness.
+2. **Tears and groans**: expressing sorrow relieves it, while sorrow 'shut up within' grows worse.
+3. **The sympathy of friends**: shared sorrow is lighter.
+4. **Contemplation of truth**: understanding and wonder lift the mind.
+5. **Sleep and baths**: bodily remedies restore the body's normal state.
+
+These correspond closely to modern recommendations for low mood: behavioural activation, emotional expression, social support, meaning-making and self-care.`},
+ {h:"Hope and despair", body:`**Hope** (q.40) is a movement towards a **future, difficult but possible** good. Aquinas lists four conditions: the object must be good, future, arduous and possible. Hope is caused by whatever makes a good seem possible: our own power, the help of others, and **experience** (which can increase hope by showing us what we can do, or decrease it by showing difficulties). Youth and drunkenness abound in hope (q.40 a.6), as studied in PSY 201. Hope **helps action**: it makes us work harder.
+
+**Despair** arises when a difficult good seems impossible. It withdraws the appetite from the good. Clinically, **hopelessness** is one of the strongest psychological predictors of suicide, and C.R. Snyder's **hope theory** describes hope as goals plus **pathways** (perceived routes) and **agency** (perceived capacity), very close to Aquinas's 'possible through one's own power or another's help'.`},
+ {h:"Fear and daring", body:`**Fear** (q.41–44) is a movement away from a **future evil** that is difficult to resist. Its object is a future, arduous evil that one cannot easily overcome. We fear most what is sudden, irremediable and close. Fear **contracts**: physically (blood withdraws to the centre, trembling) and psychologically (it narrows attention). Moderate fear can make us take counsel; excessive fear disturbs reason and hinders action (q.44 a.2, 4).
+
+**Daring** or **courage** (*audacia*, q.45) moves **against** a difficult future evil, supported by hope of victory. It is caused by things that increase hope or diminish fear: strength, experience, allies, a sense of being in the right. Aquinas notes that the daring are often 'more eager at the start' but may falter in the midst of danger, whereas the **brave** (who act from the virtue of fortitude, not mere passion) are steady (q.45 a.4).
+
+Fear and daring are the passions regulated by the virtue of **fortitude**. Exposure therapy, in Thomistic terms, trains daring and moderates fear by building experience of mastery.`},
+ {h:"Anger", body:`**Anger** (q.46–48) is a movement towards **vengeance** (punishment) for an injury, perceived as unjust. It is a complex passion: it combines **sorrow** at the injury, **desire** for vengeance and **hope** of achieving it (q.46 a.1–2). It has no contrary passion.
+
+The **cause** of anger is a **slight** (*parvipensio*): being treated with contempt, by disdain, by spiteful obstruction or by insult (q.47 a.2). We are most angry at those who should honour us, and at people who seem to belittle what we value. Aquinas notes that anger is related to **justice**: it seeks to restore a just order, and so involves reason in a way other passions do not (q.46 a.4). Even so, anger 'hinders the use of reason' when it becomes intense (q.48 a.3).
+
+Modern research converges: anger is triggered especially by appraisals of **other-blame** and **unfairness**, and hostile attribution bias predicts aggression (PSY 203). Anger can motivate justice and constructive confrontation, or erupt destructively. The virtue governing it is **meekness** (*mansuetudo*).`},
+ {h:"Where this meets psychology", kind:"ev", body:`- **Grief**: Aquinas's remedies for sorrow anticipate evidence that social support, emotional expression and meaning-making help bereaved people, and that suppression and isolation make things worse.
+- **Hope theory**: Snyder's pathways and agency map onto Aquinas's 'possible through one's own or another's power'. Hope interventions are being studied for depression and in health psychology.
+- **Fear and exposure**: courage built through mastery experiences is how exposure and self-efficacy work.
+- **Anger management**: CBT for anger targets appraisals of slight and unfairness, exactly Aquinas's causes, and trains proportion.`},
+ {h:"For students", kind:"pr", body:`Identify the passion and its Thomistic object:
+
+- A student feels a surge of energy as she starts a hard but achievable assignment. (**Hope**: future, arduous, possible good.)
+- A man is furious because a colleague mocked his work in a meeting. (**Anger** caused by a **slight**.)
+- A widow weeps and finds relief in her sister's company. (**Sorrow**, relieved by **tears** and **sympathy of friends**.)
+- A boy freezes before a large dog. (**Fear**: future, arduous evil.)
+
+**Explain:** why does Aquinas say anger is a 'complex' passion?`},
+ {h:"The passions transformed", kind:"th", body:`Grace does not abolish the passions but elevates them: the infused virtue of **hope** lifts natural hope towards eternal life; **charity** perfects love; the gift of **fear of the Lord** transforms servile fear into reverent love. The passions become the energy of holiness.`}
+],
+theo:{h:"Hope, love and fear transformed by grace", body:`**Hope as a theological virtue.** Natural hope aims at a difficult possible good by one's own or another's power. The **theological virtue of hope** aims at the supreme difficult good, eternal happiness with God, relying on God's help (ST II-II q.17 a.1–2). Aquinas notes its object is arduous indeed: no creature can reach it by its own power. Its opposites are **despair**, which judges God's mercy unattainable, and **presumption**, which expects salvation without conversion or God's help (q.20–21). The *Catechism*: 'Hope is the theological virtue by which we desire the kingdom of heaven and eternal life as our happiness, placing our trust in Christ's promises and relying not on our own strength, but on the help of the grace of the Holy Spirit' (CCC 1817). Benedict XVI's *Spe Salvi* (2007) taught that 'the one who has hope lives differently'.
+
+**Love perfected by charity.** **Charity** is friendship with God (ST II-II q.23 a.1), loving God above all for his own sake and our neighbour for God's sake (CCC 1822). Aquinas's psychology of love of friendship becomes, in grace, a share in God's own love. Love of neighbour includes love of enemies (q.25 a.8).
+
+**Fear transformed.** Aquinas distinguishes **servile fear**, fear of punishment, from **filial fear**, the fear of offending or being separated from one we love (ST II-II q.19 a.2). 'Perfect love casts out fear' (1 John 4:18) refers to servile fear; filial fear grows with love. The gift of **fear of the Lord** is reverent awe before God's greatness.
+
+**Anger and justice.** The Church teaches that anger as a desire for revenge is gravely sinful when it seeks the death or serious injury of another, but 'it is praiseworthy to impose restitution to correct vices and maintain justice' (CCC 2302). Righteous anger is possible, like Christ cleansing the Temple, but it must be ordered by reason and love.
+
+**Why it matters for a psychologist.** Clinical hopelessness and spiritual despair are different but can interact. A depressed Catholic client may experience inability to hope as a spiritual failure; recognising that despair as a symptom diminishes responsibility (CCC 1735) and that hope can be supported psychologically and spiritually is pastorally and clinically important.`,
+ terms:[["Theological hope","The virtue by which we desire eternal life, relying on God's help (CCC 1817)."],["Presumption","Hoping for salvation without conversion or God's help; opposed to hope."],["Servile and filial fear","Fear of punishment versus fear of offending one we love."],["Charity","Friendship with God; loving God above all and neighbour for God's sake (ST II-II q.23)."]],
+ read:"ST II-II q.17 a.1–2; q.19 a.2; q.20–21; q.23 a.1; CCC 1817–1822, 2302; Spe Salvi 2"},
+terms:[["Love of friendship / concupiscence","Willing good to someone for their sake versus loving something as good for someone."],["Effects of love","Union, mutual indwelling, ecstasy, zeal (ST I-II q.28)."],["Remedies for sorrow","Pleasure, tears, sympathy of friends, contemplation of truth, sleep and baths (q.38)."],["Four conditions of hope","Good, future, arduous, possible."],["Daring (audacia)","Movement against a difficult future evil, supported by hope."],["Slight (parvipensio)","Contempt or belittlement, the cause of anger (q.47 a.2)."],["Meekness","The virtue moderating anger."]],
+sources:`Aquinas, *Summa Theologiae* I-II q.26–48; II-II q.17–23. Lombardo, N.E. (2011) *The Logic of Desire: Aquinas on Emotion*. Washington, DC: Catholic University of America Press. Snyder, C.R. (2002) Hope theory: rainbows in the mind. *Psychological Inquiry*, 13(4), 249–275. Benedict XVI (2007) *Spe Salvi*. *Catechism of the Catholic Church*, 1817–1829, 2302.`,
+quiz:[
+ {q:"Willing good to someone for their own sake is:", o:["Love of concupiscence","Love of friendship","Desire","Zeal"], a:1, why:"ST I-II q.26 a.4."},
+ {q:"Which is NOT a cause of love for Aquinas?", o:["The good","Knowledge","Likeness","Fear"], a:3, why:"ST I-II q.27."},
+ {q:"Which is NOT one of the effects of love?", o:["Union","Mutual indwelling","Despair","Zeal"], a:2, why:"Union, indwelling, ecstasy, zeal."},
+ {q:"Which passion does Aquinas say most harms the body?", o:["Joy","Sorrow","Hope","Love"], a:1, why:"ST I-II q.37 a.4."},
+ {q:"Which is one of Aquinas's remedies for sorrow?", o:["Isolation","The sympathy of friends","Suppression","Anger"], a:1, why:"Also tears, pleasure, truth, sleep and baths."},
+ {q:"Hope's object is a good that is:", o:["Present and easy","Future, arduous and possible","Past","Impossible"], a:1, why:"ST I-II q.40."},
+ {q:"Snyder's hope theory involves goals plus:", o:["Fear and anger","Pathways and agency","Pleasure and pain","Memory and imagination"], a:1, why:"Close to Aquinas's 'possible'."},
+ {q:"For Aquinas, the cause of anger is:", o:["Hunger","A slight or contempt","Fatigue","Boredom"], a:1, why:"ST I-II q.47 a.2."},
+ {q:"Anger is complex because it combines:", o:["Love and joy","Sorrow, desire for vengeance and hope","Fear and despair","Nothing"], a:1, why:"ST I-II q.46."},
+ {q:"Fear of offending one we love is:", o:["Servile fear","Filial fear","Despair","Daring"], a:1, why:"ST II-II q.19 a.2."},
+ {q:"CCC 2302 teaches that anger:", o:["Is always sinful","Is sinful as a desire for revenge seeking grave harm, but correction for justice can be praiseworthy","Is never sinful","Is irrelevant"], a:1, why:"Ordered by justice."}],
+mem:{keys:[["Love","Friendship vs concupiscence; caused by good, knowledge, likeness; effects: union, indwelling, ecstasy, zeal."],["Remedies for sorrow","Pleasure, tears, friends' sympathy, contemplation of truth, sleep and baths (ST I-II q.38)."],["Hope, fear, anger","Hope: future, arduous, possible good; fear: future arduous evil; anger: response to a slight (q.40–48)."]],
+ cards:[["How do Aquinas's remedies for sorrow match modern advice?","Behavioural activation, emotional expression, social support, meaning-making, self-care."],["What increases daring for Aquinas?","Whatever increases hope or reduces fear: strength, experience, allies, being in the right."],["What is the difference between despair and presumption?","Judging God's mercy unattainable versus expecting salvation without conversion."],["Why is anger related to justice?","It seeks to restore a just order after a perceived unjust injury."]]}
+});
+
+});
+
+A.pack("academy", A => {
+/* PHI 201 at degree depth, part 2: habits, virtue, natural law and grace. */
+const L = o => { A.lessons[o.id] = Object.assign({track:"thomist"}, o); };
+
+L({id:"th-habits", title:"Habits: second nature", refs:"ST I-II q.49–54 · CCC 1804, 1865 · Wood & Neal (2007)", mins:23,
+outcomes:["Define habit (habitus) and explain why humans need habits","Explain in which powers habits exist","Explain how habits are caused, increased, diminished and destroyed","Distinguish good and bad habits (virtues and vices)","Compare the Thomistic concept with modern habit research","Explain the theology of vice, sin and the healing of habits"],
+sections:[
+ {h:"What a habit is", body:`A **habit** (*habitus*) is a stable quality by which a power is well or badly disposed to act (ST I-II q.49 a.1–3). The word comes from *habere*, to have: a habit is something one 'has', a settled way of being.
+
+Thomistic habits differ from the everyday sense of 'habit' as an automatic routine. A habit in Aquinas's sense:
+
+- Disposes a **power** to act readily, easily and pleasurably in a certain way.
+- Is **stable** but not unchangeable: 'difficult to remove' (*difficile mobilis*).
+- Can be **intellectual** (knowledge, skill, prudence) or **moral** (justice, temperance), **good** (virtue) or **bad** (vice).
+- Does not eliminate freedom; it perfects it. The skilled pianist is not less free for being able to play easily; she is free to play what she could not play before.
+
+Why do we need habits (q.49 a.4)? Because human powers are open to many possibilities. A stone needs no habit; it always falls. But reason and will can go many ways, so they need dispositions that make good action **prompt**, **easy** and **joyful**. Habits are how a free nature becomes reliably good.`},
+ {h:"Where habits exist", body:`Habits exist in powers that can be determined in various ways (ST I-II q.50):
+
+- **Not in the body** as such, except insofar as the body is disposed to serve the soul (health, beauty are dispositions rather than habits in the full sense).
+- **In the sensitive powers** insofar as they act at the command of reason (q.50 a.3). Animals can be trained, but only in humans can the sensitive appetite have virtues, such as temperance and fortitude in the concupiscible and irascible appetites.
+- **In the intellect**: knowledge (*scientia*), understanding of principles, wisdom, art and prudence.
+- **In the will**: justice, and in grace, charity.
+
+This means that both thinking and feeling can be formed. Emotional patterns are not fixed temperaments only; they can become habits of virtue.`},
+ {h:"How habits are caused", body:`Habits arise from three sources (ST I-II q.51):
+
+- **Nature**: some dispositions are partly natural, as when temperament inclines a person to gentleness, or the intellect naturally grasps first principles (a.1).
+- **Acts**: most habits are caused by **repeated acts** (a.2–3). A single act may suffice in the intellect, if a demonstration is compelling; but the sensitive powers, which are bodily, need **many** acts, because 'the reason cannot overcome the appetite at one stroke'.
+- **God**: some habits are **infused** directly by God, notably the theological virtues (a.4).
+
+**Increase** (q.52): habits grow in **intensity** not by addition of new acts mechanically, but by greater participation. An act more intense than the habit increases it; acts weaker than the habit do not increase it and may even prepare its decrease (q.52 a.3). Doing a virtue half-heartedly does not strengthen it.
+
+**Decrease and corruption** (q.53): habits are weakened or destroyed by **contrary acts** (a.1) and by **cessation** of acts (a.3). Knowledge fades through disuse, especially when contrary images arise; moral virtues decay when we stop exercising them and allow contrary passions to grow. As Aristotle said, 'the lack of exercise is the cause of the dissolution of many friendships'.`},
+ {h:"Virtues and vices", body:`Habits are distinguished by their objects and by whether they agree with nature (q.54). A **good** habit, disposing to acts fitting human nature and reason, is a **virtue**; a **bad** habit, disposing to acts against reason, is a **vice**.
+
+A **vice** is not merely occasional wrongdoing but a settled disposition. Aquinas teaches that vices, like virtues, make their acts easy and pleasant, which is why they are hard to give up; yet a vicious person does not lose freedom entirely, and vices can be corrected by contrary acts and by grace.
+
+The traditional **capital vices** (often called the seven deadly sins) are pride (or vainglory), avarice, envy, wrath, lust, gluttony and sloth (*acedia*). Aquinas calls them 'capital' because other sins arise from them as from a head (I-II q.84 a.3–4). Each is a disordered love: of one's own excellence, of wealth, of pleasure, and so on.`},
+ {h:"Where this meets psychology", kind:"ev", body:`Modern habit research studies a narrower phenomenon: behaviours automatically triggered by context cues after repetition. Wood and Neal (2007) describe habits as learned dispositions to repeat past responses, triggered by features of the context in which they were performed, operating with little conscious intention.
+
+Parallels with Aquinas:
+
+- **Repetition** forms habits; **cessation** and **contrary practice** weaken them.
+- **Context** matters: Aquinas notes that contrary images and circumstances erode habits; modern research shows that changing context (moving house, a new job) disrupts old habits and is an opportunity to form new ones.
+- **Ease and pleasure**: both traditions note that habits make actions effortless; Aquinas adds that virtue makes good actions **joyful**.
+
+Differences: Aquinas's habits include intelligent, flexible dispositions such as prudence, not just automatic responses. A Thomistic virtue is not a reflex but a reliable capacity to act well **with** reason, adapting to circumstances. Research on **expertise** (deliberate practice) is closer to this richer concept.`},
+ {h:"Habits in treatment", kind:"cl", body:`Much psychotherapy is habit change:
+
+- **Behavioural activation** builds habits of rewarding activity in depression.
+- **Exposure** builds habits of approach instead of avoidance.
+- **Habit reversal training** treats tics and body-focused repetitive behaviours by building a competing response.
+- **Relapse prevention** in addiction treatment anticipates that old habits are 'difficult to remove' and can be revived by cues, much as Aquinas warns that habits are weakened, not instantly destroyed.
+
+Aquinas's principle that weak acts do not strengthen a habit supports full engagement: half-hearted exposure, or 'trying' without commitment, may not build the new disposition. And his insistence that sensitive habits need many acts supports patience: change takes practice, not just insight.`},
+ {h:"Second nature", kind:"th", body:`Aristotle called habit a 'second nature'; Augustine wrote of how 'the chain of habit' held him back from conversion until grace broke it (*Confessions* VIII.5). Aquinas holds both: we form our character by our acts, and grace can heal what our acts have bound. Every day's choices are small acts of self-creation under God.`}
+],
+theo:{h:"Vice, sin and the healing of habits", body:`**The definition (ST I-II q.49 a.1).** Aquinas places habit in the first species of **quality**, one of Aristotle's categories, and defines it, following Aristotle, as 'a disposition whereby that which is disposed is well or ill disposed, either in regard to itself or in regard to another'. In a.4 he asks whether habits are necessary, answering that they are needed where a subject is in potency to many things and can be disposed in various ways, as human powers are.
+
+**Sin and vice.** The *Catechism* teaches that sin 'creates a proclivity to sin; it engenders vice by repetition of the same acts. This results in perverse inclinations which cloud conscience and corrupt the concrete judgement of good and evil. Thus sin tends to reproduce itself and reinforce itself' (CCC 1865). It lists the capital sins: pride, avarice, envy, wrath, lust, gluttony and sloth or acedia (CCC 1866), naming them, with St John Cassian and St Gregory the Great, as sources of other sins.
+
+**Acquired and infused habits.** Human virtues 'are acquired by education, by deliberate acts and by a perseverance ever-renewed in repeated efforts' (CCC 1804). Aquinas also teaches that God infuses some habits directly (ST I-II q.51 a.4): the theological virtues, and with charity, infused moral virtues that direct us to our supernatural end (q.63 a.3). The Council of Trent taught that justifying grace is truly infused into the soul (Decree on Justification, ch. 7).
+
+**Healing.** Grace heals the wounds of sin, but often gradually, working through our cooperation. Aquinas notes that after conversion, a person may still feel difficulty in acting well, because acquired vicious dispositions remain until they are worn down by contrary acts (ST I-II q.65 a.3 ad 2). This is pastorally and clinically important: a person may be sincerely converted and still struggle with old habits, and the struggle is not proof of insincerity.
+
+**Why it matters for a psychologist.** Christian anthropology sees character as formed by repeated choices, wounded by sin and healed by grace with human cooperation. That matches what psychology knows about habit and change, and it supplies hope: no habit is beyond change, but change requires both grace and practice.`,
+ terms:[["Habitus","A stable quality disposing a power to act well or badly; difficult to remove."],["Capital vices","Pride, avarice, envy, wrath, lust, gluttony, sloth (CCC 1866); sources of other sins."],["Acedia","Spiritual sloth: sorrow or boredom regarding spiritual good."],["Infused habit","A habit given directly by God, such as the theological virtues."]],
+ read:"ST I-II q.49 a.1, a.4; q.50 a.3; q.51 a.2–4; q.52 a.3; q.53 a.1, a.3; q.65 a.3 ad 2; CCC 1803–1811, 1865–1869"},
+terms:[["Habit (habitus)","A stable disposition making acts prompt, easy and pleasant."],["Difficile mobilis","'Difficult to remove': the stability of habits."],["Intensity of habit","Increased by acts more intense than the habit, not by weak acts (q.52 a.3)."],["Cessation","Ceasing to act, which weakens habits (q.53 a.3)."],["Virtue and vice","Good and bad habits."],["Context-cued habit","Modern concept: behaviour automatically triggered by contexts after repetition."],["Relapse prevention","Treatment strategy anticipating the revival of old habits."]],
+sources:`Aquinas, *Summa Theologiae* I-II q.49–54, q.84. Wood, W. & Neal, D.T. (2007) A new look at habits and the habit–goal interface. *Psychological Review*, 114(4), 843–863. Ericsson, K.A., Krampe, R.T. & Tesch-Römer, C. (1993) The role of deliberate practice in the acquisition of expert performance. *Psychological Review*, 100(3), 363–406. Augustine, *Confessions* VIII.5. *Catechism of the Catholic Church*, 1803–1811, 1865–1869.`,
+quiz:[
+ {q:"A Thomistic habit is best defined as:", o:["An automatic reflex","A stable quality disposing a power to act well or badly","A feeling","A single act"], a:1, why:"ST I-II q.49."},
+ {q:"Why do humans need habits (q.49 a.4)?", o:["Their powers are fixed","Their powers are open to many possibilities","Habits remove freedom","God requires them"], a:1, why:"Habits make good action reliable."},
+ {q:"Can the sensitive appetite have virtues?", o:["No","Yes, insofar as it obeys reason","Only in animals","Only after death"], a:1, why:"q.50 a.3; temperance and fortitude."},
+ {q:"The sensitive powers need many acts to form a habit because:", o:["They are spiritual","Reason cannot overcome the appetite at one stroke","They are weak","They are angelic"], a:1, why:"q.51 a.3."},
+ {q:"According to q.52 a.3, half-hearted acts:", o:["Strongly increase a habit","Do not increase it and may prepare its decrease","Have no relation to habits","Destroy all habits"], a:1, why:"Intensity matters."},
+ {q:"Habits are weakened by:", o:["Contrary acts and cessation","More practice","Prayer only","Sleep"], a:0, why:"q.53."},
+ {q:"Which is NOT a capital vice?", o:["Pride","Avarice","Anxiety","Sloth"], a:2, why:"CCC 1866."},
+ {q:"Wood and Neal describe modern habits as:", o:["Deliberate choices","Dispositions triggered by context cues after repetition","Virtues","Genetic traits"], a:1, why:"Psychological Review, 2007."},
+ {q:"How do Thomistic virtues differ from automatic habits?", o:["They are less stable","They are intelligent dispositions acting with reason","They are innate","They are unconscious"], a:1, why:"Like prudence and expertise."},
+ {q:"CCC 1865 teaches that sin:", o:["Has no lasting effect","Tends to reproduce itself and engender vice","Is only external","Strengthens virtue"], a:1, why:"Repetition forms vice."},
+ {q:"Aquinas explains continued struggle after conversion by:", o:["Insincerity","Acquired vicious dispositions that remain until worn down","Lack of grace","Fate"], a:1, why:"ST I-II q.65 a.3 ad 2."}],
+mem:{keys:[["Habit","Stable quality making acts prompt, easy, pleasant; in sensitive powers, intellect and will (ST I-II q.49–50)."],["Formation","By nature, repeated acts (many for sensitive powers), God; increased by intense acts; weakened by contrary acts and cessation (q.51–53)."],["Vice and healing","Sin engenders vice (CCC 1865); grace heals with our cooperation; old habits may remain (q.65 a.3 ad 2)."]],
+ cards:[["Why does a habit perfect rather than reduce freedom?","It enables acts one could not do before, readily and well."],["List the capital vices.","Pride, avarice, envy, wrath, lust, gluttony, sloth."],["Why does changing context help habit change?","Old habits are cued by context; new contexts disrupt them."],["What does 'difficile mobilis' mean clinically?","Old habits persist and can revive; relapse prevention is needed."]]}
+});
+
+L({id:"th-virtue", title:"Virtue: the shape of a good life", refs:"ST I-II q.55–67 · CCC 1803–1845 · Peterson & Seligman (2004)", mins:25,
+outcomes:["Define virtue and explain Augustine's definition as Aquinas uses it","Distinguish intellectual, moral and theological virtues","Explain the four cardinal virtues and their parts","Explain the doctrine of the mean","Explain the connection of the virtues through prudence and charity","Explain the gifts of the Holy Spirit","Compare Thomistic virtue with positive psychology's character strengths"],
+sections:[
+ {h:"What virtue is", body:`A **virtue** is a good **operative habit**: a stable disposition to act well (ST I-II q.55 a.1–3). Aquinas adopts a definition gathered from Augustine: virtue is 'a good quality of the mind, by which we live righteously, of which no one can make bad use, which God works in us without us' (q.55 a.4).
+
+He analyses it part by part:
+
+- **'Good quality'**: virtue is a habit, and a good one.
+- **'Of the mind'**: its subject is a rational power, or a power obeying reason.
+- **'By which we live righteously'**: it is ordered to good action.
+- **'Of which no one can make bad use'**: unlike knowledge or skill, which can be misused, virtue as such cannot.
+- **'Which God works in us without us'**: this clause, Aquinas notes, applies to **infused** virtue; if it is omitted, the definition fits all virtues, acquired and infused.
+
+Virtue is not mere behaviour: a person who does the right thing reluctantly, or for the wrong reason, does not yet have the virtue. The virtuous person does good **readily, reliably, with right motive and with joy**.`},
+ {h:"Three families of virtue", body:`**Intellectual virtues** perfect the intellect (q.57):
+
+- In speculative reason: **understanding** (of first principles), **science** (knowledge of conclusions through causes) and **wisdom** (knowledge of the highest causes).
+- In practical reason: **art** (right reason about things to be made) and **prudence** (right reason about things to be done).
+
+**Moral virtues** perfect the appetite, so that it follows reason (q.58). Of these, four are **cardinal** (from *cardo*, hinge), because other virtues hinge on them (q.61):
+
+- **Prudence**: right reason applied to action (in the intellect, but listed among the cardinal virtues because it directs all moral action).
+- **Justice**: giving each their due (in the will).
+- **Fortitude** (courage): firmness in difficulty, especially in the face of death (in the irascible appetite).
+- **Temperance**: moderation of desires for pleasures of touch, such as food, drink and sex (in the concupiscible appetite).
+
+**Theological virtues**, **faith**, **hope** and **charity**, have God as their object, are infused by God, and are known only through revelation (q.62). They direct us to our supernatural end, which exceeds our natural powers.`},
+ {h:"The mean", body:`Moral virtue lies in a **mean** between excess and defect (q.64 a.1). Courage lies between cowardice and recklessness; generosity between avarice and prodigality; temperance between gluttony and insensibility.
+
+Three clarifications:
+
+- The mean is **relative to reason and to the person**, not mathematical. The right amount of food for an athlete differs from that for a desk worker.
+- For **justice**, the mean is also in the **thing**: giving exactly what is owed (q.64 a.2).
+- **Theological virtues** have no mean on God's side: one cannot love God too much (q.64 a.4). There is a mean only on our side, according to our condition.
+
+The mean is not mediocrity. Courage is a peak, not a compromise between two extremes; it simply avoids two opposite ways of failing.`},
+ {h:"The virtues are connected", body:`Aquinas holds that the moral virtues, in their perfect form, are **connected** (q.65 a.1). The reason is **prudence**: no moral virtue can exist perfectly without prudence, which judges what is right in particular circumstances; and prudence cannot exist without the moral virtues, since a person whose desires are disordered will judge badly. 'Courage' without prudence becomes recklessness; 'temperance' without justice can become a way of looking after oneself only.
+
+He distinguishes **imperfect** virtues (natural inclinations or partial habits, which can exist separately: someone may be naturally gentle but not generous) from **perfect** virtues, which are connected.
+
+In the supernatural order, all infused moral virtues are connected through **charity**, the 'form of the virtues', which directs every virtue to God (q.65 a.2–3; II-II q.23 a.8).
+
+**The gifts of the Holy Spirit** (q.68) are habits that make a person docile to the Holy Spirit's promptings: **wisdom**, **understanding**, **counsel**, **fortitude**, **knowledge**, **piety** and **fear of the Lord** (Isaiah 11:2–3). They perfect the virtues by making us responsive to God's guidance beyond our own reasoning.`},
+ {h:"Where this meets psychology", kind:"ev", body:`**Positive psychology**, launched by Martin Seligman in the late 1990s, revived the study of virtue. Christopher Peterson and Seligman's **Character Strengths and Virtues** (2004) classified **24 character strengths** under **six virtues** found across cultures and traditions: **wisdom**, **courage**, **humanity**, **justice**, **temperance** and **transcendence**. Four of the six correspond to the cardinal virtues; 'humanity' and 'transcendence' overlap with charity, hope and faith.
+
+Research using the VIA Inventory of Strengths finds that strengths such as hope, gratitude, love, zest and curiosity are associated with life satisfaction. Intervention studies suggest that using one's signature strengths in new ways can modestly increase well-being.
+
+Differences from Aquinas:
+
+- Positive psychology largely treats strengths as **separate traits** to be measured and used; Aquinas holds virtues are **connected** through prudence.
+- Positive psychology emphasises well-being as the outcome; Aquinas orders virtue to **happiness** as the good life, and ultimately to God.
+- The doctrine of the **mean** is largely absent from positive psychology, though some researchers now study 'overuse' of strengths.`},
+ {h:"Virtue in clinical practice", kind:"cl", body:`- **Strength-based approaches**: identifying a client's strengths (perseverance, love, humour) supports engagement and resilience.
+- **Courage in exposure therapy**: clients are not asked to stop feeling fear but to act bravely despite it, exactly Aquinas's fortitude.
+- **Temperance and addiction**: recovery often involves rebuilding temperance gradually; Aquinas's mean warns against both indulgence and harsh rigidity.
+- **The therapist's virtues**: prudence (clinical judgement), justice (fairness and confidentiality), fortitude (staying with difficult clients) and temperance (boundaries) describe a good clinician.`},
+ {h:"The beauty of virtue", kind:"th", body:`Aquinas, following Augustine, calls virtue 'the order of love' (*ordo amoris*): loving the right things in the right way. The saints show what this looks like in different lives. The goal of Christian life is not merely avoiding sin but becoming, by grace, a person in whom every power is beautifully ordered to God and neighbour.`}
+],
+theo:{h:"Human virtues, theological virtues and the gifts", body:`**Augustine's definition (ST I-II q.55 a.4).** An objection says the definition is unsuitable because virtue is not always 'of the mind' (fortitude and temperance are in the sensitive appetite). Aquinas replies that 'mind' here means the rational part, including powers that participate in reason. Another objection: God works all good in us, so 'without us' would apply to everything. Aquinas replies that infused virtue is caused by God without our acting to produce it, though not without our consent.
+
+**The Catechism on human virtues.** 'A virtue is an habitual and firm disposition to do the good. It allows the person not only to perform good acts, but to give the best of himself' (CCC 1803). 'Human virtues are firm attitudes, stable dispositions, habitual perfections of intellect and will that govern our actions, order our passions, and guide our conduct according to reason and faith' (CCC 1804). The four cardinal virtues are described in CCC 1805–1809: prudence as 'the charioteer of the virtues' (*auriga virtutum*), justice as giving God and neighbour their due, fortitude as firmness in difficulties, and temperance as moderation of the attraction of pleasures.
+
+**Theological virtues.** 'The theological virtues are the foundation of Christian moral activity; they animate it and give it its special character. They inform and give life to all the moral virtues' (CCC 1813). Charity is 'the form of the virtues' and 'binds everything together in perfect harmony' (CCC 1827, citing Colossians 3:14). 'So faith, hope, love abide, these three; but the greatest of these is love' (1 Corinthians 13:13).
+
+**The gifts and fruits.** The seven gifts of the Holy Spirit 'complete and perfect the virtues of those who receive them' (CCC 1831). The **fruits** of the Spirit (Galatians 5:22–23) are 'perfections that the Holy Spirit forms in us as the first fruits of eternal glory': charity, joy, peace, patience, kindness, goodness, generosity, gentleness, faithfulness, modesty, self-control and chastity (CCC 1832). Several of these, joy, peace, patience and self-control, are exactly the outcomes psychotherapy hopes for.
+
+**Why it matters for a psychologist.** The Christian vision of virtue offers a richer goal than symptom reduction: a well-ordered life of love. Psychology can help remove obstacles to virtue (anxiety, depression, trauma) and build human strengths; grace offers what psychology cannot supply. A Thomistic psychologist works at the level of nature while remaining open to grace.`,
+ terms:[["Cardinal virtues","Prudence, justice, fortitude, temperance, on which other moral virtues hinge."],["Auriga virtutum","'Charioteer of the virtues': prudence (CCC 1806)."],["Form of the virtues","Charity, which directs every virtue to God (ST II-II q.23 a.8; CCC 1827)."],["Gifts of the Holy Spirit","Wisdom, understanding, counsel, fortitude, knowledge, piety, fear of the Lord (CCC 1831)."]],
+ read:"ST I-II q.55 a.4; q.57; q.61 a.2; q.62; q.64 a.1, a.4; q.65 a.1–3; q.68; CCC 1803–1845"},
+terms:[["Virtue","A good operative habit; a firm disposition to do good (CCC 1803)."],["Intellectual virtues","Understanding, science, wisdom, art, prudence."],["Prudence","Right reason about things to be done."],["Justice","Giving each their due."],["Fortitude","Firmness in difficulty and danger."],["Temperance","Moderation of desires for bodily pleasures."],["The mean","Virtue as avoiding excess and defect, relative to reason."],["Connection of the virtues","Perfect moral virtues are linked through prudence, and in grace through charity."],["Character strengths","Positive psychology's 24 strengths under six virtues (Peterson & Seligman, 2004)."]],
+sources:`Aquinas, *Summa Theologiae* I-II q.55–68; II-II q.23. Peterson, C. & Seligman, M.E.P. (2004) *Character Strengths and Virtues: A Handbook and Classification*. Washington, DC: American Psychological Association; New York: Oxford University Press. Pieper, J. (1966) *The Four Cardinal Virtues*. Notre Dame: University of Notre Dame Press. Titus, C.S. (2006) *Resilience and the Virtue of Fortitude: Aquinas in Dialogue with the Psychosocial Sciences*. Washington, DC: Catholic University of America Press. *Catechism of the Catholic Church*, 1803–1845.`,
+quiz:[
+ {q:"A virtue is a:", o:["Single good act","Good operative habit","Feeling","Personality type"], a:1, why:"ST I-II q.55."},
+ {q:"In Augustine's definition, 'which God works in us without us' applies to:", o:["All virtues","Infused virtue","Vice","Knowledge"], a:1, why:"ST I-II q.55 a.4."},
+ {q:"Which is an intellectual virtue of practical reason?", o:["Wisdom","Prudence","Temperance","Fortitude"], a:1, why:"With art."},
+ {q:"The cardinal virtue residing in the will is:", o:["Prudence","Justice","Fortitude","Temperance"], a:1, why:"Giving each their due."},
+ {q:"Temperance resides in the:", o:["Irascible appetite","Concupiscible appetite","Intellect","Will"], a:1, why:"Moderating pleasures of touch."},
+ {q:"Courage lies between:", o:["Pride and humility","Cowardice and recklessness","Avarice and prodigality","Gluttony and insensibility"], a:1, why:"The mean."},
+ {q:"Is there a mean in loving God?", o:["Yes, one can love God too much","No, not on God's side","Only for clergy","Only in Lent"], a:1, why:"q.64 a.4."},
+ {q:"For Aquinas, the moral virtues are connected through:", o:["Temperance","Prudence","Faith","Habit alone"], a:1, why:"q.65 a.1; and charity in grace."},
+ {q:"Peterson and Seligman classified character strengths under how many virtues?", o:["Four","Six","Seven","Twenty-four"], a:1, why:"24 strengths, 6 virtues."},
+ {q:"CCC 1806 calls prudence:", o:["The queen of virtues","The charioteer of the virtues","The form of the virtues","The least virtue"], a:1, why:"Auriga virtutum."},
+ {q:"Which is NOT one of the seven gifts of the Holy Spirit?", o:["Wisdom","Counsel","Temperance","Piety"], a:2, why:"Temperance is a cardinal virtue."}],
+mem:{keys:[["Three families","Intellectual (understanding, science, wisdom, art, prudence); moral (cardinal: prudence, justice, fortitude, temperance); theological (faith, hope, charity)."],["Mean and connection","Moral virtue avoids excess and defect; virtues connected by prudence and, in grace, charity (q.64–65)."],["Positive psychology","24 strengths, 6 virtues (Peterson & Seligman, 2004); lacks connection and the mean."]],
+ cards:[["What makes a virtue different from a skill?","No one can make bad use of a virtue as such; skills can be misused."],["Where does each cardinal virtue reside?","Prudence in the intellect; justice in the will; fortitude in the irascible; temperance in the concupiscible."],["List the fruits of the Holy Spirit.","Charity, joy, peace, patience, kindness, goodness, generosity, gentleness, faithfulness, modesty, self-control, chastity."],["How is fortitude used in exposure therapy?","Acting bravely despite fear, rather than waiting for fear to disappear."]]}
+});
+
+L({id:"th-law-grace", title:"Natural law, conscience and grace", refs:"ST I-II q.90 a.4; q.91 a.2; q.94 a.2, a.4, a.6; q.109 a.2–3; q.110–111 · CCC 1950–1974, 1987–2005", mins:25,
+outcomes:["Explain Aquinas's definition of law and the four kinds of law","Explain natural law as participation in eternal law, and its first principle and precepts","Explain which precepts are universal and how natural law can be obscured","Explain the need for grace, and healing and elevating grace","Distinguish operating and cooperating grace, and actual and sanctifying grace","Relate natural law and grace to moral development and to psychotherapy"],
+sections:[
+ {h:"What law is", body:`Aquinas defines **law** as 'an ordinance of reason for the common good, made by him who has care of the community, and promulgated' (ST I-II q.90 a.4). Each part matters:
+
+- **Ordinance of reason**: law is not mere will or force; an unreasonable 'law' is a perversion of law.
+- **For the common good**: law aims at the good of the whole community, not a private interest.
+- **Made by the one who has care of the community**: legitimate authority.
+- **Promulgated**: made known.
+
+There are four kinds of law (q.91):
+
+1. **Eternal law**: God's wise plan governing all creation.
+2. **Natural law**: the rational creature's **participation** in the eternal law, by which we know what is good for us (q.91 a.2).
+3. **Human law**: particular laws made by human authorities, which derive from natural law either as conclusions (do not murder) or as determinations (drive on the left).
+4. **Divine law**: law revealed by God in the Old and New Testaments, needed because human judgement is uncertain and because we are directed to a supernatural end.
+
+Aquinas holds that an unjust human law, one contrary to the common good or to divine law, is 'not a law but a corruption of law' and does not bind in conscience (q.96 a.4), though one may obey to avoid scandal or disturbance.`},
+ {h:"Natural law", body:`The **first principle** of practical reason is: **'good is to be done and pursued, and evil is to be avoided'** (q.94 a.2). Just as 'a thing cannot both be and not be at the same time' is the first principle of speculative reason, this is self-evident to practical reason; all other precepts are based on it.
+
+What counts as good? Aquinas says reason naturally apprehends as good the things to which humans have a **natural inclination**, in three levels:
+
+- What we share with **all substances**: **preserving our life**.
+- What we share with **animals**: **sexual union and the education of offspring**.
+- What is proper to **rational beings**: **knowing the truth about God** and **living in society**, with the precepts that follow, such as avoiding ignorance and not offending those among whom one lives.
+
+These inclinations are not raw drives to be followed blindly; they show the goods reason should pursue in an ordered way.`},
+ {h:"Universal yet obscurable", body:`Is natural law the same for all? Aquinas answers with a distinction (q.94 a.4):
+
+- The **general principles** are the same for all, both in their truth and in being known.
+- The **secondary precepts**, conclusions closer to particular cases, are the same for all in most cases, but can fail in particular circumstances (as with returning entrusted goods to someone who would use them to attack the country), and can be **unknown** to some because reason is 'perverted by passion, evil habit or an evil disposition of nature'. His example: Julius Caesar reports that the Germans did not consider robbery wrong.
+
+Can natural law be blotted out (q.94 a.6)? The first principles cannot be wholly erased from the human heart, though in particular actions reason can be hindered by passion. The secondary precepts **can** be blotted out by **evil persuasions**, **vicious customs** and **corrupt habits**.
+
+This explains both moral universals (all cultures recognise some duties to family, honesty and fairness) and moral variation and blindness, without abandoning the reality of moral truth.`},
+ {h:"Why grace is needed", body:`Can humans do good without grace? Aquinas distinguishes two states of human nature (ST I-II q.109 a.2):
+
+- In the state of **integral nature** (before the Fall), humans could, by natural powers, will and do the good proportionate to their nature, but needed grace to do supernatural good.
+- In the state of **corrupt nature** (after the Fall), humans can still do **some particular goods** by natural powers, 'such as building dwellings, planting vineyards and the like', but cannot achieve **all** the good natural to them, 'just as a sick man can of himself make some movements, yet cannot be perfectly moved with the movements of one in health, unless by the help of medicine'.
+
+So grace does two things:
+
+- **Healing grace** (*gratia sanans*) restores nature wounded by sin.
+- **Elevating grace** (*gratia elevans*) raises nature to share in God's life, which no created nature can do on its own.
+
+Humans cannot love God above all perfectly without grace in fallen nature (q.109 a.3), nor merit eternal life without it (a.5), nor even prepare for grace without God's help (a.6).`},
+ {h:"Kinds of grace", body:`- **Sanctifying (habitual) grace**: a stable gift by which the soul shares in the divine nature (2 Peter 1:4), making us children of God. Aquinas calls it a **quality** of the soul (q.110 a.2), a kind of 'new nature' from which the infused virtues flow.
+- **Actual grace**: God's help for particular acts, moving the mind and will.
+- **Operating grace**: God acting in us without our acting first, as in the initial conversion of the will (q.111 a.2).
+- **Cooperating grace**: God helping us as we act, so that we freely cooperate.
+
+The governing principle, as studied in the first lesson: **grace does not destroy nature but perfects it** (ST I q.1 a.8 ad 2). Grace works through human powers: through understanding, choice, habits and relationships.`},
+ {h:"Where this meets psychology", kind:"ev", body:`- **Moral universals**: research on moral foundations (Haidt) finds recurrent moral concerns across cultures, such as care, fairness, loyalty, authority and sanctity, with cultural variation in emphasis, consistent with Aquinas's universal principles and variable secondary precepts.
+- **Moral development**: Kohlberg's theory traced the development of moral reasoning towards universal principles; Carol Gilligan emphasised care. Aquinas would see these as the developing application of natural law, shaped by education and habit.
+- **Moral disengagement**: Bandura's research on how people rationalise wrongdoing (euphemism, displacement of responsibility, dehumanisation) illustrates Aquinas's 'evil persuasions and vicious customs' that obscure natural law.
+- **Psychopathy**: as in the Honours project on psychopathy and responsibility, the question of whether natural law can be 'blotted out' bears directly on moral responsibility in psychopathic individuals.`},
+ {h:"Grace and therapy", kind:"cl", body:`How do grace and psychotherapy relate?
+
+- **Psychotherapy works at the level of nature**: it helps heal wounds of mind and emotion, remove obstacles and build healthy habits. Since grace perfects nature, therapy can prepare the ground for spiritual growth.
+- **Grace is not a replacement for treatment**: a person with depression or OCD is not lacking faith; telling them to 'just pray harder' misunderstands both grace and illness.
+- **Treatment is not a replacement for grace**: psychology cannot give what grace gives, forgiveness of sin, divine life and ultimate hope.
+- **Spiritually integrated psychotherapy** (Kenneth Pargament and others) studies how clients' religious resources can be included respectfully in treatment.
+
+A Catholic psychologist respects clients of every faith and none, never imposing belief, while understanding their own work as a service to the whole person.`},
+ {h:"The law written on hearts", kind:"th", body:`St Paul says the Gentiles who do not have the law 'show that what the law requires is written on their hearts, while their conscience also bears witness' (Romans 2:15). The prophet Ezekiel promises: 'I will give you a new heart, and a new spirit I will put within you' (Ezekiel 36:26). Natural law and grace: the law on the heart, and the new heart that makes us able to live it.`}
+],
+theo:{h:"Natural law and grace in the Church's teaching", body:`**The texts.** In ST I-II q.91 a.2, Aquinas asks whether there is a natural law in us. He answers that all things participate in the eternal law, being inclined to their proper acts and ends; but the rational creature participates in a more excellent way, 'being provident both for itself and for others'. This participation is natural law. He quotes Psalm 4:6: 'The light of your countenance, O Lord, is signed upon us', and comments that the light of natural reason, by which we discern good and evil, is nothing else than an imprint on us of the divine light.
+
+**The Catechism on natural law.** 'The natural law expresses the original moral sense which enables man to discern by reason the good and the evil, the truth and the lie' (CCC 1954). It is 'universal in its precepts and its authority extends to all men' (CCC 1956); it is 'immutable and permanent throughout the variations of history' (CCC 1958); but 'the precepts of natural law are not perceived by everyone clearly and immediately', so revelation helps us know them 'with facility, with firm certainty and with no admixture of error' (CCC 1960, following Vatican I).
+
+**The Catechism on grace.** 'Grace is favour, the free and undeserved help that God gives us to respond to his call to become children of God, adoptive sons, partakers of the divine nature and of eternal life' (CCC 1996). It distinguishes **sanctifying** or deifying grace, received in Baptism, from **actual** graces, God's interventions at the beginning of conversion or in the course of sanctification (CCC 1999–2000). 'God's free initiative demands man's free response' (CCC 2002).
+
+**The Council of Trent.** Against those who held that fallen humans can do nothing good, and against those who held that humans can save themselves, Trent taught that free will is weakened but not extinguished, that justification begins with God's prevenient grace, and that humans freely cooperate with it (Decree on Justification, ch. 1, 5; canons 1–5). Aquinas's account of healing and elevating grace, and of operating and cooperating grace, underlies this teaching.
+
+**Why it matters for a psychologist.** Natural law gives a basis for shared moral reasoning with clients and colleagues of other beliefs: much of professional ethics expresses natural-law principles (do no harm, respect autonomy, be just). The theology of grace gives the Christian psychologist hope that no person is beyond healing, and humility to know that the deepest healing is not theirs to give.`,
+ terms:[["Natural law","The rational creature's participation in the eternal law (ST I-II q.91 a.2; CCC 1954)."],["First principle of practical reason","'Good is to be done and pursued, and evil avoided' (ST I-II q.94 a.2)."],["Healing and elevating grace","Grace restoring wounded nature, and raising it to share in divine life."],["Sanctifying and actual grace","The stable gift of divine life, versus God's help for particular acts (CCC 1999–2000)."]],
+ read:"ST I-II q.90 a.4; q.91 a.2; q.94 a.2, a.4, a.6; q.96 a.4; q.109 a.2–6; q.110 a.2; q.111 a.2; CCC 1950–1974, 1987–2005"},
+terms:[["Law","An ordinance of reason for the common good, made by one with care of the community, and promulgated (q.90 a.4)."],["Eternal law","God's wise plan for all creation."],["Human law","Laws made by human authority, derived from natural law."],["Divine law","Law revealed in the Old and New Testaments."],["Natural inclinations","To preserve life; to sexual union and rearing offspring; to know truth about God and live in society."],["Secondary precepts","More particular conclusions of natural law, which can be obscured."],["Operating and cooperating grace","God acting without our prior act, and God helping as we act."],["Moral disengagement","Bandura's mechanisms by which people excuse wrongdoing."]],
+sources:`Aquinas, *Summa Theologiae* I-II q.90–97, 109–114. Finnis, J. (2011) *Natural Law and Natural Rights*, 2nd edn. Oxford: Oxford University Press. Haidt, J. (2012) *The Righteous Mind*. New York: Pantheon. Bandura, A. (1999) Moral disengagement in the perpetration of inhumanities. *Personality and Social Psychology Review*, 3(3), 193–209. Pargament, K.I. (2007) *Spiritually Integrated Psychotherapy*. New York: Guilford. Council of Trent (1547) *Decree on Justification*. *Catechism of the Catholic Church*, 1950–1974, 1987–2005.`,
+quiz:[
+ {q:"Aquinas defines law as an ordinance of:", o:["Will","Reason for the common good","Force","Custom"], a:1, why:"ST I-II q.90 a.4."},
+ {q:"Natural law is:", o:["Physical laws of nature","The rational creature's participation in the eternal law","Human legislation","Instinct"], a:1, why:"ST I-II q.91 a.2."},
+ {q:"The first principle of practical reason is:", o:["Maximise pleasure","Good is to be done and pursued, and evil avoided","Obey the state","Survive"], a:1, why:"ST I-II q.94 a.2."},
+ {q:"Which is a natural inclination proper to rational beings?", o:["Preserving life","Rearing offspring","Knowing the truth about God and living in society","Nutrition"], a:2, why:"The third level."},
+ {q:"For Aquinas, the secondary precepts of natural law can be blotted out by:", o:["Nothing","Evil persuasions, vicious customs and corrupt habits","Education","Grace"], a:1, why:"ST I-II q.94 a.6."},
+ {q:"An unjust human law, for Aquinas, is:", o:["Fully binding","A corruption of law that does not bind in conscience","The highest law","Natural law"], a:1, why:"ST I-II q.96 a.4."},
+ {q:"In fallen nature, without grace, a person can:", o:["Do no good at all","Do some particular goods but not all the good natural to them","Merit heaven","Love God above all perfectly"], a:1, why:"ST I-II q.109 a.2."},
+ {q:"Grace that raises nature to share in God's life is:", o:["Healing grace","Elevating grace","Actual grace only","Natural law"], a:1, why:"Beyond any created nature."},
+ {q:"God acting in us before we act, as in conversion, is:", o:["Cooperating grace","Operating grace","Natural law","Habit"], a:1, why:"ST I-II q.111 a.2."},
+ {q:"CCC 1960 teaches that revelation helps us know natural law:", o:["Not at all","With facility, certainty and no error","Only for clergy","Instead of reason"], a:1, why:"Following Vatican I."},
+ {q:"Telling a depressed client to 'just pray harder' misunderstands:", o:["Nothing","Both grace and illness","Only psychology","Only theology"], a:1, why:"Grace perfects nature; it doesn't replace treatment."}],
+mem:{keys:[["Law","Ordinance of reason for the common good (q.90 a.4); eternal, natural, human, divine (q.91)."],["Natural law","First principle: do good, avoid evil; inclinations to life, family, truth and society; secondary precepts obscurable (q.94)."],["Grace","Healing and elevating; sanctifying and actual; operating and cooperating; perfects nature (q.109–111; CCC 1996–2002)."]],
+ cards:[["How does Aquinas explain moral variation across cultures?","Secondary precepts can be obscured by passion, custom and bad habit, while first principles remain."],["What can fallen humans do without grace?","Some particular natural goods, but not all; like a sick person making some movements."],["What did Trent teach about free will?","Weakened but not extinguished; humans freely cooperate with prevenient grace."],["How do grace and psychotherapy relate?","Therapy heals nature; grace perfects it; neither replaces the other."]]}
+});
+
+});
+
+A.pack("academy", A => {
 /* The Academy as a degree: years → modules (code, credits, prerequisites, outcomes) → lessons.
    Lesson ids are unchanged, so saved progress carries over. */
 A.programme = {
@@ -3381,10 +4381,10 @@ A.programme = {
        desc:"Why we act, what we feel, and how stress, coping and behaviour shape health. Covers Weiten, chapters 10 and 13 (UP SLK 110 and 120).",
        outcomes:["Compare theories of motivation and explain hunger, sexual and achievement motivation","Compare theories of emotion and evaluate evidence on emotion regulation and happiness","Explain stress, coping and health behaviour, including adherence in South African health care","Explain Aquinas's account of the last end and of the passions"],
        lessons:["core-motivation","core-emotion","core-health"]},
-      {code:"PHI 101", title:"The soul and its powers", credits:12, color:"#6B4E16", prereq:[],
-       desc:"Thomistic anthropology I: soul, powers, the inner senses and the intellect.",
-       outcomes:["Explain Aquinas's account of the soul as the form of the body","Map the powers of the soul, including the inner senses and cogitative power","Relate the Thomistic account of knowing to cognitive psychology"],
-       lessons:["th-soul","th-powers","th-inner","th-intellect"]}
+      {code:"PHI 101", title:"Philosophy of the person I: the soul, its powers and knowing", credits:16, color:"#6B4E16", prereq:[],
+       desc:"Thomistic anthropology at university level: how to read Aquinas, the soul as form of the body, the powers, the inner senses and the intellect, with the Church's teaching at each step.",
+       outcomes:["Read and cite the Summa Theologiae and explain its method and vocabulary","Explain the soul as form of the body, its subsistence and immortality, and the Church's teaching on death and resurrection","Map the powers of the soul and the inner senses, and relate them to modern psychology","Explain abstraction, realism, synderesis and conscience, with the Church's teaching on conscience"],
+       lessons:["th-intro","th-soul","th-powers","th-inner","th-intellect"]}
     ]},
     {n:2, title:"Year 2", sub:"The person in development and society", modules:[
       {code:"PSY 201", title:"Developmental psychology", credits:16, color:"#34664A", prereq:["PSY 102"],
@@ -3399,10 +4399,10 @@ A.programme = {
        desc:"The self, social cognition, influence, attitudes, helping, aggression, relationships and intergroup relations in South Africa.",
        outcomes:["Explain self-concept, self-esteem and self-regulation, including the ego-depletion replication","Apply attribution theory and its biases across cultures","Explain conformity, obedience and their replication record","Apply attitude, persuasion and dissonance theories","Evaluate bystander, aggression and relationship research","Evaluate theories and interventions for prejudice in South African contexts"],
        lessons:["core-social","soc-self","soc-cognition","soc-attitudes","soc-helping","soc-aggression","soc-relationships","soc-prejudice"]},
-      {code:"PHI 201", title:"Will, passions and virtue", credits:16, color:"#6B4E16", prereq:["PHI 101"],
-       desc:"Thomistic anthropology II: free choice, the eleven passions, habits and the virtues.",
-       outcomes:["Explain intellect, will and free choice in Aquinas","Analyse the eleven passions and compare them with modern emotion theory","Explain how habits and virtues form character"],
-       lessons:["th-will","th-passions","th-eleven","th-habits","th-virtue"]}
+      {code:"PHI 201", title:"Philosophy of the person II: will, passions, virtue, law and grace", credits:16, color:"#7A5A1E", prereq:["PHI 101"],
+       desc:"Thomistic moral psychology at university level: free choice and the human act, the morality of acts, the passions one by one, habits, virtue, natural law and grace.",
+       outcomes:["Explain the will, free choice, the voluntary and the structure of the human act","Apply object, end and circumstances, intrinsic evil and double effect to ethical cases","Explain the eleven passions and their moral value, and apply Aquinas's remedies and categories clinically","Explain habit, virtue, the mean and the connection of the virtues, compared with positive psychology","Explain natural law and grace, and how grace and psychotherapy relate"],
+       lessons:["th-will","th-act","th-passions","th-eleven","th-habits","th-virtue","th-law-grace"]}
     ]},
     {n:3, title:"Year 3", sub:"Psychopathology and intervention", modules:[
       {code:"PSY 301", title:"Adult psychopathology", credits:16, color:"#7A2E3A", prereq:["PSY 202"],
