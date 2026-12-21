@@ -7,6 +7,7 @@ const MC_ICON={
  pray:'<path d="M12 3c1.5 2 2 3.3 2 4.5A2 2 0 0 1 12 9.5 2 2 0 0 1 10 7.5C10 6.3 10.5 5 12 3z"/><path d="M8 21v-6l4-4 4 4v6"/>',
  last:'<path d="M5 22h14M7 22V10a5 5 0 0 1 10 0v12"/><path d="M12 13v5M10 15h4"/>',
  ind:'<path d="M12 2 15 8l7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>',
+ heart:'<path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/>',
  wk:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>'};
 function mcCard(key,n,label,title,sub,nodes){
   S.mcOpen=S.mcOpen||{};const open=!!S.mcOpen[key];
@@ -33,6 +34,8 @@ function massCards(v,iso,e,note){
   }else if(ex)cards.push(mcCard("exeg",++n,"Exegesis",note?note.t:"The readings explained",note?note.o.split(/(?<=\.)\s/)[0]:"",[ex]));
   cards.push(mcCard("read",++n,"The Mass readings",gos?`Gospel: ${gos.ref}`:"Today's readings",rk,[tr,rd]));
   if(deep)cards.push(mcCard("deep",++n,"Going deeper","Context, meaning and the four senses","The books behind today's readings, and their spiritual senses",[deep]));
+  if(typeof heartHas==="function"&&heartHas(iso)){const H=HEART_IDX[iso],hh=document.createElement("div");hh.className="hh-host";hh.innerHTML=`<p class="muted">Opening…</p>`;
+    const c=mcCard("heart",++n,"Heart to heart · the Fathers",H[0],H[1],[hh]);c._onopen=()=>heartFill(hh,iso);if(c.classList.contains("open"))heartFill(hh,iso);cards.push(c);}
   if(pr){const h=pr.querySelector("h2");cards.push(mcCard("pray",++n,"Prayer for today",h?h.textContent:"Prayer for today","A saint's prayer, with an intercession",[pr]));}
   if(lt)cards.push(mcCard("last",++n,"Every day","Prayer before death and judgment","With a short examen for tonight",[lt]));
   if(ind)cards.push(mcCard("ind",++n,"Indulgences","Indulgences you can gain","This week and the next three",[ind]));
