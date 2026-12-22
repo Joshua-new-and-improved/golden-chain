@@ -5,45 +5,49 @@
 VIEWS.push("year");
 const YDAY={};function addYDay(o){Object.assign(YDAY,o);}
 const YR_START="2027-01-01";
-const YK={book:"Reading",walshe:"Apologetics Saturday",lesson:"Academy lesson",sunday:"The Lord's Day",review:"Review"};
+const YK={prelude:"Prelude",book:"Reading",walshe:"Apologetics Saturday",lesson:"Academy lesson",sunday:"The Lord's Day",review:"Review"};
 const YBOOK={E:["The Essence and Topicality of Thomism","Garrigou-Lagrange (1946; tr. Alan Aversa, 2013)"],R:["Reality: A Synthesis of Thomistic Thought","Garrigou-Lagrange (1946; tr. Patrick Cummins, 1950)"],C:["Christ the Saviour","Garrigou-Lagrange, commentary on the Third Part of the Summa (1945; tr. Bede Rose, 1950)"],W:["The Principles of Catholic Apologetics","T. J. Walshe (1926), after Garrigou-Lagrange's De Revelatione"]};
 function yrToday(){return isoDay(new Date());}
 function yrIdx(iso){return typeof YPLAN==="undefined"?-1:YPLAN.findIndex(p=>p[0]===iso);}
-function yrDone(iso){S.yr=S.yr||{done:{}};const p=YPLAN[yrIdx(iso)];return !!(S.yr.done[iso]||(p&&p[1]==="lesson"&&S.complete&&S.complete[p[3]]));}
+function yrAll(){return (typeof YPRE!=="undefined"?YPRE:[]).concat(typeof YPLAN!=="undefined"?YPLAN:[]);}
+function yrPreIdx(iso){return typeof YPRE==="undefined"?-1:YPRE.findIndex(p=>p[0]===iso);}
+function yrRow0(iso){const A=yrAll();return A.find(p=>p[0]===iso);}
+function yrLabel(iso){const i=yrIdx(iso);if(i>=0)return `Day ${i+1} of 365`;const j=yrPreIdx(iso);return `Prelude · ${j+1} of ${YPRE.length}`;}
+function yrDone(iso){S.yr=S.yr||{done:{}};const p=yrRow0(iso);return !!(S.yr.done[iso]||(p&&p[1]==="lesson"&&S.complete&&S.complete[p[3]]));}
 function yrDateLabel(iso){const d=new Date(iso+"T12:00");return d.toLocaleDateString("en-ZA",{weekday:"long",day:"numeric",month:"long"});}
-function yrPackFor(iso){return "y"+iso.slice(5,7);}
+function yrPackFor(iso){return iso<YR_START?"ypre":"y"+iso.slice(5,7);}
 function yrBookOf(ref){const k=(ref||"")[0];return YBOOK[k]||null;}
 function yrRow(p,i,today){const [iso,kind,title,ref,sub]=p;const done=yrDone(iso);
-  return `<a class="yr-row${iso===today?" today":""}${done?" done":""}" href="#year-${iso}"><span class="yr-dn">${i+1}</span><span class="yr-dd">${new Date(iso+"T12:00").toLocaleDateString("en-ZA",{weekday:"short",day:"numeric"})}</span><span class="yr-k k-${kind}">${YK[kind]}</span><span class="yr-tt">${esc(sub||title)}</span><span class="yr-ck" aria-label="${done?"Done":"Not yet"}">${done?"✓":""}</span></a>`;}
+  return `<a class="yr-row${iso===today?" today":""}${done?" done":""}" href="#year-${iso}"><span class="yr-dn">${p[0]<YR_START?"P"+(i+1):i+1}</span><span class="yr-dd">${new Date(iso+"T12:00").toLocaleDateString("en-ZA",{weekday:"short",day:"numeric"})}</span><span class="yr-k k-${kind}">${YK[kind]}</span><span class="yr-tt">${esc(sub||title)}</span><span class="yr-ck" aria-label="${done?"Done":"Not yet"}">${done?"✓":""}</span></a>`;}
 function renderYear(arg){
   const v=$("#v-year");if(typeof YPLAN==="undefined"){v.innerHTML=`<p class="muted">Loading the year…</p>`;return;}
   if(arg&&/^\d{4}-\d\d-\d\d$/.test(arg))return renderYearDay(arg);
-  const today=yrToday(),ti=yrIdx(today),pre=today<YR_START;
+  const today=yrToday(),ti=yrIdx(today),pre=today<YR_START,pi=yrPreIdx(today);
   const done=YPLAN.filter(p=>yrDone(p[0])).length;
-  const mon=arg&&/^\d\d$/.test(arg)?arg:(ti>=0?today.slice(5,7):"01");
+  const mon=arg&&/^(\d\d|pre)$/.test(arg)?arg:(ti>=0?today.slice(5,7):pi>=0?"pre":"01");
   const months=["01","02","03","04","05","06","07","08","09","10","11","12"];
-  const tdy=ti>=0?YPLAN[ti]:YPLAN[0];
+  const tdy=ti>=0?YPLAN[ti]:pi>=0?YPRE[pi]:YPLAN[0];
   const BLOCKS=[["01","Foundations: what Thomism is, act and potency, the 24 Theses"],["02","Foundations, then Lent: Christ the Saviour"],["03","Lent and Holy Week: the Passion; Easter"],["04","Easter: the sacraments and the Mass"],["05","The Church and Mary; Pentecost: the Trinity"],["06","God: one in nature, three in persons"],["07","Creation, the angels and man"],["08","The human person; psychology and the soul; the moral life begins"],["09","The moral life: grace, faith, hope, charity"],["10","The virtues and the moral teaching of the Church"],["11","The last things and Christ the King"],["12","Advent: the spiritual life; Christmas: the year in review"]];
   v.innerHTML=`<div class="yr">
    <a class="back" href="#academy">‹ The Academy</a>
    <div class="yr-hero"><div class="label">The Academy year · 2027</div><h1>A year with St Thomas</h1>
     <p>One reading a day, 15 to 20 minutes, from 1 January to 31 December. The Academy's lessons woven together with four books: Garrigou-Lagrange's <i>Reality</i>, <i>Christ the Saviour</i> and <i>The Essence and Topicality of Thomism</i>, and Walshe's <i>Principles of Catholic Apologetics</i>. Weekdays carry the course; Saturdays are for apologetics; Sundays are for rest and review. The order follows the Church's year: Christ in Lent, the sacraments at Easter, the Trinity at Pentecost, the last things in November.</p>
     <div class="yr-meter"><span style="width:${(done/365*100).toFixed(1)}%"></span></div><p class="muted">${done} of 365 days done</p></div>
-   <a class="yr-today" href="#year-${tdy[0]}"><span class="label">${pre?`Begins Friday 1 January 2027 · in ${Math.ceil((new Date(YR_START+"T00:00")-new Date())/864e5)} days · preview Day 1`:`Today · Day ${ti+1} of 365`}</span><b>${esc(tdy[4]||tdy[2])}</b><em>${YK[tdy[1]]}${tdy[1]==="book"||tdy[1]==="walshe"?" · "+esc(tdy[1]==="walshe"?"Walshe, ch. "+tdy[3].slice(1):tdy[2]):""}</em><span class="yr-go">Open ›</span></a>
-   <nav class="yr-months" aria-label="Months">${months.map(m=>`<a href="#year-${m}" class="${m===mon?"on":""}">${new Date(2027,+m-1,1).toLocaleDateString("en-ZA",{month:"short"})}</a>`).join("")}</nav>
-   <h2 class="yr-mh">${new Date(2027,+mon-1,1).toLocaleDateString("en-ZA",{month:"long"})}</h2><p class="muted yr-ms">${BLOCKS[+mon-1][1]}</p>
-   <div class="yr-list">${YPLAN.map((p,i)=>[p,i]).filter(([p])=>p[0].slice(5,7)===mon).map(([p,i])=>yrRow(p,i,today)).join("")}</div>
+   <a class="yr-today" href="#year-${tdy[0]}"><span class="label">${pi>=0?`Today · Prelude ${pi+1} of ${YPRE.length} · Day 1 is Friday 1 January`:pre?`Begins Friday 1 January 2027 · preview Day 1`:`Today · Day ${ti+1} of 365`}</span><b>${esc(tdy[4]||tdy[2])}</b><em>${YK[tdy[1]]}${tdy[1]==="book"||tdy[1]==="walshe"?" · "+esc(tdy[1]==="walshe"?"Walshe, ch. "+tdy[3].slice(1):tdy[2]):""}</em><span class="yr-go">Open ›</span></a>
+   <nav class="yr-months" aria-label="Months">${typeof YPRE!=="undefined"?`<a href="#year-pre" class="${mon==="pre"?"on":""}">Prelude</a>`:""}${months.map(m=>`<a href="#year-${m}" class="${m===mon?"on":""}">${new Date(2027,+m-1,1).toLocaleDateString("en-ZA",{month:"short"})}</a>`).join("")}</nav>
+   ${mon==="pre"?`<h2 class="yr-mh">Prelude · 22–31 December 2026</h2><p class="muted yr-ms">Ten short readings through Christmas to get ready: why theology, how Thomas worked, who our guides are, and how to study for a year.</p><div class="yr-list">${YPRE.map((p,i)=>yrRow(p,i,today)).join("")}</div>`:`<h2 class="yr-mh">${new Date(2027,+mon-1,1).toLocaleDateString("en-ZA",{month:"long"})}</h2><p class="muted yr-ms">${BLOCKS[+mon-1][1]}</p>
+   <div class="yr-list">${YPLAN.map((p,i)=>[p,i]).filter(([p])=>p[0].slice(5,7)===mon).map(([p,i])=>yrRow(p,i,today)).join("")}</div>`}
   </div>`;}
 async function renderYearDay(iso){
-  const v=$("#v-year");const i=yrIdx(iso);if(i<0){location.hash="#year";return;}
-  const p=YPLAN[i],[,kind,title,ref,sub]=p;
-  v.innerHTML=`<p class="muted" style="padding:20px">Opening Day ${i+1}…</p>`;
+  const v=$("#v-year");const A=yrAll();const i=A.findIndex(x=>x[0]===iso);if(i<0){location.hash="#year";return;}
+  const p=A[i],[,kind,title,ref,sub]=p;
+  v.innerHTML=`<p class="muted" style="padding:20px">Opening ${yrLabel(iso)}…</p>`;
   try{await packLoad([yrPackFor(iso)]);}catch(e){}
-  const D=YDAY[iso]||{};const prev=YPLAN[i-1],next=YPLAN[i+1];const B=kind==="walshe"?YBOOK.W:yrBookOf(ref);
+  const D=YDAY[iso]||{};const prev=A[i-1],next=A[i+1];const B=kind==="walshe"?YBOOK.W:yrBookOf(ref);
   const P=a=>(a||[]).map(x=>`<p>${x}</p>`).join("");
   let body="";
   if(kind==="sunday"||kind==="review"){
-    const back=YPLAN.slice(Math.max(0,i-(kind==="sunday"?6:5)),i).filter(x=>x[1]!=="sunday");
+    const back=A.slice(Math.max(0,i-(kind==="sunday"?6:5)),i).filter(x=>x[1]!=="sunday");
     try{await packLoad([...new Set(back.map(x=>yrPackFor(x[0])))]);}catch(e){}
     body=`${P(D.read||[kind==="sunday"?"Sunday is a day of rest. Go to Mass, and keep today’s reading light: look back over the week, recall what you learnt without looking, and fix one idea in your memory.":"A day to catch up, consolidate and memorise. Go back over any reading you missed, then test yourself on the questions below without looking. Retrieval, not rereading, is what makes learning stick."])}
      <section class="yr-recap"><h3>${kind==="sunday"?"This week":"Recently"}</h3>${back.map(x=>{const d=YDAY[x[0]]||{};return `<a class="yr-rc${yrDone(x[0])?" done":""}" href="#year-${x[0]}"><b>${esc(x[4]||x[2])}</b>${d.take?`<span>${d.take}</span>`:""}</a>`}).join("")}</section>
@@ -59,12 +63,12 @@ async function renderYearDay(iso){
   }
   const done=yrDone(iso);
   v.innerHTML=`<article class="yr yr-day">
-   <a class="back" href="#year-${iso.slice(5,7)}">‹ The year</a>
-   <header class="yr-dh"><div class="label">Day ${i+1} of 365 · ${yrDateLabel(iso)}</div><span class="yr-k k-${kind}">${YK[kind]}</span>
+   <a class="back" href="#year-${iso<YR_START?"pre":iso.slice(5,7)}">‹ The year</a>
+   <header class="yr-dh"><div class="label">${yrLabel(iso)} · ${yrDateLabel(iso)}</div><span class="yr-k k-${kind}">${YK[kind]}</span>
     <h1>${esc(sub||title)}</h1>${B&&kind!=="lesson"?`<p class="yr-book"><i>${B[0]}</i>${kind==="walshe"?`, chapter ${ref.slice(1)}`:ref&&ref[0]==="R"?`, chapter ${ref.slice(1).replace(/-/g,", ").replace(/\.(\d)/," (part $1)")}`:ref&&ref[0]==="C"?`, chapter ${ref.slice(1).replace(/-/g,", ").replace(/\.(\d)/," (part $1)")}`:""} · <span class="muted">${B[1]}</span></p>`:""}</header>
    <div class="yr-body">${body}</div>
    <div class="yr-foot"><button class="yr-mark${done?" on":""}" data-iso="${iso}">${done?"✓ Done":"Mark today’s reading done"}</button></div>
-   <nav class="yr-nav">${prev?`<a href="#year-${prev[0]}">‹ Day ${i}</a>`:"<span></span>"}<a href="#year">All 365 days</a>${next?`<a href="#year-${next[0]}">Day ${i+2} ›</a>`:"<span></span>"}</nav>
+   <nav class="yr-nav">${prev?`<a href="#year-${prev[0]}">‹ Previous</a>`:"<span></span>"}<a href="#year">All days</a>${next?`<a href="#year-${next[0]}">Next ›</a>`:"<span></span>"}</nav>
   </article>`;
   v.querySelector(".yr-mark").onclick=e=>{S.yr=S.yr||{done:{}};if(S.yr.done[iso])delete S.yr.done[iso];else S.yr.done[iso]=Date.now();save();
     if(typeof logReading==="function"&&S.yr.done[iso])try{logReading("year|"+iso);}catch(x){}renderYearDay(iso);};
@@ -72,9 +76,9 @@ async function renderYearDay(iso){
 // the Academy page gets a "today in the year" card at the top
 function yrAcademyCard(){
   const host=document.querySelector("#v-academy");if(!host||host.querySelector(".yr-ac"))return;
-  const go=()=>{if(typeof YPLAN==="undefined")return;const t=yrToday(),i=yrIdx(t),pre=t<YR_START,p=i>=0?YPLAN[i]:YPLAN[0];
+  const go=()=>{if(typeof YPLAN==="undefined")return;const t=yrToday(),i=yrIdx(t),pj=yrPreIdx(t),pre=t<YR_START,p=i>=0?YPLAN[i]:pj>=0?YPRE[pj]:YPLAN[0];
     const a=document.createElement("a");a.className="yr-ac";a.href="#year-"+p[0];
-    a.innerHTML=`<span class="label">${pre?"New · the Academy year begins 1 January 2027":`The Academy year · Day ${i+1} of 365`}</span><b>${esc(p[4]||p[2])}</b><em>One reading a day for a year: the lessons with Garrigou-Lagrange and Walshe. ${pre?"Preview Day 1":"Today’s reading"} ›</em>`;
+    a.innerHTML=`<span class="label">${pj>=0?`The Academy year · Prelude ${pj+1} of ${YPRE.length} · Day 1 is 1 January`:pre?"New · the Academy year begins 1 January 2027":`The Academy year · Day ${i+1} of 365`}</span><b>${esc(p[4]||p[2])}</b><em>One reading a day for a year: the lessons with Garrigou-Lagrange and Walshe. ${pre&&pj<0?"Preview Day 1":"Today’s reading"} ›</em>`;
     const h=host.querySelector("h1");(h&&h.nextElementSibling?h.nextElementSibling:host.firstChild).after(a);};
   if(typeof YPLAN!=="undefined")go();else packLoad(["yplan"]).then(go).catch(()=>{});}
 if(typeof renderAcademy==="function"){const _ra=renderAcademy;renderAcademy=function(){const r=_ra.apply(this,arguments);try{yrAcademyCard();}catch(e){}return r;};}

@@ -47,9 +47,13 @@
   "80i_heart1.js"
  ],
  "yplan": [
-  "80y_plan.js"
+  "80y_plan.js",
+  "80y_pre.js"
  ],
  "y01": [
   "81y_01.js"
+ ],
+ "ypre": [
+  "81y_pre.js"
  ]
 }
