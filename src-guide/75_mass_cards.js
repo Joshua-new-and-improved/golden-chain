@@ -7,6 +7,7 @@ const MC_ICON={
  pray:'<path d="M12 3c1.5 2 2 3.3 2 4.5A2 2 0 0 1 12 9.5 2 2 0 0 1 10 7.5C10 6.3 10.5 5 12 3z"/><path d="M8 21v-6l4-4 4 4v6"/>',
  last:'<path d="M5 22h14M7 22V10a5 5 0 0 1 10 0v12"/><path d="M12 13v5M10 15h4"/>',
  ind:'<path d="M12 2 15 8l7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/>',
+ acad:'<path d="m12 3 10 5-10 5L2 8z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>',
  heart:'<path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10z"/>',
  wk:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>'};
 function mcCard(key,n,label,title,sub,nodes){
@@ -39,6 +40,11 @@ function massCards(v,iso,e,note){
   if(pr){const h=pr.querySelector("h2");cards.push(mcCard("pray",++n,"Prayer for today",h?h.textContent:"Prayer for today","A saint's prayer, with an intercession",[pr]));}
   if(lt)cards.push(mcCard("last",++n,"Every day","Prayer before death and judgment","With a short examen for tonight",[lt]));
   if(ind)cards.push(mcCard("ind",++n,"Indulgences","Indulgences you can gain","This week and the next three",[ind]));
+  if(typeof yrInPlan==="function"&&yrInPlan(iso)){const yh=document.createElement("div");yh.className="yr-host";yh.innerHTML=`<p class="muted">Opening…</p>`;
+    const c=mcCard("acad",++n,"The Academy year · today's study",iso<"2027-01-01"?"Prelude to the year":"Today's reading","15 to 20 minutes with St Thomas, Garrigou-Lagrange and Walshe",[yh]);
+    const fillT=()=>{const r=typeof yrRow0==="function"&&typeof YPLAN!=="undefined"?yrRow0(iso):null;if(r){c.querySelector(".mc-t strong").textContent=r[4]||r[2];const sp=c.querySelector(".mc-t .label");if(sp)sp.textContent="The Academy year · "+yrLabel(iso);}};
+    packLoad(["yplan"]).then(fillT).catch(()=>{});
+    c._onopen=()=>renderYearDay(iso,yh);if(c.classList.contains("open"))renderYearDay(iso,yh);cards.push(c);}
   // today's Bible Week day
   const wk=mcCard("wk",++n,"Bible Weeks · your study for today","Loading your week…","A story a week, with the Fathers and nightly review",[]);
   cards.push(wk);

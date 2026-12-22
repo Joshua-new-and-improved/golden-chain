@@ -38,8 +38,8 @@ function renderYear(arg){
    ${mon==="pre"?`<h2 class="yr-mh">Prelude · 22–31 December 2026</h2><p class="muted yr-ms">Ten short readings through Christmas to get ready: why theology, how Thomas worked, who our guides are, and how to study for a year.</p><div class="yr-list">${YPRE.map((p,i)=>yrRow(p,i,today)).join("")}</div>`:`<h2 class="yr-mh">${new Date(2027,+mon-1,1).toLocaleDateString("en-ZA",{month:"long"})}</h2><p class="muted yr-ms">${BLOCKS[+mon-1][1]}</p>
    <div class="yr-list">${YPLAN.map((p,i)=>[p,i]).filter(([p])=>p[0].slice(5,7)===mon).map(([p,i])=>yrRow(p,i,today)).join("")}</div>`}
   </div>`;}
-async function renderYearDay(iso){
-  const v=$("#v-year");const A=yrAll();const i=A.findIndex(x=>x[0]===iso);if(i<0){location.hash="#year";return;}
+async function renderYearDay(iso,host){
+  const card=!!host;const v=host||$("#v-year");if(typeof YPLAN==="undefined"){try{await packLoad(["yplan"]);}catch(e){}}const A=yrAll();const i=A.findIndex(x=>x[0]===iso);if(i<0){if(card){v.innerHTML=`<p class="muted">No Academy reading for this day.</p>`;return;}location.hash="#year";return;}
   const p=A[i],[,kind,title,ref,sub]=p;
   v.innerHTML=`<p class="muted" style="padding:20px">Opening ${yrLabel(iso)}…</p>`;
   try{await packLoad([yrPackFor(iso)]);}catch(e){}
@@ -63,16 +63,17 @@ async function renderYearDay(iso){
   }
   const done=yrDone(iso);
   v.innerHTML=`<article class="yr yr-day">
-   <a class="back" href="#year-${iso<YR_START?"pre":iso.slice(5,7)}">‹ The year</a>
+   ${card?"":`<a class="back" href="#year-${iso<YR_START?"pre":iso.slice(5,7)}">‹ The year</a>`}
    <header class="yr-dh"><div class="label">${yrLabel(iso)} · ${yrDateLabel(iso)}</div><span class="yr-k k-${kind}">${YK[kind]}</span>
-    <h1>${esc(sub||title)}</h1>${B&&kind!=="lesson"?`<p class="yr-book"><i>${B[0]}</i>${kind==="walshe"?`, chapter ${ref.slice(1)}`:ref&&ref[0]==="R"?`, chapter ${ref.slice(1).replace(/-/g,", ").replace(/\.(\d)/," (part $1)")}`:ref&&ref[0]==="C"?`, chapter ${ref.slice(1).replace(/-/g,", ").replace(/\.(\d)/," (part $1)")}`:""} · <span class="muted">${B[1]}</span></p>`:""}</header>
+    ${card?`<h2 class="yr-ct">${esc(sub||title)}</h2>`:`<h1>${esc(sub||title)}</h1>`}${B&&kind!=="lesson"?`<p class="yr-book"><i>${B[0]}</i>${kind==="walshe"?`, chapter ${ref.slice(1)}`:ref&&ref[0]==="R"?`, chapter ${ref.slice(1).replace(/-/g,", ").replace(/\.(\d)/," (part $1)")}`:ref&&ref[0]==="C"?`, chapter ${ref.slice(1).replace(/-/g,", ").replace(/\.(\d)/," (part $1)")}`:""} · <span class="muted">${B[1]}</span></p>`:""}</header>
    <div class="yr-body">${body}</div>
    <div class="yr-foot"><button class="yr-mark${done?" on":""}" data-iso="${iso}">${done?"✓ Done":"Mark today’s reading done"}</button></div>
-   <nav class="yr-nav">${prev?`<a href="#year-${prev[0]}">‹ Previous</a>`:"<span></span>"}<a href="#year">All days</a>${next?`<a href="#year-${next[0]}">Next ›</a>`:"<span></span>"}</nav>
+   ${card?`<p class="yr-open"><a href="#year-${iso}">Open as a full page</a> · <a href="#year">The whole year</a></p>`:`<nav class="yr-nav">${prev?`<a href="#year-${prev[0]}">‹ Previous</a>`:"<span></span>"}<a href="#year">All days</a>${next?`<a href="#year-${next[0]}">Next ›</a>`:"<span></span>"}</nav>`}
   </article>`;
   v.querySelector(".yr-mark").onclick=e=>{S.yr=S.yr||{done:{}};if(S.yr.done[iso])delete S.yr.done[iso];else S.yr.done[iso]=Date.now();save();
-    if(typeof logReading==="function"&&S.yr.done[iso])try{logReading("year|"+iso);}catch(x){}renderYearDay(iso);};
-  window.scrollTo(0,0);}
+    if(typeof logReading==="function"&&S.yr.done[iso])try{logReading("year|"+iso);}catch(x){}renderYearDay(iso,host);};
+  if(!card)window.scrollTo(0,0);}
+function yrInPlan(iso){return iso>="2026-12-22"&&iso<="2027-12-31";}
 // the Academy page gets a "today in the year" card at the top
 function yrAcademyCard(){
   const host=document.querySelector("#v-academy");if(!host||host.querySelector(".yr-ac"))return;
