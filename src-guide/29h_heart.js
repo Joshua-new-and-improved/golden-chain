@@ -2,7 +2,24 @@
 // Content lives in the lazy pack "heart" (80i_*.js), registered with addHeart({iso:{...}}).
 const HEART={};function addHeart(o){Object.assign(HEART,o);}
 const HEART_IDX={"2026-12-21":["He comes leaping over the mountains","Augustine, Bernard and Ambrose on being sought by God"],
- "2026-12-22":["The tears that God did not despise","Monica, Augustine and Bede on prayer, grief and giving back"]};
+ "2026-12-22":["The tears that God did not despise","Monica, Augustine and Bede on prayer, grief and giving back"],
+ "2026-12-25":["No one is kept from this joy", "For the glad, the tired and the grieving on Christmas Day"],
+ "2026-12-26":["Lay not this sin to their charge", "On the wound someone gave you, and how forgiveness begins"],
+ "2026-12-27":["For the family you have", "On marriage, on waiting, and on the home you long for"],
+ "2026-12-28":["Rachel would not be comforted", "On the death of a child, and on tears God does not explain away"],
+ "2026-12-29":["Now let your servant go in peace", "On a long wait, a restless heart, and not being afraid to die"],
+ "2026-12-30":["The ring and the face", "On loving God’s gifts more than God, and on the long years of a widow"],
+ "2026-12-31":["Gather me together", "On a year that has gone, and the pieces of a life"],
+ "2027-01-01":["She kept all these words in her heart", "On having a mother, on longing to be one, and on what we cannot yet understand"],
+ "2027-01-02":["One soul in two bodies", "On friendship: finding it, wounding it, and losing a friend"],
+ "2027-01-03":["They saw but a star, and they went", "On setting out for God when you have very little to go on"],
+ "2027-01-04":["Why not now?", "For anyone who has been saying “tomorrow” for a long time"],
+ "2027-01-05":["You give them to eat", "On being hungry, and on a love that starts before ours does"],
+ "2027-01-06":["It is I, fear ye not", "On fear, and on the one who comes in the middle of the night"],
+ "2027-01-07":["Deliverance to the captives", "On the habit you cannot break, and the love that makes us beautiful"],
+ "2027-01-08":["He touched him", "On shame, and the hand that is not afraid of you"],
+ "2027-01-09":["He must increase", "On growing smaller, being overtaken, and letting go without bitterness"],
+ "2027-01-10":["You are my beloved", "On your baptism, and the voice that spoke before you had done anything"]};
 function heartHas(iso){return !!HEART_IDX[iso];}
 function heartHTML(d){
   const P=a=>(a||[]).map(x=>`<p>${x}</p>`).join("");

@@ -44,7 +44,9 @@
   "13b_qa.js"
  ],
  "heart": [
-  "80i_heart1.js"
+  "80i_heart1.js",
+  "80j_heart2.js",
+  "80k_heart3.js"
  ],
  "yplan": [
   "80y_plan.js",
