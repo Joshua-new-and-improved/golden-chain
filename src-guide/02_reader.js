@@ -81,7 +81,7 @@ const UNITS = [
   scholar:"Creation is common to the whole Trinity, but is appropriated to the Son as Wisdom (ST I q.45 a.6). The reading of \"nothing\" as sin rests on the doctrine of evil as privation (ST I q.48 a.1).",
   latin:["per ipsum","nihil","ars"],
   summa:[st("I",45,6),st("I",48,1),st("I",15,1)], ccc:["291","311"], lessons:["T5 Creation, Angels, Providence"]},
- {id:"j1-4", v:[4,5], lect:"cap. 1, lect. 2–3", verified:false, senses:["lit","mor"],
+ {id:"j1-4", v:[4,5], lect:"cap. 1, lect. 2–3", verified:true, senses:["lit","mor"],
   beginner:"The Word is life itself, and that life is the light by which human minds understand. Darkness here means minds that refuse that light.",
   divisio:"Thomas first settles how to punctuate verses 3–4, then explains \"life\", then \"light\", then the darkness that does not grasp it.",
   literal:[
@@ -92,7 +92,7 @@ const UNITS = [
   scholar:"The doctrine that our agent intellect is a participated light is stated at ST I q.79 a.4 and q.84 a.5. The exemplar reading draws on the divine ideas, ST I q.15.",
   latin:["vita","lux hominum","tenebrae","comprehenderunt"],
   summa:[st("I",79,4),st("I",84,5),st("I",15,1)], ccc:["1704"], lessons:["F5 Philosophical Anthropology"]},
- {id:"j1-6", v:[6,7,8], lect:"cap. 1, lect. 4", verified:false, senses:["lit","mor"],
+ {id:"j1-6", v:[6,7,8], lect:"cap. 1, lect. 4", verified:true, senses:["lit","mor"],
   beginner:"John the Baptist is sent to point to Christ. He is a witness to the light, not the light himself.",
   divisio:"Thomas notes the shift from the eternal Word to a man in history, then considers John's mission, his task as witness, and its purpose (\"that all might believe\").",
   literal:[
@@ -103,18 +103,18 @@ const UNITS = [
   scholar:"On John's baptism and mission see ST III q.38. The idea of participated light ties back to verse 9.",
   latin:["missus","testimonium","lumen"],
   summa:[st("III",38,1)], ccc:["523","719"], lessons:["T2 Scripture & Thomistic Exegesis"]},
- {id:"j1-9", v:[9,10], lect:"cap. 1, lect. 5", verified:false, senses:["lit"],
+ {id:"j1-9", v:[9,10], lect:"cap. 1, lect. 5", verified:true, senses:["lit"],
   beginner:"Christ is the true light; every human mind that understands anything does so by a share in his light. Yet the world he made did not recognise him.",
   divisio:"Thomas treats the Word's dignity as \"true light\", then his presence in the world, then the world's failure to know him.",
   literal:[
    "\"True\" light is light by essence; John and the saints are light by participation.",
-   "\"Every man coming into this world\": Thomas, with Augustine, reads it as \"every man who is enlightened is enlightened by him\". The natural light of reason itself comes from the Word.",
+   "\"Every man coming into this world\": Thomas, with Augustine, reads it as \"no one is enlightened except by the Word\". The natural light of reason itself comes from the Word.",
    "\"The world knew him not\": \"world\" here means those who love the world more than its maker, not creation as such."],
   spiritual:[],
   scholar:"Compare ST I q.84 a.5: we know truths \"in the eternal types\" because our intellectual light is a participated likeness of the uncreated light. The theme returns in ST I q.12 a.11 on whether anyone sees God's essence in this life.",
   latin:["lux vera","illuminat","mundus"],
   summa:[st("I",84,5),st("I",12,11)], ccc:["1704"], lessons:["T3 De Deo Uno"]},
- {id:"j1-11", v:[11,12,13], lect:"cap. 1, lect. 6", verified:false, senses:["lit","all"],
+ {id:"j1-11", v:[11,12,13], lect:"cap. 1, lect. 6", verified:true, senses:["lit","all"],
   beginner:"Many of his own people did not accept him. Those who do accept him in faith are made children of God, born not by human descent but from God.",
   divisio:"Thomas sets the rejection (v. 11) against the gift to those who receive him (v. 12), then explains the new birth (v. 13).",
   literal:[
@@ -125,7 +125,7 @@ const UNITS = [
   scholar:"Adoption is treated at ST III q.23; grace as a created participation in the divine nature at ST I-II q.110 a.3. Only the eternal Son is Son by nature; we are sons by adoption (ST III q.23 a.4).",
   latin:["sui","potestatem","filios Dei","nati sunt"],
   summa:[st("III",23,1),st("III",23,4),st("I-II",110,3)], ccc:["460","1996"], lessons:["T6 Fundamental Moral (grace)"]},
- {id:"j1-14", v:[14], lect:"cap. 1, lect. 7", verified:false, senses:["lit","ana"],
+ {id:"j1-14", v:[14], lect:"cap. 1, lect. 7–8", verified:true, senses:["lit","ana"],
   beginner:"The eternal Word became a real human being and lived among us. The apostles saw his glory: he is full of grace and truth.",
   divisio:"Thomas takes the verse in three parts: the Incarnation itself (\"made flesh\"), its manner (\"dwelt among us\"), and its evidence (\"we saw his glory\").",
   literal:[
@@ -137,7 +137,7 @@ const UNITS = [
   scholar:"The union in the person (hypostatic union) is treated at ST III q.2; the reality of Christ's body at III q.5; his fullness of grace at III q.7. CCC 464–469 restates the conciliar teaching (Ephesus 431, Chalcedon 451).",
   latin:["caro","factum est","habitavit","plenum gratiae et veritatis"],
   summa:[st("III",2,6),st("III",5,1),st("III",7,1)], ccc:["461","464"], lessons:["T11 Christology"]},
- {id:"j1-15", v:[15,16,17], lect:"cap. 1, lect. 8–10", verified:false, senses:["lit","all"],
+ {id:"j1-15", v:[15,16,17], lect:"cap. 1, lect. 9–10", verified:true, senses:["lit","all"],
   beginner:"John says Jesus, though he came after him, ranks above him because he existed first. From Christ's fullness we all receive grace.",
   divisio:"Thomas treats John's testimony (v. 15), then the fullness of grace we receive (v. 16), then the contrast of Law and grace (v. 17).",
   literal:[
@@ -148,7 +148,7 @@ const UNITS = [
   scholar:"Christ's capital grace (gratia capitis): ST III q.8 a.1, and his fullness of grace: III q.7 a.9. The New Law as the grace of the Holy Spirit: ST I-II q.106 a.1.",
   latin:["plenitudo","gratia pro gratia","lex","veritas"],
   summa:[st("III",8,1),st("III",7,9),st("I-II",106,1)], ccc:["1965","1966"], lessons:["T6 Fundamental Moral (law)","T11 Christology"]},
- {id:"j1-18", v:[18], lect:"cap. 1, lect. 11", verified:false, senses:["lit","ana"],
+ {id:"j1-18", v:[18], lect:"cap. 1, lect. 11", verified:true, senses:["lit","ana"],
   beginner:"No human being has ever seen God as he is. The Son, who is one with the Father, is the one who has made God known.",
   divisio:"Thomas gives the difficulty (no one has seen God), then the Son's qualification to reveal him (\"in the bosom of the Father\"), then the revelation itself (\"has declared him\").",
   literal:[
@@ -161,7 +161,7 @@ const UNITS = [
   summa:[st("I",12,1),st("I",12,7),st("I",12,11)], ccc:["1028","151"], lessons:["T15 Eschatology (beatific vision)"]}
 ];
 UNITS.push(
- {id:"j1-19", v:[19,20,21,22,23], lect:"cap. 1, lect. 12", verified:false, senses:["lit","mor"],
+ {id:"j1-19", v:[19,20,21,22,23], lect:"cap. 1, lect. 12", verified:true, senses:["lit","mor"],
   beginner:"Officials from Jerusalem ask John who he is. He denies being the Christ, Elijah or \"the prophet\", and calls himself only a voice preparing the Lord's way.",
   divisio:"Thomas notes this is John's testimony before the authorities. He takes the three denials in turn, then John's positive description of himself from Isaiah 40:3.",
   literal:[
@@ -173,7 +173,7 @@ UNITS.push(
   scholar:"The fittingness of John's mission and baptism: ST III q.38 a.1. The voice–word theme is Augustine's (Sermo 293) and is carried by Thomas into his account of preaching as service of the Word.",
   latin:["confessus est","vox clamantis","propheta"],
   summa:[st("III",38,1)], ccc:["523","719"], lessons:["T2 Scripture & Thomistic Exegesis"]},
- {id:"j1-24", v:[24,25,26,27,28], lect:"cap. 1, lect. 13", verified:false, senses:["lit","all"],
+ {id:"j1-24", v:[24,25,26,27,28], lect:"cap. 1, lect. 13", verified:true, senses:["lit","all"],
   beginner:"The Pharisees ask why John baptizes. He answers that his baptism is only with water, and that someone far greater already stands among them.",
   divisio:"Thomas takes the question (why baptize?), then John's answer about his own baptism, then his witness to Christ's dignity, then the place.",
   literal:[
@@ -184,7 +184,7 @@ UNITS.push(
   scholar:"Whether John's baptism conferred grace: ST III q.38 a.3 (it did not). Its relation to Christian baptism: III q.38 a.6.",
   latin:["baptizo in aqua","medius vestrum","corrigiam calceamenti"],
   summa:[st("III",38,3),st("III",38,6)], ccc:["535","720"], lessons:["T13 Sacraments"]},
- {id:"j1-29", v:[29,30,31], lect:"cap. 1, lect. 14", verified:false, senses:["lit","all"],
+ {id:"j1-29", v:[29,30,31], lect:"cap. 1, lect. 14", verified:true, senses:["lit","all"],
   beginner:"John sees Jesus and says: here is the Lamb of God, who takes away the sin of the world. He also says he did not know him except through God's sign.",
   divisio:"Thomas treats the title \"Lamb of God\", the work it names (\"who taketh away the sin of the world\"), and John's statement \"I knew him not\".",
   literal:[
@@ -196,7 +196,7 @@ UNITS.push(
   scholar:"Christ's Passion as satisfaction: ST III q.48 a.2; as sacrifice: III q.48 a.3. The Passover lamb as a figure of Christ among the ceremonial precepts: I-II q.102 a.5.",
   latin:["Agnus Dei","tollit peccatum mundi","nesciebam eum"],
   summa:[st("III",48,2),st("III",48,3),st("I-II",102,5)], ccc:["608","613"], lessons:["T11 Christology"]},
- {id:"j1-32", v:[32,33,34], lect:"cap. 1, lect. 14", verified:false, senses:["lit","all"],
+ {id:"j1-32", v:[32,33,34], lect:"cap. 1, lect. 14", verified:true, senses:["lit","all"],
   beginner:"John testifies that he saw the Spirit come down on Jesus like a dove and stay on him. This sign told him Jesus is the one who baptizes with the Holy Spirit, the Son of God.",
   divisio:"Thomas takes the vision (the Spirit descending), the sign given to John beforehand, and the testimony that follows.",
   literal:[
@@ -207,17 +207,17 @@ UNITS.push(
   scholar:"The fittingness of the Spirit appearing as a dove: ST III q.39 a.6. Christ's \"power of excellence\" over the sacraments: III q.64 a.3–4.",
   latin:["sicut columbam","mansit super eum","baptizat in Spiritu Sancto"],
   summa:[st("III",39,6),st("III",64,3),st("III",64,4)], ccc:["536","1286"], lessons:["T13 Sacraments","T11 Christology"]},
- {id:"j1-35", v:[35,36], lect:"cap. 1, lect. 15", verified:false, senses:["lit","mor"],
+ {id:"j1-35", v:[35,36], lect:"cap. 1, lect. 15", verified:true, senses:["lit","mor"],
   beginner:"The next day John points two of his own disciples to Jesus with the same words: Behold the Lamb of God.",
   divisio:"Thomas notes the shift from John's testimony to the crowds to his testimony to his own disciples, which leads to the call of the first apostles.",
   literal:[
    "John repeats \"Behold the Lamb of God\" so that his disciples will leave him for Christ.",
    "\"Walking\": Jesus is seen passing by, which Thomas takes as a sign of his coming among us in the flesh."],
   spiritual:["Moral sense: a good teacher's aim is to hand his students on to Christ, not to keep them for himself."],
-  scholar:"On the end of John's baptism once Christ's baptism began: ST III q.38 a.5 [verify article].",
+  scholar:"On the end of John's baptism once Christ's baptism began: ST III q.38 a.5.",
   latin:["stabat","ambulantem","Ecce Agnus Dei"],
   summa:[st("III",38,1)], ccc:["608"], lessons:["T9 States of life & spiritual theology"]},
- {id:"j1-37", v:[37,38,39,40], lect:"cap. 1, lect. 15", verified:false, senses:["lit","mor","ana"],
+ {id:"j1-37", v:[37,38,39,40], lect:"cap. 1, lect. 15", verified:true, senses:["lit","mor","ana"],
   beginner:"Two of John's disciples follow Jesus. He asks what they seek; they ask where he lives; he says, \"Come and see,\" and they stay with him. One of them is Andrew.",
   divisio:"Thomas takes the disciples' following, Christ's question, their reply, his invitation, and the time of day.",
   literal:[
@@ -229,7 +229,7 @@ UNITS.push(
   scholar:"Faith as the beginning of the soul's movement to God: ST II-II q.4 a.1, a.7.",
   latin:["Quid quaeritis?","Rabbi","Venite et videte","hora decima"],
   summa:[st("II-II",4,1),st("II-II",4,7)], ccc:[], lessons:["T7 Theological virtues"]},
- {id:"j1-41", v:[41,42], lect:"cap. 1, lect. 15", verified:false, senses:["lit","all"],
+ {id:"j1-41", v:[41,42], lect:"cap. 1, lect. 15", verified:true, senses:["lit","all"],
   beginner:"Andrew finds his brother Simon, tells him they have found the Messiah, and brings him to Jesus, who gives him a new name: Cephas, Peter.",
   divisio:"Thomas takes Andrew's announcement, his bringing of Simon, and Christ's renaming of Simon.",
   literal:[
@@ -240,7 +240,7 @@ UNITS.push(
   scholar:"Thomas defends the unity of the Church under one head, Peter's successor, at Summa contra Gentiles IV, c.76.",
   latin:["Messias","Cephas","Petrus"],
   summa:[{label:"SCG IV c.76",url:"https://isidore.co/aquinas/ContraGentiles4.htm#76"}], ccc:["552","881"], lessons:["T14 Ecclesiology"]},
- {id:"j1-43", v:[43,44,45,46], lect:"cap. 1, lect. 16", verified:false, senses:["lit","mor"],
+ {id:"j1-43", v:[43,44,45,46], lect:"cap. 1, lect. 16", verified:true, senses:["lit","mor"],
   beginner:"Jesus calls Philip, who brings Nathanael. Nathanael doubts that anything good can come from Nazareth; Philip answers, \"Come and see.\"",
   divisio:"Thomas takes Christ's call of Philip, Philip's witness to Nathanael, Nathanael's objection, and Philip's reply.",
   literal:[
@@ -251,7 +251,7 @@ UNITS.push(
   scholar:"On the manner of Christ's teaching and calling: ST III q.42.",
   latin:["Sequere me","a Nazareth","Veni et vide"],
   summa:[st("III",42,1)], ccc:[], lessons:["T11 Christology"]},
- {id:"j1-47", v:[47,48,49,50,51], lect:"cap. 1, lect. 16", verified:false, senses:["lit","all","ana"],
+ {id:"j1-47", v:[47,48,49,50,51], lect:"cap. 1, lect. 16", verified:true, senses:["lit","all","ana"],
   beginner:"Jesus calls Nathanael a true Israelite without guile and shows that he saw him under the fig tree. Nathanael confesses him as Son of God and King of Israel, and Jesus promises greater things: heaven opened and angels ascending and descending on the Son of man.",
   divisio:"Thomas treats Christ's praise of Nathanael, the sign of knowledge, Nathanael's confession, and Christ's promise.",
   literal:[

@@ -146,7 +146,7 @@ addExg({
   cm:[["85:12","Earth and heaven","Psalm 85 and Isaiah 45:8 say the same thing in different images: from the earth, truth; from heaven, justice. Augustine: “Truth has sprung out of the earth: Christ is born of a woman.”"]]},
  {k:"Gospel",ref:"Luke 7:18-23",sum:"John’s question from prison and Jesus’ answer: look at the signs, and blessed is he who is not scandalized.",
   set:["John has been imprisoned by Herod Antipas (Luke 3:19–20). He had preached a Messiah with an axe and winnowing fork (3:9, 17). Jesus has been healing, eating with sinners, raising a widow’s son (7:11–17). The messengers go and ask."],
-  out:[["7:18-20","John sends two disciples: are you the one?"],["7:21","In that hour Jesus heals many"],["7:22","“Go and relate to John what you have seen”"],["7:23","“Blessed is he who is not scandalized in me”"]],
+  out:[["7:18-20","John sends two disciples: are you the one?"],["7:21","In that hour Jesus heals many"],["7:22","“Go and relate to John what you have heard and seen”"],["7:23","“Blessed is he who is not scandalized in me”"]],
   cm:[
    ["7:19","“Art thou he that art to come?”","<i>Ho erchomenos</i>, “the Coming One”, a messianic title (Ps 118:26; Mal 3:1). Did John doubt? Many Fathers, including Chrysostom, held that John asked for the sake of his disciples, to send them to Jesus. Others think John, in his dark prison, genuinely needed reassurance. Both readings teach: bring the question to Christ."],
    ["7:21","“In that same hour”","Luke alone notes that Jesus performed the signs right there, so the messengers could be eyewitnesses. Faith rests on seen and heard testimony (1 John 1:1)."],
@@ -155,7 +155,7 @@ addExg({
   w:[["the Coming One","ὁ ἐρχόμενος","ho erchomenos","A messianic title: the one who is to come."],["be scandalized","σκανδαλισθῇ","skandalisthē","Trip over, take offence; from <i>skandalon</i>, the trigger of a trap."]],
   fa:[["St John Chrysostom","Homilies on Matthew 36 (on the parallel, Matt 11:2-6)","Knowing therefore, as being God, the mind with which John had sent them, He straightway cured blind, lame, and many others; not to teach him (for how should He him that was convinced), but these that were doubting.",1]],
   hq:[["Is it wrong to have doubts?","There is a difference between doubt as a settled refusal to believe and questions that arise within faith. The Catechism distinguishes voluntary doubt, which is a sin against faith, from difficulties (CCC 2088), and Newman famously said that ten thousand difficulties do not make one doubt. John’s example shows the right response to a question: not to walk away, but to send it to Jesus, and listen to his answer in his works and his word."]]}],
- s4:{f:"“Drop down dew, ye heavens… let the earth bud forth a saviour” (Isa 45:8)",
+ s4:{f:"“Drop down dew, ye heavens… let the earth be opened, and bud forth a saviour” (Isa 45:8)",
   l:"God promises to send righteousness and salvation on his people like rain on parched land.",
   a:"The Incarnation: grace from heaven, flesh from the earth (the Virgin) bring forth the Saviour. Gideon’s fleece wet with dew is a figure of Mary.",
   m:"Become receptive earth. Dew falls at night, silently; grace often comes unnoticed to the soul that waits in prayer.",

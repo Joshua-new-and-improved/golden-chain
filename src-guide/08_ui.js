@@ -315,7 +315,7 @@ function renderApologetics(){
   v.innerHTML=`<div class="guide-band"><div><div class="k">Apologetics</div><h1>Answer the objections</h1><div class="sub">Contested readings of Scripture, answered with the Fathers and St Thomas</div></div>${imgTag("augustine-heresy",true)}</div>
    <div class="seg" role="group" aria-label="Section" style="margin-bottom:10px">${[["trads","Traditions"],["disps","Disputations"],["test","Test yourself"]].map(([k,l])=>`<button data-tab="${k}" aria-pressed="${apTab===k}">${l}</button>`).join("")}</div>
    ${famBtns}<div id="ap-body">${body}</div>
-   <p class="lost" style="margin-top:22px">AI-written study material. Scripture from the Douay-Rheims (public domain); the Qur'an is paraphrased because modern translations are copyrighted, so check wording in a translation such as Abdel Haleem (2004). Items marked [verify] need checking against the source.</p>`;
+   <p class="lost" style="margin-top:22px">AI-written study material. Scripture from the Douay-Rheims (public domain); the Qur'an is paraphrased because modern translations are copyrighted, so check wording in a translation such as Abdel Haleem (2004).</p>`;
   $$("[data-tab]",v).forEach(b=>b.onclick=()=>{apTab=b.dataset.tab;apTestIdx=null;renderApologetics();});
   $$("[data-fam]",v).forEach(b=>b.onclick=()=>{apFam=b.dataset.fam;apTestIdx=null;renderApologetics();});
   $$("[data-go]",v).forEach(b=>b.onclick=()=>{apFam=b.dataset.go;apTab="disps";renderApologetics();const f=$("#v-apologetics [data-fam]");(f||$("#v-apologetics")).scrollIntoView({behavior:"smooth",block:"center"});});

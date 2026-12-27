@@ -45,7 +45,7 @@ DQ.push(
 <tr><td>Notions</td><td>5</td><td>Innascibility (unbegottenness), paternity, filiation, common spiration, procession (I q.32 a.3)</td></tr></tbody></table></div>`,
  analogy:["Being a son","You are not a son in addition to being human, as if sonship were a coat; you are a human who is a son. In God, there is nothing 'under' the sonship: the Son simply is the divine essence as begotten. That is what 'subsisting relation' means."],
  art:{obj:["'Person' signifies substance; so in God it signifies the essence, not a relation.","Further, a relation is weaker than a substance; persons are the most perfect; so persons are not relations.","Further, there are four relations; so there should be four persons."],
-  sc:"Augustine: 'every word that belongs to the persons signifies relation' (De Trin. VII).",
+  sc:"Augustine: 'every word that refers to the persons signifies relation' (De Trin. VII).",
   resp:"'Person' in general signifies what is distinct in a nature. In God distinction is only by relation of origin, and relation in God is the subsisting essence. 'Therefore, as the Godhead is God so the divine paternity is God the Father, Who is a divine person. Therefore a divine person signifies a relation as subsisting' (I q.29 a.4).",
   rep:["It signifies relation directly and essence indirectly, as subsisting.","Relation in God is not an accident but is the essence, as perfect as the essence.","Active spiration is not opposed to paternity or filiation, so it belongs to two persons and constitutes no third; only opposed relations distinguish."]},
  deeper:`<p><strong>Innascibility.</strong> The Father is known by being from no one (innascibility), a negative notion, not a relation: hence five notions but four relations.</p>

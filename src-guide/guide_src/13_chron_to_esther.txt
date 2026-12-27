@@ -99,7 +99,7 @@ tobit 10|Anxious parents|Tobit and Anna fear their son is dead. Tobias takes lea
 tobit 11|Sight restored|Tobias returns, anoints his father's eyes with the fish's gall, and Tobit sees again.|Tobit blesses God for both chastising and healing him.
 tobit 12|Raphael reveals himself|Offered wages, the guide says, "I am Raphael, one of the seven who stand before the Lord." He had carried their prayers to God.|Angels are real and present our prayers. Prayer with fasting and alms is good.
 tobit 13|Tobit's song|Tobit praises God, who scourges and saves, and foresees Jerusalem rebuilt in splendour.|Suffering has become praise.
-tobit 14|Tobit's last words|Tobit dies in peace, telling his family to leave Nineveh. Tobias lives to see its fall.|A faithful life ends in peace.
+tobit 14|Tobit's last words|Tobit dies in peace, telling his family to leave Nineveh, whose fall is near. Tobias takes his family back to Raguel's house and dies happily at ninety-nine.|A faithful life ends in peace.
 judith 1|Nebuchadnezzar's war|King Nebuchadnezzar defeats the king of the Medes and vows revenge on the nations that refused to help him.|The stage is set: a king who wants to be treated as a god.
 judith 2|Holofernes sent|The king sends his general Holofernes west with a huge army.|No nation can stand against him.
 judith 3|The nations submit|Peoples along the coast surrender. Holofernes destroys their shrines so that Nebuchadnezzar alone is worshipped.|The real issue is who is God.
@@ -112,7 +112,7 @@ judith 9|Judith's prayer|In sackcloth and ashes Judith asks God to break the ene
 judith 10|Into the enemy camp|Judith dresses in her finest and walks out to the Assyrian camp with her maid.|She uses every gift God gave her.
 judith 11|Before Holofernes|Judith tells Holofernes she will show him how to take the town. He is charmed.|He hears what his pride wants to hear.
 judith 12|Three days in the camp|Judith eats her own food and goes out to pray each night. Holofernes invites her to a banquet and drinks himself senseless.|She keeps her faithfulness in the middle of the enemy.
-judith 13|Holofernes beheaded|Alone with the drunken general, Judith prays for strength and cuts off his head with his own sword. She carries it back to Bethulia.|"Blessed are you among women." The Church applies this praise to Mary.
+judith 13|Holofernes beheaded|Alone with the drunken general, Judith prays for strength and cuts off his head with his own sword. She carries it back to Bethulia.|"Blessed are you above all women on earth." The Church applies this praise to Mary.
 judith 14|Panic in the camp|Achior sees the head and believes in God. At dawn the Assyrians find their general dead.|A pagan comes to faith.
 judith 15|Victory|The Assyrian army flees and Israel plunders the camp. The high priest praises Judith: "You are the glory of Jerusalem, the joy of Israel."|These words are used in the liturgy for feasts of Our Lady.
 judith 16|Judith's song|Judith sings a hymn of thanks. She lives to a great age, honoured by all.|"The Lord Almighty has foiled them by the hand of a woman."

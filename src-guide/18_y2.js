@@ -75,7 +75,7 @@ t6:{id:"t6",code:"T6 · Lesson 1",title:"Fundamental moral theology: human acts,
 t7:{id:"t7",code:"T7 · Lesson 1",title:"The theological virtues: faith, hope and charity (ST II-II qq.1–46)",
  outcomes:["Explain why the theological virtues have God as object and are infused.","Define the act of faith as assent of the intellect commanded by the will under grace (q.2 a.9).","Define hope's object and explain its certainty; name the sins against it (qq.17–21).","Explain charity as friendship with God and as the form of the virtues (q.23 aa.1, 8).","Explain why one mortal sin destroys charity (q.24 a.12)."],
  prereq:["faith","hope","charity","grace","object-faith"],
- reading:{primary:[["ST I-II q.62 aa.1–4 (theological virtues)",NA("2062.htm")],["ST II-II q.2 a.9 (the act of faith)",NA("3002.htm#article9")],["ST II-II q.17 a.1; q.18 a.4 (hope)",NA("3017.htm#article1")],["ST II-II q.23 aa.1, 8; q.24 a.12; q.27 a.6 (charity)",NA("3023.htm")],["CCC 1812–1829",'https://www.vatican.va/archive/ENG0015/__P64.HTM']],
+ reading:{primary:[["ST I-II q.62 aa.1–4 (theological virtues)",NA("2062.htm")],["ST II-II q.2 a.9 (the act of faith)",NA("3002.htm#article9")],["ST II-II q.17 a.1; q.18 a.4 (hope)",NA("3017.htm#article1")],["ST II-II q.23 aa.1, 8; q.24 a.12; q.27 a.6 (charity)",NA("3023.htm")],["CCC 1812–1829",'https://www.vatican.va/archive/ENG0015/__P66.HTM']],
   secondary:["Pieper, J. (1997) Faith, Hope, Love. San Francisco: Ignatius Press.","Benedict XVI (2005) Deus Caritas Est; (2007) Spe Salvi.","Garrigou-Lagrange, R. (1965) The Theological Virtues, vol. 1: On Faith. St Louis: Herder."]},
  scripture:[["John 3:16, God so loved the world","j3-16"],["John 6:66–69, \"to whom shall we go?\"","j6-61"]],
  sections:[
@@ -124,7 +124,7 @@ t7:{id:"t7",code:"T7 · Lesson 1",title:"The theological virtues: faith, hope an
 t8:{id:"t8",code:"T8 · Lesson 1",title:"The cardinal virtues: prudence, justice, fortitude, temperance (ST I-II q.61; II-II qq.47–170)",
  outcomes:["Derive the four cardinal virtues from their formal principles (I-II q.61 a.2).","Define prudence and explain why no moral virtue exists without it (q.65 a.1).","Define justice and distinguish its three kinds.","Explain why endurance is the chief act of fortitude (q.123 a.6).","Distinguish acquired and infused moral virtues (I-II q.63 a.4)."],
  prereq:["prudence","justice","fortitude","temperance","virtue","habitus"],
- reading:{primary:[["ST I-II q.61 a.2 (four cardinal virtues)",NA("2061.htm#article2")],["ST I-II q.63 a.4; q.65 a.1 (infused virtues; connection)",NA("2063.htm#article4")],["ST II-II q.47 a.2; q.58 a.1; q.123 a.6; q.141 a.6",NA("3047.htm#article2")],["CCC 1803–1811",'https://www.vatican.va/archive/ENG0015/__P63.HTM']],
+ reading:{primary:[["ST I-II q.61 a.2 (four cardinal virtues)",NA("2061.htm#article2")],["ST I-II q.63 a.4; q.65 a.1 (infused virtues; connection)",NA("2063.htm#article4")],["ST II-II q.47 a.2; q.58 a.1; q.123 a.6; q.141 a.6",NA("3047.htm#article2")],["CCC 1803–1811",'https://www.vatican.va/archive/ENG0015/__P64.HTM']],
   secondary:["Pieper, J. (1966) The Four Cardinal Virtues. Notre Dame: University of Notre Dame Press.","MacIntyre, A. (2007) After Virtue. 3rd edn. Notre Dame: UNDP.","Titus, C.S. (2006) Resilience and the Virtue of Fortitude. Washington, DC: CUA Press."]},
  scripture:[["John 2:13–17, zeal and the cleansing of the temple","j2-12"],["John 6:1–13, prudence in the feeding","j6-1"]],
  sections:[
@@ -278,7 +278,7 @@ t10:{id:"t10",code:"T10 · Lesson 1",title:"Magisterial moral teaching: life, se
 t16a:{id:"t16a",code:"T16a · Lesson 1",title:"Liturgy: worship, sign and the Mass",
  outcomes:["Define the liturgy (SC 7) and explain religion as a virtue (II-II q.81).","Explain \"source and summit\" (SC 10; LG 11).","Describe the structure of the Mass and its theological meaning.","Explain lex orandi, lex credendi and the liturgical year.","Know the main rites of the Church and the recent history of the Roman Rite, factually."],
  prereq:["liturgy","lex-orandi","devotion"],
- reading:{primary:[["Sacrosanctum Concilium 5–14, 36, 47–58 (1963)",'https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19631204_sacrosanctum-concilium_en.html'],["ST II-II q.81 aa.1–7 (religion)",NA("3081.htm")],["ST III q.83 (the rite of the Eucharist)",NA("4083.htm")],["CCC 1066–1209",'https://www.vatican.va/archive/ENG0015/__P2Z.HTM']],
+ reading:{primary:[["Sacrosanctum Concilium 5–14, 36, 47–58 (1963)",'https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19631204_sacrosanctum-concilium_en.html'],["ST II-II q.81 aa.1–7 (religion)",NA("3081.htm")],["ST III q.83 (the rite of the Eucharist)",NA("4083.htm")],["CCC 1066–1209",'https://www.vatican.va/archive/ENG0015/__P2T.HTM']],
   secondary:["Ratzinger, J. (2000) The Spirit of the Liturgy. San Francisco: Ignatius Press.","Jungmann, J.A. (1951–55) The Mass of the Roman Rite. 2 vols. New York: Benziger.","Guardini, R. (1930) The Spirit of the Liturgy. London: Sheed & Ward."]},
  scripture:[["John 4:23, worship in spirit and truth","j4-10"],["John 6:53–58, the Bread of Life","j6-53"]],
  sections:[

@@ -133,7 +133,7 @@ addExg({
  {k:"First reading",ref:"Hebrews 3:7-14",sum:"Today, if you hear his voice, do not harden your hearts as your ancestors did in the desert; encourage one another daily so that no one is hardened by sin; we share in Christ if we hold firm to the end.",
   cm:[
    ["3:7","“As the Holy Ghost saith”","Hebrews treats the psalm not as a past text but as the Spirit speaking now. Scripture is a living voice (4:12)."],
-   ["3:8","“As in the provocation, in the day of temptation in the desert”","The Hebrew names are Meribah (“quarrel”) and Massah (“testing”), where the people demanded water and asked “Is the Lord among us or not?” (Exod 17:7)."],
+   ["3:8","“As in the provocation, in the day of temptation in the desert”","The Hebrew names are Meribah (“quarrel”) and Massah (“testing”), where the people demanded water and asked “Is the Lord amongst us or not?” (Exod 17:7)."],
    ["3:12","“An evil heart of unbelief, to depart from the living God”","Unbelief here is not intellectual doubt but a turning away, a refusal to trust. Hebrews’ readers were in danger of drifting, not of argument."],
    ["3:13","“Exhort one another every day, whilst it is called to day”","Christian faith is communal: we keep one another from hardening. Spiritual friendship, accountability and the parish are not optional extras."],
    ["3:13","“Through the deceitfulness of sin”","Sin deceives. It rarely presents itself as evil; it promises good and gradually dulls the conscience (CCC 1865: sin creates a proclivity to sin)."],

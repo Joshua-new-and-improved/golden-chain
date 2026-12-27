@@ -171,7 +171,7 @@ addExg({
   m:"Repent: turn again daily; discern the spirits that move you.",
   n:"The Kingdom at hand will come in fullness; the darkness will be wholly dispelled."},
  ccc:[["1427","Jesus calls to conversion: the first and fundamental conversion is baptism."],["541","The Kingdom of God is at hand."],["465","The first heresies denied Christ’s true humanity (Docetism)."]],
- lectio:["Which voices (spirits) influence your decisions most? Test them by Christ.","Where in your life is there still “a region of the shadow of death”? Ask Christ’s light there.","What is the next concrete step of conversion Jesus is asking of you?"],
+ lectio:["Which voices (spirits) influence your decisions most? Test them by Christ.","Where in your life is there still a “region of the shadow of death”? Ask Christ’s light there.","What is the next concrete step of conversion Jesus is asking of you?"],
  act:"Make a short examination of conscience tonight and plan your next confession."},
 
 "2027-01-05":{

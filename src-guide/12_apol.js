@@ -53,7 +53,7 @@ const TRADS = [
  {id:"jw",fam:"sect",name:"Jehovah's Witnesses",when:"1870s; name adopted 1931",img:"",
   origin:"Charles Taze Russell's Bible Student movement in Pennsylvania (1870s); the Watch Tower Society was incorporated in 1884. Under Joseph Rutherford the name \"Jehovah's Witnesses\" was adopted in 1931. They use the New World Translation (complete 1961).",
   beliefs:["Jehovah alone is God; Jesus is God's first creation, identified with the archangel Michael; the Holy Spirit is God's active force, not a person.","Jesus died on a stake, not a cross; no immortal soul; hell is annihilation.","144,000 rule in heaven; others live forever on a restored earth.","No blood transfusions; no celebration of birthdays or Christmas."],
-  vs:"Their Christology is a modern form of Arianism, which the Council of Nicaea (325) rejected. The Catholic Church does not accept their baptism as valid (CDF, 2001).",
+  vs:"Their Christology is a modern form of Arianism, which the Council of Nicaea (325) rejected. The Catholic Church does not accept their baptism as valid, because it is not given with faith in the Father, the Son and the Holy Spirit as one God.",
   sa:"Active door-to-door ministry in all provinces."},
  {id:"lds",fam:"sect",name:"Latter-day Saints (Mormons)",when:"1830",img:"",
   origin:"Joseph Smith published the Book of Mormon and organised the Church of Christ on 6 April 1830 in New York; after his death in 1844, Brigham Young led most members to Utah.",
@@ -120,7 +120,7 @@ const DISPS = [
 <li><strong>Augustine's rule.</strong> \"One\" refutes Arius (one substance); \"we are\" refutes Sabellius (two persons). Thomas uses the same distinction in his commentary.</li>
 <li><strong>Two witnesses.</strong> \"The testimony of two men is true. I am one that give testimony of myself: and the Father that sent me giveth testimony\" (John 8:17–18). One person cannot be two witnesses.</li>
 <li><strong>Distinct relations.</strong> The Son prays to the Father (John 17), is sent by him, and the voice from heaven speaks of the Son at the baptism (Matt 3:16–17).</li></ol>`,
-  sources:["Augustine, Tractates on John (on 10:30). [verify tractate number]","Thomas Aquinas, Super Ioannem c.10 lect.5.","Thomas Aquinas, ST I q.31 a.2 (against Sabellius)."],
+  sources:["Augustine, Tractates on John 36.9 (on 10:30).","Thomas Aquinas, Super Ioannem c.10 lect.5.","Thomas Aquinas, ST I q.31 a.2 (against Sabellius)."],
   rejoinder:"\"Acts 2:38 baptises in the name of Jesus, so the name of Father, Son and Spirit is 'Jesus'.\"",
   answer:"\"In the name of Jesus\" marks Christian baptism by Christ's authority, as opposed to John's baptism; Matthew 28:19 gives the form. The Didache (c. 100) already uses the Trinitarian formula.",
   q:Q("Which grammatical feature of John 10:30 tells against modalism?",[["The plural verb \"we are\"","Correct."],["The word \"Father\"","Not by itself."],["The article before \"I\"","There is none."]],0),
@@ -230,7 +230,7 @@ const DISPS = [
   reply:`<ol><li><strong>\"Works of the law\"</strong> in Romans and Galatians refers chiefly to the Mosaic law (circumcision, food laws), the issue dividing Jewish and Gentile Christians; Paul does not deny that grace produces good works (Eph 2:10; Gal 5:6: \"faith that worketh by charity\").</li>
 <li><strong>The only place</strong> the Bible says \"faith only\" is James 2:24, which denies it.</li>
 <li><strong>Catholic doctrine also rejects merit before grace.</strong> \"None of those things that precede justification, whether faith or works, merit the grace itself of justification\" (Trent, Session 6, ch. 8). Justification is by grace; faith is its beginning; charity is its form.</li>
-<li><strong>Thomas:</strong> faith is formed by charity (ST II-II q.4 a.3), and the justification of the ungodly is God's work, infusing grace (I-II q.113 a.1–2). Commenting on Romans 3:28, Thomas himself says justification is \"without the works of the law\", meaning works do not cause it but flow from it (Super Rom. 3, lect. 4). [verify paragraph]</li>
+<li><strong>Thomas:</strong> faith is formed by charity (ST II-II q.4 a.3), and the justification of the ungodly is God's work, infusing grace (I-II q.113 a.1–2). Commenting on Romans 3:28, Thomas himself says justification is \"without the works of the law\", meaning works do not cause it but flow from it (Super Rom. 3, lect. 4).</li>
 <li><strong>Ecumenical progress.</strong> The Joint Declaration (1999) affirms: \"By grace alone, in faith in Christ's saving work and not because of any merit on our part, we are accepted by God\" (§15).</li></ol>`,
   sources:["Council of Trent, Session 6, Decree on Justification (1547), chs. 7–8; canon 9.","Lutheran World Federation and Catholic Church (1999) Joint Declaration on the Doctrine of Justification, §15.","Thomas Aquinas, ST I-II q.113; II-II q.4 a.3; Super Romanos c.3 lect.4."],
   rejoinder:"\"James means 'shown to be justified' before men, not before God.\"",
@@ -255,7 +255,7 @@ const DISPS = [
  {id:"d-matt1-25",trad:"protestant",title:"\"He knew her not till…\": other children?",ref:"Matthew 1:25; Mark 6:3",src:[["matthew",1,25,25],["mark",6,3,3]],
   obj:"\"Till\" implies that afterwards Joseph and Mary had normal marital relations, and Mark names Jesus' brothers and sisters.",
   why:"The plain English sense of \"until\" suggests a change; and many evangelicals see perpetual virginity as a later ascetic idea.",
-  reply:`<ol><li><strong>\"Till\" (heōs) says nothing about afterwards.</strong> \"Michol… had no child to the day of her death\" (2 Kings 6:23 DR); \"Sit on my right hand until I make thy enemies thy footstool\" (Ps 109:1 DR). Thomas: \"until\" here signifies indefinite time (ST III q.28 a.3 ad 3).</li>
+  reply:`<ol><li><strong>\"Till\" (heōs) says nothing about afterwards.</strong> \"Michol… had no child to the day of her death\" (2 Sam 6:23 DR); \"Sit on my right hand until I make thy enemies thy footstool\" (Ps 109:1 DR). Thomas: \"until\" here signifies indefinite time (ST III q.28 a.3 ad 3).</li>
 <li><strong>\"Brethren\"</strong> in Hebrew and Aramaic covers cousins and kin (Gen 13:8: Abraham and Lot, uncle and nephew, are \"brethren\"). James and Joseph (Mark 6:3) are sons of another Mary (Mark 15:40). Jerome argued this against Helvidius (383); the Orthodox, following Epiphanius, say they were Joseph's children from an earlier marriage. Thomas follows Jerome (III q.28 a.3 ad 5).</li>
 <li><strong>From the cross</strong> Jesus entrusts his mother to John (John 19:26–27), which makes little sense if she had other sons.</li>
 <li><strong>Reformers agreed.</strong> Luther, Calvin and Zwingli all held or allowed Mary's perpetual virginity.</li></ol>`,
@@ -298,7 +298,7 @@ const DISPS = [
   why:"Evangelicals want direct access to God through Christ and see the cult of saints as having obscured it.",
   reply:`<ol><li><strong>Context.</strong> Paul has just asked for prayers \"for all men\" (2:1). Christians mediate for one another by prayer; this does not compete with Christ.</li>
 <li><strong>Thomas's distinction.</strong> Christ alone is mediator perfectly, by uniting God and man and reconciling by his death; others may be called mediators \"dispositively or ministerially\", by cooperating (ST III q.26 a.1).</li>
-<li><strong>The saints pray.</strong> \"The prayer of a just man availeth much\" (Jas 5:16); the elders offer \"the prayers of saints\" (Apoc 5:8; 8:4). Death does not end membership of Christ's body (Rom 8:38–39).</li>
+<li><strong>The saints pray.</strong> \"The continual prayer of a just man availeth much\" (Jas 5:16); the elders offer \"the prayers of saints\" (Apoc 5:8; 8:4). Death does not end membership of Christ's body (Rom 8:38–39).</li>
 <li><strong>Thomas:</strong> we pray to the saints \"that our prayers may be effective through their prayers and merits\" (ST II-II q.83 a.4), citing Apocalypse 8:4.</li></ol>`,
   sources:["Thomas Aquinas, ST III q.26 a.1; II-II q.83 a.4, a.11.","Lumen Gentium 49–50, 62.","CCC 956, 2683."],
   rejoinder:"\"The dead cannot hear us (Eccl 9:5).\"",
