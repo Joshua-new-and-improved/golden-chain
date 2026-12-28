@@ -7133,6 +7133,1368 @@ mem:{keys:[["To and fro","Loss and restoration; rest from grief is part of griev
 });
 
 A.pack("academy", A => {
+/* PSY 202 at degree depth: seven lessons on personality. */
+const L = o => { const p = A.lessons[o.id] || {}; A.lessons[o.id] = Object.assign({track:p.track || "core", quiz:p.quiz || []}, o); };
+const S = (id, h, x) => { const s = A.lessons[id].sections.find(y => y.h.startsWith(h)); if(!s) throw new Error("no section " + id + " / " + h); return Object.assign({h:s.h, kind:s.kind, body:s.body}, x || {}); };
+
+L({id:"pers-psychodynamic", title:"Personality I: Freud", refs:"Freud (1923) · Vaillant (2000) · Shedler (2010) · ST I q.81 a.3; I-II q.24 a.3; CCC 1767–1770", mins:23,
+outcomes:["Explain what a theory of personality has to do","Explain Freud's models of the mind and his theory of anxiety","Recognise the main defences and rank them by maturity","Describe the psychosexual stages and judge the evidence","Evaluate Freud fairly: what failed and what lasted","Contrast repression with Aquinas's 'politic' rule over the passions"],
+sections:[
+ {h:"What is a personality?", body:`Your friend walks down the passage and you know her by her step. You also know what she'd do if she were cheated of ten rand. **Personality** is whatever makes a person *consistently* herself and *different* from others, in how she thinks, feels and acts.
+
+A good theory has to answer five questions.
+
+- **Structure**: what is it made of?
+- **Process**: what sets it going?
+- **Growth**: how does it come to be?
+- **Trouble**: what goes wrong?
+- **Change**: how, if at all, can it be mended?
+
+You'll meet four families of theory: *psychodynamic, humanistic, trait, social-cognitive*, and then an African one. Each began with different people in front of it. Freud had distressed adults on a couch, Rogers students in a counselling room, the trait theorists questionnaires, Bandura children in a laboratory. *What you look at decides a great deal of what you see.*
+
+Ask of each: **What is a human being here? What does he most want? Is he free?** That's where theories of personality become philosophy, usually without saying so.`},
+ S("pers-psychodynamic", "Freud's model"),
+ {h:"Anxiety and the art of not knowing", body:`Freud's lasting idea is that we *hide things from ourselves*, and work hard at it.
+
+A signal of **anxiety** warns the ego that something unbearable is coming up. Three kinds: of real danger; of one's own drives; and of conscience. The ego defends itself.
+
+**George Vaillant** followed Harvard men for decades and put the defences in order of maturity (Vaillant, 2000).
+
+- **Psychotic**: denying plain reality.
+- **Immature**: *projection* ('He hates me'), *acting out*, *passive aggression*, *fantasy*.
+- **Neurotic**: *repression*, *displacement* (he's shouted at by his boss, and shouts at the dog), *reaction formation* (too nice by half), *rationalisation*, *intellectualisation* (talking about her mother's cancer in percentages).
+- **Mature**: *humour*, *altruism*, *sublimation* (anger into a painting, or a tackle), *anticipation*, *suppression*: 'I'll think about that after the exam', *and then doing so*.
+
+Mature defences at forty-seven went with better work, love and health later on, and they didn't depend on class or IQ.
+
+**Repression and suppression.** In the first I don't know that I'm doing it. In the second I decide. Keep that distinction for tonight.`},
+ {h:"The stages, and the evidence", kind:"ev", body:`**Psychosexual stages**: oral, anal, phallic, latency, genital. Too much or too little gratification at one of them leaves a **fixation**. In the phallic stage a boy supposedly desires his mother and fears his father (the **Oedipus complex**), and solves it by becoming like him.
+
+**What failed**
+
+- The stages and the Oedipus complex: no good support.
+- *Penis envy*: Karen Horney replied that what women envied was *power*, and she had a point.
+- The **method**: a handful of cases, reported by the man whose theory they proved, sometimes altered.
+- **Falsifiability.** If you agree, he's right. If you object, that's resistance. A theory that can't lose can't win.
+
+**What lasted**
+
+- Most mental life goes on **outside awareness**. Cognitive science has confirmed this, though the unconscious it found is more like a competent clerk than a cellar of monsters.
+- **Childhood** matters.
+- We're often in **conflict** with ourselves.
+- Old relationships are **replayed** in new ones, *transference*.
+- **Talking** to someone who listens attentively is a treatment. It descends from him, whatever name it goes by.
+- Therapy in his tradition, in modern forms, works about as well as others (Shedler, 2010), with fewer high-quality trials than CBT.`},
+ {h:"Catch one", kind:"pr", body:`Defences are easy to see in others. Try *yourself*.
+
+- When did you last insist, *loudly*, that you weren't upset?
+- Whom do you find unbearable? What exactly is it about them? Is it anywhere in you?
+- What do you joke about most?
+
+Don't attack the defence. Ask what it's *protecting*. That's true of clients as well. One doesn't tear a coat off someone in winter.
+
+**A warning about the word 'defensive'.** 'You're just being defensive' is usually said by someone who's losing an argument.`},
+ S("pers-psychodynamic", "Reason's 'political' rule")
+],
+theo:{h:"Repress, indulge, or befriend?", body:`Freud thought that a person has two choices with a strong desire: **repress** it and fall ill, or **gratify** it as far as society allows. Civilisation is a grim bargain between the two. Many Christians have silently agreed, and chosen the first. Holiness then means a lid on a boiling pot.
+
+Aquinas had a third way, and it's one of the best things he has to give to psychology.
+
+**A free people.** The soul rules the *body* like a master his slave: I will it, and my hand goes up. But reason rules the *passions* 'by a politic and royal power', as one governs free citizens, who 'have nevertheless something of their own, by reason of which they can resist' (ST I q.81 a.3 ad 2). You can't order anger away as you raise your hand. You must *persuade* it: listen, consider whether it has a case, show it more of the picture, and train it over years.
+
+**Passion isn't the enemy.** The Stoics held that every passion is a sickness. Aquinas disagrees. It belongs to the *perfection* of a human being that his passions also move toward the good (I-II q.24 a.3). To do right gladly is better than to do it through clenched teeth. The Catechism repeats it: moral perfection means being moved to the good 'not by his will alone, but also by his sensitive appetite' (CCC 1770).
+
+**Baars and Terruwe.** Two Catholic psychiatrists, Conrad Baars and Anna Terruwe, read Freud with Aquinas in the other hand. They argued that in *healthy* self-control *reason* guides a feeling that has been felt and acknowledged. In **repression** another *emotion*, usually fear, pushes it down before reason has even seen it. Then nobody is governing. It's one mob holding down another. That kind of 'virtue' makes people rigid, scrupulous and tired. They called for *feeling* to be allowed, and then guided.
+
+**In practice**, with anger, desire, envy or grief:
+
+1. **Notice it.** 'I'm furious.'
+2. **Name it before God**, without polishing. The Psalms do.
+3. **Ask what good it's after.** Every passion is after *some* good. Anger wants justice. Envy wants to matter.
+4. **Choose** what to do. Feeling isn't yet consent.
+
+**On guilt.** Freud's superego is the voice of parents taken inside. There is such a voice, and it is *not* conscience. The superego says, 'You're bad and they'll stop loving you.' Conscience says, 'That was wrong; go and put it right.' The first is about being loved. The second is about the good. A great deal of therapy, and of confession, consists in telling them apart.`,
+ terms:[["Politic rule","Reason's guidance of the passions as of free subjects (ST I q.81 a.3 ad 2)."],["Repression","Pushing a feeling out of awareness, usually by fear."],["Superego and conscience","The internalised voice of others; reason's judgement of right and wrong."],["Integration","Feelings and reason moving together toward the good."]],
+ read:"ST I q.81 a.3; ST I-II q.24 a.1–3; ST I q.79 a.13; CCC 1767–1770, 1776–1778"},
+terms:[["Personality","A person's consistent and distinctive ways of thinking, feeling and acting."],["Id, ego, superego","Drives; the realistic self; internalised standards."],["Pleasure and reality principles","Seeking gratification now; adjusting to what is possible."],["Defence mechanism","An unconscious way of protecting oneself from anxiety."],["Sublimation","Turning a drive into something valued."],["Suppression","Deciding to set a feeling aside for now."],["Fixation","Remaining stuck at an early stage."],["Falsifiability","Being open to being shown wrong."],["Transference","Replaying old relationships in new ones."]],
+sources:A.lessons["pers-psychodynamic"].sources + `
+
+Vaillant, G.E. (2000) Adaptive mental mechanisms: their role in a positive psychology. *American Psychologist*, 55(1), 89–98. doi:10.1037/0003-066X.55.1.89.
+
+Terruwe, A.A. & Baars, C.W. (1972) *Loving and Curing the Neurotic*. New Rochelle, NY: Arlington House.`,
+mem:{keys:[["Mature defences","Humour, altruism, sublimation, anticipation, suppression"],["What lasted","Unconscious processes, conflict, childhood, transference, listening"],["Third way","Not repress or indulge, but govern as free citizens (I q.81 a.3)"]],
+ cards:[["How do repression and suppression differ?","Repression is unconscious; suppression is a deliberate decision to set something aside for now."],["Why did critics call Freud's theory unscientific?","It rested on few cases and could explain any outcome, so it couldn't be falsified."],["What does Aquinas mean by reason's 'politic' rule?","Reason governs the passions like free citizens who can resist, so they must be persuaded and trained."],["How do superego and conscience differ?","The superego is the internalised voice of others and fears loss of love; conscience is reason judging what is right."]]}});
+
+L({id:"pers-neofreud", track:"core", title:"Personality II: after Freud", refs:"Jung · Adler · Horney · Winnicott (1965) · Rohrer et al. (2015) · ST II-II q.129 a.3; q.161", mins:22,
+outcomes:["Explain Jung's main ideas and judge them","Explain Adler on inferiority and social interest, and the evidence on birth order","Explain Horney's basic anxiety and three movements","Explain object relations and Winnicott's true and false self","Assess the projective and type tests that came from this tradition","Contrast inferiority and superiority with humility and magnanimity"],
+sections:[
+ {h:"Jung: the shadow in the cellar", body:`**Carl Jung** was to be Freud's crown prince. They broke in 1913, chiefly over whether everything is about sex.
+
+- **Personal unconscious**: my forgotten and rejected things.
+- **Collective unconscious**: shared by all humanity, full of **archetypes**, patterns that turn up in myths and dreams everywhere: the hero, the great mother, the wise old man.
+- **Persona**: the mask that I show. Necessary; dangerous only if I believe it.
+- **Shadow**: what I refuse to see in myself, and so see everywhere else.
+- **Individuation**: the task of the second half of life, to become *whole* by making peace with what was left out.
+
+He also gave us **introvert** and **extravert**, which survived better than anything else of his.
+
+**How does it stand?** The collective unconscious can't be tested in the form in which he gave it. Similar myths may arise simply because all people are born, love, fear the dark and die. Yet 'shadow' names something that every honest person recognises. Treat Jung as you would a great novelist: true about much, evidence of little.
+
+**For Christians.** He took religion seriously when his colleagues sneered, and he's popular on retreats. But he treated God as an *image in the psyche*, and put wholeness, *including evil*, in the place of holiness. Read him with that in mind.`},
+ {h:"Adler: the child who couldn't keep up", body:`**Alfred Adler** was a sickly boy who nearly died of pneumonia. He came to think that what moves us isn't sex but the wish to *overcome*.
+
+Every child is small in a world of giants, and feels **inferior**. That's normal and useful. We **compensate**. It becomes a *complex* when we give up, or when we cover it with a **superiority complex**, the loud boaster who's afraid.
+
+**What's the cure?** *Gemeinschaftsgefühl*, **social interest**: a feeling of belonging to the human community and wanting to contribute. For Adler this is the very measure of mental health. A neurotic is someone who's always asking, 'How do *I* look?' He told depressed patients, half joking, that they'd be well in two weeks if every day they thought how to please someone.
+
+**Style of life**: by about five each of us has a private story ('I must be first', 'I'm the one who's left out') and interprets everything by it. It's Beck's *schema*, forty years early.
+
+**Birth order.** He claimed that first-borns are responsible, middle ones rebels, and last-borns spoilt. It's a wonderful party game. With 20,186 people from three countries, researchers found **no** lasting effects of birth order on extraversion, stability, agreeableness or conscientiousness, and only a slight advantage in intelligence for the first-born (Rohrer et al., 2015).`},
+ {h:"Horney: moving toward, against, away", body:`**Karen Horney** objected that Freud took *Vienna* for human nature. What he put down to biology she put down to culture and to how children are treated.
+
+A child who isn't securely loved develops **basic anxiety**, a feeling of being 'isolated and helpless' in a hostile world. She finds one of three ways of living with it.
+
+- **Toward** people: *If you love me, you won't hurt me.* Pleasing, clinging.
+- **Against** people: *If I have power, no one can hurt me.* Controlling, competing.
+- **Away** from people: *If I withdraw, nothing can hurt me.*
+
+Healthy people use all three as needed. The troubled have only one.
+
+Behind it stands the **idealised self**, a glorious picture of who I *must* be, with its **tyranny of the shoulds**: *I should never be tired. I should understand everyone. I should have done it already.* The more I hate the actual self, the more I need the picture; the more I need the picture, the more I hate the actual self.
+
+Do you recognise which way *you* move when you're frightened?`},
+ {h:"Object relations: the people inside", body:`The next generation dropped drives and looked at **relationships**. An 'object', oddly, means a *person*, as taken into the mind.
+
+**Melanie Klein**: a baby can't yet grasp that the mother who feeds and the mother who doesn't come are *one*. So he **splits**: all good, all bad. Growing up means bearing the truth that the one I love is also the one I'm angry with, which brings guilt and the wish to repair.
+
+**Donald Winnicott**, a children's doctor who had seen thousands of mothers and babies, left phrases that everyone uses.
+
+- **The good-enough mother**, who adapts almost wholly at first, then *fails him in small doses*, so that he can grow.
+- **The holding environment**: first arms, then a home, later perhaps a therapist or a parish.
+- **The transitional object**: the blanket that is neither me nor you.
+- **True and false self.** If a child must constantly fit in with an adult's moods, he learns to *seem*. The false self may be charming and get distinctions. The person inside feels empty and unreal.
+
+This tradition flows straight into attachment theory (Bowlby trained in it), mentalisation, and work with borderline patients.`},
+ {h:"Tests from the couch", kind:"ev", body:`**The Rorschach.** Ten ink-blots: 'What might this be?' With careful scoring a few of its scales detect disordered thinking reasonably well. Many others have weak support. It shouldn't be used to decide whether a child has been abused, nor who gets a job.
+
+**The TAT.** 'Tell me a story about this picture.' It has been useful in research on the need to achieve. For individual diagnosis it's more a way of starting a conversation than a measurement.
+
+**The Myers–Briggs** (MBTI) comes from Jung's types and is taken by millions. The problems: people are sorted into *boxes* although nearly everyone is somewhere in the *middle*; a good many get a different type a few weeks later; and it predicts little. It's harmless fun until someone uses it to choose a spouse or an employee.
+
+**Rule.** A test is as good as its evidence, however *true* it feels. Nearly everyone finds a vague description of himself accurate ('You have a great need to be liked, and yet you're critical of yourself'). This is the **Barnum effect**. Horoscopes live on it.`},
+ {h:"The Thomistic lens", kind:"th", body:`Adler's insight that social interest measures health has an ancestor. Some people, Aquinas reports, thought that prudence means looking after one's own good. He replies that this is contrary to charity, and also to right reason: whoever seeks the good of the many 'seeks in consequence his own good', since no one can do well without the family, the city or the kingdom (ST II-II q.47 a.10). A person curled in on himself isn't only less good. He is less well.`}
+],
+theo:{h:"Small and great: the cure for the inferiority complex", body:`Adler saw a seesaw: inferior, superior; crushed, puffed up. He was right that they're two ends of one plank. How does one get *off*?
+
+The tradition has a pair of virtues which at first sight contradict each other.
+
+- **Humility** keeps us from reaching for what's above us (ST II-II q.161 a.1).
+- **Magnanimity**, greatness of soul, reaches for great things and thinks itself worthy of them (q.129 a.3).
+
+Isn't one man told to think little of himself, and the other much? Aquinas takes the objection head on, and his answer deserves to be learned by heart (q.129 a.3 ad 4). There are *two things* in a person: something great, which he has *as God's gift*, and something defective, which comes from the weakness of his nature. **Magnanimity** makes him think himself worthy of great things 'in consideration of the gifts he holds from God'. **Humility** makes him think little of himself 'in consideration of his own deficiency'. There's no contradiction, since they look at different things. *A person can be both at once*, and to be well he must.
+
+**Off the seesaw.** The inferior and the superior person make the same mistake: both look at *themselves* and compare. The humble and magnanimous person looks at the *gift* and at the *work*. St Teresa of Ávila said that humility is walking in *truth*. It isn't saying that you're bad at maths when you're good at maths. It's knowing where it came from and what it is for.
+
+**Horney's shoulds.** The idealised self is a small idol with your own face, and it demands sacrifice daily. The Gospel begins somewhere else: 'By the grace of God, I am what I am' (1 Corinthians 15:10). Paul doesn't say 'I am what I ought to be'. Nor does he stop there: 'and his grace in me hath not been void, but I have laboured more abundantly than all they.' Accepted first. *Then* the labour, and it's free.
+
+**True and false self.** Winnicott's compliant child exists in every parish: always helpful, always smiling, and nobody home. God doesn't love the false self, for the simple reason that it doesn't exist. Prayer begins when the mask comes off. Jesus's harshest words were for *hypokritai*, which is the Greek word for *actors*. His gentlest were for people whose mask had been torn off in public.
+
+**The shadow.** Jung said: integrate it. Christians would say: *bring it to light*, which is what an examination of conscience is, and then to someone who can absolve it. What's evil isn't to be made friends with. What was only hidden from shame may turn out to have been a gift.`,
+ terms:[["Humility","Truth about one's own limits, especially before God."],["Magnanimity","Reaching for great things in reliance on gifts received."],["Pride","Wanting to be above what one is."],["Hypocrite","From the Greek for an actor: one who plays at being good."]],
+ read:"ST II-II q.129 a.3; ST II-II q.161 a.1, a.3; ST II-II q.47 a.10; ST II-II q.162 a.1; CCC 2540, 2559"},
+terms:[["Archetype","Jung's inherited pattern of image and meaning."],["Persona and shadow","The mask we show; what we refuse to see in ourselves."],["Individuation","Becoming whole by including what was left out."],["Inferiority complex","Being overwhelmed by a sense of inferiority."],["Social interest","Adler's feeling of community, the mark of health."],["Basic anxiety","Horney's sense of helplessness in a hostile world."],["Splitting","Seeing people as wholly good or wholly bad."],["Good-enough mother","One who adapts and then fails in bearable doses."],["True and false self","The spontaneous self; the compliant mask."],["Barnum effect","Finding vague statements personally accurate."]],
+sources:`Adler, A. (1927/1998) *Understanding Human Nature*. Center City, MN: Hazelden.
+
+Horney, K. (1945) *Our Inner Conflicts*. New York: Norton.
+
+Jung, C.G. (1953) *Two Essays on Analytical Psychology*. London: Routledge & Kegan Paul.
+
+Lilienfeld, S.O., Wood, J.M. & Garb, H.N. (2000) The scientific status of projective techniques. *Psychological Science in the Public Interest*, 1(2), 27–66.
+
+Rohrer, J.M., Egloff, B. & Schmukle, S.C. (2015) Examining the effects of birth order on personality. *PNAS*, 112(46), 14224–14229. doi:10.1073/pnas.1506451112.
+
+Winnicott, D.W. (1965) *The Maturational Processes and the Facilitating Environment*. London: Hogarth.`,
+mem:{keys:[["Three movements","Toward, against, away from people (Horney)"],["Birth order","No lasting effect on personality in 20,186 people"],["Both at once","Magnanimity looks at the gift, humility at the defect (II-II q.129 a.3 ad 4)"]],
+ cards:[["What did Adler think was the measure of mental health?","Social interest: feeling part of the human community and wanting to contribute."],["What are Horney's three ways of dealing with basic anxiety?","Moving toward people, against them, or away from them."],["What is Winnicott's false self?","A compliant mask developed to fit an adult's needs, with emptiness behind it."],["How can one person be both humble and magnanimous?","Magnanimity considers God's gifts in him; humility considers his own deficiency (II-II q.129 a.3 ad 4)."]]}});
+
+L({id:"pers-humanistic", title:"Personality III: humanistic and existential theories", refs:"Rogers (1957) · Maslow (1954) · Frankl (1946) · Tay & Diener (2011) · Vos et al. (2015) · ST I-II q.2–3; CCC 27, 1718", mins:24,
+outcomes:["Explain Rogers's theory of the self and the conditions of growth","Evaluate Maslow's hierarchy with cross-national evidence","Explain Frankl's logotherapy and other existential themes","Summarise the evidence for empathy and for meaning-centred therapy","Criticise the humanistic view of human nature","Explain why, for Aquinas, no created good can satisfy the will"],
+sections:[
+ {h:"A third force", body:`By 1950 psychology offered two pictures of you. For the behaviourists you were a rather complicated rat. For the Freudians you were a battlefield. Some psychologists answered: *I've met people, and they aren't like that.* They called themselves the **third force**.
+
+They began not with the sick or the laboratory animal, but with *experience as it is lived* (**phenomenology**). They held that a person is a *whole*, *free* to choose, and drawn *forward* by what he can become, and not only pushed from behind by what happened to him.
+
+**A potato in the cellar.** Rogers remembered from his boyhood on a farm the potatoes stored in a dark basement. They put out pale, spindly shoots, two or three feet long, straining toward a small window. They would never become plants. But they were *striving to become*. He thought of them when he met clients whose lives had been terribly bent. Behaviour that looks bizarre, he wrote, may be the only way in which the person has found to go on growing.`},
+ S("pers-humanistic", "Carl Rogers"),
+ S("pers-humanistic", "The core conditions"),
+ {h:"Maslow's pyramid: was he right?", kind:"ev", body:`Maslow's five steps, **bodily needs, safety, love, esteem, self-actualisation**, are on every slide about motivation. (The *pyramid* isn't his. A management consultant drew it later.)
+
+**The test.** Data from **123 countries** showed that meeting each of these needs went with more wellbeing *everywhere* (Tay & Diener, 2011). So far Maslow was right: they're real and widespread. But each contributed *more or less independently of the others*. People with too little food still gained from being respected and loved. There's no strict staircase.
+
+Anyone who has lived in a poor community could have said so. People sing at funerals in the poorest places on earth. The starving in Warsaw's ghetto held concerts. *Love isn't the third floor.*
+
+One finding deserves a line of its own. A person's wellbeing depended also on whether *others around him* had their needs met. It's better to live in a society that flourishes than to flourish alone.
+
+**Self-actualisers** were chosen by Maslow because he admired them. So it's hardly surprising that they turned out admirable. Late in life he added a level above: **self-transcendence**.`},
+ {h:"Frankl and the existentialists", body:`**Four givens** (Irvin Yalom): *death, freedom, isolation, meaninglessness*. We spend much energy on not looking at them, and that itself makes us ill.
+
+**Viktor Frankl** was deported in 1942. His parents, his brother and his young wife all died in the camps. In the camps he noticed that those who had something or someone *waiting for them*, a child, a book to finish, held out better in spirit. He wasn't claiming that hope kept people alive by magic; most of those who died had plenty to live for, and he says that *the best did not return*.
+
+**Logotherapy**. Our deepest drive is for **meaning**. It's found in three ways: in what we *give* (work), in what we *receive* (love, beauty), and in the *stand we take* toward a suffering that can't be changed. It isn't *invented*. It's *found*, since life is what puts the question to *us*.
+
+**His techniques**: **paradoxical intention**, wishing for the very thing you fear ('Tonight I'll try to stay awake as long as possible'), and **dereflection**, turning attention from oneself to someone or something else.
+
+**Does it help?** In a meta-analysis, therapies centred on meaning strengthened a sense of meaning (d = 0.65) and reduced distress moderately (d = 0.47); other existential therapies did less. There were only six such trials, mostly with physically ill people (Vos et al., 2015).`},
+ {h:"Weighing it", kind:"pr", body:`**It gave us**: listening as a skill, the client and not the 'patient', research on empathy, and the courage to talk about freedom and meaning in a science that found them embarrassing.
+
+**What troubles critics**
+
+- *Is there really nothing but good in there?* Rogers and the theologian Reinhold Niebuhr, and Rogers and his friend Rollo May, argued about evil. May thought that Rogers couldn't see it, and that clients noticed.
+- *'Be yourself'*: which one? Cruelty can also be authentic.
+- *Whose self?* The lonely individual who fulfils himself looks odd in Limpopo.
+- *Approval and acceptance* are easily confused. Unconditional positive regard is for the *person*. It doesn't mean that everything he does is fine.
+
+**Try it.** Write down *three* moments in your life when you felt most alive. Then ask: was I looking at myself in any of them?`},
+ S("pers-humanistic", "Happiness and the last end")
+],
+theo:{h:"The hunger that nothing fills", body:`Maslow says that when one need is met another appears, up to the top. And at the top? He noticed that even his self-actualised people grew restless.
+
+**Aquinas's argument** is severe and beautiful. He goes through everything that people seek, as one would go through a wardrobe: wealth, honour, fame, power, health, pleasure, even virtue and knowledge (ST I-II q.2 a.1–7). Each is good, and each fails. Money is only for getting something else. Honour is in the one who gives it. Pleasure *follows* from having some good; it isn't the good itself. Then he asks whether *any* created thing could do it, and says no. The will is made for **good without limit**, 'the universal good', as the mind is made for all truth. 'Naught can lull man's will, save the universal good' (q.2 a.8). That isn't to be found in any creature, but in God alone.
+
+*Lull* is the right word. The heart is like a crying child, and we go on offering it toys.
+
+**So restlessness isn't a symptom.** It's a *compass*. 'The desire for God is written in the human heart' (CCC 27). A psychology that finds dissatisfaction at the top of the pyramid, and concludes that people are ungrateful, has misread the needle.
+
+**Rogers and the prodigal.** *Unconditional positive regard* has a face in the Gospel: a father who sees his son a great way off, runs, and won't let him finish his prepared speech (Luke 15:20–22). Rogers, who had once been a student for the ministry, took something real from there. But notice the difference. The father's regard doesn't say that the pigs were a valid choice. It says: *'This my son was dead, and is come to life again.'* Love there is stronger than acceptance: it *raises*.
+
+**'Become what you are.'** Is there an *actualising tendency*? Aquinas would gladly say yes, with two notes in the margin. First, there's a *wound*: we also do what we don't want (Romans 7), and any account that leaves this out will end by blaming people for not blooming. Second, what we're made for is beyond our own reach. The potato needs the *sun*. No one grows into seeing God by trying. It's *given* (I-II q.5 a.5).
+
+**The paradox.** The person who aims at self-fulfilment gets a self and not much fulfilment. 'He that will save his life, shall lose it: and he that shall lose his life for my sake, shall find it' (Matthew 16:25). Frankl found the same with no theology in the room: happiness must *ensue*, it can't be pursued.`,
+ terms:[["Last end","That for whose sake everything else is wanted; for Aquinas, God."],["Universal good","Good without limit, which alone fulfils the will (I-II q.2 a.8)."],["Beatitude","The perfect happiness of seeing God."],["Self-gift","Finding oneself by giving oneself."]],
+ read:"ST I-II q.2 a.1–8; ST I-II q.3 a.8; ST I-II q.5 a.3, a.5; CCC 27–30, 1718–1724"},
+terms:[["Phenomenology","Study of experience as it is lived."],["Actualising tendency","Rogers's drive toward growth in every living thing."],["Conditions of worth","Being valued only when one meets others' terms."],["Congruence","Agreement between experience, awareness and what one shows."],["Unconditional positive regard","Acceptance of the person, though not of every act."],["Hierarchy of needs","Maslow's five levels; real needs, but no strict order."],["Logotherapy","Frankl's therapy centred on meaning."],["Paradoxical intention","Deliberately wishing for what one fears."],["Givens of existence","Death, freedom, isolation, meaninglessness."]],
+sources:A.lessons["pers-humanistic"].sources + `
+
+Tay, L. & Diener, E. (2011) Needs and subjective well-being around the world. *Journal of Personality and Social Psychology*, 101(2), 354–365. doi:10.1037/a0023779.
+
+Vos, J., Craig, M. & Cooper, M. (2015) Existential therapies: a meta-analysis of their effects on psychological outcomes. *Journal of Consulting and Clinical Psychology*, 83(1), 115–128. doi:10.1037/a0037167.
+
+Yalom, I.D. (1980) *Existential Psychotherapy*. New York: Basic Books.`,
+mem:{keys:[["Maslow tested","The needs are real worldwide; the strict staircase isn't"],["Frankl","Meaning in what we give, receive and the stand we take"],["The compass","'Naught can lull man's will, save the universal good' (I-II q.2 a.8)"]],
+ cards:[["What are conditions of worth?","The terms on which a child learns that it is loved, which lead it to disown parts of itself."],["What did data from 123 countries show about Maslow's needs?","Each adds to wellbeing everywhere, largely independently of the others, so there's no strict order."],["In what three ways is meaning found, according to Frankl?","In what we give, in what we receive, and in the stand we take toward unavoidable suffering."],["Why can't any created good make us perfectly happy, for Aquinas?","The will is made for the universal good, which is found in no creature but in God alone (I-II q.2 a.8)."]]}});
+
+L({id:"pers-traits", title:"Personality IV: traits", refs:"Soto (2019) · Roberts et al. (2007) · Bouchard et al. (1990) · Fetvadjiev et al. (2015) · Gurven et al. (2013) · ST I-II q.51 a.1; q.46 a.5", mins:24,
+outcomes:["Explain how traits are found and measured","Describe the Big Five and what each predicts","Explain heritability, stability and change of traits","Resolve the person–situation debate","Evaluate whether the Big Five is universal, using African evidence","Relate temperament, habit and responsibility in Aquinas"],
+sections:[
+ {h:"How do you find a trait?", body:`Take a dictionary. Write out every word for what people are like. **Allport and Odbert** did it in 1936 and found nearly 18,000. The idea (the **lexical hypothesis**) is that if a difference between people matters, some language will have a word for it.
+
+Then ask thousands of people to rate themselves and others, and see which words *go together*. The one who's *punctual* is usually also *tidy* and *reliable*. **Factor analysis** finds these bundles. The bundles are the traits.
+
+**Cattell** arrived at sixteen. **Eysenck** said two or three, and tied them to the nervous system: extraverts are *under*-aroused and look for stimulation; introverts are easily over-aroused and look for a quiet corner. (Put a drop of lemon juice on an introvert's tongue and, on average, he salivates more. One of psychology's more charming findings.)
+
+Then, over forty years and in many languages, **five** kept turning up.`},
+ S("pers-traits", "The Big Five"),
+ {h:"Do they matter?", kind:"ev", body:`**For life.** From studies that followed people for years, traits predicted death, divorce and success at work about as well as did *social class* or *intelligence* (Roberts et al., 2007). The effects of any one trait are modest. So are those of aspirin on heart attacks.
+
+**For study.** Across more than 70,000 students, **conscientiousness** predicted marks nearly independently of intelligence, and added as much at university as intelligence did, once school marks were taken into account (Poropat, 2009). *Turning up is half of cleverness.*
+
+**Is it solid?** Of 78 published links between traits and outcomes, **87%** held when carefully repeated, though somewhat weaker (Soto, 2019). By the standards of our science that's excellent.
+
+**Dark ones.** *Narcissism, Machiavellianism* and *psychopathy*, the 'dark triad', share a cold disregard for others. The sixth trait of **HEXACO**, honesty–humility, catches what the Big Five misses here.`},
+ S("pers-traits", "Where do traits come from", {kind:"ev", body:`**Twins.** Identical twins *raised apart* turned out about as alike in personality as those raised together (Bouchard et al., 1990). Two conclusions, both surprising. **Genes matter**: about 40% of the difference between people overall. And growing up in the *same house* makes people hardly more alike. What parents do matters, but it doesn't stamp the same pattern on each child.
+
+**Change.** Across 92 long studies people became, on average, more conscientious and calmer, mostly between twenty and forty (Roberts et al., 2006). *And with help*: in 207 studies of therapy and other programmes, traits shifted noticeably in about six months (d = 0.37), most of all emotional stability, and it lasted (Roberts et al., 2017).
+
+**The great quarrel.** In 1968 Walter Mischel pointed out that knowing a person's trait tells you little about what he'll do *on a particular occasion*. Was personality an illusion? **William Fleeson** settled much of it. He had people report many times a day for weeks. A *typical* person showed nearly *every* level of every trait in the course of two weeks. The extravert was sometimes silent. But each one's *average* was almost perfectly stable (Fleeson, 2001). A trait is like **climate**, and behaviour like **weather**. You can't tell from the climate of Cape Town whether it'll rain on Tuesday. You can be sure that it isn't Upington.`}),
+ {h:"Five everywhere? The view from here", kind:"ev", body:`Most of this research was done with students who could read and were used to questionnaires.
+
+**In the Bolivian forest**, 632 Tsimane, farmers and foragers, mostly unable to read, answered the same questions. The five factors *didn't* appear. Something closer to *two* did, one of them general goodness toward others (Gurven et al., 2013).
+
+**In South Africa** a team did what ought to be done everywhere. They *began* with interviews in all **eleven** official languages: *'Describe someone you know well.'* From some 50,000 descriptions they built the **South African Personality Inventory** (SAPI). Six dimensions emerged. Extraversion, neuroticism, conscientiousness and openness looked familiar. But the large area of how one is *with other people* fell into **two**: a **positive** one (warm, guiding, keeping relations in harmony) and a **negative** one (stirring conflict, hostile, arrogant). It held for Black, Coloured, Indian and White participants alike (Fetvadjiev et al., 2015).
+
+So when people here are asked what somebody is *like*, a great deal of the answer is what he's like *to us*. 'Agreeableness' was too small a box.
+
+**In the workplace** the Employment Equity Act (s 8) forbids tests that aren't valid, reliable, fair to all and unbiased.`},
+ S("pers-traits", "Temperament, habit")
+],
+theo:{h:"'That's just how I am'", body:`Few sentences do more damage. 'I've got a temper, that's just how I am.' Is it true?
+
+**Half.** Aquinas took temperament quite seriously. Following the medicine of his day, he explained it by humours: a 'bilious' man flares up quickly, and this tendency can be handed down (ST I-II q.46 a.5). Change the chemistry and one could print it today. From birth, by bodily constitution, some are disposed to chastity, some to gentleness, some to thought (q.51 a.1). *We don't start from the same line.* It's unjust to judge people as if we did.
+
+**But disposition isn't destiny**, and it isn't yet *virtue* either. The naturally calm person hasn't got patience. He has a head start. A born daredevil isn't brave. Virtue begins when *reason and choice* take up what nature gave (q.63 a.1). A shy woman who speaks up has more courage in that minute than a born orator in a lifetime.
+
+**C. S. Lewis** has a version of it which many find consoling: God sees what people did *with the raw material*. Someone who has done a small kindness against a cruel upbringing and a violent temper may have done more than you or I by giving our lives. We see the result. God sees the starting point.
+
+**Is any temperament holier?** No. There are melancholy saints (Jerome, who was also terrible-tempered) and sunny ones (Philip Neri, who once shaved off half his beard as a joke). There are introverts (Bruno, the Carthusian) and people who couldn't stop talking (Catherine of Siena). Grace doesn't replace a temperament. It *perfects* it. The Church needed Peter and John.
+
+**The gift hidden in the fault.** Usually the two are the same thing, used well or badly. *Stubborn* and *faithful*. *Critical* and *discerning*. *Anxious* and *careful*. *Lazy* and *peaceful*, let us hope. Ask what virtue your worst trait would be if it were converted.
+
+**So say instead**: 'That's how I *start*.' It's accurate. It's humble. And it leaves the door open.
+
+**One caution, both ways.** Don't tell a depressed person that she lacks virtue. And don't tell a cruel man that he has a syndrome.`,
+ terms:[["Temperament","The bodily disposition with which we begin."],["Natural virtue and acquired virtue","A good inclination from nature; a good habit formed by choice."],["Second nature","What habit adds to what we were born with."],["Grace perfects nature","God's gift heals and raises what we are, without replacing it."]],
+ read:"ST I-II q.46 a.5; ST I-II q.51 a.1; ST I-II q.63 a.1; CCC 1803–1811, 1936–1937"},
+terms:[["Trait","A stable tendency to think, feel and act in certain ways."],["Lexical hypothesis","Important differences between people become words."],["Factor analysis","A method of finding clusters of items that go together."],["OCEAN","Openness, conscientiousness, extraversion, agreeableness, neuroticism."],["HEXACO","A six-factor model that adds honesty–humility."],["Heritability","The share of differences in a population linked to genes."],["Non-shared environment","Experiences that make siblings different."],["Person–situation debate","Whether traits or situations explain behaviour."],["SAPI","Personality inventory built from South Africa's own languages."],["Dark triad","Narcissism, Machiavellianism, psychopathy."]],
+sources:A.lessons["pers-traits"].sources + `
+
+Bouchard, T.J. et al. (1990) Sources of human psychological differences: the Minnesota Study of Twins Reared Apart. *Science*, 250(4978), 223–228. doi:10.1126/science.2218526.
+
+Fetvadjiev, V.H. et al. (2015) The South African Personality Inventory (SAPI). *Psychological Assessment*, 27(3), 827–837. doi:10.1037/pas0000078.
+
+Fleeson, W. (2001) Toward a structure- and process-integrated view of personality. *Journal of Personality and Social Psychology*, 80(6), 1011–1027. doi:10.1037/0022-3514.80.6.1011.
+
+Gurven, M. et al. (2013) How universal is the Big Five? *Journal of Personality and Social Psychology*, 104(2), 354–370. doi:10.1037/a0030841.
+
+Poropat, A.E. (2009) A meta-analysis of the five-factor model of personality and academic performance. *Psychological Bulletin*, 135(2), 322–338. doi:10.1037/a0014996.
+
+Roberts, B.W. et al. (2007) The power of personality. *Perspectives on Psychological Science*, 2(4), 313–345. doi:10.1111/j.1745-6916.2007.00047.x.
+
+Roberts, B.W. et al. (2017) A systematic review of personality trait change through intervention. *Psychological Bulletin*, 143(2), 117–141. doi:10.1037/bul0000088.`,
+mem:{keys:[["Climate and weather","Traits predict the average, not the occasion"],["SAPI","Built from eleven languages; relations with others need two dimensions"],["'That's how I start'","Temperament is a beginning, not a destiny (I-II q.51 a.1)"]],
+ cards:[["How did Fleeson reconcile traits and situations?","People show nearly all levels of a trait over days, but each one's average is very stable."],["What did the SAPI add to the Big Five?","Two broad social-relational dimensions, positive and negative, found across South African groups."],["What did the Tsimane study show?","The five factors didn't appear clearly in a largely illiterate society, so they may not be universal."],["Does a naturally gentle person have the virtue of gentleness?","Not yet; it's a natural beginning that becomes virtue through reason and choice (I-II q.63 a.1)."]]}});
+
+L({id:"pers-social-cognitive", title:"Personality V: learning, efficacy and self-control", refs:"Bandura (1977) · Mischel & Shoda (1995) · Richardson et al. (2012) · Wood & Neal (2007) · ST I-II q.40 a.1, a.5; II-II q.17 a.1", mins:23,
+outcomes:["Explain observational learning and reciprocal determinism","Explain self-efficacy, its sources and its effects","Explain locus of control and if–then signatures","Explain how habits form and what willpower can and can't do","Apply the theory to studying","Compare self-efficacy with hope in Aquinas"],
+sections:[
+ S("pers-social-cognitive", "Bandura"),
+ S("pers-social-cognitive", "Self-efficacy"),
+ {h:"Does believing help? The evidence", kind:"ev", body:`Richardson, Abraham and Bond (2012) gathered 241 data sets on what goes with university marks and compared **50** different factors. Of the 42 that aren't about ability, the strongest was **performance self-efficacy**: *'I expect that I can get this mark.'* It beat motivation, study style and stress. Then came *grade goals* and *effort regulation*, keeping going when it's dull.
+
+**Careful, though.** Students who expect good marks have often *had* good marks. Some of the arrow points backwards. The best evidence that belief itself matters comes from experiments that change the belief and see what follows: effects exist, and are smaller.
+
+**The order matters.** Praise doesn't make people able: 'You're brilliant!' to someone who's failing sounds like mockery. *Do something small and real*, and the belief will follow. That's why **mastery experience** is first on Bandura's list.
+
+**Collective efficacy.** Neighbours who believe that *together* they can get something done, such as telling a gang of boys to go home, live on safer streets, even at the same level of poverty.`},
+ {h:"If this, then that", body:`Mischel, having demolished traits, spent thirty years on what to put in their place. Watch two boys at a holiday camp. Both are aggressive *about equally often*. But Thabo hits when *other children tease him*, and Pieter when *an adult tells him off*. The averages are the same. The boys aren't.
+
+A person's **signature** is the pattern: *if* … *then* …. 'If I'm criticised, I go quiet.' 'If I'm ignored, I make a joke.' (Mischel & Shoda, 1995). It explains why your friend is 'not herself' at home, and it's far more useful to a therapist than a score.
+
+**Locus of control** (Julian Rotter): is what happens to me in *my* hands, or in the hands of luck and powerful people? Those who say 'mine' mostly do better. But someone in a shack who says 'It isn't up to me' may just be *well informed*. Telling the poor to believe in themselves, while the tap is dry, is an insult with a smile.
+
+**Write yours.** Finish three sentences: *If I'm tired, then I… If someone praises me, then I… If I've made a mistake, then I…*`},
+ {h:"Habit, not willpower", kind:"pr", body:`People who seem to have great self-control mostly *don't use* it much. They've arranged life so that they needn't. The famous claim that willpower runs down like a battery failed when 23 laboratories tried it together (see *The self*).
+
+**What a habit is.** Repeat an act *in the same setting*, and slowly the setting itself sets it off, with no decision (Wood & Neal, 2007). Slowly: a much-quoted study found a median of about 66 days, with a range from 18 to over 250. Missing one day didn't matter.
+
+**So**
+
+- **Change the setting.** Phone in another room. Book open on the desk the night before.
+- **Hook it on.** 'After I've poured the coffee, I read one page.'
+- **Make it small.** A habit first has to *exist*. Later it can grow.
+- **Say when and where**: 'If it's 8:30, then I sit down at the desk.' Such *if–then plans* clearly raise the odds that good intentions happen.
+- **When you slip**, begin again at the next cue. Self-contempt has never built a habit.
+
+This app is made the same way: morning, midday, night. The *time* does the remembering.`},
+ {h:"The whole family of ideas, weighed", body:`**For**: it's testable, it takes situations seriously, and it *works* (much of CBT grew from it).
+
+**Against**: it's thin on feeling, on the body and on what lies out of awareness. It describes *how* people pursue goals, and hardly asks *which goals are worth it*. An efficient, confident, well-regulated person can be a swindler.
+
+**And the marshmallows?** Mischel's children turned out to say as much about *trustworthy homes* as about willpower (Watts et al., 2018).`},
+ S("pers-social-cognitive", "Self-efficacy and the virtue")
+],
+theo:{h:"'I can': efficacy, hope and grace", body:`Bandura: *I believe that I can.* St Paul: 'I can do all things in him who strengtheneth me' (Philippians 4:13). How far apart are they?
+
+**The same shape.** Aquinas says that hope is about a good that is *future, difficult* and *possible* (ST I-II q.40 a.1). Take away 'difficult' and you've only a wish. Take away 'possible' and you've despair. What makes it possible? Whatever increases our power, and *experience*: doing a thing teaches us that it can be done (q.40 a.5). Mastery experience, in the 13th century.
+
+**Two ways of being possible.** Then he adds a sentence on which the whole difference turns. A thing may be possible to us 'first, by ourselves; secondly, by means of others' (II-II q.17 a.1). In *natural* hope I lean on my powers and my friends. In the **theological virtue** of hope I reach for something entirely out of my range, God himself, and I lean on *God's* help. So it doesn't collapse when I do.
+
+**What each does well**
+
+- Self-efficacy gets you through statistics. It's *true* that you can. To pray for a pass and not open the book isn't trust. It's *presumption*.
+- Hope holds when self-efficacy is *rightly* low. The alcoholic knows by experience that he can't. The dying can't get better by trying. The sinner has promised it a hundred times. 'You can do it!' has nothing more to say to them. 'He can, and he's here' does.
+
+**Two ways to lose it** (II-II q.20–21). **Despair** says: it's impossible. **Presumption** says: it's easy, or I can do it alone, or God will do it without me. Both have stopped *leaning*.
+
+**Grace doesn't replace effort.** Look at Paul again: 'I have laboured more abundantly than all they: yet not I, but the grace of God with me' (1 Corinthians 15:10). *I laboured. Not I.* He leaves both standing. God moves our will in such a way that it's really *ours* (cf. I-II q.10 a.4). It's like a child learning to write with her father's hand around hers. Who wrote it? *She* did. She couldn't have.
+
+**In practice.** Do the small thing that's within your power *as if* it depended on you. Then hand over the rest, truly, before you go to sleep. St Ignatius is often quoted to that effect. Most of us do it the other way about: we skip the small thing, and lie awake over the rest.`,
+ terms:[["Hope (passion)","Movement toward a difficult but possible good."],["Hope (theological virtue)","Leaning on God's help for eternal life and the means to it."],["Presumption","Expecting without cause: from oneself alone, or from God without effort."],["Despair","Giving up a possible good as impossible."],["Cooperation","Our free acting with God's grace."]],
+ read:"ST I-II q.40 a.1, a.5; ST II-II q.17 a.1; ST II-II q.20–21; ST I-II q.10 a.4; CCC 1817–1821, 2090–2092"},
+terms:[["Observational learning","Learning by watching: attention, retention, reproduction, motivation."],["Reciprocal determinism","Person, behaviour and environment shape one another."],["Self-efficacy","Belief that one can do what a task requires."],["Collective efficacy","A group's shared belief that it can act together."],["Locus of control","Where one places the control of what happens."],["If–then signature","A person's stable pattern of reacting to certain situations."],["Implementation intention","A plan that ties an act to a cue: if X, then Y."],["Habit","An act set off by a setting through repetition."]],
+sources:A.lessons["pers-social-cognitive"].sources + `
+
+Lally, P. et al. (2010) How are habits formed: modelling habit formation in the real world. *European Journal of Social Psychology*, 40(6), 998–1009. doi:10.1002/ejsp.674.
+
+Richardson, M., Abraham, C. & Bond, R. (2012) Psychological correlates of university students' academic performance. *Psychological Bulletin*, 138(2), 353–387. doi:10.1037/a0026838.
+
+Wood, W. & Neal, D.T. (2007) A new look at habits and the habit–goal interface. *Psychological Review*, 114(4), 843–863. doi:10.1037/0033-295X.114.4.843.`,
+mem:{keys:[["Four sources","Mastery, models, persuasion, bodily state; mastery first"],["Habit","The setting sets it off; arrange life rather than strain the will"],["Two 'possibles'","By ourselves, or by means of others (II-II q.17 a.1)"]],
+ cards:[["What was the strongest non-ability correlate of university marks in Richardson et al. (2012)?","Performance self-efficacy, expecting that one can get the mark."],["What is an if–then signature?","A stable pattern of how a person responds to particular kinds of situations."],["What is an implementation intention?","A plan of the form 'if it's this time or place, then I do this'."],["How does theological hope differ from self-efficacy?","It leans on God's help and not one's own power, so it can hold when one's own power fails."]]}});
+
+L({id:"pers-african", track:"core", title:"Personality VI: ubuntu and personhood in Africa", refs:"Nwoye (2017) · Mbiti (1969) · Markus & Kitayama (1991) · Ratele (2017) · ST I q.29 a.1–4; I q.96 a.4; CCC 1879, 1936–1939", mins:23,
+outcomes:["Explain why African psychologists criticise imported theories of personality","Describe Nwoye's Africentric theory of personhood","Explain ubuntu and its limits and abuses","Compare independent and interdependent selves without caricature","Apply this to assessment and therapy","Compare ubuntu with person and relation in Christian thought"],
+sections:[
+ {h:"Whose psychology?", body:`Open the personality chapter of nearly any textbook. Vienna, Zürich, Chicago, Stanford. The people studied are mostly what Joseph Henrich called **WEIRD**: Western, Educated, Industrialised, Rich, Democratic. That's about one-eighth of humanity.
+
+The theories share a hidden picture: a person is a self-contained individual with an *inside*, who grows up by *separating*. Freud's child must break with the parents. Rogers's client discovers his *own* values. Maslow's top step is *self*-actualisation.
+
+**Augustine Nwoye**, a Nigerian psychologist who taught for years in KwaZulu-Natal, asks: what if a student in Limpopo reads all this and finds that nobody there resembles anyone she knows? She may conclude that the theory is narrow. More often she'll conclude that *something is wrong with her people*.
+
+**Two warnings.** Africa isn't *one* culture; it has some two thousand languages. And 'the West' isn't one either: a Sicilian grandmother would understand a Zulu gogo quite well. These are differences of *emphasis*.`},
+ {h:"Nwoye: persons are made", body:`Nwoye (2017) sets out from a claim that sounds odd at first. *Mature human beings are not born but made.* A baby comes with the raw materials of heredity. To become a *person* in the full sense, *umuntu* and not merely alive, is an achievement, and it takes others.
+
+**The world she comes into** has two sides, visible and invisible, in touch with each other. It thinks *both–and* rather than *either–or*: an illness may be a virus *and* a broken relationship. Trouble may have biological, psychological, social or *spiritual* sources, and one asks about all four.
+
+**What moves people?** He names five springs. They're turned toward *others*, where Maslow's turn toward the self:
+
+- to avoid **shame**;
+- to rise above the limits of **one's birth**;
+- to keep up with one's **age-mates**;
+- not to **anger the ancestors**;
+- to keep one's **membership**, and not be cast out.
+
+**Who makes a person?** Parents, older children, elders, teachers, age-mates, the whole neighbourhood, *and* the ancestors as invisible guardians. **How?** Stories and proverbs, songs, initiation, learning when to be silent, and *being given work early*. A child of six who's trusted to fetch water learns that she's needed.
+
+**And the individual?** He isn't swallowed. Maturity is a *balance* of community and individuality.`},
+ {h:"Ubuntu, and its counterfeits", body:`*Umuntu ngumuntu ngabantu.* A person is a person through other persons.
+
+It isn't a slogan about being nice. It's a claim about *what a person is*. My humanity is caught up in yours. When I humiliate you I damage myself. Desmond Tutu used it in just that sense when he asked perpetrators and victims to sit in one room.
+
+**The Kenyan priest and philosopher John Mbiti** put it in answer to Descartes. Descartes said 'I think, therefore I am'. Mbiti: *'I am, because we are'*.
+
+**What it gives**: responsibility without contracts, hospitality, restorative justice, no one eating alone.
+
+**Its shadows**, and African writers say this most clearly.
+
+- *Pressure*: the one who earns must carry twenty.
+- *Silence*: 'Don't shame the family' has protected many an abuser.
+- *Borders*: 'We' can stop at the edge of the clan. South Africa has burnt foreigners alive under the same sky under which it quotes ubuntu.
+- *Marketing*: it now sells computers and corporate retreats.
+
+Kwame Gyekye, the Ghanaian philosopher, argues for a **moderate** communitarianism. The community forms me, yet doesn't exhaust me. I can judge it. A person has worth *also* when the village throws her out.`},
+ {h:"What does research say?", kind:"ev", body:`Hazel Markus and Shinobu Kitayama (1991) distinguished the **independent** self (I'm my qualities: funny, ambitious) from the **interdependent** (I'm my relationships: a daughter, a deacon). Ask people to finish 'I am…' twenty times, and the lists differ.
+
+**It reaches down to feelings.** Where the self is independent, high-energy pride feels *good*. Where it's interdependent, calm and harmony do.
+
+**But**
+
+- People everywhere have *both*, and situations bring out one or the other.
+- Differences *within* countries are large. Joburg isn't Venda.
+- Much 'cross-cultural' research compared American with Japanese students and then generalised to 'collectivists', Africans included, without going to look.
+
+The best evidence from *here* you've met already. When South Africans described people in eleven languages, *how one is with others* took up two whole dimensions (SAPI; Fetvadjiev et al., 2015).
+
+**Kopano Ratele** adds a useful provocation: *all* psychology done by, with and about Africans is African psychology, including a study of depression with an ordinary questionnaire. It needn't wear beads to qualify.`},
+ {h:"In the consulting room", kind:"cl", body:`**Lerato**, 27, an accountant, is exhausted. She sends half of her salary home, pays for a brother's studies, and hasn't bought herself shoes in two years. A counsellor trained on Rogers may hear *conditions of worth* and *poor boundaries*, and encourage her to 'put herself first'.
+
+Wait. Ask:
+
+- *What does it mean to you to send that money?* (Perhaps: 'It's the proudest thing I do.')
+- *Who has a say in this? Who could speak with your mother?* An uncle may do in an afternoon what assertiveness training won't in a year.
+- *What would be enough, and what is too much?* Now it's about *measure*, not about separating.
+- *What would your grandmother say if she saw how tired you are?*
+
+**Do**: draw a family tree; ask who else should be in the room; ask about dreams, ancestors and church as naturally as about sleep.
+
+**Don't** assume. Some come to a psychologist precisely to have *one* place away from the family. Ask *her*.`},
+ {h:"The Thomistic lens", kind:"th", body:`On whether we're made for one another, Aquinas is on the African side. 'Man is naturally a social being', he writes, and so there would have been life in society even if no one had ever sinned (ST I q.96 a.4). Company isn't a remedy for weakness. It belongs to what we are. And since the individual good can't exist without the good of family and city, whoever seeks the good of the many seeks his own as well (II-II q.47 a.10).`}
+],
+theo:{h:"Substance and relation: where ubuntu meets the Trinity", body:`'A person is a person through other persons.' Is it true? If one takes it strictly there's a danger. If others *make* me a person, others could *unmake* me: the unborn child whom nobody has greeted, the hermit, the woman with dementia whom no one visits, the outcast.
+
+**The Christian tradition says two things at once.**
+
+**First, being a person isn't conferred by the village.** Boethius: 'an individual substance of a rational nature' (ST I q.29 a.1). Everyone who is human *is* a person, before anyone acknowledges it. Aquinas adds that 'person' names 'what is most perfect in all nature' (q.29 a.3). It's not a prize for social skills.
+
+**Second, relation goes to the very bottom.** Where did our word *person* get its depth? From Christians arguing about *God*. How can God be one, and Father, Son and Spirit? Aquinas's answer: in God the persons are distinct *only* by their relation to one another. The Father *is* fathering. A divine person signifies *a relation as subsisting* (q.29 a.4). At the origin of everything that exists there isn't a lonely Self but *a communion*. If we're made in *that* image, it's no wonder that we wither alone.
+
+So: we are persons **by nature**, and we *flourish* as persons **through others**. The two halves of ubuntu are both kept, *umuntu* as gift and as task. The Second Vatican Council says it in one sentence: man, the only creature on earth that God willed for its own sake, can fully discover himself only in a sincere *giving of himself* (*Gaudium et Spes* 24).
+
+**The Catechism could have been written in Bulawayo.** Society isn't something added to a person from outside, 'but a requirement of his nature' (CCC 1879). We come into the world lacking what we need, *so that* we'd need one another: talents aren't shared out equally, and God wants it so (CCC 1936–1937).
+
+**The body of Christ** is ubuntu with a name: 'If one member suffer any thing, all the members suffer with it' (1 Corinthians 12:26). It breaks the border of the clan, too. When Jesus is asked who counts as neighbour, he tells a story about a foreigner.
+
+**And the ancestors?** Most African Christians feel no need to choose between the communion of saints and the living memory of those who went before. The Church prays *for* her dead and asks the saints to pray for *us*. She doesn't fear them, bargain with them, or seek hidden knowledge from them through divination (CCC 2116). With those lines drawn, there's a great deal of room at the table.`,
+ terms:[["Subsistent relation","How Aquinas understands the persons of the Trinity (ST I q.29 a.4)."],["Communion","A unity of persons in love, without loss of difference."],["Common good","The conditions in which a community and its members can flourish."],["Solidarity","Firm commitment to the good of all as our own (CCC 1939–1942)."]],
+ read:"ST I q.29 a.1–4; ST I q.96 a.4; ST II-II q.47 a.10; CCC 1877–1882, 1936–1942, 2116"},
+terms:[["Ubuntu","Humanity realised through others: umuntu ngumuntu ngabantu."],["WEIRD","Western, Educated, Industrialised, Rich, Democratic samples."],["Africentric paradigm","Study of human life starting from African worldviews."],["Independent and interdependent self","Defined by inner qualities; defined by relationships."],["Personhood (Nwoye)","A maturity formed through others, not simply given at birth."],["Moderate communitarianism","Gyekye: community forms the person but doesn't exhaust her."],["Black tax","What a first earner owes to family."],["Responsibilisation","Giving children real tasks early."]],
+sources:`Fetvadjiev, V.H. et al. (2015) The South African Personality Inventory (SAPI). *Psychological Assessment*, 27(3), 827–837. doi:10.1037/pas0000078.
+
+Gyekye, K. (1997) *Tradition and Modernity*. New York: Oxford University Press.
+
+Henrich, J., Heine, S.J. & Norenzayan, A. (2010) The weirdest people in the world? *Behavioral and Brain Sciences*, 33(2–3), 61–83. doi:10.1017/S0140525X0999152X.
+
+Markus, H.R. & Kitayama, S. (1991) Culture and the self. *Psychological Review*, 98(2), 224–253. doi:10.1037/0033-295X.98.2.224.
+
+Mbiti, J.S. (1969) *African Religions and Philosophy*. London: Heinemann.
+
+Nwoye, A. (2017) An Africentric theory of human personhood. *PINS (Psychology in Society)*, 54, 42–66. doi:10.17159/2309-8708/2017/n54a4.
+
+Ratele, K. (2017) Six theses on African psychology for the world. *PINS*, 54, 1–9. doi:10.17159/2309-8708/2017/n54a1.
+
+Second Vatican Council (1965) *Gaudium et Spes*, 24.`,
+mem:{keys:[["Nwoye","Mature persons are made, through others; five motives turned toward others"],["Shadows of ubuntu","Pressure, silence, borders, marketing"],["Both halves","Persons by nature, flourishing through others (I q.29; CCC 1879)"]],
+ cards:[["What are Nwoye's five springs of motivation?","Avoiding shame, rising above one's birth, keeping up with age-mates, not angering the ancestors, keeping membership."],["What does WEIRD stand for?","Western, Educated, Industrialised, Rich, Democratic."],["What is Gyekye's moderate communitarianism?","The community forms the person but doesn't exhaust her; she can judge it and has worth apart from it."],["How does Christian thought keep both substance and relation?","Everyone is a person by nature, and persons flourish in communion, in the image of the Trinity."]]}});
+
+L({id:"pers-whole", track:"core", title:"Personality VII: the whole person", refs:"McAdams & Pals (2006) · Roberts et al. (2017) · Wood & Neal (2007) · ST I-II q.49 a.4; q.55 a.4; q.65 a.1; CCC 1803–1845", mins:22,
+outcomes:["Integrate the theories using McAdams's levels","Explain narrative identity and redemptive stories","Compare what each theory says about freedom, growth and change","Write a short personality sketch of someone with all the tools","Explain character as distinct from personality","Explain the unity of the virtues and why Christ is the measure"],
+sections:[
+ {h:"One woman, six theories", body:`**Nomsa** is 45, a matron in a large hospital. She's punctual, tireless and sharp with doctors, tender with cleaners. Her mother died when she was nine, and she brought up three brothers. She can't sit still. She doesn't cry. She sings.
+
+- **Freud**: the pain of loss was turned into work. *Sublimation*, and a good one.
+- **Horney**: she moves *against* people who have power over her. What happens to her when no one needs her?
+- **Winnicott**: a child who had to be the mother. Where did *she* go?
+- **Rogers**: she learned that she counts when she's useful. *Conditions of worth.*
+- **Frankl**: she has found what she's for.
+- **Traits**: high conscientiousness, low agreeableness *upward*.
+- **Mischel**: *if* a doctor is rude, *then* she's ice. *If* a cleaner is ill, *then* she's a mother.
+- **Bandura**: at nine she found that she *could*.
+- **Nwoye**: a full person: she made her brothers, and they made her.
+
+None of it is false. None of it is Nomsa.`},
+ {h:"Three floors", body:`**Dan McAdams** offers a house to put them in (McAdams & Pals, 2006). A personality has three levels.
+
+1. **Dispositional traits**: the broad outline. How you'd describe someone after a week. *The actor.*
+2. **Characteristic adaptations**: goals, values, schemas, defences, if–then patterns, attachments. They belong to a certain time, place and role. *The agent.*
+3. **Life narrative**: the story by which someone makes sense of having been and becoming *one* person. *The author.*
+
+Below them is **human nature**, common to all. Around them is **culture**, which hardly touches the first floor, shapes the second, and supplies most of the plots for the third.
+
+Traits theorists live on the ground floor, Bandura, Beck and Horney on the first, and Frankl, Erikson and Nwoye at the top. *Much of their quarrelling was between floors.*
+
+To *know* someone you need all three. At a party we exchange traits. Friends know each other's goals. Only a few are told the story.`},
+ {h:"The story I tell", kind:"ev", body:`McAdams has collected hundreds of life stories. Some patterns recur.
+
+- **Redemption**: bad turned to good. 'I lost the job, and that's how I found nursing.'
+- **Contamination**: good spoilt. 'It was the best holiday, and then the phone rang.'
+
+People who tell redemptive stories are on average less depressed and more *generative*: they put more into the next generation. Which comes first is hard to say; probably both. In studies of psychotherapy the *story* often changes before the mood: people begin to describe themselves as someone who can *act*, and improvement follows.
+
+**A caution.** The happy ending isn't a duty. Forcing one on somebody else, 'You'll see, it was for the best', is unkind. American culture especially loves it, says McAdams, and some things aren't redeemed in this life. A true story may simply end: *'It was terrible, and I'm still here.'*
+
+**Try it.** Divide your life into chapters and give each a title. Which one are you in? *Who has been holding the pen?*`},
+ {h:"Can a person change?", body:`Put each theory's answer in one line.
+
+- **Freud**: a little, with much work.
+- **Rogers**: yes, if you're loved without conditions.
+- **Frankl**: always, at least in the stand you take.
+- **Traits**: slowly, by themselves toward maturity; and measurably, with help (Roberts et al., 2017).
+- **Bandura**: yes, one small success at a time.
+- **Nwoye**: yes, and never alone.
+
+Put together it makes good sense: **someone who accepts you, small real steps, a changed setting, a truer story, people who expect it of you, and time.**
+
+**And freedom?** Between 'I'm the product of my past' and 'I can be anything I like' lies what most of us know from experience. I didn't choose the clay. I'm not the only potter. My hands are on it.`},
+ {h:"Personality isn't character", kind:"pr", body:`Allport threw the word **character** out of psychology in the 1920s. It smelled of sermons. *Character is personality evaluated*, he said, and science doesn't evaluate.
+
+But look at a reference that you'd write for someone. 'Extraverted, open to experience' tells an employer something. What he wants to know is: *Is she honest? Will she stand by me? Can she be trusted with the key?* That's character.
+
+**A sketch of someone you know well** (don't show it to them):
+
+1. Three words for the *outline*.
+2. What do they *want*? What are they afraid of? Finish one *if–then*.
+3. The *story* that they tell about themselves, and one chapter they leave out.
+4. What are they *good at being*? Where do they still have to grow?
+5. What do they do for the person that *you* are?
+
+Then read number four again, and answer it for yourself.`},
+ {h:"The Thomistic lens", kind:"th", body:`Aquinas has no word for 'personality', but he has all three floors. **Temperament** from the body (ST I-II q.51 a.1). **Habits**, by which our powers are well or badly set toward acting (q.49 a.4), so close to McAdams's adaptations that one could translate it. And above them the **last end** that a life is about (q.1), the thread on which its story hangs. What he adds is the question that Allport put out of the door: *is it good?*`}
+],
+theo:{h:"Christ, the measure of a person", body:`Every theory of personality carries a picture of a *healthy* person, usually hidden in a drawer. Freud's can love and work. Rogers's is open and congruent. Maslow's resembles Maslow's friends. Christianity's has a face.
+
+**What did Jesus of Nazareth have for a personality?** It's surprisingly hard to fill in the questionnaire. Extraverted? Crowds, weddings, children; and whole nights alone on a hill. Agreeable? He let a woman weep on his feet, and overturned tables. Calm? He slept through a storm, and sweated blood. He *fits none of the boxes*. It isn't that he's bland, a five out of ten on everything. He has what the moment asks for, *entirely*, every time.
+
+**The unity of the virtues.** There's a name for that. We suppose that people are brave *or* kind, honest *or* tactful. Aquinas says that this is so only as long as virtues are imperfect, mere inclinations. *Perfect* virtues are **connected**: none can exist without the others, since all of them need prudence and prudence needs them all (ST I-II q.65 a.1). Courage without justice is only daring. Kindness without courage is only niceness. In a mature person they grow *together*, as the fingers of a hand do.
+
+**So character isn't one more trait.** It's what you get when the traits, whatever they were, have been put in the service of what is good. **Virtue** 'makes its subject good' and his work good as well (cf. q.55 a.3). There can be no holy *extraversion*. There can be a holy extravert.
+
+**Then won't we all turn out alike?** The opposite. Vice is monotonous: read a few court records. Look at the saints: Francis and Thomas More, Thérèse and Joan of Arc, Augustine Tolton and Josephine Bakhita. The closer they came to Christ, the *more themselves* they grew. Light through a window doesn't make all the colours the same. It makes them *visible*.
+
+**The author.** McAdams says that we're authors of our lives. It's nearly right. I hold a pen, but I didn't write the first chapter, and I shan't write the last one. St Augustine, who practically invented the autobiography, wrote it in the *second person*. The whole of the *Confessions* is addressed to God. He discovered that he couldn't tell his story by himself, since Someone else had been there all along and remembered it better.
+
+**A name.** Scripture promises to whoever overcomes 'a white counter, and in the counter, a new name written, which no man knoweth, but he that receiveth it' (Apocalypse 2:17). After all the theories, that's the last word on personality: there's *someone* that only you can be. God knows who it is. And he hasn't given up on it.`,
+ terms:[["Connection of the virtues","Perfect moral virtues exist together, through prudence (ST I-II q.65 a.1)."],["Habitus","A settled disposition by which we act well or badly with ease."],["Character","Settled moral quality of a person, as distinct from temperament or traits."],["Imitation of Christ","Growing into his likeness in one's own particular way."]],
+ read:"ST I-II q.49 a.4; ST I-II q.55 a.3–4; ST I-II q.65 a.1; CCC 1803–1845, 520–521"},
+terms:[["Dispositional traits","Broad outline of a person: level one."],["Characteristic adaptations","Goals, values, schemas and coping styles: level two."],["Narrative identity","The inner story that makes a life one: level three."],["Redemption and contamination","Story patterns in which bad turns to good, or good to bad."],["Generativity","Care for the next generation."],["Character","The moral quality of a personality."],["Integration","Bringing several levels or theories into one account."]],
+sources:`Allport, G.W. (1937) *Personality: A Psychological Interpretation*. New York: Holt.
+
+McAdams, D.P. & Pals, J.L. (2006) A new Big Five: fundamental principles for an integrative science of personality. *American Psychologist*, 61(3), 204–217. doi:10.1037/0003-066X.61.3.204.
+
+McAdams, D.P. & McLean, K.C. (2013) Narrative identity. *Current Directions in Psychological Science*, 22(3), 233–238. doi:10.1177/0963721413475622.
+
+Roberts, B.W. et al. (2017) A systematic review of personality trait change through intervention. *Psychological Bulletin*, 143(2), 117–141. doi:10.1037/bul0000088.
+
+Augustine, *Confessions*.`,
+mem:{keys:[["Three floors","Traits, adaptations, life story"],["What changes people","Acceptance, small steps, a new setting, a truer story, others, time"],["Connected","Perfect virtues come together, through prudence (I-II q.65 a.1)"]],
+ cards:[["What are McAdams's three levels of personality?","Dispositional traits, characteristic adaptations and the life narrative."],["What is a redemption sequence?","A story pattern in which something bad leads to something good."],["How does character differ from personality?","Character is the moral quality of a person: whether traits and habits serve the good."],["What does Aquinas mean by the connection of the virtues?","Perfect virtues can't exist without one another, since all need prudence and prudence needs them (I-II q.65 a.1)."]]}});
+});
+
+A.pack("academy", A => {
+/* PSY 203 at degree depth: nine lessons on social psychology. */
+const L = o => { const p = A.lessons[o.id] || {}; A.lessons[o.id] = Object.assign({track:p.track || "core", quiz:p.quiz || []}, o); };
+const S = (id, h, x) => { const s = A.lessons[id].sections.find(y => y.h.startsWith(h)); if(!s) throw new Error("no section " + id + " / " + h); return Object.assign({h:s.h, kind:s.kind, body:s.body}, x || {}); };
+
+L({id:"soc-self", title:"The self", refs:"Higgins (1987) · Baumeister et al. (2003) · Hagger et al. (2016) · ST II-II q.25 a.4, a.7; I q.87 a.1; I-II q.29 a.4", mins:23,
+outcomes:["Explain where the self-concept comes from","Distinguish self-esteem, self-compassion and narcissism","Explain self-discrepancy, self-presentation and self-awareness","Evaluate ego depletion as a lesson about science","Explain the independent and interdependent self","Explain rightly ordered love of self in Aquinas"],
+sections:[
+ S("soc-self", "Self-concept"),
+ {h:"On stage", body:`**Erving Goffman** compared social life to theatre. There's a *front stage*, where the waiter glides, and a *back stage*, the kitchen, where he swears. We all manage impressions. It isn't necessarily dishonest: you'd be a poor friend if you wore your exam face at a funeral.
+
+Some do it more. **High self-monitors** (Mark Snyder) read the room and adapt. **Low** ones are the same everywhere, admirably or tactlessly.
+
+**When the light falls on oneself.** Put someone in front of a mirror and he compares himself with his standards. Usually he then behaves *better*: people cheat less. But constant self-focus is miserable. It goes with depression and social anxiety, and it's what drink, noise and endless scrolling are often meant to switch off.
+
+**The spotlight effect.** Students had to walk into a room in an embarrassing T-shirt. They guessed that about half of those present had noticed. About a quarter had. *Nobody is looking at you as much as you are.* Learn that sentence by heart.
+
+**We flatter ourselves**, moderately. Most drivers think that they're better than average. In 266 studies people took credit for success and explained away failure, a large effect (d = 0.96). It was smallest in depressed people (0.21), and smaller in Asian samples (Mezulis et al., 2004).`},
+ S("soc-self", "Self-esteem"),
+ {h:"Kindness instead of applause", body:`**Kristin Neff** proposes a different aim from high self-esteem: **self-compassion**. When you fail, speak to yourself as you would to a friend. It has three parts:
+
+- **kindness** rather than harshness;
+- **common humanity**: 'Others go through this too', rather than 'Only me';
+- **mindfulness**: feeling it without drowning in it.
+
+Self-esteem asks, 'Am I *better*?' and needs victories. Self-compassion asks, 'How can I *help* here?' and works precisely when you've lost. In many studies it goes with less anxiety and depression. Contrary to what people fear, it doesn't make one lazy: those who forgave themselves for putting off studying for the first test put off less before the next.
+
+**Narcissism** isn't too much self-love. It is a hunger for admiration with little underneath. It rises when children are told that they're *better than others*. What they need is *warmth*. 'You're special' and 'I love you' aren't the same message.`},
+ S("soc-self", "Self-regulation", {kind:"ev"}),
+ S("soc-self", "Culture and the self"),
+ S("soc-self", "Knowing oneself")
+],
+theo:{h:"May I love myself?", body:`Christians are often embarrassed by this question. Haven't we been told to deny ourselves? And hasn't the world told us to love ourselves *first*? Aquinas is calm about it.
+
+**Not only may you: you do.** Strictly speaking no one can hate himself. Everyone by nature wants good for himself. Those who seem to hate themselves are seeking something that looks to them like good, even if it's only an end to pain (ST I-II q.29 a.4).
+
+**It's the pattern for loving others.** 'The love with which a man loves himself is the form and root of friendship' (II-II q.25 a.4). The commandment presupposes it: thou shalt love thy neighbour *as thyself*. If you'd speak to your neighbour as you speak to yourself in the mirror, be glad he isn't listening.
+
+**There's a right way and a wrong way** (II-II q.25 a.7). Everyone loves what he takes himself to *be*. People who think that they're chiefly their body and its appetites love *that*, and end by neglecting themselves. The good know that the inner person is the chief thing in them, and love that. Then he gives five marks of friendship, and applies them to oneself:
+
+1. they wish the inner person to *live*;
+2. they want truly *good things* for it;
+3. they *do* something about it;
+4. they *enjoy its company*: 'they take pleasure in entering into their own hearts';
+5. they're *of one mind* with it, not torn.
+
+The fourth is a remarkable test. **Can you sit in a quiet room with yourself for ten minutes, without a phone?** The bad, he says, *don't want to* go home to themselves, because of what they'd find there. Perhaps most of us are somewhere in between, and dreading a mess that would take an hour to tidy.
+
+**Self-denial**, then, isn't self-hatred. It says no to the outward man *for the sake of* the inward one. An athlete who gets up at five doesn't hate his body.
+
+**And the ground of it all?** Self-esteem rests on my performance. Self-compassion rests on common humanity, and that's better. Charity goes one step further back. We love ourselves *as something that belongs to God* (cf. q.25 a.4). I'm to look after this person as I would after someone that a friend had put into my care. He isn't mine to spoil. He isn't mine to despise.
+
+**Tonight**: name one harsh sentence that you said to yourself today. Would you say it to someone whom God loves? You did.`,
+ terms:[["Ordered self-love","Willing true good to oneself, body and above all soul."],["Inward and outward man","St Paul's terms for the rational self and the bodily one."],["Self-denial","Refusing a lesser good of oneself for a greater one."],["Reflexive knowledge","Knowing oneself through one's acts (ST I q.87 a.1)."]],
+ read:"ST II-II q.25 a.4, a.7; ST I-II q.29 a.4; ST I q.87 a.1; CCC 1931, 1944, 2055"},
+terms:[["Self-concept","The organised beliefs one has about oneself."],["Looking-glass self","Seeing ourselves as we think others see us."],["Self-discrepancy theory","Gaps between actual, ideal and ought selves produce different feelings."],["Impression management","Shaping how one appears to others."],["Spotlight effect","Overestimating how much others notice us."],["Self-serving bias","Taking credit for success and explaining away failure."],["Self-compassion","Kindness, common humanity and mindfulness toward oneself."],["Ego depletion","The claim that self-control runs out; not supported in large replication."],["Implementation intention","An if–then plan."]],
+sources:A.lessons["soc-self"].sources + `
+
+Gilovich, T., Medvec, V.H. & Savitsky, K. (2000) The spotlight effect in social judgment. *Journal of Personality and Social Psychology*, 78(2), 211–222.
+
+Goffman, E. (1959) *The Presentation of Self in Everyday Life*. New York: Doubleday.
+
+Mezulis, A.H. et al. (2004) Is there a universal positivity bias in attributions? *Psychological Bulletin*, 130(5), 711–747. doi:10.1037/0033-2909.130.5.711.
+
+Neff, K.D. (2003) Self-compassion: an alternative conceptualization of a healthy attitude toward oneself. *Self and Identity*, 2(2), 85–101.`,
+mem:{keys:[["Spotlight","Nobody is looking at you as much as you are"],["Kindness beats applause","Self-compassion works when you've lost; self-esteem needs wins"],["Root of friendship","Love of self is the pattern for love of others (II-II q.25 a.4)"]],
+ cards:[["What did the review by Baumeister et al. (2003) conclude about self-esteem and marks?","The link is modest and good marks partly cause self-esteem; raising it doesn't improve results."],["What are the three parts of self-compassion?","Kindness to oneself, a sense of common humanity, and mindfulness."],["What happened to ego depletion in the 23-laboratory replication?","The effect was close to zero (d = 0.04)."],["Which test of ordered self-love does Aquinas give in II-II q.25 a.7?","The good take pleasure in entering into their own hearts."]]}});
+
+L({id:"soc-cognition", title:"Making sense of people", refs:"Jones & Harris (1967) · Malle (2006) · Mezulis et al. (2004) · ST II-II q.60 a.2–4; CCC 2477–2478", mins:22,
+outcomes:["Explain first impressions, schemas and self-fulfilling prophecies","Apply Kelley's covariation model","Explain the fundamental attribution error and its cultural limits","Correct the textbook story of the actor–observer bias","Apply attribution in therapy and daily life","Explain rash judgement and charitable interpretation"],
+sections:[
+ S("soc-cognition", "Thinking about people"),
+ {h:"In a tenth of a second", body:`You see a face for a tenth of a second, and you already have a view: trustworthy or not. Give people longer, and they grow *surer*. They hardly change their minds. These quick judgements agree between people. They aren't especially *accurate*.
+
+**What comes first colours the rest.** Solomon Asch described someone as 'intelligent, industrious, impulsive, critical, stubborn, envious'. Others heard the same list *backwards*, and thought much less of the man. (**Primacy**.) One word, *warm* or *cold*, changed the meaning of all the others. We judge people first on **warmth** (friend or foe?) and then on **competence** (can he do it?).
+
+**We then make it true.** In the famous **Pygmalion** study (1968) teachers were told that certain children were about to 'bloom'. The names had been drawn at random. The claim that these children's IQs shot up was overstated. Later work shows a real but modest effect, stronger for children who are already looked down on. A teacher who expects little asks easier questions, waits a shorter time for the answer and smiles less. Nobody notices, except the child.
+
+**We look for what we believe** (**confirmation bias**). 'Is he an introvert?' and we ask when he likes to be alone.`},
+ S("soc-cognition", "Attribution theory"),
+ S("soc-cognition", "The fundamental attribution error", {body:`**The essay study.** Participants read an essay for or against Fidel Castro, and were told that the writer had been *ordered* to take that side. They still thought that he half believed it (Jones & Harris, 1967). Lee Ross (1977) named this the **fundamental attribution error**: we see the *person* and overlook the *situation*.
+
+Someone cuts in front of you on the N1: *What an idiot.* You do it yourself: *I was late for the hospital.*
+
+**So far the textbook, and it goes on to say** that this is the **actor–observer bias**: we explain others by character and ourselves by circumstances. It sounds obviously right. In 2006 Bertram Malle combined **173 studies** and found that, on average, it *hardly exists* (d between −0.02 and 0.10). What is real is narrower. For *bad* events we excuse ourselves more than others; for *good* events it's the other way round. In other words, it isn't about actors and observers. It's about *looking good* (Malle, 2006).
+
+Keep this as a small warning. A thing can be vivid, plausible, in every textbook, and wrong.
+
+**Between groups** the same slant does harm. When *they* do wrong, it's how they are. When *we* do, it was an exception (the **ultimate attribution error**, Pettigrew).`}),
+ S("soc-cognition", "Culture changes"),
+ S("soc-cognition", "Clinical relevance"),
+ {h:"Three more explanations", kind:"pr", body:`She hasn't answered your message since this morning. Your mind already has a reason.
+
+**The exercise.** Write down the first explanation. Then *three more* that would fit equally well. *She's in theatre. Her battery is flat. She read it, and is thinking about what to say.*
+
+You needn't believe them. The aim is to feel how thin the evidence for the first one was.
+
+**In couples** it's closely tied to how things go. Unhappy partners explain kindness by circumstances ('He only did it because my mother was here') and faults by character ('He's selfish'). Happy ones do it the other way round. They aren't cleverer. They're more generous, and that generosity is a *habit*.
+
+**For a psychologist**: when a client is late, note your first explanation. You've just learned something about *yourself*.`},
+ S("soc-cognition", "Judge charitably")
+],
+theo:{h:"Interpreting for the best", body:`Aquinas gives a whole article to a rule that would empty half of the internet (ST II-II q.60 a.4).
+
+**The rule.** Unless we have *evident signs* of someone's wickedness, 'we ought to deem him good, by interpreting for the best whatever is doubtful about him'.
+
+**The objection** he puts himself, honestly: but then I'll often be *wrong*! There are many bad people. His answer is one of the noblest sentences in the *Summa*. Yes. You may well be deceived more often. *It is better* 'to err frequently through thinking well of a wicked man, than to err less frequently through having an evil opinion of a good man, because in the latter case an injury is inflicted, but not in the former' (ad 1).
+
+In statistics one would say: he prefers *false negatives* to *false positives*. He has weighed the two kinds of error, and by a different measure from ours. We reckon what a mistake costs *me*. He reckons what it costs *the other*.
+
+**Why do we suspect?** He gives three causes, and they could be a chapter in social cognition (q.60 a.3).
+
+1. *From ourselves.* A person who knows his own wickedness readily assumes it in others. Psychologists call it **projection** and **false consensus**.
+2. *From dislike or envy.* 'Everyone easily believes what he desires': **motivated reasoning**, in five words.
+3. *From long experience.* Old people have often been disappointed. This one, he says kindly, is nearer to knowledge than to vice.
+
+**Is it naïve?** No. He distinguishes *judging a person* from *guarding against a danger*. When we must apply a remedy to some evil, it's sensible 'to take the worst for granted', since that is a precaution and not a verdict (q.60 a.4 ad 3). So a school may do police checks on every volunteer without insulting one of them. *Prudence about risk, charity about persons.*
+
+**The Catechism's method** (CCC 2478, from St Ignatius) is good clinical practice.
+
+1. Try to give a *favourable* interpretation.
+2. If you can't, *ask* how he understands it.
+3. If he understands it badly, *correct him with love*.
+
+Step two is nearly always skipped. We go from what someone said to what he must have meant, and straight on to what sort of person he is, without once asking him.
+
+**'Judge not'** (Matthew 7:1) doesn't mean: have no opinions. In the same sermon Jesus says that we should beware of wolves. It means: *you don't see the inside.* You've seen an act. God alone has read the file.
+
+**For the examination of conscience**: whom did I convict today, on what evidence, and did I hear the defence?`,
+ terms:[["Rash judgement","Assuming another's fault as true without sufficient foundation (CCC 2477)."],["Suspicion","Thinking evil of someone on slight indications."],["Detraction and calumny","Revealing real faults without good reason; spreading false ones."],["Favourable interpretation","Reading what is doubtful in the best sense."]],
+ read:"ST II-II q.60 a.2–4; CCC 2477–2479"},
+terms:[["Schema","An organised structure of knowledge that guides what we notice."],["Primacy effect","Early information weighs most."],["Halo effect","One good quality colours the rest."],["Self-fulfilling prophecy","An expectation that brings about what it expects."],["Attribution","Explaining the cause of behaviour."],["Covariation model","Consensus, distinctiveness, consistency (Kelley)."],["Fundamental attribution error","Seeing the person and overlooking the situation."],["Actor–observer bias","A supposed asymmetry that hardly appears in 173 studies."],["Hostile attribution bias","Reading unclear acts as hostile."]],
+sources:A.lessons["soc-cognition"].sources + `
+
+Asch, S.E. (1946) Forming impressions of personality. *Journal of Abnormal and Social Psychology*, 41(3), 258–290.
+
+Jussim, L. & Harber, K.D. (2005) Teacher expectations and self-fulfilling prophecies. *Personality and Social Psychology Review*, 9(2), 131–155. doi:10.1207/s15327957pspr0902_3.
+
+Malle, B.F. (2006) The actor–observer asymmetry in attribution: a (surprising) meta-analysis. *Psychological Bulletin*, 132(6), 895–919. doi:10.1037/0033-2909.132.6.895.`,
+mem:{keys:[["See the person, miss the situation","The fundamental attribution error; weaker in collectivist cultures"],["173 studies","The actor–observer bias hardly exists; the self-serving bias does"],["Better to err","By thinking well of the wicked than ill of the good (II-II q.60 a.4)"]],
+ cards:[["What three kinds of information does Kelley's model use?","Consensus, distinctiveness and consistency."],["What did Malle's meta-analysis show?","On average there's almost no actor–observer asymmetry; it appears for negative events and reverses for positive ones."],["Why does Aquinas prefer to err by thinking well of a bad person?","Because thinking ill of a good one does him an injury; the other error doesn't."],["What are the three steps in CCC 2478?","Interpret favourably; if you can't, ask how he understands it; if badly, correct him with love."]]}});
+
+L({id:"soc-attitudes", title:"Attitudes, persuasion and dissonance", refs:"Festinger & Carlsmith (1959) · Vaidis et al. (2024) · Webb & Sheeran (2006) · Roozenbeek et al. (2022) · ST II-II q.109–110; I-II q.9 a.2; CCC 2482–2485", mins:23,
+outcomes:["Explain what attitudes are and when they predict behaviour","Explain the two routes to persuasion and the main compliance techniques","Explain cognitive dissonance and what has happened to its two classic studies","Explain inoculation against misinformation","Design a persuasive and honest campaign","Explain truthfulness and the ethics of persuasion"],
+sections:[
+ S("soc-attitudes", "What attitudes are"),
+ S("soc-attitudes", "Do attitudes predict", {body:`In the 1930s Richard **LaPiere** drove round the United States with a Chinese couple. Of some 250 hotels and restaurants *one* refused them. When he wrote afterwards to ask whether they'd accept Chinese guests, over 90% replied *no*. What people say and what they do are different things.
+
+Attitudes predict behaviour better when they're **strong**, **specific** ('recycling my bottles this week', not 'the environment'), come easily to mind and grew from experience.
+
+**Icek Ajzen's theory of planned behaviour** (1991): *behaviour* follows *intention*, and intention grows out of
+
+- the **attitude** (Is it a good thing?);
+- **subjective norms** (What do people who matter to me think?);
+- **perceived control** (Can I?).
+
+**How far does intention get us?** In 47 experiments that succeeded in changing people's *intentions* by a good deal (d = 0.66), *behaviour* moved about half as much (d = 0.36) (Webb & Sheeran, 2006). This is the **intention–behaviour gap**. The road through it is paved with *when, where and how*. See *Habit, not willpower*.`}),
+ S("soc-attitudes", "Persuasion"),
+ {h:"Six levers, and how to notice them", body:`**Robert Cialdini** took jobs with car salesmen and fund-raisers in order to learn their trade. He came back with a list.
+
+- **Reciprocity**: a free sample, and you feel you owe something.
+- **Commitment**: a small yes, then a bigger one (*foot in the door*).
+- **Social proof**: 'Our most popular plan.'
+- **Liking**: people like you, who like you.
+- **Authority**: the white coat in the toothpaste advertisement.
+- **Scarcity**: 'Only two left!'
+
+Add **door in the face** (a huge request first, so that the real one seems modest) and **low-balling** (the price goes up after you've said yes).
+
+None of them is wicked in itself. Health campaigns and churches use them too. The question is whether they help someone *see* or keep him from *thinking*.
+
+**Defence.** When you feel a sudden pressure to decide *now*, that is the signal. Ask: 'If nobody were waiting, and it were still here tomorrow, would I want it?'`},
+ {h:"Dissonance: a classic under repair", kind:"ev", body:`**The theory** (Leon Festinger, 1957): when what I believe and what I do clash, it *hurts*, and I change whichever is easier to change.
+
+**The story everyone tells.** A small sect expected a great flood on 21 December 1954. Midnight came. Nothing. According to *When Prophecy Fails*, they then began to recruit with *more* zeal than before. In 2025 the authors' papers were opened. The historian Thomas **Kelly** concludes from them that the group had been recruiting *earlier*, that the leader soon took it all back and the group fell apart, and that the researchers, who had joined secretly, had themselves fed its beliefs (Kelly, 2026). Not everybody accepts all of his case. But the story can't be told any longer as if nothing had happened.
+
+**The classic experiment** (1959): people paid *one* dollar to say that a dull task had been fun came to believe it more than those paid *twenty*. Twenty dollars is a reason. One isn't, so I must have meant it.
+
+**The test.** In 2024, **39 laboratories** in 19 countries, with **4,898** participants, repeated the central design: write an essay against your own opinion, *freely* or *under orders*. The theory says that those who chose freely should shift more. They *didn't*. Writing against one's view did move opinions a little compared with a neutral essay, but choice made no difference (Vaidis et al., 2024). The authors say that this particular method may no longer be good evidence for dissonance.
+
+**What do we make of it?** Two of its best-known legs have been shaken within two years. The *phenomenon*, that people defend what they've sacrificed for and explain away what they regret, has other support. How strong it is, and when it happens, is open again. Anyone who still teaches these two studies as settled is behind the news. You aren't.`},
+ S("soc-attitudes", "Applying it", {h:"Persuading honestly", kind:"pr", body:`**A campus campaign for free counselling.**
+
+- **Attitude**: 'Six sessions helped me pass.' (A real person, by permission.)
+- **Norm**: 'Hundreds of students come every month.' *Never* 'Too few students seek help', which tells everyone that *not* going is normal.
+- **Control**: a QR code, two minutes, what will happen at the first visit.
+- **When and where**: 'Book now, while the queue moves.'
+
+**Inoculation.** A small dose of the trick makes people immune to it. Short videos that explain *how* one is manipulated (emotional language, scapegoats, false dilemmas) helped people to recognise such tricks, both in laboratory studies with 6,464 participants and on YouTube with 22,632 (Roozenbeek et al., 2022). It worked across political camps. It teaches *how* to look, not *what* to think.
+
+**Changing one person's mind.** Arguments seldom do. What helps: listen first, ask how he came to his view, tell a story, find the value that you share, *leave him a way to change without losing face*. Facts matter, *after* that.`}),
+ S("soc-attitudes", "'As a man is", {h:"As a man is, so the end seems to him"})
+],
+theo:{h:"The ethics of getting people to agree", body:`Is persuasion a respectable trade? Advertisers write copy, priests preach, and psychologists 'motivate'. Everyone wants to change minds. When is it a service, and when a theft?
+
+**Truthfulness as a virtue.** Aquinas counts it as a part of justice: it gives people something that's *owed* to them (ST II-II q.109 a.3). We live together only because we can take each other's word. So a lie harms not only the person deceived. It uses up something that belongs to all.
+
+**What a lie is.** Saying what one holds to be false (q.110 a.1). He allows no exception, not even the useful or polite lie, while saying that such lies are far less serious than those that do harm (q.110 a.3–4). Many good people find this too strict. Let it at least trouble us. And it's stricter than it looks: a statement may be *true in every word* and be told in order to deceive.
+
+**The difference between persuading and manipulating** lies in what one does with the other person's *reason*.
+
+- To **persuade** is to help him see something, so that *he* judges. He's freer afterwards.
+- To **manipulate** is to go *round* his judgement by using a weakness, such as fear, vanity or tiredness. He's been handled.
+
+A test: *Would it still work if he knew what I was doing?* Good arguments survive the light. So does honest beauty. Tricks don't.
+
+**Feelings aren't cheating.** God himself doesn't address us by syllogism only. Jesus told stories, and people wept. Since we're moved to the good also through feeling (CCC 1770), an appeal to the heart is honest *when the thing really is sad, or lovely, or urgent*.
+
+**Dissonance and conversion.** Dissonance theory describes accurately how a person avoids conversion: he does wrong, feels the pinch, and moves the *belief* until it stops hurting. King David was a master at it, until Nathan told him a story about a lamb, and then said: 'Thou art the man' (2 Kings 12:7). There are always two ways out of the discomfort. One is to change the *story*. The other is to change the *act*. The first is called rationalising, the second repentance. **The discomfort itself is a grace.** Don't be too quick to cure it, in yourself or in a client.
+
+**It works the other way as well.** Act according to what's good before you feel it, and the feeling often follows. Pray, and faith may come. Be kind to someone you can't bear, and you'll find that he's become a little more bearable. C. S. Lewis called it one of the great secrets. Aquinas called it *habituation*.`,
+ terms:[["Truthfulness","The virtue of showing oneself in word and deed as one is (II-II q.109)."],["Lie","Saying what one holds to be false (II-II q.110 a.1)."],["Manipulation","Moving someone by going round his judgement."],["Rationalisation","Changing the reasons to fit the act."],["Compunction","The sting of conscience that opens the way to change."]],
+ read:"ST II-II q.109 a.1–3; ST II-II q.110 a.1–4; ST I-II q.9 a.2; CCC 2464–2470, 2482–2487, 2493–2499"},
+terms:[["Attitude","An evaluation, with feeling, belief and readiness to act."],["Theory of planned behaviour","Intention from attitude, norms and perceived control."],["Intention–behaviour gap","People do less than they intend."],["Central and peripheral routes","Persuasion by arguments; by cues."],["Foot in the door, door in the face","A small request first; a huge one first."],["Cognitive dissonance","Discomfort when beliefs and acts clash."],["Induced compliance","Getting people to act against their views; the classic dissonance method."],["Inoculation","Resistance built by a weakened dose of manipulation."]],
+sources:A.lessons["soc-attitudes"].sources + `
+
+Cialdini, R.B. (2021) *Influence: The Psychology of Persuasion*. New and expanded edn. New York: Harper Business.
+
+Festinger, L., Riecken, H.W. & Schachter, S. (1956) *When Prophecy Fails*. Minneapolis: University of Minnesota Press.
+
+Kelly, T. (2026) Debunking 'When Prophecy Fails'. *Journal of the History of the Behavioral Sciences*, 62, e70043. doi:10.1002/jhbs.70043.
+
+Roozenbeek, J. et al. (2022) Psychological inoculation improves resilience against misinformation on social media. *Science Advances*, 8(34), eabo6254. doi:10.1126/sciadv.abo6254.
+
+Vaidis, D.C. et al. (2024) A multilab replication of the induced-compliance paradigm of cognitive dissonance. *Advances in Methods and Practices in Psychological Science*, 7(1). doi:10.1177/25152459231213375.
+
+Webb, T.L. & Sheeran, P. (2006) Does changing behavioral intentions engender behavior change? *Psychological Bulletin*, 132(2), 249–268. doi:10.1037/0033-2909.132.2.249.`,
+mem:{keys:[["Half the way","Changing intention by 0.66 moves behaviour by 0.36"],["2024","39 labs: free choice made no difference; the classic dissonance method failed"],["Persuade or manipulate","Would it still work if he knew what I was doing?"]],
+ cards:[["What three things shape intention in the theory of planned behaviour?","Attitude, subjective norms and perceived behavioural control."],["What did the 39-laboratory replication find about dissonance?","Freely choosing to write against one's view didn't change attitudes more than being told to."],["How does inoculation work?","A weakened dose of a manipulation technique, explained, helps people recognise and resist it."],["What separates persuasion from manipulation?","Persuasion helps the other to judge; manipulation goes round his judgement."]]}});
+
+L({id:"core-social", title:"Conformity and obedience", refs:"Milgram (1963) · Haslam et al. (2014) · Burger (2009) · Le Texier (2019) · ST II-II q.104 a.5; I-II q.96 a.4; CCC 1903, 2242", mins:24,
+outcomes:["Explain normative and informational influence","Describe Milgram's studies, their variations and what later research adds","Explain why the Stanford Prison Experiment can't bear the weight put on it","Explain engaged followership and minority influence","Read a famous study critically","Explain the limits of obedience and the duty to refuse"],
+sections:[
+ {h:"Which line is longer?", body:`Seven people sit round a table. 'Which of these three lines is as long as the first?' It's child's play. The first says *B*. It's obviously *C*. The second says B. So does the third. You're the last, and you don't know that the others are actors.
+
+In **Solomon Asch's** studies people gave the wrong answer about *a third of the time*. Three in four did so at least once. And: most answers were *right*, even under that pressure, and one person in four never gave way. The textbooks tend to forget that half.
+
+**Two reasons for going along.**
+
+- **Normative**: I don't want to stand out. (I say B and see C.)
+- **Informational**: Perhaps they know something I don't. (I begin to doubt my eyes.)
+
+**One ally changes everything.** If a single other person gave the right answer, conformity fell by about three-quarters. It helped even when the ally wore thick glasses and plainly couldn't see well. Remember this in a staff meeting. You needn't win. It's often enough to be *the second*.
+
+Conformity isn't stupidity. Most of the time others *do* know: which queue is moving, which mushrooms not to eat. It's higher where harmony is prized.`},
+ {h:"Milgram's machine", body:`New Haven, 1961, while Eichmann stood trial in Jerusalem. A man in a grey coat asks you to test someone's memory. For every mistake you press a switch, 15 volts more each time. From the next room come groans, then screams, then silence. You turn round. 'The experiment requires that you continue.'
+
+**26 of 40** went to the last switch, 450 volts. (There were no shocks. The victim was an actor.) Experts had guessed one in a thousand.
+
+**That figure is from one version of about two dozen.** Taking together 21 conditions with 740 people, **43.6%** went to the end (Haslam et al., 2014). And it ranged from nobody to nearly everybody.
+
+- Victim in the *same room*: fewer. Teacher must *press his hand* on the plate: fewer still.
+- Orders by *telephone*: many fewer. Some only pretended to press.
+- *Two* scientists who disagree: none.
+- *Others refuse*: only one in ten goes on.
+
+In 2006 Jerry Burger repeated it up to 150 volts, the point at which the victim first asks to be let out, and stopped there for ethical reasons. Obedience was only slightly lower than 45 years before (Burger, 2009).`},
+ {h:"What does it really show?", kind:"ev", body:`**'People blindly follow orders'** is the usual moral. Look closer.
+
+- They weren't blind. They sweated, argued, laughed nervously. Of the four scripted prods the last was the only real order: *'You have no other choice, you must go on.'* It was the one that **worked least**. In Burger's repeat nobody who got as far as that sentence went on.
+- Alex **Haslam** and Stephen **Reicher** therefore speak of **engaged followership**. People went on because they *identified* with science, and thought they were serving something important. That's more disturbing than blind obedience. Harm is done most thoroughly by those who believe that it's *good*.
+- Many had doubts whether it was real. Those who fully believed in the shocks tended to stop *earlier*.
+- People were deceived and distressed, and some weren't told the truth for months. It would not be allowed today.
+
+**The Stanford Prison Experiment** (1971) is even better known: students play guards and prisoners, and within days the guards become sadists. *Situations make monsters.* Thibault **Le Texier** (2019) went through the archives. The guards had been *told* how to be harsh. Data were collected selectively. One prisoner later said that he had acted his breakdown in order to get out. When British psychologists ran a similar study with proper observation, the guards *didn't* slide into tyranny; they couldn't agree on how to use their power (Reicher & Haslam, 2006).
+
+Don't cite Stanford as an experiment. Cite it as a lesson in how a good story outruns its evidence.`},
+ {h:"The ones who refuse", body:`Every one of these studies has them, and for years nobody asked them anything.
+
+Who refuses? No single type. Some features recur. They **see the victim** as a person, and *speak to him*. They **speak up early**; the longer one waits, the harder it gets, since each step justifies the last. They **say it aloud** ('I won't do this') and don't only think it. And they often have an **example** in mind: a grandmother, a teacher, a faith.
+
+**How a minority wins.** Serge Moscovici showed that a few can move the many if they're **consistent**, confident, reasonable, and not in it for gain. Majorities change what people *say*. Minorities change, more slowly, what they *think*. In October 1955 some 2,000 women went to the Union Buildings to protest against passes. In August 1956 some 20,000 stood there.
+
+**A whistle-blower** needs more than courage. He needs *evidence*, an *ally*, a *lawyer*, and people who'll still sit with him at lunch. South Africa's **Protected Disclosures Act 26 of 2000** offers some protection, on paper. Babita Deokaran, who had exposed corruption in Gauteng's health department, was shot outside her home in 2021. We owe such people more than admiration.`},
+ {h:"The replication crisis, in brief", kind:"ev", body:`In 2015 a hundred published studies were repeated. Of the originals **97%** had been 'significant', of the repeats **36%**. Effects were half as large (Open Science Collaboration, 2015).
+
+**Why?** Small samples; publishing only what 'worked'; and testing many things until something came out (**p-hacking**). Mostly not fraud, but hope.
+
+**What changed**: announcing the analysis in advance (**preregistration**), large samples, open data, and many laboratories working together. You've met the results in this module: ego depletion gone, dissonance shaken, actor and observer nearly gone, while contact, conformity and the self-serving bias still stand.
+
+It isn't a scandal that a science corrects itself. It would be one if it didn't. *A student who has learned to ask 'How big was the sample, and has anyone done it again?' has learned most of what there is.*`},
+ {h:"Rehearse your sentence", kind:"pr", body:`Refusing is a *skill*, and those who've practised can do it.
+
+Write down one sentence for each and say it aloud:
+
+- *Someone tells a joke about a colleague that isn't funny.* ('I don't get it. Can you explain it?' works surprisingly well.)
+- *Your boss asks you to backdate a form.* ('I'm not able to do that. Shall I ask someone how we can put it right?')
+- *Friends want to drive home drunk.* ('Give me the keys. You can be angry tomorrow.')
+- *A supervisor wants you to alter a report.* ('I'd need that in writing.')
+
+And decide *now*, on a quiet evening, what you'd never do whoever asked. In the room it's too late to look for the line.`}
+],
+theo:{h:"We ought to obey God rather than men", body:`One might suppose that the Church is on the side of the man in the grey coat. *Obey your superiors!* Aquinas holds that obedience is indeed a virtue, since without it no school, hospital or army could last a day. Then he asks: *must one obey in all things?*
+
+**No** (ST II-II q.104 a.5). There are two reasons why a subject need not obey.
+
+1. **A higher authority says otherwise.** If the emperor commands one thing and God another, one must disregard the first. The apostles before the court: 'We ought to obey God, rather than men' (Acts 5:29).
+2. **The matter isn't his to command.** Then comes a passage, borrowed from the pagan Seneca, that must have startled a feudal world: slavery doesn't fall on the *whole* man. 'His body is subjected and assigned to his master but his soul is his own.' In what concerns the inner movement of the will we are bound to obey *God alone*. And since by nature all men are equal, not even in matters of the body such as marriage may a master command.
+
+So **no one can hand over his conscience**. 'I was only following orders' was no defence in the 13th century either.
+
+**Unjust laws.** A law against the common good, or beyond the lawgiver's power, or with unfair burdens, is among the 'acts of violence rather than laws', and doesn't bind in conscience, except perhaps to avoid scandal or disorder. A law against *God's* law must *not* be obeyed at all (I-II q.96 a.4). Martin Luther King quoted Aquinas on exactly this from a cell in Birmingham. The Catechism puts it as a duty: the citizen is 'obliged in conscience' not to follow directives that go against the moral order or fundamental rights (CCC 2242).
+
+**Franz Jägerstätter** was an Austrian farmer with three small girls. In 1943 he refused to fight for Hitler. His priest, his bishop and his neighbours all told him: *think of your family; it isn't your responsibility; it won't change anything.* It didn't. He was beheaded in August. In 2007 he was beatified, with his widow Franziska, aged 94, sitting in the cathedral. Milgram's experiment has a proper *control condition*, and it's called the martyrs.
+
+**How does one get such a spine?** Not by courage alone. **Haslam** says that we follow those with whom we identify. Precisely. The question isn't *whether* you identify, but *with whom*. Someone who kneels before God daily has already settled who's in the room when the grey coat speaks.
+
+**And the obedient?** Most of us aren't Jägerstätter. We pressed some switch, or stood by. The Catechism counts among our sins the evil in which we *co-operated*: by ordering, advising, praising, *or by not hindering it* when we had a duty to (CCC 1868). It isn't said to crush us. Peter denied three times beside a fire because of what a servant girl might think. He was asked three times beside another fire: *Do you love me?* And then he was given the sheep to feed.`,
+ terms:[["Obedience","The virtue of following a legitimate superior in what is rightly his to command."],["Unjust law","A command against the common good, justice or God's law; it doesn't bind in conscience."],["Conscientious objection","Refusing on grounds of conscience to do what one is ordered."],["Cooperation in evil","Taking part in another's wrongdoing by act, approval or silence."]],
+ read:"ST II-II q.104 a.1, a.5–6; ST I-II q.96 a.4; CCC 1868–1869, 1897–1904, 2242–2243"},
+terms:[["Normative influence","Going along in order to be accepted."],["Informational influence","Going along since others may know better."],["Obedience","Doing what an authority orders."],["Agentic state","Milgram's idea that people see themselves as instruments."],["Engaged followership","Harming because one identifies with the cause or leader."],["Demand characteristics","Cues that tell participants what is expected of them."],["Minority influence","How a consistent few change the many."],["Preregistration","Publishing the plan of analysis before seeing the data."],["P-hacking","Trying analyses until one is significant."]],
+sources:`Asch, S.E. (1956) Studies of independence and conformity. *Psychological Monographs*, 70(9), 1–70.
+
+Burger, J.M. (2009) Replicating Milgram: would people still obey today? *American Psychologist*, 64(1), 1–11. doi:10.1037/a0010932.
+
+Haslam, N., Loughnan, S. & Perry, G. (2014) Meta-Milgram: an empirical synthesis of the obedience experiments. *PLoS ONE*, 9(4), e93927. doi:10.1371/journal.pone.0093927.
+
+Haslam, S.A. & Reicher, S.D. (2012) Contesting the 'nature' of conformity. *PLoS Biology*, 10(11), e1001426. doi:10.1371/journal.pbio.1001426.
+
+Le Texier, T. (2019) Debunking the Stanford Prison Experiment. *American Psychologist*, 74(7), 823–839. doi:10.1037/amp0000401.
+
+Reicher, S. & Haslam, S.A. (2006) Rethinking the psychology of tyranny: the BBC prison study. *British Journal of Social Psychology*, 45(1), 1–40. doi:10.1348/014466605X48998.
+
+` + A.lessons["core-social"].sources,
+mem:{keys:[["One ally","A single dissenter cuts conformity by about three-quarters"],["43.6%","Obedience across 21 Milgram conditions, from none to nearly all"],["The soul is his own","No one can hand over his conscience (II-II q.104 a.5)"]],
+ cards:[["What are the two kinds of social influence behind conformity?","Normative (to be accepted) and informational (others may know better)."],["What does 'engaged followership' add to Milgram's account?","People harmed because they identified with the scientist's cause, not because they blindly obeyed orders."],["Why shouldn't the Stanford Prison Experiment be cited as evidence?","Guards were instructed to be harsh, data were selective, and careful later work didn't find the same."],["In what may no human being command another, according to Aquinas?","In the inner movement of the will, where we're bound to obey God alone (II-II q.104 a.5)."]]}});
+
+L({id:"soc-groups", track:"core", title:"Groups, crowds and leaders", refs:"Karau & Williams (1993) · Janis (1972) · Reicher (1984) · Tuckman (1965) · ST II-II q.47 a.10; I q.96 a.4; CCC 1879–1885, 1905–1912", mins:22,
+outcomes:["Explain social facilitation and social loafing","Explain polarisation and groupthink, and how to prevent them","Correct the myth of the mindless mob","Describe what good leaders do","Run a group so that it thinks better than its members","Explain the common good, subsidiarity and structures of sin"],
+sections:[
+ {h:"Better and worse together", body:`Cyclists ride faster against each other than against the clock. Norman **Triplett** noticed it in 1898, and it became one of social psychology's first experiments. But pianists make *more* mistakes in front of an audience. Which is it?
+
+**Robert Zajonc's** answer: the presence of others *arouses* us, and arousal strengthens whatever comes *most easily*. If you can do it in your sleep, an audience helps (**social facilitation**). If you're still learning, it hurts. So *study alone, rehearse in company*, and revise in the hall in which you'll write.
+
+**Now put people on one rope.** In 1913 Max **Ringelmann** found that eight men pulling together don't pull eight times as hard. Partly it's coordination. Partly it's **social loafing**: I pull less, since no one can tell. It shows up in 78 studies, across tasks and cultures (Karau & Williams, 1993), somewhat less in women and in Eastern cultures.
+
+**It goes away when**
+
+- each contribution can be *seen*;
+- the task *matters* and is interesting;
+- the group is *small*;
+- the members care about each other.
+
+You now know how to run a group assignment. Give everyone a *named* piece.`},
+ {h:"How groups go wrong", body:`**Polarisation.** One might expect discussion to bring people to the middle. It moves them *further out*, in the direction in which they were already leaning. Cautious people come out more cautious, angry ones angrier. We hear more arguments on our own side, and we want to be a little better at it than the average member. An online group in which everybody agrees is a machine for producing extremists out of moderates.
+
+**Groupthink** (Irving **Janis**, 1972). He studied disasters such as the Bay of Pigs. The signs: a feeling of being invulnerable; 'We're the good ones'; doubts not spoken; pressure on whoever does; *mind-guards*, who shield the leader from bad news; and silence taken for consent. As a complete theory it has had mixed support. As a list of warnings to hang on the boardroom wall it's excellent.
+
+**Shared information bias.** Groups talk about what *everyone* already knows. The one fact known only to the cleaner, or to the youngest nurse, isn't mentioned, or is mentioned once and dropped. It's often the one that mattered.
+
+**What helps**
+
+- The *leader speaks last*.
+- Everyone *writes down* his view before anyone talks.
+- Someone is *given the job* of disagreeing (better still, find someone who really does).
+- A **pre-mortem**: 'It's a year from now and this has failed. Why?'
+- Ask the quietest person by name.`},
+ {h:"The myth of the mad crowd", kind:"ev", body:`Gustave **Le Bon** wrote in 1895 that in a crowd a man descends several rungs on the ladder of civilisation. He sinks into a primitive mass mind. Generals, policemen and dictators liked the book. *Deindividuation* theory gave it a scientific dress: anonymity takes the brakes off.
+
+**Look at real crowds.** Stephen **Reicher** studied a riot in Bristol in 1980. It wasn't mindless at all. The crowd attacked *certain* targets, the police and banks above all, and mostly left local shops and houses alone. It directed the traffic. People didn't *lose* identity. They *shifted* from 'I' to 'we', and followed the norms of that *we* (**social identity**).
+
+So it depends on *who 'we' is*. Anonymity makes people *more* like their group, for good or ill. In studies in which anonymous participants were dressed as *nurses*, they grew gentler.
+
+**In emergencies** crowds mostly **don't panic**. In the London bombings of 2005 strangers underground helped one another, shared water, and queued. People who die in crushes die mostly from bad *planning*, not from selfishness. Calling it a *stampede* blames the dead.
+
+**For South Africa**: a protest that turns violent usually has a history of not being heard, and often a moment at which policing treated everyone as the enemy and so made them one. That *explains*. It doesn't *excuse* a man who burns a library, still less one who burns a neighbour.`},
+ {h:"Leaders", body:`**Great Man or right moment?** Traits help a little (extraversion, conscientiousness, intelligence). The situation counts for more. Which *style*?
+
+- **Autocratic**: fast; good in a fire; resented afterwards.
+- **Democratic**: slower; better morale, and work that goes on when the leader's out of the room.
+- **Laissez-faire**: nobody knows what's going on.
+
+**Transformational** leaders give people a reason and see each one as a person. **Servant leadership** (Robert Greenleaf) asks: *do those served grow as persons?* **Social identity** research puts it more sharply. Leaders succeed when they're seen as *one of us*, *doing it for us*, and *making us into something*. That's true of Mandela in a Springbok jersey in 1995. It's also true of demagogues. *Influence isn't yet goodness.*
+
+**Power** changes those who hold it. They interrupt more, listen less, and see others less as persons. Good leaders know this and build in someone who may tell them the truth.
+
+**How a group grows** (Bruce Tuckman): **forming** (polite), **storming** (Who's in charge here?), **norming** (how we do things), **performing**, **adjourning**. If yours is quarrelling in week three, it isn't sick. It's in week three.`},
+ {h:"Run the next meeting", kind:"pr", body:`Whether it's a parish council, a class project or a family:
+
+1. **One question**, written at the top. ('What do we do about the youth group?' not 'Youth'.)
+2. **Two silent minutes** in which everyone writes.
+3. **Go round once**, the youngest or newest first. No comments yet.
+4. *What do any of us know that hasn't been said?*
+5. **Pre-mortem**, five minutes.
+6. **Who does what by when?** By name.
+7. **Stop on time.**
+
+Then watch who has spoken. In a well-known study a *group's* performance depended less on its cleverest member than on whether people took *turns* and could read one another's faces (Woolley et al., 2010; how large this is remains disputed).`},
+ {h:"The Thomistic lens", kind:"th", body:`Why have leaders at all? Aquinas asks whether, if nobody had ever sinned, some would still have been in charge. Not as *masters over slaves*, he says; that came with sin. But yes, as those who direct *free* people toward their own good or the common good. Life together needs someone to look after what is common, for 'many, as such, seek many things, whereas one attends only to one' (ST I q.96 a.4). So authority isn't a necessary evil. It's a *service* that free people need, and the test of it is the word *free*.`}
+],
+theo:{h:"The common good, and sin that has grown walls", body:`**More than the sum.** What's a family *for*? A choir? A country? The modern answer is: for its members, who each get something out of it. An older answer: for the *common good*, something that no one can have alone and everyone has more of when it's shared. A song, peace, a language, trust. When I give you my bread I have less. When I sing with you I have more.
+
+The Church defines it as the sum of those conditions of social life that let groups and individuals reach their fulfilment more fully and easily (CCC 1906). It has three parts: respect for *persons*, *wellbeing and development*, and *peace* (1907–1909).
+
+**Two ways to destroy it.** One puts the individual above everything, and there's nobody left to sing with. The other sacrifices the individual to the group: *it's better that one man should die for the people*. That sentence is in the Gospel. Caiaphas says it.
+
+**Subsidiarity** (CCC 1883) is one of the most useful ideas that the Church has ever given to organisational psychology. What a smaller group can do for itself, a larger one mustn't take from it, but should *help*. It's Vygotsky for societies. Do for people what they can't do; do *with* them what they nearly can; and keep your hands off what they can. It holds for the state and the family, for bishop and parish, and for a mother and a boy with a shoelace.
+
+**Structures of sin.** Can a *system* be sinful? Only persons sin. But sins *settle*. They become laws, habits, budgets, pay scales, 'how we do things here', until one can do wrong all day by just coming to work. The Catechism calls them 'structures of sin', the expression and effect of *personal* sins, which 'lead their victims to do evil in their turn' (CCC 1869). Apartheid was such a thing. No one now alive drew up the first of those laws, and everyone has lived in the house.
+
+What follows? *Conversion of heart* comes first, and it 'in no way eliminates but on the contrary imposes' the duty of changing the institutions (CCC 1888). Those who only convert hearts leave the walls standing. Those who only pull down walls find the same people building new ones.
+
+**Babel and Pentecost.** Scripture has two pictures of a crowd. At **Babel** they've one language and one project, *let us make our name famous*, and end by not understanding one another. It's the first case of groupthink on record. At **Pentecost** a crowd from every nation hears *each in his own tongue*. The Spirit doesn't make them the same. He makes them *understand*. Peter gets up and speaks, and they don't become a mob. They ask: 'What shall we do?' (Acts 2:37).
+
+**He who leads.** 'He that will be first among you, shall be your servant' (Matthew 20:27). Then he took a towel. It remains the least imitated leadership seminar in history.`,
+ terms:[["Common good","The conditions of social life that let persons and groups flourish (CCC 1906)."],["Subsidiarity","Larger bodies should support and not replace smaller ones (CCC 1883)."],["Structures of sin","Institutions that express personal sins and draw others into them (CCC 1869)."],["Solidarity","Commitment to one another's good."]],
+ read:"ST I q.96 a.4; ST II-II q.47 a.10; ST I-II q.90 a.2; CCC 1868–1869, 1877–1889, 1905–1912"},
+terms:[["Social facilitation","Doing easy things better, and hard ones worse, before others."],["Social loafing","Working less when one's effort can't be seen."],["Group polarisation","Discussion moves a group further in its first direction."],["Groupthink","Wish for agreement that crowds out judgement."],["Deindividuation","The older idea that people lose themselves in crowds."],["Social identity model of crowds","People shift from personal to shared identity and its norms."],["Pre-mortem","Imagining failure in advance in order to find its causes."],["Transformational leadership","Leading by purpose and care for each person."],["Forming, storming, norming, performing","Tuckman's stages of a group."]],
+sources:`Drury, J. (2018) The role of social identity processes in mass emergency behaviour. *European Review of Social Psychology*, 29(1), 38–81.
+
+Haslam, S.A., Reicher, S.D. & Platow, M.J. (2020) *The New Psychology of Leadership*. 2nd edn. London: Routledge.
+
+Janis, I.L. (1972) *Victims of Groupthink*. Boston: Houghton Mifflin.
+
+Karau, S.J. & Williams, K.D. (1993) Social loafing: a meta-analytic review and theoretical integration. *Journal of Personality and Social Psychology*, 65(4), 681–706.
+
+Reicher, S.D. (1984) The St Pauls' riot. *European Journal of Social Psychology*, 14(1), 1–21.
+
+Tuckman, B.W. (1965) Developmental sequence in small groups. *Psychological Bulletin*, 63(6), 384–399.
+
+Woolley, A.W. et al. (2010) Evidence for a collective intelligence factor in the performance of human groups. *Science*, 330(6004), 686–688. doi:10.1126/science.1193147.
+
+Zajonc, R.B. (1965) Social facilitation. *Science*, 149(3681), 269–274.`,
+mem:{keys:[["Study alone, rehearse in company","Arousal helps what's easy and harms what's new"],["Crowds","They don't lose identity; they shift to 'we'"],["Sin with walls","Structures of sin come from persons and draw others in (CCC 1869)"]],
+ cards:[["When does an audience improve performance?","When the task is easy or well learned; it harms new or difficult ones."],["Name three ways to prevent groupthink.","Leader speaks last, everyone writes a view first, someone is appointed to disagree, or a pre-mortem."],["What did Reicher find in the St Pauls riot?","The crowd chose its targets and kept to norms; it acted from a shared identity, not mindlessly."],["What is subsidiarity?","A larger body should support a smaller one and not take over what it can do itself (CCC 1883)."]]}});
+});
+
+A.pack("academy", A => {
+/* PSY 203 at degree depth, second half: helping, aggression, love and prejudice. */
+const L = o => { const p = A.lessons[o.id] || {}; A.lessons[o.id] = Object.assign({track:p.track || "core", quiz:p.quiz || []}, o); };
+const S = (id, h, x) => { const s = A.lessons[id].sections.find(y => y.h.startsWith(h)); if(!s) throw new Error("no section " + id + " / " + h); return Object.assign({h:s.h, kind:s.kind, body:s.body}, x || {}); };
+
+L({id:"soc-helping", title:"Helping and the bystander effect", refs:"Darley & Latané (1968) · Fischer et al. (2011) · Philpot et al. (2020) · Aknin et al. (2013) · ST II-II q.30 a.1–2; q.31 a.2–3; q.32 a.2, a.5", mins:22,
+outcomes:["Compare evolutionary, social and psychological explanations of helping","Describe the five steps from noticing to acting","Explain the bystander effect and its limits","Correct the story of the thirty-eight witnesses","Explain what giving does for the giver, and when helping harms","Explain mercy, its works and its order in Aquinas"],
+sections:[
+ S("soc-helping", "Why help"),
+ S("soc-helping", "Diffusion", {body:`**The story.** New York, 1964. Kitty Genovese is murdered at night outside her building, while *38 neighbours watch and do nothing*. So it said in the newspaper, and so it stood in the textbooks for forty years.
+
+**What the archives show.** There's no evidence for 38 witnesses, or that those there were *watched* the murder, or that they all did nothing (Manning, Levine & Collins, 2007). Someone shouted from a window and drove the attacker off for a while. A neighbour, Sophia Farrar, ran down and held her while she died. The lie spoke of what people are like. The truth had a name.
+
+**The story did inspire good research.** Students talking over an intercom heard someone apparently having a seizure. The more others they thought were listening, the **fewer** went for help, and the **more slowly** (Darley & Latané, 1968).
+
+**Five steps**, and one can get stuck at any of them:
+
+1. **Notice** that something is happening.
+2. **Interpret** it as an emergency.
+3. **Take responsibility**.
+4. **Know** what to do.
+5. **Do it.**
+
+**What groups do to them**: at step 2 we look at the others, who look calm because they're looking at us (**pluralistic ignorance**). At step 3 someone else will surely... (**diffusion of responsibility**). At step 5 we're afraid of looking foolish (**audience inhibition**).`}),
+ S("soc-helping", "What the meta-analysis", {kind:"ev"}),
+ S("soc-helping", "Real life"),
+ {h:"What giving does to the giver", body:`Students were given a small sum in the morning. Half were to spend it on themselves, half on someone else. In the evening the second group were *happier* (Dunn, Aknin & Norton, 2008). Most people predict the opposite.
+
+**Is that only so where people have enough?** In a survey covering **136 countries** giving went with greater happiness in poor countries and rich ones. In an experiment in Canada *and South Africa*, people who bought a small treat for a sick child whom they'd never meet felt better than those who bought the same one for themselves (Aknin et al., 2013). These are modest effects on mood. They don't show that giving cures depression.
+
+**It works best** when one gives *freely*, can *see* what difference it makes, and feels *connected* to the other.
+
+**When helping harms**
+
+- **The helper**: those who feel everyone's pain *as their own* burn out. Compassion, *feeling for* without *drowning in*, lasts longer.
+- **The helped**: help that says 'You can't do it' weakens. Ask: 'What would be useful?' Leave him something to do.
+- **Both**: rescuing someone again and again from what he does himself may keep it going. In families of people with an addiction this needs talking through, without calling love a disorder.`},
+ S("soc-helping", "Applying it", {h:"You, in the blue shirt", body:`**If you need help** in a crowd, don't shout 'Help!' Choose *one* person. 'You, in the blue shirt. Phone 112. Then come back and tell me.' With one sentence you've dealt with steps 1 to 4.
+
+**If you see something**, four ways that don't need a hero:
+
+- **Direct**: 'Leave her alone.' (Only when it's safe.)
+- **Distract**: ask the person for directions; spill your coffee.
+- **Delegate**: fetch security, a bouncer, two friends.
+- **Delay**: afterwards, 'I saw that. Are you all right? Can I walk with you?'
+
+The last is the most underrated. Many people say that what they remember isn't only what was done to them, but that *nobody said anything*.
+
+**Decide beforehand.** 'When I'm the first to notice something, I ask.' Ask! 'Are you all right?' costs nothing, and at worst you'll look foolish for four seconds.
+
+In South Africa: emergencies 112 or 10111; ambulance 10177. UP students can also use the 24-hour UP Student Careline, 0800 747 747.`}),
+ S("soc-helping", "Mercy", {h:"The Thomistic lens", body:`Aquinas takes over Augustine's definition: mercy is 'heartfelt sympathy for another's distress, impelling us to succor him if we can' (ST II-II q.30 a.1). Both halves count. Sympathy that impels nothing is a mood. Help without sympathy is a service.
+
+Why are some moved and others not? Because we feel another's trouble as *ours* through love, or since it might *happen to us* (q.30 a.2). So he observes, long before Batson, that the old and the wise pity readily, as do the weak and the timid, while those who think themselves so happy and strong that nothing can touch them don't. Privilege dulls. Having suffered can open the eyes.`})
+],
+theo:{h:"Who is my neighbour?", body:`A lawyer asks Jesus for a *definition*: 'And who is my neighbour?' (Luke 10:29). He'd like to know where the line runs. He gets a story, which is a field study of the five steps.
+
+**The road.** A man lies half dead between Jerusalem and Jericho. A priest *sees him* and passes by on the other side. So does a Levite. They noticed. Somewhere between steps two and three they found a reason. Perhaps: *he's dead, and I'd become unclean*. Perhaps: *the robbers are still there*. Perhaps: *someone else will come*. Diffusion of responsibility works even with *one* other person, whom one merely imagines.
+
+**The Samaritan** 'seeing him, was moved with compassion' (10:33). He goes *up to* him. Oil and wine, his own animal, an inn, two pence, and 'whatsoever thou shalt spend over and above, I, at my return, will repay thee'. Observe what he does *not* do: he doesn't move in. He uses what he has, hands over to someone competent, pays, and goes about his business. And he comes back. It's the best model of sustainable care in the literature.
+
+**The question is turned round.** Jesus doesn't ask, 'Who was the *Samaritan's* neighbour?' but 'Which of these three *was neighbour* to him?' (cf. 10:36). A neighbour isn't something people *are* to me. It's something I *become*, by crossing the road.
+
+**In 1973** Darley and Batson gave this very story to students for the priesthood. Some were to prepare a talk on it. On the way over there, a man was slumped in a doorway, groaning. What decided who stopped? Not how religious they were, nor whether they had the Good Samaritan in their heads. **Hurry.** Of those with time, 63% helped; of those who were late, 10%. Some literally stepped over him on their way to speak about the Good Samaritan. If you take one thing from this module: *leave ten minutes early*. It's an unglamorous means of holiness.
+
+**How much must I do?** There's no end to need. Aquinas is a relief here.
+
+- *Absolutely speaking* one can't do good to every single person (ST II-II q.31 a.2 ad 1). But one should be *ready* to, and there's nobody of whom it's certain that he'll never be my business.
+- There's an **order**: first to those most closely connected with us (q.31 a.3). But he adds at once that this can change with the need: in some cases one should help a *stranger* in extreme want before one's own father who isn't in such need.
+- There's a **duty**, not only a counsel, when the need is *evident and urgent*, no one else is likely to help, and I have more than I need (q.32 a.5 ad 3). Then to pass by is grave.
+
+**Sins of omission.** At Mass we confess what we've done *and what we have failed to do*. At the judgement in Matthew 25 nobody is accused of *doing* anything. 'I was hungry, and you gave me not to eat.' They're surprised: 'Lord, when did we see thee?' It's step one. *They hadn't noticed.*
+
+**The works of mercy** (CCC 2447) are the Church's list of helping skills, seven for the body and seven for the soul. Aquinas remarks that the spiritual ones are the higher, but that a man in hunger must be fed *before he is instructed* (q.32 a.3). Every psychologist who has tried to do cognitive therapy with a client who hasn't eaten will agree.`,
+ terms:[["Mercy (*misericordia*)","Heartfelt sympathy for another's distress that impels one to help (II-II q.30 a.1)."],["Works of mercy","Seven corporal and seven spiritual ways of helping (CCC 2447)."],["Order of charity","Loving all, and doing more for those more closely bound to us or in greater need."],["Sin of omission","Failing to do the good that one ought to do (CCC 1853)."]],
+ read:"Luke 10:25–37; Matthew 25:31–46; ST II-II q.30 a.1–2; q.31 a.2–3; q.32 a.2–3, a.5; CCC 1932, 2443–2449"},
+terms:[["Prosocial behaviour","Acting for the good of others."],["Kin selection","Helping relatives, with whom one shares genes."],["Empathy–altruism hypothesis","Empathic concern produces a wish for the other's good (Batson)."],["Bystander effect","Each person is less likely to help when others are present."],["Diffusion of responsibility","The feeling that someone else will act."],["Pluralistic ignorance","Everyone takes others' calm to mean that nothing is wrong."],["Audience inhibition","Not acting for fear of looking foolish."],["Compassion fatigue","Exhaustion from constant exposure to suffering."]],
+sources:A.lessons["soc-helping"].sources + `
+
+Aknin, L.B. et al. (2013) Prosocial spending and well-being: cross-cultural evidence for a psychological universal. *Journal of Personality and Social Psychology*, 104(4), 635–652. doi:10.1037/a0031578.
+
+Dunn, E.W., Aknin, L.B. & Norton, M.I. (2008) Spending money on others promotes happiness. *Science*, 319(5870), 1687–1688. doi:10.1126/science.1150952.
+
+Manning, R., Levine, M. & Collins, A. (2007) The Kitty Genovese murder and the social psychology of helping: the parable of the 38 witnesses. *American Psychologist*, 62(6), 555–562. doi:10.1037/0003-066X.62.6.555.`,
+mem:{keys:[["Five steps","Notice, interpret, take responsibility, know how, act"],["Nine in ten","In 219 filmed conflicts, someone stepped in"],["Leave early","63% of the unhurried helped, 10% of the hurried"]],
+ cards:[["What does the evidence say about the 38 witnesses to the Genovese murder?","There's no evidence that 38 people watched, or that they did nothing."],["How can each person be less likely to help while someone is more likely to?","Each one's chance falls in a group, but there are more people who might act."],["How do you ask for help in a crowd?","Choose one person, name him by something visible, and give him one task."],["When is helping a grave duty, according to II-II q.32 a.5?","When the need is evident and urgent, nobody else is likely to help, and I have more than I need."]]}});
+
+L({id:"soc-aggression", title:"Aggression, anger and violence", refs:"Berkowitz (1989) · Anderson & Bushman (2002) · Kjærvik & Bushman (2024) · Matzopoulos et al. (2014) · ST I-II q.46–48; II-II q.158 a.1–2; q.108 a.1; CCC 2302–2304", mins:24,
+outcomes:["Distinguish aggression, violence, and reactive and proactive forms","Explain frustration, learning and social-information models","Explain why letting off steam doesn't work and what does","Evaluate the debate about violent games","Describe violence in South Africa and what reduces it","Explain just and unjust anger, vengeance and forgiveness"],
+sections:[
+ S("soc-aggression", "Defining"),
+ S("soc-aggression", "Frustration"),
+ {h:"Learnt, remembered, set off", body:`**By watching.** In Albert **Bandura's** studies children saw an adult hit an inflatable *Bobo doll*, and copied him down to the words he'd used, above all when he was rewarded. We learn *how* by seeing it, and *whether* from what comes of it.
+
+**By misreading.** Kenneth **Dodge** found that aggressive children, when someone bumps into them in a queue, assume it was *on purpose*. This **hostile attribution bias** makes the world the way they fear it is: they hit, are hit back, and were right.
+
+**By honour.** In a famous study students were jostled in a corridor and called a rude name. Those from the American North mostly shrugged. Those from the *South* showed a rise in stress hormones and testosterone and behaved more aggressively afterwards (Cohen et al., 1996). In a **culture of honour** an insult that isn't answered costs you your standing. Such cultures grow up where the law was far away and one had to protect one's own cattle. It's worth thinking about in our own case.
+
+**All together**: the **General Aggression Model** (Anderson & Bushman, 2002). *Person* (traits, beliefs, scripts) and *situation* (heat, alcohol, insult, weapon) act on what one feels, thinks and how aroused one is. Then comes a *judgement*, quick or considered. And each episode makes the next one easier.`},
+ {h:"Letting off steam", kind:"ev", body:`*Punch a pillow. Scream in the car. Get it out!* It sounds like common sense, and like Freud. It has been tested many times.
+
+A review of **154 studies** with 10,189 participants compared two kinds of activity (Kjærvik & Bushman, 2024).
+
+- Those that bring arousal **down** (slow breathing, relaxation, mindfulness, prayerful quiet of that sort) reduced anger clearly: g = **−0.63**.
+- Those that drive it **up** (hitting a bag, jogging) did *nothing* overall: g = **−0.02**.
+
+It held for men and women, for students and offenders. Running is good for your heart. It isn't a treatment for rage.
+
+**Why?** Anger is a *fire*. Rehearsing it feeds it. A smashed plate feels good for a moment, and *that's the trouble*: a relief that rewards smashing.
+
+**So**: turn the heat down first. Then *say it*: 'When you came in an hour late, I felt that I didn't count.' **Assertiveness** is the third way between exploding and swallowing.`},
+ S("soc-aggression", "The media-violence", {kind:"ev"}),
+ {h:"Violence in South Africa", body:`In the year to March 2026 the police recorded about **23,000 murders**, some 63 a day. That's fewer than two years earlier, and still among the highest rates anywhere. Most victims are young men, killed by other men, often at weekends, often after an argument with drink involved. The rate at which women are killed by their partners is almost five times the world average (Abrahams et al., 2025).
+
+**No single cause.** The *Lancet* review names several that feed one another: poverty and *inequality*, joblessness, notions of manhood that prize toughness and honour, violence suffered in childhood, firearms, alcohol, and weak policing (Seedat et al., 2009). Most poor people never hurt anyone. That matters, and it should be said.
+
+**What reduces it?**
+
+- **Guns.** After stricter firearms law, gun homicide in five cities fell by almost 14% *a year* from 2001 to 2005; the authors estimate 4,585 lives saved (Matzopoulos et al., 2014).
+- **Alcohol.** During the strictest lockdown weeks, with no sale of alcohol *and* no going out, 63% fewer women were murdered than in unrestricted weeks (Abrahams et al., 2025, *Lancet Global Health*). One can't separate the two entirely.
+- **Changing what a man is.** *Stepping Stones* works with young people in groups. In trials fewer *men* reported having been violent to a partner. But *women* didn't report suffering less (Jewkes et al., 2008; Gibbs et al., 2020). An honest result: hopeful, and not finished.
+- **Early**: support for parents. See *Adversity and resilience*.`},
+ {h:"If this is close to home", kind:"cl", body:`**If you're angry**
+
+1. *Name it.* 'I'm at seven out of ten.' Above six, don't settle anything.
+2. *Leave*, and say that you're coming back: 'I need twenty minutes. Then I'll listen.'
+3. *Breathe out longer than you breathe in*, for five minutes.
+4. *Look for the slight.* What did I think he was saying about my worth? Is it true? Did he mean it?
+5. *Say one thing*, beginning with 'I'.
+
+**If you've hurt someone**, don't wait until it happens again. Say it to someone who won't excuse it. There's help for men who want to stop.
+
+**If someone is hurting you**: it isn't your fault, and it isn't your job to make him gentle. Forgiveness doesn't oblige you to stay within reach. Couple counselling isn't advised while there's violence. In South Africa: **GBV Command Centre 0800 428 428** (24 hours, free). Emergencies 10111 or 112. You can apply for a protection order free of charge at any magistrate's court.`},
+ {h:"The Thomistic lens", kind:"th", body:`Aquinas traces *all* causes of anger back to one: a **slight** (ST I-II q.47 a.2). We're angry at whoever treats as *nothing* something of ours that matters, above all ourselves. Hence we're *less* angry with someone who did it unknowingly, or in the grip of passion, and most of all with one who did it on purpose. It's Berkowitz's *illegitimate* frustration and Dodge's hostile attribution, on half a page of the 13th century.
+
+It follows that the first question in anger isn't 'How do I calm down?' but 'What do I believe he said about me?'`}
+],
+theo:{h:"Be angry, and sin not", body:`Christians often think that anger is a sin and so call it something else. 'I'm not angry. I'm just *disappointed*.' Aquinas is more honest.
+
+**Anger is a passion**, and passions as such are neither good nor bad. What's peculiar about it is that it's made up of two movements: against *someone*, and towards *something good*, namely that justice should be done (ST I-II q.46 a.2). Hence it's nearer to reason than desire is. 'Anger listens to reason somewhat,' he quotes from Aristotle (q.46 a.4), who compares it with a hasty servant who runs off before he has heard the whole order. It got the message: *something's wrong!* It just didn't wait for the rest.
+
+**So it can be right.** 'If one is angry in accordance with right reason, one's anger is deserving of praise' (II-II q.158 a.1). Jesus looked round at them *with anger*, being grieved for the blindness of their hearts (Mark 3:5). There's even a sin of *too little* (II-II q.158 a.8). Someone who feels nothing when a child is beaten isn't meek. He's asleep.
+
+**When is it wrong?** (II-II q.158 a.2)
+
+- In its **object**: wanting to punish someone who doesn't deserve it, or more than he deserves, or for the wrong reason.
+- In its **measure**: too fierce, inside or out.
+
+Test: *Do I want things put right, or do I want him to suffer?* If my mind comes to rest in *his pain*, that is hatred, and no excuse helps, not even that he did it to me first (II-II q.108 a.1).
+
+**Hatred isn't great anger.** It's something else (I-II q.46 a.6). The angry person wants the other to *feel* it and to know why. When it's enough, he can have mercy. The hater wants him simply not to be well, and there's no 'enough'. Clinically that matters. With anger one can work. In hatred, first ask what it's keeping warm.
+
+**Meekness** isn't mildness by temperament. It's the strength that keeps anger in the hand of reason (II-II q.157). Moses was called the meekest of men (Numbers 12:3), and he broke two tablets of stone.
+
+**Turn the other cheek?** (Matthew 5:39). It forbids *revenge*. It doesn't forbid protecting oneself, still less protecting others. Jesus himself, when struck at his trial, didn't offer the other cheek but asked: 'If I have spoken evil, give testimony of the evil; but if well, why strikest thou me?' (John 18:23). It's perfect assertiveness. The Church permits, and for those responsible for others *requires*, defence against an attacker (CCC 2264–2265).
+
+**Forgiveness** means giving up the claim to *his harm*. It doesn't mean:
+
+- that it wasn't bad (then there'd be nothing to forgive);
+- that I feel nothing any more. It isn't in our power not to feel an injury or to forget it, says the Catechism; but the heart that offers itself to the Holy Spirit 'turns injury into compassion' (CCC 2843);
+- that he needn't face the law;
+- that I trust him again. Forgiveness is *given*. Trust is *earned*.
+
+**'Let not the sun go down upon your anger'** (Ephesians 4:26). It doesn't say: solve it by tonight. It says: *don't take it to bed*. Tonight you might say to God exactly what you'd like to do to that person. The psalms do. He's heard worse. And then: *Deal with him. I'm going to sleep.*`,
+ terms:[["Slight","Treating as nothing what matters to someone; the cause of anger (I-II q.47 a.2)."],["Zealous anger","Anger that serves justice according to reason."],["Meekness","The virtue that moderates anger (II-II q.157)."],["Vengeance (*vindicatio*)","Punishment for the sake of a good, by one with the right to impose it (II-II q.108)."],["Forgiveness","Giving up the wish for another's harm; not the same as trust or as excusing."]],
+ read:"ST I-II q.46 a.2, a.4, a.6; q.47 a.2; ST II-II q.108 a.1; q.157 a.1; q.158 a.1–2, a.8; CCC 2262–2265, 2302–2304, 2842–2845"},
+terms:[["Aggression","Behaviour meant to harm someone who doesn't want it."],["Reactive and proactive","Out of anger; as a means to an end."],["Frustration–aggression","Frustration leads to aggression in so far as it feels bad (Berkowitz)."],["Hostile attribution bias","Reading unclear acts as intended."],["Culture of honour","One in which insults must be answered."],["General Aggression Model","Person and situation, inner state, appraisal, act."],["Catharsis","The idea that venting drains anger; not supported."],["Assertiveness","Saying clearly what one needs without attacking."]],
+sources:A.lessons["soc-aggression"].sources + `
+
+Abrahams, N. et al. (2025) Association between alcohol use and femicide in South Africa during the COVID-19 pandemic. *Lancet Global Health*, 13(7), e1291–e1300. doi:10.1016/S2214-109X(25)00115-9.
+
+Abrahams, N. et al. (2025) Two decades of tracking femicide in South Africa. *Global Public Health*, 20(1), 2576753. doi:10.1080/17441692.2025.2576753.
+
+Cohen, D., Nisbett, R.E., Bowdle, B.F. & Schwarz, N. (1996) Insult, aggression, and the southern culture of honor. *Journal of Personality and Social Psychology*, 70(5), 945–960. doi:10.1037/0022-3514.70.5.945.
+
+Gibbs, A. et al. (2020) Stepping Stones and Creating Futures intervention to prevent intimate partner violence among young people. *Journal of Adolescent Health*, 66(3), 323–335. doi:10.1016/j.jadohealth.2019.10.004.
+
+Jewkes, R. et al. (2008) Impact of Stepping Stones on incidence of HIV and HSV-2 and sexual behaviour in rural South Africa. *BMJ*, 337, a506. doi:10.1136/bmj.a506.
+
+Kjærvik, S.L. & Bushman, B.J. (2024) A meta-analytic review of anger management activities that increase or decrease arousal. *Clinical Psychology Review*, 109, 102414. doi:10.1016/j.cpr.2024.102414.
+
+Matzopoulos, R.G., Thompson, M.L. & Myers, J.E. (2014) Firearm and nonfirearm homicide in 5 South African cities. *American Journal of Public Health*, 104(3), 455–460. doi:10.2105/AJPH.2013.310650.
+
+Seedat, M. et al. (2009) Violence and injuries in South Africa: prioritising an agenda for prevention. *Lancet*, 374(9694), 1011–1022. doi:10.1016/S0140-6736(09)60948-X.
+
+South African Police Service (2025–2026) *Quarterly Crime Statistics 2025/2026*. Pretoria: SAPS. (Yearly total added up from the four quarters.)`,
+mem:{keys:[["Turn the heat down","Calming works (g = −0.63); venting doesn't (g = −0.02)"],["Look for the slight","Every anger believes it was treated as nothing (I-II q.47 a.2)"],["Forgiveness is given, trust is earned","You may forgive from a safe distance"]],
+ cards:[["How did Berkowitz correct the frustration–aggression hypothesis?","Frustration produces aggression only in so far as it produces negative feeling."],["What did the 2024 review of 154 studies find about venting?","Arousing activities had no effect overall; calming ones clearly reduced anger."],["What two things make anger sinful in II-II q.158 a.2?","A wrong object (undeserved or excessive punishment) and lack of measure."],["How does hatred differ from anger?","Anger wants evil for someone as just, and can be satisfied; hatred wants it simply as evil (I-II q.46 a.6)."]]}});
+
+L({id:"soc-relationships", title:"Attraction, love and belonging", refs:"Baumeister & Leary (1995) · Holt-Lunstad et al. (2010) · Hazan & Shaver (1987) · Joel et al. (2020) · ST I-II q.26–28; II-II q.23 a.1; CCC 1604, 2347", mins:24,
+outcomes:["Explain the need to belong and the harm that exclusion does","Explain loneliness and what helps","Explain what draws people to each other","Explain love as attachment and Sternberg's triangle","Evaluate what predicts lasting relationships","Explain friendship, the effects of love and charity in Aquinas"],
+sections:[
+ {h:"The need to belong", body:`Roy Baumeister and Mark Leary (1995) gathered the evidence for a plain claim: people need *a few stable relationships in which they're cared for*, almost as they need food. We make bonds readily, break them reluctantly, and fall ill without them.
+
+**How ill?** 148 studies followed 308,849 people. Those with stronger relationships had a **50% greater chance** of still being alive at the end (Holt-Lunstad et al., 2010). That's an effect like that of giving up smoking. (These are observations, and healthy people also find it easier to keep friends.)
+
+**Exclusion hurts at once.** In **Cyberball** you throw a ball about on a screen with two others. After a few throws they stop throwing it to you. They're strangers. It's a computer game. In 120 studies the effect on mood and the feeling of belonging was *large* (d over 1.4; Hartgerink et al., 2015). It even hurts when people are told that it's only a program. Think about that the next time you leave someone's message on 'read'.`},
+ {h:"Loneliness", kind:"cl", body:`**Being alone isn't loneliness.** Loneliness is the gap between the closeness one *has* and the closeness one *wants*. One can feel it at a party or in a marriage. It's common in first-years, young mothers, carers, the widowed, migrants and priests.
+
+**Why it feeds itself.** John **Cacioppo** showed that the lonely are on the look-out for danger. They notice rejection faster, expect it, hold back, and seem cold. And so it comes. Loneliness isn't a lack of social skill as a rule. It's *hunger with its guard up*.
+
+**What helps?** One would think: more people. In the randomised trials the most effective programmes worked on *how one reads others* ('They don't want me here'), more than on social skills or opportunities (Masi et al., 2011). So:
+
+- Go where the **same people come back** each week. (Choir, sports club, a course, Mass at the *same* time.)
+- Take a *small job*. Someone who puts out the chairs is asked his name.
+- **Doubt your reading**: people like you more after a first talk than you think.
+- **Be the one who asks.** Most are waiting.
+- Quality before number: *one* person who'd notice if you didn't come.`},
+ S("soc-relationships", "What draws us"),
+ S("soc-relationships", "Love as attachment"),
+ {h:"What makes it last?", kind:"ev", body:`**Three sides** (Robert **Sternberg**): *intimacy* (warmth, trust), *passion* (attraction), *commitment* (the decision). Passion alone is **infatuation**, commitment alone **empty love**, and all three **consummate love**. Passion usually calms down in the first years. Intimacy and commitment can go on growing.
+
+**What do the data say?** Researchers pooled **43 studies** of couples from 29 laboratories, over 11,000 couples, and let a computer look for what best predicts the quality of a relationship (Joel et al., 2020). At the top: whether one feels that the partner is **committed**; **appreciation**; a satisfying sexual life; whether the partner seems satisfied; and how one deals with **conflict**. Partners' separate *personalities* added almost nothing to that. *Who* you both are matters less than *what you've built*. And no one could predict well how it would *change*. Beware of tests that promise to find your match.
+
+**John Gottman** watched couples quarrel and named four horsemen: *criticism* ('You always...'), **contempt** (rolling one's eyes), *defensiveness* and *stonewalling*. Contempt is the worst. (His claims to foretell divorce with 90% accuracy came from fitting the data afterwards; don't quote them.) The antidotes stand up well: begin gently, ask for what you need, take a part of the blame, and repair soon.
+
+**Appreciation** costs nothing. Say one thing tonight, and make it *exact*.`},
+ S("soc-relationships", "Love's causes", {h:"The Thomistic lens", body:`Aquinas distinguishes **love of friendship**, in which I will good *to someone*, from **love of concupiscence**, in which I want something good *for* someone, usually me (ST I-II q.26 a.4). We love a friend in the first way and wine in the second. The trouble begins when we love a friend like wine.
+
+What causes love? The *good*; *knowing* it (nobody loves what he hasn't in some way met); and *likeness* (I-II q.27 a.1–3). 'Similarity–attraction' is thus an old acquaintance. But he sees *two* kinds of likeness. One: we both *have* the same thing. The other: you have what I *lack and long for*. The first makes friends. The second makes admirers, and sometimes rivals: potters quarrel with potters.`})
+],
+theo:{h:"I have called you friends", body:`**What love does** (ST I-II q.28). It's worth reading slowly, with one person in mind.
+
+1. **Union** (a.1). Love wants to be *with*. It's already a kind of being one: the friend is 'another self'.
+2. **Mutual indwelling** (a.2). 'I have you in my heart,' writes Paul (Philippians 1:7). A lover isn't satisfied with a *superficial* knowledge of the other. He wants to know everything, down to the soul. It's a good definition of the difference between a contact and a friend.
+3. **Ecstasy** (a.3). Literally: *standing outside oneself*. In love of friendship one's affection really *goes out*, wants the other's good, and looks after him *for his own sake*.
+4. **Zeal** (a.4). It resists what would harm him. The jealous kind wants to keep. The good kind wants to protect.
+5. It **shapes the lover** (a.5). 'Love of a suitable good perfects and betters the lover; but love of a good which is unsuitable to the lover, wounds and worsens him.' *We become like what we love.* Choose with care.
+
+**Friendship** needs three things (II-II q.23 a.1): that I wish you *good*, that it's *mutual*, and that we *share something*. The third is neglected. Friends aren't chiefly people who look at one another. They're people who look at the same thing.
+
+**Marriage.** The Church takes romance seriously, and isn't satisfied with it. Conjugal love wants to be *whole*: body and instinct, feeling, spirit and will (CCC 1643). The vow isn't there because feeling is worthless. It's there because it's *precious* and changeable, as one builds a wall round a garden. *Commitment protects intimacy while passion comes and goes.* What Sternberg draws as a side of a triangle is there a sacrament.
+
+**And whoever isn't married?** He has no less of a claim to love, and no less a call to it. Chastity 'blossoms in *friendship*' (CCC 2347). A Church that talks only about couples forgets that its founder wasn't in one. He had friends, one of whom leaned on his breast at supper.
+
+**Now the boldest sentence in the treatise.** Can God and man be *friends*? Aristotle had thought it absurd. The distance is too great; friends need something in common. Aquinas agrees that they do. But *God has shared something with us*: his own happiness. On that a friendship can be founded, and *this friendship is charity* (II-II q.23 a.1). Not a feeling. Not obedience. 'I will not now call you servants... But I have called you friends' (John 15:15).
+
+**For the lonely.** It would be cheap to say, 'You have Jesus, so you don't need anybody.' God himself said that it wasn't good for man to be alone, and he said it to someone who had *God* for company. Prayer isn't a substitute for people. But there's a loneliness at the bottom of the best marriage and the closest friendship that no one can fill, since it isn't a defect in the other person. Augustine knew it: our heart is restless until it rests in him. Knowing this *takes a burden off one's friends*. They needn't be God. They can just be friends.
+
+**In Gethsemane** he asked three friends to stay awake with him. They fell asleep. He knows this one from the inside.`,
+ terms:[["Love of friendship","Willing good to someone for his own sake (I-II q.26 a.4)."],["Love of concupiscence","Wanting something as good for oneself or another."],["Mutual indwelling","The beloved in the lover's mind and will, and the reverse (I-II q.28 a.2)."],["Charity","Friendship with God, founded on his sharing his happiness with us (II-II q.23 a.1)."]],
+ read:"ST I-II q.26 a.4; q.27 a.1–3; q.28 a.1–5; ST II-II q.23 a.1; John 15:9–17; CCC 1604, 1643–1644, 1822–1829, 2347"},
+terms:[["Need to belong","The need for a few stable, caring relationships."],["Loneliness","The felt gap between wanted and actual closeness."],["Ostracism","Being ignored and excluded."],["Mere exposure","Liking grows with familiarity."],["Matching","Pairing with those of similar attractiveness."],["Adult attachment","Secure, or marked by anxiety or avoidance in closeness."],["Triangular theory","Intimacy, passion, commitment."],["Four horsemen","Criticism, contempt, defensiveness, stonewalling."]],
+sources:A.lessons["soc-relationships"].sources + `
+
+Cacioppo, J.T. & Hawkley, L.C. (2009) Perceived social isolation and cognition. *Trends in Cognitive Sciences*, 13(10), 447–454.
+
+Hartgerink, C.H.J. et al. (2015) The ordinal effects of ostracism: a meta-analysis of 120 Cyberball studies. *PLoS ONE*, 10(5), e0127002. doi:10.1371/journal.pone.0127002.
+
+Holt-Lunstad, J., Smith, T.B. & Layton, J.B. (2010) Social relationships and mortality risk. *PLoS Medicine*, 7(7), e1000316. doi:10.1371/journal.pmed.1000316.
+
+Joel, S. et al. (2020) Machine learning uncovers the most robust self-report predictors of relationship quality across 43 longitudinal couples studies. *PNAS*, 117(32), 19061–19071. doi:10.1073/pnas.1917036117.
+
+Masi, C.M. et al. (2011) A meta-analysis of interventions to reduce loneliness. *Personality and Social Psychology Review*, 15(3), 219–266. doi:10.1177/1088868310377394.`,
+mem:{keys:[["Hunger with its guard up","Loneliness makes us expect rejection; doubt that reading"],["What you've built","Commitment, appreciation and handling conflict beat personality (43 studies)"],["Friends look at the same thing","Good will, mutual, and something shared (II-II q.23 a.1)"]],
+ cards:[["Which programmes against loneliness worked best in randomised trials?","Those that changed how people interpret others, rather than skills or opportunities alone."],["What predicted relationship quality best in 43 studies of couples?","Feeling that the partner is committed, appreciation, sexual satisfaction, the partner's perceived satisfaction, and handling of conflict."],["Name the five effects of love in ST I-II q.28 a.1–5.","Union, mutual indwelling, ecstasy, zeal, and the shaping of the lover."],["Why can there be friendship between God and man, according to Aquinas?","Because God shares his own happiness with us, and friendship is founded on what is shared (II-II q.23 a.1)."]]}});
+
+L({id:"soc-prejudice", title:"Prejudice, identity and reconciliation", refs:"Allport (1954) · Tajfel et al. (1971) · Pettigrew & Tropp (2006) · Paluck et al. (2021) · Swart et al. (2011) · ST II-II q.63 a.1; q.25 a.8; CCC 1931–1935", mins:25,
+outcomes:["Distinguish stereotype, prejudice and discrimination","Explain social identity, realistic conflict and system justification","Evaluate implicit bias and bias training","Explain contact theory and its evidence, including in South Africa","Judge what does and doesn't reduce prejudice","Explain respect of persons, human dignity and love of enemies"],
+sections:[
+ S("soc-prejudice", "Stereotypes"),
+ {h:"Why we do it", body:`**It takes almost nothing.** Henri **Tajfel**, who had lost his family in the Holocaust, wanted to know the *least* that's needed to make people favour their own. He divided boys by which of two abstract painters they supposedly preferred. They didn't know who else was in their group. They gained nothing. Still they gave more to *their own*, and often chose to have the other group get *less* even when it cost their own something (Tajfel et al., 1971).
+
+**Social identity theory** (Tajfel & Turner). Part of who I am is *what I belong to*. I want that to be good. The cheapest way is to compare it with something worse.
+
+**Realistic conflict** (Muzafer **Sherif**). Two groups of boys at a summer camp, one prize: within days they were burning each other's flags. Meeting over meals only gave them something to throw. What helped was a *shared problem*, a broken water supply that neither could mend alone. (The experimenters did a good deal of pushing, which the textbooks leave out.)
+
+**'They're all alike.'** In our own group we see persons, in the other a type (**out-group homogeneity**).
+
+**Threat, and the wish that the world be fair.** Prejudice rises when people fear for their jobs, safety or way of life. And we'd like to believe that people get what they deserve. It's comforting, and so we find reasons why the poor are poor (**just-world belief**). Sometimes those at the bottom believe it too (**system justification**).`},
+ {h:"Contact", body:`Gordon **Allport** (1954): contact reduces prejudice when there's **equal status**, a **common goal**, **cooperation**, and **support** from those in charge.
+
+**515 studies** later: contact does usually reduce prejudice, across many kinds of group, and more so in the more rigorous studies. Allport's conditions help, but aren't indispensable (Pettigrew & Tropp, 2006). It works less through *knowledge* than through *feeling*: less anxiety, more empathy. Above all it takes **friends**.
+
+**In South Africa.** Hermann **Swart** followed 465 Coloured pupils over a year. Those who had white friends became less anxious, more able to feel with them, and more favourable to white people *in general*. And the arrow ran from friendship to attitude (Swart et al., 2011).
+
+**How far does it reach?** In Iraq, after the war with ISIS, Christian footballers were assigned by lot to mixed or all-Christian teams. Those with Muslim team-mates later trained with Muslims more and voted for them for prizes. But outside football, in a restaurant or at a mixed event, little changed (Mousa, 2020). Contact makes *team-mates*. Making *neighbours* takes more.
+
+**The jigsaw classroom** (Elliot **Aronson**): every child holds one piece of the material that all the others need. Nobody can be left out without everybody losing.`},
+ {h:"Does bias training work?", kind:"ev", body:`Companies and universities spend millions on it. What do we know?
+
+- **418 experiments** from 2007 to 2019 were reviewed. **76%** tested something short and light, a video or an exercise, and measured the effect at once. How long it lasts is mostly unknown, and there are signs that failures weren't published. The authors call much of this work *ill-suited* to giving practical advice (Paluck et al., 2021).
+- **Implicit bias** can be shifted a little, for a short time. In 492 studies with 87,418 people, changes in the implicit measure didn't bring changes in *behaviour* (Forscher et al., 2019). And the test itself predicts poorly what a particular person will do (Oswald et al., 2013). Don't use it to judge anyone, including yourself.
+- **What looks better**: *friendship* over time; *working together* on something real; and *talking*. In one field experiment a ten-minute conversation at the door, in which people were asked to think of a time when *they* had been treated as different, reduced prejudice against transgender people, and it still showed three months later (Broockman & Kalla, 2016).
+- And **rules**: anonymous marking, fixed interview questions, clear criteria. They don't change the heart. They keep it from the paperwork.
+
+*Shaming* seldom persuades. Someone who's called a racist defends himself. Someone who is *asked* may think.`},
+ {h:"South Africa, thirty years on", body:`Apartheid was Allport's hypothesis *in reverse*, by law: unequal status, competition, no cooperation, and authority on the side of separation. One was even to be buried apart.
+
+**What has remained.** John **Dixon** and Kevin **Durrheim** watched beaches, lecture halls and dining rooms. Everyone may sit anywhere, and people sit apart. Often no one intends it. *Everybody is waiting to be asked* (cf. pluralistic ignorance).
+
+**What people say** (South African Reconciliation Barometer, 2025; 2,006 interviews). Only **23%** say that they trust people of other races. The share who often or always *socialise* across racial lines is 23% among black, 46% among Coloured, 44% among Indian and 44% among white respondents. (With four in five South Africans black, the chances of meeting differ too.) And yet **76%** want a more united country, and 72% think it's possible. Asked what stands most in the way, most name *poverty and inequality* before racism.
+
+**So**: contact *alone* will not do it. Where one side cleans the other's house, that's contact, and it isn't of equal status. Steve Biko's warning belongs here: integration in which one side always teaches and the other always learns isn't integration.
+
+**In the consulting room.** Discrimination, above all when it's *chronic*, goes with more mental disorder (Moomal et al., 2009). Ask about it. Believe it. And mind that you don't turn a *wound* into a 'thinking error'.`},
+ {h:"This week", kind:"pr", body:`1. **Count.** With whom did I eat this month? Who'd come if I had a birthday? No shame, only counting.
+2. **Learn one name properly**: what it means, and the click if it has one.
+3. **Learn to greet.** *Dumela. Sawubona. Molo. Goeiemôre.* And wait for the answer.
+4. **Sit somewhere else**: in the lecture, at Mass.
+5. **Do something together** that has nothing to do with race: a choir, a team, a house to paint.
+6. When someone tells you how it was for him: *don't explain*. Say, 'Tell me more.'
+7. When *you* put your foot in it, and you will: 'I'm sorry. Thank you for telling me.' Then carry on. Withdrawing out of embarrassment only puts the distance back.`},
+ S("soc-prejudice", "Rash judgement", {h:"The Thomistic lens", body:`Aquinas deals with prejudice under **justice**, not under feelings. That's a great help. I needn't first *feel* warmly about you in order to owe you what's yours.
+
+- **Rash judgement** wrongs a person even if I never say it aloud, since I hold him cheap *in my mind* without good reason (ST II-II q.60 a.3–4).
+- **Respect of persons** sounds like a virtue and is a sin: giving someone something not for a reason that *makes him worthy of it* but because of *who he is*: rich, a relative, one of ours. He gives the example of a *professorship* (q.63 a.1).
+
+The test is precise, and useful on any selection committee: *is this circumstance a reason for this good?* Being someone's son is a reason to inherit. It's no reason to be appointed.`})
+],
+theo:{h:"There is neither Jew nor Greek", body:`**The ground.** The Church teaches the equality of human beings not because they're equally clever, useful or good. They plainly aren't. It's because all have the same nature and origin, are made in God's image, are redeemed by the same sacrifice and called to the same happiness (CCC 1934). Hence every form of discrimination in fundamental rights on grounds of sex, race, colour, social condition, language or religion must be *curbed and eradicated* as contrary to God's design (1935).
+
+**James** sees it happening *in church*. A man comes in with a gold ring, and another in shabby clothing. 'Sit thou here well,' they say to the first; to the other, 'Stand thou there.' *Do you not judge within yourselves, and are become judges of unjust thoughts?* (James 2:2–4). The apostle has observed a seating experiment.
+
+**Peter** needed a vision three times and a visit to a Roman officer before he said, 'In very deed I perceive, that God is not a respecter of persons' (Acts 10:34). He'd spent three years with Jesus. *It can take that long.* And later he fell back, and stopped eating with Gentiles when certain people came to visit, 'fearing them'. Paul told him to his face (Galatians 2:11–12). The first pope had an out-group problem and was corrected in public. It's consoling.
+
+**Our own history.** In July 1957 South Africa's Catholic bishops condemned the principle of apartheid as something 'intrinsically evil', and spoke of the *blasphemy* of attributing it to God. It was brave and early. Then came the part that makes it great. They admitted that segregation also marked many of the Church's *own* societies, schools, seminaries, convents and hospitals, and called it hypocrisy to condemn outside what one puts up with at home. It took a long time before it was put right, and it isn't finished. A repentance that starts at home is the only kind that is believed.
+
+**Is it wrong to love my own people more?** No. Aquinas holds that we *should* love those closer to us more, in what pertains to that closeness (II-II q.26 a.7–8). Language, songs and graves are goods. *Piety* towards one's country is a virtue (II-II q.101 a.1). The line is crossed where love of my own needs somebody to look *down* on, or where I withhold from another what I *owe* him.
+
+**The stranger.** The Old Law, he says, provided kindly for foreigners (I-II q.105 a.3): 'Thou shalt not molest a stranger, nor afflict him: for yourselves also were strangers' (Exodus 22:21). God tells them to *remember*. It's the same thing that worked at the door in the experiment.
+
+**Enemies.** Must I *like* them? No. To love someone *as* an enemy, for the evil in him, would be perverse. What's required is that I don't *exclude* him from the love that I owe everyone, and that I be *ready* to help him if he needs it. To do more than is needed, to seek him out, belongs to perfection (II-II q.25 a.8).
+
+**Reconciliation** isn't forgetting, and it isn't the victim's job alone. In the Church's own sacrament there are *contrition*, *confession*, *satisfaction*, and then peace. The Truth and Reconciliation Commission heard a great deal of the second. There was less of the third. Many still wait for it.
+
+**'He is our peace, who hath made both one, and breaking down the middle wall of partition'** (Ephesians 2:14). Every Sunday people who'd never have invited one another go up in one queue and are given the same thing. It's the most integrated table in the country. What happens afterwards at the *tea* table is up to us.`,
+ terms:[["Respect of persons (*acceptio personarum*)","Giving goods because of who someone is and not because of what is due (II-II q.63)."],["Human dignity","The worth of every person as image of God, redeemed and called to God (CCC 1934)."],["Piety","The virtue of honouring one's parents and country (II-II q.101)."],["Love of enemies","Not excluding them from the love owed to all, and being ready to help (II-II q.25 a.8)."],["Satisfaction","Making good the harm done, as part of reconciliation."]],
+ read:"James 2:1–9; Acts 10; Galatians 2:11–14; ST II-II q.63 a.1; q.25 a.8; q.26 a.7–8; I-II q.105 a.3; CCC 1929–1938"},
+terms:[["Stereotype, prejudice, discrimination","Belief, feeling, behaviour."],["Social identity theory","We seek a good identity by comparing our groups with others."],["Minimal group","A group formed on trivial grounds that still produces favouritism."],["Realistic conflict theory","Competition for scarce goods breeds hostility."],["Superordinate goal","One that groups can reach only together."],["Out-group homogeneity","'They're all alike.'"],["System justification","Defending the present order, even against one's own interest."],["Contact hypothesis","Contact reduces prejudice, best under equal status and cooperation."],["Informal resegregation","Sharing a space without mixing."]],
+sources:A.lessons["soc-prejudice"].sources + `
+
+Broockman, D. & Kalla, J. (2016) Durably reducing transphobia: a field experiment on door-to-door canvassing. *Science*, 352(6282), 220–224. doi:10.1126/science.aad9713.
+
+Forscher, P.S. et al. (2019) A meta-analysis of procedures to change implicit measures. *Journal of Personality and Social Psychology*, 117(3), 522–559. doi:10.1037/pspa0000160.
+
+Lefko-Everett, K. (2025) *SA Reconciliation Barometer: 2025 Report*. Cape Town: Institute for Justice and Reconciliation.
+
+Mousa, S. (2020) Building social cohesion between Christians and Muslims through soccer in post-ISIS Iraq. *Science*, 369(6505), 866–870. doi:10.1126/science.abb3153.
+
+Paluck, E.L., Porat, R., Clark, C.S. & Green, D.P. (2021) Prejudice reduction: progress and challenges. *Annual Review of Psychology*, 72, 533–560. doi:10.1146/annurev-psych-071620-030619.
+
+Southern African Catholic Bishops' Conference (1957) *Statement on Apartheid*. Pretoria: SACBC.
+
+Swart, H., Hewstone, M., Christ, O. & Voci, A. (2011) Affective mediators of intergroup contact: a three-wave longitudinal study in South Africa. *Journal of Personality and Social Psychology*, 101(6), 1221–1238. doi:10.1037/a0024450.`,
+mem:{keys:[["Friends, not facts","Contact works through less anxiety and more empathy"],["76% light touch","Most prejudice research tests something short and measures at once"],["A sin with a polite name","Respect of persons: giving for who he is, not for what's due"]],
+ cards:[["What are Allport's four conditions for good contact?","Equal status, common goals, cooperation, and support from authority."],["What did Tajfel's minimal groups show?","Mere division into groups is enough for people to favour their own."],["What did the study of South African pupils find (Swart et al., 2011)?","Cross-group friendship led over time to less anxiety, more empathy and better attitudes to the whole group."],["What does love of enemies strictly require, according to Aquinas?","Not excluding them from the love owed to all, and being ready to help in need (II-II q.25 a.8)."]]}});
+});
+
+A.pack("academy", A => {
 /* PSY 301 at degree depth, part 1. S(id, h) reuses a section already checked in an earlier pass. */
 const L = o => { const p = A.lessons[o.id] || {}; A.lessons[o.id] = Object.assign({track:p.track || "clinical", quiz:p.quiz || []}, o); };
 const S = (id, h, x) => { const s = A.lessons[id].sections.find(y => y.h.startsWith(h)); if(!s) throw new Error("no section " + id + " / " + h); return Object.assign({h:s.h, kind:s.kind, body:s.body}, x || {}); };
@@ -8240,7 +9602,7 @@ put("method", "psy-methods", "The scientific method", 202, B(120, 8, 120, 40, "T
   "Research as a cycle: results feed back into theory, and replication tests whether they hold.", "Cycle: theory, hypothesis, design and collect data, analyse, report and peer review, back to theory.");
 put("normal", "psy-stats", "The normal distribution", 214, (() => { const g = z => 150 - 128 * Math.exp(-z * z / 2), X = z => 186 + z * 47; let d = ""; for(let z = -3.4; z <= 3.41; z += .1) d += (d ? "L" : "M") + X(z).toFixed(1) + " " + g(z).toFixed(1);
   const area = (a, b, c) => { let p = `M${X(a)} 150`; for(let z = a; z <= b + .001; z += .1) p += `L${X(z).toFixed(1)} ${g(z).toFixed(1)}`; return `<path d="${p}L${X(b)} 150Z" class="${c}"/>`; };
-  return area(-2, 2, "f-ar1") + area(-1, 1, "f-ar2") + P(d, "f-ac") + P("M24 150H352") + [-3, -2, -1, 0, 1, 2, 3].map(z => P(`M${X(z)} 150v5`) + T(X(z), 169, (z > 0 ? "+" : "") + z, "f-m") + T(X(z), 187, String(100 + 15 * z))).join("") + T(186, 112, "68%", "f-w") + T(2, 169, "SD", "f-m", "start") + T(2, 187, "IQ", "", "start") + P("M92 200H280", "f-l") + P("M92 196v8M280 196v8") + `<rect x="158" y="193" width="56" height="15" class="f-bg"/>` + T(186, 205, "95%"); })(),
+  return area(-2, 2, "f-ar1") + area(-1, 1, "f-ar2") + P(d, "f-ac") + P("M24 150H352") + [-3, -2, -1, 0, 1, 2, 3].map(z => P(`M${X(z)} 150v5`) + T(X(z), 169, (z > 0 ? "+" : "") + z, "f-m") + T(X(z), 187, String(100 + 15 * z))).join("") + T(186, 112, "68%", "f-z3") + T(2, 169, "SD", "f-m", "start") + T(2, 187, "IQ", "", "start") + P("M92 200H280", "f-l") + P("M92 196v8M280 196v8") + `<rect x="158" y="193" width="56" height="15" class="f-bg"/>` + T(186, 205, "95%"); })(),
   "The normal curve. About 68% of people fall within one standard deviation of the mean and 95% within two. IQ values are shown underneath.", "Bell curve with 68 percent within one standard deviation, 95 percent within two; IQ 55 to 145 marked.");
 put("neuron", "bio-neurons", "The cells of the nervous system", 206, (() => { const den = [[62, 98, 22, 48], [58, 104, 10, 88], [60, 112, 14, 140], [72, 122, 48, 168], [70, 90, 58, 40]]; 
   return den.map(d => P(`M${d[0]} ${d[1]}Q${(d[0] + d[2]) / 2 + 6} ${(d[1] + d[3]) / 2 - 8} ${d[2]} ${d[3]}`, "f-n") + P(`M${(d[0] + d[2]) / 2} ${(d[1] + d[3]) / 2}l-12 -9`, "f-n2")).join("") + `<circle cx="84" cy="106" r="28" class="f-a"/><circle cx="84" cy="106" r="10" class="f-dotb"/>` + P("M112 106H300", "f-n") + [124, 172, 220].map(x => `<rect x="${x}" y="96" width="40" height="20" rx="10" class="f-t"/>`).join("") + P("M300 106Q318 90 334 74M300 106H338M300 106Q318 122 334 138", "f-n") + [[337, 72], [342, 106], [337, 140]].map(c => `<circle cx="${c[0]}" cy="${c[1]}" r="6" class="f-dot"/>`).join("") + AR(150, 60, 262, 60, "f-ac") + T(206, 50, "direction of the impulse", "f-m") + T(40, 26, "Dendrites") + T(84, 158, "Soma") + P("M84 146v-10") + T(192, 148, "Myelin sheath") + P("M192 136v-16") + T(168, 184, "Node of Ranvier", "f-m") + P("M168 172V112", "f-ds") + T(272, 184, "Axon") + P("M272 172V110", "f-ds") + TL(322, 172, "Terminal|buttons") + P("M336 156v-8"); })(),
@@ -8251,7 +9613,7 @@ put("synapse", "bio-neurons", "The synapse", 246, P("M112 0V44Q60 52 60 92Q60 11
   "A chemical synapse. Neurotransmitter crosses the cleft, binds to receptors and is then cleared, often by reuptake.", "Synapse: vesicles in the sending neuron release transmitter across the cleft to receptors on the receiving neuron; an arrow shows reuptake.");
 put("ns", "bio-brain", "Organisation of the nervous system", 262, B(110, 6, 140, 32, "Nervous system", "f-t") + B(14, 66, 140, 44, "Central|brain · spinal cord", "f-a") + B(206, 66, 140, 44, "Peripheral|all other nerves", "f-a") + B(148, 140, 92, 44, "Somatic|voluntary") + B(256, 140, 96, 44, "Autonomic|automatic") + B(124, 212, 112, 44, "Sympathetic|fight or flight") + B(244, 212, 112, 44, "Parasymp.|rest, digest") + P("M180 38V52M84 66V52H276V66M276 110V126M194 140V126H304V140M304 184V198M180 212V198H300V212"),
   "How the nervous system divides.", "Tree: nervous system into central and peripheral; peripheral into somatic and autonomic; autonomic into sympathetic and parasympathetic.");
-put("lobes", "bio-brain", "The cerebral cortex", 232, `<path d="M52 128C40 84 74 40 128 28C150 24 166 24 180 26L166 96L122 132C96 140 66 146 52 128Z" class="f-z1"/><path d="M180 26C226 28 262 46 284 76L236 104L166 96Z" class="f-z2"/><path d="M284 76C306 104 310 134 294 152C278 158 258 152 244 140L236 104Z" class="f-z3"/><path d="M122 132L166 96L236 104L244 140C232 160 196 176 150 174C116 172 104 150 122 132Z" class="f-z4"/><path d="M240 158C262 156 288 160 288 176C288 194 256 200 238 190C226 182 226 162 240 158Z" class="f-b"/><path d="M206 172C210 192 208 206 204 220H226C226 204 228 194 232 186" class="f-b"/>` + TL(112, 84, "Frontal|plan, move,|speak", "f-w") + TL(222, 66, "Parietal|touch, space", "f-w") + TL(271, 120, "Occipital|vision", "f-w") + TL(180, 138, "Temporal|hearing, memory", "f-w") + T(320, 194, "Cerebellum", "f-s") + T(170, 216, "Brainstem", "f-s") + T(24, 222, "front", "f-m", "start") + T(338, 222, "back", "f-m", "end"),
+put("lobes", "bio-brain", "The cerebral cortex", 232, `<path d="M52 128C40 84 74 40 128 28C150 24 166 24 180 26L166 96L122 132C96 140 66 146 52 128Z" class="f-z1"/><path d="M180 26C226 28 262 46 284 76L236 104L166 96Z" class="f-z2"/><path d="M284 76C306 104 310 134 294 152C278 158 258 152 244 140L236 104Z" class="f-z3"/><path d="M122 132L166 96L236 104L244 140C232 160 196 176 150 174C116 172 104 150 122 132Z" class="f-z4"/><path d="M240 158C262 156 288 160 288 176C288 194 256 200 238 190C226 182 226 162 240 158Z" class="f-b"/><path d="M206 172C210 192 208 206 204 220H226C226 204 228 194 232 186" class="f-b"/>` + TL(112, 84, "Frontal|plan, move,|speak", "f-z3") + TL(222, 66, "Parietal|touch, space", "f-z3") + TL(271, 120, "Occipital|vision", "f-z3") + TL(180, 138, "Temporal|hearing, memory", "f-z3") + T(320, 194, "Cerebellum", "f-s") + T(170, 216, "Brainstem", "f-s") + T(24, 222, "front", "f-m", "start") + T(338, 222, "back", "f-m", "end"),
   "The left hemisphere seen from the side, simplified. Every real task uses networks that cross these borders.", "Side view of the brain with frontal, parietal, occipital and temporal lobes, cerebellum and brainstem.");
 put("hpa", "bio-brain", "The endocrine system", 236, B(100, 6, 160, 36, "Hypothalamus", "f-a") + B(100, 76, 160, 36, "Pituitary", "f-a") + B(100, 146, 160, 36, "Adrenal cortex", "f-a") + B(120, 204, 120, 28, "Cortisol", "f-t") + AR(180, 42, 180, 74) + AR(180, 112, 180, 144) + AR(180, 182, 180, 202) + T(192, 63, "CRH", "f-m", "start") + T(192, 133, "ACTH", "f-m", "start") + P("M240 218H316V24H264", "f-ds", 1) + P("M316 94H264", "f-ds", 1) + TL(332, 126, "−", "f-big") + TL(48, 100, "Stress|switches|it on") + P("M40 72V24H96", "f-l", 1) + TL(304, 152, "", ""),
   "The HPA axis. Cortisol normally switches the system off again (dashed line); chronic stress weakens that brake.", "Hypothalamus releases CRH to the pituitary, which releases ACTH to the adrenal cortex, which releases cortisol; cortisol feeds back to inhibit the first two.");
@@ -8396,6 +9758,40 @@ put("fluid", "dev-ageing", "What happens to the mind?", 188, P("M36 12V146H350")
 put("oscil", "dev-death", "How people really grieve", 178, B(6, 24, 148, 116, "Loss|photographs, tears,|the empty chair,|“why?”", "f-t") + B(206, 24, 148, 116, "Restoration|the bank, the tap,|a new routine,|a laugh", "f-a") + P("M156 60Q180 40 202 60", "f-ac", 1) + P("M204 104Q180 124 158 104", "f-ac", 1) + T(180, 14, "back and forth, for as long as it takes", "f-m") + T(180, 166, "Resting from grief is part of grieving.", "f-m"),
   "Stroebe and Schut’s dual process model. Neither side is the ‘right’ one.", "Two boxes, loss and restoration, with arrows going both ways.");
 
+/* ---- PSY 202 ---- */
+put("defence", "pers-psychodynamic", "Anxiety and the art of not knowing", 214, [["Mature", "humour, altruism, sublimation", "f-t"], ["Neurotic", "repression, displacement", "f-a"], ["Immature", "projection, acting out", "f-a"], ["Psychotic", "denial of plain reality", "f-b"]].map((r, i) => B(8 + i * 18, 8 + i * 48, 344 - i * 36, 42, "", r[2]) + T(24 + i * 18, 34 + i * 48, r[0], "", "start") + T(336 - i * 18, 34 + i * 48, r[1], "f-xs", "end")).join("") + T(180, 210, "the higher, the better people coped over decades", "f-m"),
+  "Vaillant’s ladder of defences. Everybody uses several of them, and slips a rung when tired.", "Four rows: mature, neurotic, immature and psychotic defences with examples.");
+put("horney", "pers-neofreud", "Horney: moving toward, against, away", 206, `<circle cx="180" cy="98" r="34" class="f-t"/>` + TL(180, 102, "basic|anxiety", "") + B(120, 4, 120, 38, "Toward: “love me”", "f-a") + B(6, 134, 126, 46, "Against|“I’ll be strong”", "f-a") + B(228, 134, 126, 46, "Away|“I need no one”", "f-a") + AR(180, 62, 180, 46) + AR(154, 122, 124, 140) + AR(206, 122, 236, 140) + T(180, 202, "Healthy people can do all three.", "f-m"),
+  "Horney’s three ways of living with fear. The trouble begins when only one is left.", "Basic anxiety in the middle, with arrows toward people, against people and away from people.");
+put("maslow", "pers-humanistic", "Maslow's pyramid: was he right?", 190, `<path d="M84 14L160 150H8Z" class="f-a"/>` + P("M69 41H99M54 68H114M39 95H129M23 122H145") + T(84, 172, "the textbook", "f-m") + [["bodily needs", 0], ["safety", 1], ["love", 2], ["esteem", 3], ["mastery, freedom", 4]].map(r => B(196, 14 + r[1] * 28, 156, 23, r[0], r[1] % 2 ? "f-b" : "f-t")).join("") + T(274, 172, "the data: side by side", "f-m"),
+  "In 123 countries each need added to wellbeing largely by itself (Tay and Diener, 2011). Love isn’t the third floor.", "Left: a pyramid of needs. Right: the same needs side by side as equal bars.");
+put("climate", "pers-traits", "Where do traits come from, and do they change?", 188, (() => { const g = (m, x) => 126 - 104 * Math.exp(-((x - m) ** 2) / 5200); let a = "", b = ""; for(let x = 20; x <= 340; x += 5) { a += (a ? "L" : "M") + x + " " + g(140, x).toFixed(1); b += (b ? "L" : "M") + x + " " + g(220, x).toFixed(1); } return P(a, "f-n") + P(b, "f-ac") + P("M20 126H340"); })() + P("M140 22V126M220 22V126", "f-ds") + T(100, 26, "Sipho", "f-m", "end") + T(262, 26, "Zanele", "f-m", "start") + T(20, 146, "silent", "f-m", "start") + T(340, 146, "life of the party", "f-m", "end") + T(180, 172, "Many moments overlap. The averages don’t move.", "f-m"),
+  "Fleeson’s finding, drawn as an example. Each person is at times quiet and at times loud; what is stable is the middle.", "Two overlapping bell curves of moments from silent to lively, with different fixed averages.");
+put("floors", "pers-whole", "Three floors", 236, `<path d="M180 4L336 48H24Z" class="f-b"/>` + T(180, 38, "culture, over all of it", "f-m") + B(44, 52, 272, 46, "The story I tell|the author", "f-t") + B(44, 102, 272, 46, "Goals, values, if–then patterns|the agent", "f-a") + B(44, 152, 272, 46, "Traits|the actor", "f-a") + B(24, 202, 312, 30, "human nature, shared by everyone", "f-b"),
+  "McAdams’s levels of personality. Much of the quarrel between theories was a quarrel between floors.", "A house: human nature at the base, then traits, adaptations, and life story, under the roof of culture.");
+put("twofold", "pers-african", "The Thomistic lens", 170, B(6, 8, 168, 86, "Person by nature|given, never lost,|before anyone|acknowledges it", "f-t") + B(186, 8, 168, 86, "Flourishing person|a task, slowly learned,|through others", "f-a") + T(180, 116, "umuntu ngumuntu ngabantu", "") + T(180, 138, "Without the first, the village could unmake me.", "f-xs") + T(180, 158, "Without the second, I’d wither alone.", "f-xs"),
+  "The two halves that the Christian tradition keeps together (ST I q.29; CCC 1879).", "Two boxes: person by nature, given and never lost; flourishing person, a task achieved through others.");
+
+/* ---- PSY 203 ---- */
+put("spot", "soc-self", "On stage", 118, (() => { const X = v => 20 + v * 3.2; return T(20, 20, "How many noticed the T-shirt?", "", "start") + `<rect x="20" y="32" width="${X(47) - 20}" height="24" rx="5" class="f-b"/>` + T(X(47) + 8, 49, "guessed: about half", "f-m", "start") + `<rect x="20" y="66" width="${X(23) - 20}" height="24" rx="5" class="f-t"/>` + T(X(23) + 8, 83, "really: about a quarter", "f-m", "start") + P("M20 26V98"); })(),
+  "The spotlight effect. The wearer felt seen by twice as many as had noticed (Gilovich et al., 2000).", "Bars: wearers guessed that about half had noticed; about a quarter had.");
+put("kelley", "soc-cognition", "Attribution theory", 246, T(180, 16, "Thabo laughs at the comedian", "f-m") + ["Does everyone laugh?|consensus", "Only at this one?|distinctiveness", "Every time?|consistency"].map((t, i) => B(8, 28 + i * 54, 150, 46, t, "f-b")).join("") + ["yes", "yes", "yes"].map((t, i) => B(172, 28 + i * 54, 80, 46, t, "f-t")).join("") + ["no", "no", "yes"].map((t, i) => B(266, 28 + i * 54, 80, 46, t, i < 2 ? "f-z3" : "f-t")).join("") + TL(212, 212, "the comedian|is funny", "f-m") + TL(306, 212, "Thabo laughs|at anything", "f-m"),
+  "Kelley’s covariation model: three questions decide whether we explain by the situation or by the person.", "Grid: high consensus, distinctiveness and consistency point to the situation; low consensus and distinctiveness with high consistency point to the person.");
+put("tpb", "soc-attitudes", "Do attitudes predict behaviour?", 214, B(8, 8, 118, 46, "Attitude|Is it good?") + B(8, 66, 118, 46, "Norms|What’s usual?") + B(8, 124, 118, 46, "Control|Can I?") + B(160, 66, 84, 46, "Intention", "f-a") + B(276, 66, 76, 46, "Behaviour", "f-t") + AR(126, 31, 160, 74) + AR(126, 89, 158, 89) + AR(126, 147, 160, 104) + AR(244, 89, 274, 89) + P("M100 170Q200 206 304 116", "f-ds", 1) + T(196, 52, "moved by 0.66", "f-xs") + T(306, 52, "moved by 0.36", "f-xs") + T(196, 208, "when · where · how closes the gap", "f-m"),
+  "The theory of planned behaviour, with the gap: changing intentions by 0.66 changed behaviour by 0.36 (Webb & Sheeran, 2006).", "Attitude, norms and control lead to intention, and intention to behaviour; behaviour moves about half as much as intention.");
+put("milgram", "core-social", "Milgram's machine", 262, (() => { const r = [["victim out of sight", 65], ["average of 21 versions", 43.6], ["in the same room", 40], ["teacher holds his hand", 30], ["orders by telephone", 20.5], ["two others refuse", 10], ["scientists disagree", 0]]; return r.map((x, i) => { const y = 10 + i * 34, w = x[1] * 2.4; return T(150, y + 16, x[0], "f-m", "end") + `<rect x="158" y="${y}" width="${Math.max(w, 2)}" height="22" rx="4" class="${i == 1 ? "f-t" : "f-a"}"/>` + T(166 + w, y + 16, (i == 1 ? "44" : i == 4 ? "21" : x[1]) + "%", "", "start"); }).join("") + P("M157 4V244"); })(),
+  "How many went to 450 volts. The situation moved obedience from two thirds to nobody. (40 people in most versions.)", "Bars: victim out of sight 65 percent, average 44, same room 40, holding his hand 30, by telephone 21, two others refuse 10, scientists disagree 0.");
+put("polar", "soc-groups", "How groups go wrong", 176, (() => { const L0 = (y, xs, c) => P(`M24 ${y}H336`) + xs.map(x => `<circle cx="${x}" cy="${y}" r="7" class="${c}"/>`).join(""); return T(24, 20, "before talking", "f-m", "start") + L0(46, [196, 214, 232, 250, 268], "f-o") + T(24, 92, "after talking", "f-m", "start") + L0(118, [262, 278, 292, 306, 320], "f-dot") + AR(232, 58, 288, 106, "f-ac") + T(24, 158, "careful", "f-xs", "start") + T(180, 158, "middle", "f-xs") + T(336, 158, "daring", "f-xs", "end") + P("M180 38V126", "f-ds"); })(),
+  "Group polarisation. Discussion moves a group further in the direction in which it was already leaning.", "Five views slightly on the daring side of the middle before discussion move further to the daring end after it.");
+put("fivesteps", "soc-helping", "Diffusion of responsibility", 258, ["Notice", "See an emergency", "Take responsibility", "Know how", "Act"].map((t, i) => B(12, 8 + i * 50, 150, 36, (i + 1) + ". " + t, i == 4 ? "f-t" : "f-a") + (i < 4 ? AR(87, 44 + i * 50, 87, 57 + i * 50) : "") + P(`M166 ${26 + i * 50}H190`, "f-ds") + T(196, 30.5 + i * 50, ["hurry, headphones", "‘the others look calm’", "‘someone else will’", "‘I’m not a doctor’", "‘what if I look silly?’"][i], "f-m", "start")).join(""),
+  "Five steps to helping, and what stops us at each (after Latané & Darley, 1970).", "Notice, blocked by hurry; see an emergency, blocked by others' calm; take responsibility, blocked by diffusion; know how; act, blocked by fear of looking silly.");
+put("venting", "soc-aggression", "Letting off steam", 150, (() => { const X = v => 300 - v * 380; return T(180, 18, "change in anger (g)", "f-m") + `<rect x="${X(.63)}" y="32" width="${X(0) - X(.63)}" height="28" rx="5" class="f-t"/>` + T((X(.63) + X(0)) / 2, 51, "calming down", "") + T(X(.63) - 6, 51, "−0.63", "", "end") + `<rect x="${X(.02)}" y="78" width="${X(0) - X(.02)}" height="28" rx="2" class="f-z3"/>` + T(X(.02) - 8, 97, "letting it out  −0.02", "", "end") + P(`M${X(0)} 26V114`) + T(X(0), 132, "no change", "f-xs") + T(60, 132, "less anger", "f-xs"); })(),
+  "154 studies compared. Bringing arousal down helps; driving it up doesn’t (Kjærvik & Bushman, 2024).", "Bars: calming activities reduced anger by 0.63, arousing ones by 0.02.");
+put("sternberg", "soc-relationships", "What makes it last?", 226, `<path d="M180 30L320 190H40Z" class="f-a"/>` + T(180, 20, "intimacy", "") + T(40, 210, "passion", "") + T(320, 210, "commitment", "") + T(180, 66, "liking", "f-m") + T(74, 100, "romantic", "f-m") + T(296, 100, "companionate", "f-m") + TL(180, 134, "all three:|consummate", "") + T(98, 180, "infatuation", "f-m") + T(264, 180, "empty love", "f-m"),
+  "Sternberg’s triangle. Corners are single components, sides are two together, the middle is all three.", "Triangle: intimacy alone is liking, passion alone infatuation, commitment alone empty love; intimacy and passion romantic; intimacy and commitment companionate; all three consummate.");
+put("barometer", "soc-prejudice", "South Africa, thirty years on", 146, [["trust people of other races", 23], ["think greater unity is possible", 72], ["want a more united country", 76]].map((r, i) => { const y = 24 + i * 42; return T(16, y - 6, r[0], "f-m", "start") + `<rect x="16" y="${y}" width="290" height="18" rx="5" class="f-b"/><rect x="16" y="${y}" width="${r[1] * 2.9}" height="18" rx="5" class="${i ? "f-t" : "f-z3"}"/>` + T(314, y + 14, r[1] + "%", "", "start"); }).join(""),
+  "Little trust, much hope. South African Reconciliation Barometer 2025, 2,006 interviews.", "Bars: 23 percent trust people of other races; 72 percent think greater unity possible; 76 percent want a more united country.");
+
 Object.entries(F).forEach(([id, f]) => { const l = A.lessons[f.lesson], s = l && l.sections.find(x => x.h === f.sec); if(s) s.fig = id; else (A.figMiss = A.figMiss || []).push(id); });
 A.addFig = (id, lesson, sec, h, body, cap, alt) => { F[id] = {lesson, sec, svg: svg(h, body), cap, alt}; const l = A.lessons[lesson], s = l && l.sections.find(x => x.h === sec); if(s) s.fig = id; else (A.figMiss = A.figMiss || []).push(id); };
 A.figKit = {T, TL, B, AR, P};
@@ -8433,13 +9829,13 @@ A.programme = {
        outcomes:["Explain prenatal development, teratogens and FASD in South Africa, and temperament","Compare Piaget, Vygotsky and Erikson and evaluate the evidence for each","Explain attachment theory and its research base","Evaluate theories of moral development alongside Aquinas's account of conscience and prudence","Explain adolescent brain development, peer influence and the onset of disorder","Evaluate ACE and resilience research and apply the Children's Act 38 of 2005","Explain parenting, play and family life in South Africa","Explain love, work, ageing, dying and grief, with the Church's teaching on vocation, honour for the old and the resurrection"],
        lessons:["core-development","dev-prenatal","dev-theories","core-attachment","dev-middle","dev-moral","dev-adolescence","dev-adversity","dev-adult","dev-ageing","dev-death"]},
       {code:"PSY 202", title:"Theories of personality", credits:16, color:"#5A2A55", prereq:["PSY 101"],
-       desc:"Psychodynamic, humanistic and existential, trait and social-cognitive theories, and the evidence for each.",
-       outcomes:["Explain and critique psychodynamic, humanistic, trait and social-cognitive theories","Evaluate personality research using replication and meta-analytic evidence","Relate personality theory to Aquinas on passions, habits and the last end"],
-       lessons:["pers-psychodynamic","pers-humanistic","pers-traits","pers-social-cognitive"]},
+       desc:"Freud and those who came after him, humanistic and existential, trait, social-cognitive and African theories of the person, the evidence for each, and how they fit together.",
+       outcomes:["Explain and critique psychodynamic, humanistic, trait and social-cognitive theories","Explain African accounts of personhood, including ubuntu and Nwoye's theory","Integrate the theories in a sketch of a whole person","Evaluate personality research using replication and meta-analytic evidence","Relate personality theory to Aquinas on passions, temperament, virtue, person and the last end"],
+       lessons:["pers-psychodynamic","pers-neofreud","pers-humanistic","pers-traits","pers-social-cognitive","pers-african","pers-whole"]},
       {code:"PSY 203", title:"Social psychology", credits:16, color:"#1F5F6B", prereq:["PSY 101"],
-       desc:"The self, social cognition, influence, attitudes, helping, aggression, relationships and intergroup relations in South Africa.",
-       outcomes:["Explain self-concept, self-esteem and self-regulation, including the ego-depletion replication","Apply attribution theory and its biases across cultures","Explain conformity, obedience and their replication record","Apply attitude, persuasion and dissonance theories","Evaluate bystander, aggression and relationship research","Evaluate theories and interventions for prejudice in South African contexts"],
-       lessons:["core-social","soc-self","soc-cognition","soc-attitudes","soc-helping","soc-aggression","soc-relationships","soc-prejudice"]},
+       desc:"The self, how we judge others, persuasion, obedience, groups, helping, violence, love and prejudice, with a hard look at which classic studies still stand.",
+       outcomes:["Explain self-concept, self-esteem, self-compassion and self-regulation","Apply attribution theory and its biases across cultures","Apply theories of attitude, persuasion and dissonance","Explain conformity, obedience, crowds and leadership, and which studies still stand","Evaluate research on helping, violence and relationships","Judge what reduces prejudice in South Africa","Explain rash judgement, obedience to conscience, just anger, friendship and human dignity in Aquinas"],
+       lessons:["soc-self","soc-cognition","soc-attitudes","core-social","soc-groups","soc-helping","soc-aggression","soc-relationships","soc-prejudice"]},
       {code:"PHI 201", title:"Philosophy of the person II: will, passions, virtue, law and grace", credits:16, color:"#7A5A1E", prereq:["PHI 101"],
        desc:"Thomistic moral psychology at university level: free choice and the human act, the morality of acts, the passions one by one, habits, virtue, natural law and grace.",
        outcomes:["Explain the will, free choice, the voluntary and the structure of the human act","Apply object, end and circumstances, intrinsic evil and double effect to ethical cases","Explain the eleven passions and their moral value, and apply Aquinas's remedies and categories clinically","Explain habit, virtue, the mean and the connection of the virtues, compared with positive psychology","Explain natural law and grace, and how grace and psychotherapy relate"],
