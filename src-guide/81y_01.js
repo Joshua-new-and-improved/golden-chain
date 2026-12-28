@@ -421,7 +421,7 @@ addYDay({
  take:`Reason really does go further than appearances. That is the conviction January has defended.`
 },
 "2027-01-31":{
- read:[`Sunday, the last of January. Go to Mass. You have now covered the foundation of the whole year: Garrigou's case for Thomas's relevance today, act and potency, essence and existence, the 24 Theses, and the errors that deny the mind's reach (pantheism, agnosticism, relativism). Spend today's time on one question, in writing and from memory: <b>why does the real distinction between potency and act matter for my faith?</b> Aim for half a page. February opens with Ash Wednesday and Garrigou's <i>Christ the Saviour</i>.`],
+ read:[`Sunday, the last of January. Go to Mass. You have now covered the foundation of the whole year: Garrigou's case for Thomas's relevance today, act and potency, essence and existence, the 24 Theses, and the errors that deny the mind's reach (pantheism, agnosticism, relativism). Spend today's time on one question, in writing and from memory: <b>why does the real distinction between potency and act matter for my faith?</b> Aim for half a page. In February, on Ash Wednesday (the 10th), you open Garrigou's <i>Christ the Saviour</i>.`],
  take:`January laid the foundation: being, act and potency, and a mind made for truth.`
 }
 });

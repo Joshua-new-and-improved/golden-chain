@@ -25,3 +25,10 @@ Not covered
 - Interpretation: explanations that quote nothing were read for errors only where they fall in the lists above.
 - The English of commentary by Fathers whose works are not online in English was not compared with the original.
 - Secondary books were checked for author, title, publisher and year, not read.
+
+## 28 December 2026 · new content, 18 January – 28 February 2027
+- Deeper exegesis 18 Jan – 9 Feb (80l, 80m, 80n), Heart to heart for Sundays and feasts to Ash Wednesday (80o), Academy February (81y_02).
+- Every quotation marked as direct was matched word for word against the New Advent Fathers and Summa, the Catena/commentary files, or the four course books. Every Douay phrase in the verse notes was matched against the Bible text. Catechism numbers were opened and read.
+- Walshe chapter VI is on Bergson; the plan had called it “Modernist religious experience”. Corrected in gen_year.py.
+- Bible and Mass web pages are built by gen_pages.py (needs dump_pages_data.js first). Mass pages exist for every day that has notes. Notes on the Bible pages come only from old public-domain translations: Chrysostom, Augustine, Gregory, Basil and Cyril on that very book, the Golden Chain, Haydock and Challoner.
+- OPEN: about 7,900 of the 46,000 Fathers' notes in comm/*.json have source titles in capitals and look like excerpts from modern copyrighted translations. They are not on the web pages. To be decided whether to remove them from the app.
