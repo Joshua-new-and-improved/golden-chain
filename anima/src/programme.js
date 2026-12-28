@@ -60,9 +60,9 @@ A.programme = {
        outcomes:["Conduct and interpret a clinical interview, mental status examination and formulation","Evaluate tests for reliability, validity and fairness in South Africa","Recognise and reduce errors in clinical judgement","Apply the law, the HPCSA rules and moral principles to dilemmas in practice"],
        lessons:["ass-interview","tx-psychometrics","ass-testing","ass-judgement","tx-ethics","eth-dilemmas"]},
       {code:"PSY 304", title:"Community and critical psychology", credits:16, color:"#34664A", prereq:["PSY 203"],
-       desc:"Prevention, ecology and empowerment; liberation and decolonial psychology in South Africa.",
-       outcomes:["Apply ecological and prevention frameworks to South African problems","Explain empowerment and participatory action research","Evaluate critical, liberation and decolonial critiques of psychology"],
-       lessons:["com-community","com-critical"]}
+       desc:"People in their settings: prevention, care for a whole country, poverty, research with people, and critical, liberation and African psychology, with Catholic social teaching.",
+       outcomes:["Apply ecological and prevention frameworks to South African problems","Explain the treatment gap, task-sharing and the lessons of Life Esidimeni","Explain how poverty and mental illness cause each other","Plan a small participatory project with sound ethics","State and evaluate critical, liberation, decolonial and African psychologies fairly","Apply dignity, the common good, subsidiarity, solidarity and the universal destination of goods"],
+       lessons:["com-community","com-prevention","com-services","com-poverty","com-par","com-critical","com-decolonial"]}
     ]},
     {n:4, title:"Honours", sub:"Integration seminar", modules:[
       {code:"INT 401", title:"Psychology and the Catholic vision of the person", credits:32, color:"#B08A1E", prereq:["PHI 201","PSY 302"],
