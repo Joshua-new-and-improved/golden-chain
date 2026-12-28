@@ -1,6 +1,6 @@
 /* Anima — core engine. Content arrives in lazy-loaded packs (packs/*.js) that call A.pack(). */
 "use strict";
-const PACK_FILES = /*PACKS*/{"readings":"packs/readings.f6f509c72c.js","academy":"packs/academy.0800ba9d13.js","series":"packs/series.e08c995293.js","terms":"packs/terms.ef152100d7.js","questions":"packs/questions.a5d125abf2.js"}/*END*/;
+const PACK_FILES = /*PACKS*/{"readings":"packs/readings.f6f509c72c.js","academy":"packs/academy.b6d1fa21b7.js","series":"packs/series.e08c995293.js","terms":"packs/terms.ef152100d7.js","questions":"packs/questions.a5d125abf2.js"}/*END*/;
 const A = window.A = {readings:[],tracks:[],lessons:{},series:[],terms:[],questions:[],_ok:{},_p:{},_res:{}};
 A.pack = (name, fn) => { try { fn(A); } finally { A._ok[name] = true; (A._res[name] || (() => {}))(); } };
 
@@ -486,13 +486,13 @@ ${hidden ? `<p class="tiny muted" style="margin:0">${hidden} more section${hidde
 ${outcomesHTML(l)}${secs.map(s => secHTML(s, ctxPart)).join("")}
 ${theoHTML(l, ctxPart)}${termsHTML(l)}${l.mem ? `<section class="card mem"><div class="kicker">Remember this</div><dl class="keys">${l.mem.keys.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl><h2 class="mem-h">Recall</h2><p class="small muted" style="margin:0 0 6px">Answer before you look. Your answers schedule each card for spaced review.</p>${l.mem.cards.map((c, i) => recallHTML(`L:${l.id}:${i}`, c[0], c[1])).join("")}</section>` : ""}
 ${l.sources ? `<section class="card"><div class="kicker">Sources</div><div class="small">${md(l.sources)}</div></section>` : ""}
-${QZ() ? `<section class="card quiz" aria-labelledby="qh"><h2 id="qh" style="font-size:21px">Check your understanding</h2><p class="small muted" style="margin-top:2px">${l.quiz.length} questions. Pass mark: ${Math.ceil(l.quiz.length*0.6)}.</p>
+${QZ() && l.quiz.length ? `<section class="card quiz" aria-labelledby="qh"><h2 id="qh" style="font-size:21px">Check your understanding</h2><p class="small muted" style="margin-top:2px">${l.quiz.length} questions. Pass mark: ${Math.ceil(l.quiz.length*0.6)}.</p>
 <form id="quiz">${l.quiz.map((q, qi) => `<fieldset><legend>${qi+1}. ${inline(q.q)}</legend>${optsHTML(q, qi, l.id + ":" + qi)}<p class="why" id="why${qi}" hidden></p></fieldset>`).join("")}
 <button class="btn" type="submit">Check answers</button></form><p id="qres" role="status" style="font-weight:700"></p></section>` : `<button class="btn ${lDone(id) ? "ghost" : ""}" type="button" id="lRead" style="width:100%">${lDone(id) ? "Read ✓" : "Mark this lesson as read"}</button>`}
 <div class="row small">${i > 0 ? `<a href="#lesson/${tr.lessons[i-1]}">← Previous lesson</a>` : "<span></span>"}${i < tr.lessons.length - 1 ? `<a href="#lesson/${tr.lessons[i+1]}">Next lesson →</a>` : mod ? `<a href="#module/${mod.id}">Back to ${esc(mod.code)} →</a>` : `<a href="${tr.href}">Back to the track</a>`}</div>`,
   after: root => { bindLevel(root); bindRecall(root);
     const lr = $("#lRead", root); if(lr) lr.onclick = () => { if(lDone(id)) return; completeLesson(id); award(100, "lesson", lr); sfx("good"); bumpStreak(); save(); lr.textContent = "Read ✓"; lr.classList.add("ghost"); };
-    if(!QZ()) return; $("#quiz", root).onsubmit = e => {
+    if(!$("#quiz", root)) return; $("#quiz", root).onsubmit = e => {
     e.preventDefault(); const {score, answered} = gradeQuiz(root, l.quiz);
     if(answered < l.quiz.length){ $("#qres", root).textContent = "Answer every question to finish the lesson."; return; }
     const pass = score >= Math.ceil(l.quiz.length * 0.6);
@@ -1184,11 +1184,11 @@ ${outcomesHTML(l)}<p class="small muted" style="margin:0">Read slowly. The lesso
     else if(k === "d"){
       body = `${p.more.concat(p.ap).map(x => secHTML(x, ctx)).join("")}
 <section class="card"><div class="kicker">In your own words</div><p class="small muted" style="margin:2px 0 8px">If you like, write the main idea in two or three sentences, as you would explain it to a friend. It stays on this device.</p><label class="vh" for="selfx">Your explanation</label><textarea id="selfx" class="ta" rows="3" placeholder="The main idea is…">${esc((S.notes || {})[l.id] || "")}</textarea></section>
-${QZ() ? `<section class="card quiz" aria-labelledby="qh"><h2 id="qh" style="font-size:21px">Test yourself</h2><p class="small muted" style="margin-top:2px">${l.quiz.length} optional questions on today's lesson.</p>
+${QZ() && l.quiz.length ? `<section class="card quiz" aria-labelledby="qh"><h2 id="qh" style="font-size:21px">Test yourself</h2><p class="small muted" style="margin-top:2px">${l.quiz.length} optional questions on today's lesson.</p>
 <form id="quiz">${l.quiz.map((q, qi) => `<fieldset><legend>${qi + 1}. ${inline(q.q)}</legend>${optsHTML(q, qi, l.id + ":" + qi)}<p class="why" id="why${qi}" hidden></p></fieldset>`).join("")}
 <button class="btn" type="submit">Check answers</button></form><p id="qres" role="status" style="font-weight:700"></p></section>` : ""}`;
       after = root => { const ta = $("#selfx", root); ta.oninput = () => { S.notes = S.notes || {}; S.notes[l.id] = ta.value; save(); };
-        if(QZ()) $("#quiz", root).onsubmit = e => { e.preventDefault(); const {score, answered} = gradeQuiz(root, l.quiz);
+        if($("#quiz", root)) $("#quiz", root).onsubmit = e => { e.preventDefault(); const {score, answered} = gradeQuiz(root, l.quiz);
           if(answered < l.quiz.length){ $("#qres", root).textContent = "Answer every question first."; return; }
           const prev = S.lessons[l.id] || {}; S.lessons[l.id] = Object.assign(prev, {score: Math.max(prev.score || 0, score), at:dkey()}); save(); G(); S.gs.correct += score;
           const pass = score >= Math.ceil(l.quiz.length * 0.6);

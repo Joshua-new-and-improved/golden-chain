@@ -4361,6 +4361,1508 @@ mem:{keys:[["Law","Ordinance of reason for the common good (q.90 a.4); eternal, 
 });
 
 A.pack("academy", A => {
+/* PSY 302 at degree depth, part 1: CBT and REBT, behavioural activation, exposure, EMDR.
+   Trial figures are from the published abstracts; Summa wording from the Benziger translation. */
+const L = o => { const p = A.lessons[o.id] || {}; A.lessons[o.id] = Object.assign({track:p.track || "therapy", quiz:p.quiz || []}, o); };
+
+L({id:"tx-cbt", title:"Cognitive behavioural therapy and REBT", refs:"Beck (1979) · Ellis (1962) · Cuijpers et al. (2023) · ST I q.81 a.3; I-II q.44 a.2", mins:24,
+outcomes:["Trace CBT from behaviourism through Ellis and Beck to today","Explain the levels of cognition, the negative triad and the main thinking errors","Describe the course and the main techniques of CBT","Explain Ellis's ABCDE model and the four irrational beliefs","Weigh the evidence, including what is still disputed about how CBT works","Explain Aquinas's 'politic' rule of reason over the passions and relate it to cognitive therapy"],
+sections:[
+ {h:"Where CBT came from", body:`**Cognitive behavioural therapy** ([[cbt|CBT]]) is a family of treatments built on one claim: how we interpret events shapes how we feel and act, and interpretations can be examined and changed. It grew in three waves.
+
+- **First wave, behaviour therapy (1950s).** Therapists such as Joseph Wolpe, a South African psychiatrist, turned the laws of conditioning into treatments. Wolpe's **systematic desensitisation** paired relaxation with graded exposure to feared images.
+- **Second wave, cognitive therapy (1960s).** Albert Ellis and Aaron Beck, both trained in psychoanalysis, noticed that what their patients *told themselves* seemed to drive their distress. Beck had set out to test Freud's idea that depression is anger turned inward. In his patients' dreams and thoughts he found themes of loss and failure instead.
+- **Third wave (1990s on).** Acceptance and commitment therapy, dialectical behaviour therapy and mindfulness-based therapies aim less at changing the content of thoughts than at changing one's *relationship* to them. They have their own lesson.`},
+ {h:"Beck's cognitive model", body:`Beck described three levels of thinking.
+
+- **Automatic thoughts**: quick, brief evaluations that pop up in a situation ('She didn't greet me; she's angry'). We usually notice the feeling, not the thought.
+- **Intermediate beliefs**: rules, attitudes and assumptions ('If I'm not liked by everyone, I've failed').
+- **Core beliefs**, held in **schemas**: deep, global ideas about oneself, others and the world, often formed early ('I am unlovable').
+
+In depression the content forms the **negative cognitive triad**: a negative view of oneself, the world and the future. In anxiety the theme is danger, overestimated, with one's ability to cope underestimated. This idea, that each disorder has its own typical content, is called **cognitive content specificity**.
+
+Biased processing keeps beliefs alive. Common **cognitive distortions** (thinking errors) include:
+
+- **All-or-nothing thinking**: 'If it isn't perfect, it's worthless.'
+- **Catastrophising**: jumping to the worst outcome.
+- **Mind reading**: assuming you know what others think.
+- **Overgeneralisation**: one event becomes 'always' or 'never'.
+- **Emotional reasoning**: 'I feel guilty, so I must be guilty.'
+- **Personalisation**: taking the blame for what isn't yours.
+- **Mental filter** and **discounting the positive**: only the bad counts.
+- **'Should' statements**: rigid demands on oneself or others.
+
+The model does **not** say that thoughts are the sole cause of disorder. Situation, thoughts, emotions, body and behaviour affect one another in a loop, and therapy can enter at any point.`},
+ {h:"Ellis: rational emotive behaviour therapy", body:`Albert Ellis's [[rebt|rational emotive behaviour therapy]] (REBT), developed from the mid-1950s, is the more philosophical cousin. Ellis drew on the Stoic Epictetus, who taught that people are disturbed not by things but by their views of things. His model runs from A to E:
+
+- **A, activating event**: you fail a test.
+- **B, belief** about it: 'I *must* succeed, and failing proves I'm worthless.'
+- **C, consequence**: despair, giving up.
+- **D, disputing** the belief: 'Where is it written that I must? Does one test measure a person?'
+- **E, effective new belief**: 'I badly wanted to pass. It's disappointing, not the end, and I can prepare differently.'
+
+Ellis held that disturbance comes from rigid demands ('**must**urbation', he joked), which spawn three further beliefs: **awfulising** ('it's terrible'), **low frustration tolerance** ('I can't stand it') and **global rating** ('I'm a failure'). The healthy alternative is a flexible *preference*. Notice that REBT does not aim at calm at any price: sadness, concern and remorse are **healthy negative emotions**; depression, anxiety and self-damnation are the unhealthy versions.
+
+**How it differs from Beck.** Beck's therapist is a fellow investigator who asks 'What is the evidence?' Ellis's is a more forceful teacher who goes straight to the underlying demand: 'Suppose she *is* angry with you. Why must she not be?'`},
+ {h:"What happens in CBT", kind:"pr", body:`A typical course is 8 to 20 weekly sessions, structured and time-limited.
+
+- **Assessment and formulation.** Therapist and client draw a map of the problem: what started it, what triggers it, and above all what **keeps it going**.
+- **A shared structure.** Each session has a mood check, an agenda, review of homework, work on one or two problems, new homework and feedback.
+- **Collaborative empiricism.** Beliefs are treated as hypotheses the two of you test together.
+- **Socratic questioning** (guided discovery): What is the evidence for and against? Is there another explanation? What would you tell a friend? If it were true, what then?
+- **Thought records**: situation, feeling, automatic thought, evidence for, evidence against, a more balanced thought, feeling afterwards.
+- **Behavioural experiments**: predict, test, compare. 'If I ask a question in class people will laugh' is best answered by asking one.
+- **The downward arrow**: 'If that were true, what would it mean about you?' until a core belief appears.
+- **Homework.** In 17 studies (N = 2,312), more homework done was linked with better outcome at the end of treatment (g = 0.79; Kazantzis et al., 2016). Better clients may also do more homework, so this isn't proof of cause.
+- **Relapse prevention**: the client leaves as their own therapist, with a written plan.
+
+**Try it tonight.** Take one moment today when your mood dropped. Write the situation, the feeling (0–100), and the sentence that went through your mind. Then ask only one question: 'What would a wise friend say to that sentence?'`},
+ {h:"Does it work, and how?", kind:"ev", body:`CBT is the most studied psychotherapy. The largest meta-analysis for depression pooled **409 trials with 52,702 patients** (Cuijpers et al., 2023):
+
+- Against usual care or waiting lists the effect was moderate to large (g = 0.79).
+- Against **other psychotherapies** the advantage was tiny (g = 0.06) and disappeared in most sensitivity analyses.
+- Against **medication** it was equal in the short term and better at 6–12 months (g = 0.34), though from few trials.
+
+For REBT, a meta-analysis of 50 years of research found medium effects on outcomes (d = 0.58) and on irrational beliefs (d = 0.70) compared with other interventions (David et al., 2018).
+
+**The puzzle of mechanism.** In a famous **dismantling study**, 150 depressed adults received only the behavioural part of cognitive therapy, the behavioural part plus work on automatic thoughts, or the full package. All three did equally well, and the behavioural part changed negative thinking just as much (Jacobson et al., 1996). So CBT works, but it isn't settled that it works *by* changing beliefs directly. **Contested.**`},
+ {h:"Limits and critics", body:`- **Not everyone benefits**, and about one in five clients leaves therapy early (19.7% across 669 studies; Swift & Greenberg, 2012).
+- **Real troubles are not distortions.** Poverty, violence, racism and bereavement are often accurately perceived. A thought can be negative and true; then the work is problem-solving, support, protest or grief, not 'balancing'.
+- **Culture.** CBT was built on an individualist picture of the self. Adapting it means working with family and community, idiom, faith and language, not merely translating handouts. In South Africa the usual barrier is access: too few therapists, at too high a cost, in too few languages.
+- **Religion.** A therapist may question a distorted application ('God is punishing me with this panic attack') but has no brief to dispute the client's faith.`},
+ {h:"The Thomistic lens", kind:"th", body:`When a cognitive therapist asks a frightened student 'What is the evidence?', she assumes that a passion follows an *appraisal* and that reason can speak to it. Aquinas assumes the same. He even names the distortion: to the fearful person 'what he fears seems more dreadful' (ST I-II q.44 a.2). And he offers an experiment: 'Anyone can experience this in himself: for by applying certain universal considerations, anger or fear or the like may be modified or excited' (ST I q.81 a.3). A thought record is a way of applying universal considerations to a particular fear.`}
+],
+theo:{h:"The politic rule of reason", body:`**The problem.** Why can't I simply decide not to be anxious? My hand obeys me at once; my fear does not.
+
+**Aquinas's answer** borrows a distinction from Aristotle's *Politics*. The soul rules the body's limbs with a **despotic** rule: like a slave, the hand cannot refuse. But reason rules the passions with a **politic and royal** rule, like a government of *free citizens*, who 'have nevertheless something of their own, by reason of which they can resist the orders of him who commands' (ST I q.81 a.3 ad 2).
+
+**What do the passions have 'of their own'?** They respond not only to reason but to the senses, the imagination and the [[cogitative power]], the inner sense that sizes up this particular thing as harmful or helpful. You may know that the spider is harmless while your cogitative power still shouts 'danger'. So passions must be *persuaded*, by better images, better particular judgements and repeated experience, not simply ordered.
+
+**What follows for the Christian life.**
+
+- Feelings that rebel are not in themselves sins. The Catechism teaches that strong feelings are not decisive for a person's morality or holiness (CCC 1768). What matters is what the will does with them.
+- The goal is not the Stoic's *absence* of passion. For Aquinas 'it belongs to the perfection of man's good that his passions be moderated by reason' (ST I-II q.24 a.3): the good person feels rightly.
+- The desert monks practised something like this. Evagrius of Pontus (4th century) sorted troubling thoughts into eight kinds and answered them with words of Scripture. St Paul's 'be reformed in the newness of your mind' (Rom 12:2, Douay-Rheims) is the charter.
+
+**Where the two part company.** Classical CBT asks whether a belief is *useful* or *supported by evidence*. Aquinas asks the further question: is it *true*, and does it order me to my real good? And he would add that grace can heal what argument can't reach.`,
+ terms:[["Despotic rule","The soul's command of the limbs, which can't resist."],["Politic rule","Reason's rule of the passions, which can resist and must be won over."],["Cogitative power","The inner sense that judges particular things as helpful or harmful; also 'particular reason'."],["Universal considerations","General truths which, when applied to a particular case, can calm or stir a passion."]],
+ read:"ST I q.81 a.3; ST I-II q.24 a.3; ST I-II q.44 a.2; CCC 1762–1770"},
+terms:[["Automatic thought","A quick evaluation that arises in a situation, often unnoticed."],["Core belief","A deep, global belief about oneself, others or the world."],["Schema","The mental structure that holds core beliefs and filters new information."],["Negative cognitive triad","Negative views of self, world and future in depression."],["Cognitive distortion","A habitual error in reasoning, such as catastrophising."],["Collaborative empiricism","Therapist and client testing beliefs together as hypotheses."],["Socratic questioning","Questions that lead a client to discover and weigh evidence."],["Behavioural experiment","A planned test of a prediction in real life."],["ABCDE model","Ellis's sequence: activating event, belief, consequence, disputing, effective belief."],["Dismantling study","A trial comparing a full treatment with its separate parts."]],
+sources:`Beck, A.T., Rush, A.J., Shaw, B.F. & Emery, G. (1979) *Cognitive Therapy of Depression*. New York: Guilford.
+
+Cuijpers, P. et al. (2023) Cognitive behavior therapy vs. control conditions, other psychotherapies, pharmacotherapies and combined treatment for depression. *World Psychiatry*, 22(1), 105–115. doi:10.1002/wps.21069.
+
+David, D. et al. (2018) 50 years of rational-emotive and cognitive-behavioral therapy. *Journal of Clinical Psychology*, 74(3), 304–318. doi:10.1002/jclp.22514.
+
+Ellis, A. (1962) *Reason and Emotion in Psychotherapy*. New York: Lyle Stuart.
+
+Jacobson, N.S. et al. (1996) A component analysis of cognitive-behavioral treatment for depression. *Journal of Consulting and Clinical Psychology*, 64(2), 295–304. doi:10.1037/0022-006X.64.2.295.
+
+Kazantzis, N. et al. (2016) Quantity and quality of homework compliance. *Behavior Therapy*, 47(5), 755–772. doi:10.1016/j.beth.2016.05.002.
+
+Swift, J.K. & Greenberg, R.P. (2012) Premature discontinuation in adult psychotherapy. *Journal of Consulting and Clinical Psychology*, 80(4), 547–559. doi:10.1037/a0028226.`,
+mem:{keys:[["Three levels","Automatic thoughts → intermediate beliefs → core beliefs"],["Ellis","A, B, C, then D (dispute) and E (effective belief); demands become preferences"],["Aquinas","Reason rules the passions politically: they must be persuaded"]],
+ cards:[["What is the negative cognitive triad?","Negative views of oneself, the world and the future."],["What did Jacobson's 1996 dismantling study find?","Behavioural activation alone did as well as full cognitive therapy, and changed negative thinking just as much."],["Why does Aquinas call reason's rule over the passions 'politic'?","Because, like free citizens, the passions have something of their own by which they can resist; they must be persuaded (ST I q.81 a.3 ad 2)."],["How does REBT's emphasis differ from Beck's?","Beck asks for evidence about the thought; Ellis disputes the underlying demand ('must')."]]}});
+
+L({id:"tx-ba", title:"Behavioural activation: from the outside in", refs:"Ekers et al. (2014) · Richards et al. (2016) · Patel et al. (2017) · ST I-II q.32 a.1; q.38", mins:21,
+outcomes:["Explain the behavioural theory of depression of Ferster, Lewinsohn and Martell","Describe the steps and techniques of behavioural activation","Analyse avoidance with the TRAP and TRAC patterns","Evaluate the trial evidence, including delivery by lay counsellors","Explain Aquinas on pleasure, sorrow and acedia, and distinguish acedia from depression"],
+sections:[
+ {h:"Depression as a shrinking life", body:`[[behavioural activation|Behavioural activation]] (BA) begins with an observation. When people become depressed they do less. They cancel, stay in bed, stop answering messages. Each withdrawal brings a little relief, so it is repeated. But it also cuts them off from whatever used to give pleasure, meaning and a sense of competence. The world shrinks, mood sinks, and there is still less reason to act.
+
+The theory was built in steps.
+
+- **Charles Ferster** (1973) described depression as a pattern of behaviour: much avoidance, little that is positively reinforced.
+- **Peter Lewinsohn** (1974) proposed that depression follows a low rate of **response-contingent positive reinforcement**: good things that come *because of what you do*. That rate depends on how many events you find rewarding, how available they are, and whether you have the skills to obtain them. Losing a job, a spouse or one's health can remove reinforcement overnight.
+- **Neil Jacobson, Christopher Martell and Sona Dimidjian** turned this into a stand-alone treatment after the 1996 dismantling study showed that the behavioural part of cognitive therapy worked as well as the whole.
+
+Note the reversal of common sense. We think: 'When I feel better, I'll do things.' BA says: act **according to a plan, not a mood**, and feeling follows.`},
+ {h:"The role of avoidance", body:`BA pays special attention to **negative reinforcement**, the strengthening of a behaviour because it removes something unpleasant. Staying in bed removes the dread of facing the day. It works, for an hour. So it is learned.
+
+Martell teaches clients to spot their **TRAPs** and get back on **TRAC**:
+
+- **TRAP**: **T**rigger (an unanswered email), **R**esponse (shame, tension), **A**voidance **P**attern (close the laptop, scroll the phone).
+- **TRAC**: **T**rigger, **R**esponse, **A**lternative **C**oping (open the email and write one line).
+
+**Rumination** counts as avoidance too. Turning the problem over for hours feels like work, but it takes the place of doing something. BA doesn't argue with the content of ruminative thoughts. It asks: *What is this thinking doing for you? What would you be doing if you weren't thinking about it?*`},
+ {h:"How BA is done", kind:"pr", body:`- **Monitor.** For a week, write down hour by hour what you did and rate your mood from 0 to 10. Patterns appear: mood is rarely as flat as it feels, and it moves with activity.
+- **Clarify values.** What matters to you in relationships, work and study, health, faith, community? Values are directions, not goals: 'being a loving son' is never finished.
+- **Build a hierarchy.** List activities from easy to hard that point in those directions. Include some for **pleasure** and some for **mastery**.
+- **Schedule.** Put them in a diary: what, when, where, with whom.
+- **Grade.** Break tasks until the first step is almost too easy: not 'clean the flat' but 'wash three cups'.
+- **Anticipate barriers** and plan for them: 'If I wake and want to stay in bed, then I'll put my feet on the floor and open the curtain.'
+- **Review.** What happened to mood? A failed task is information, not a verdict.
+
+**Try it.** Choose one small thing you've been avoiding. Do the first five minutes of it at a set time tomorrow. Rate your mood before and after.`},
+ {h:"The evidence", kind:"ev", body:`- **Against control conditions.** In 26 trials (1,524 participants) BA was superior (SMD −0.74) and, in four trials, superior to antidepressants (SMD −0.42). Most studies were of low quality with short follow-up (Ekers et al., 2014).
+- **Against CBT.** The **COBRA** trial randomised 440 depressed adults in England to BA from *junior mental health workers* or CBT from *experienced therapists*. At 12 months both groups had the same average PHQ-9 score, 8.4 (Richards et al., 2016). BA was **non-inferior**, and cheaper.
+- **In severe depression.** In a trial of 241 adults, BA matched antidepressant medication among the more severely depressed, and both beat cognitive therapy (Dimidjian et al., 2006).
+- **By lay counsellors.** In Goa, India, 495 primary-care patients with moderately severe to severe depression got enhanced usual care, with or without the **Healthy Activity Program**, a brief treatment based on BA and delivered by trained lay counsellors. Remission at three months was 64% against 39% (Patel et al., 2017).
+
+**Why this matters for South Africa.** Most people here who need psychological help never see a psychologist. A treatment simple enough for a supervised lay counsellor to deliver well is not second best; it may be the only way to reach most people. **Task-sharing** is the term for moving defined tasks to trained non-specialists.`},
+ {h:"Strengths and limits", body:`**Strengths.** BA is simple to teach, needs no debate about what is true, respects the client's own values, and suits people who find abstract talk hard.
+
+**Limits.** Told badly, it becomes 'just get out more', which a depressed person has heard often enough. Activity without *meaning* does little. Scheduling does not fix poverty or danger: if the environment offers little reinforcement, the environment is part of the problem. And in severe depression with suicidal thoughts, psychotic symptoms or inability to eat or drink, BA is part of care, not a substitute for medical assessment.`},
+ {h:"The Thomistic lens", kind:"th", body:`Aquinas would find BA's central claim obvious. 'Every pleasure must needs be the result of some operation' (ST I-II q.32 a.1): delight is not a substance to be poured into us but what it is like to *do* something good and to know it. Withdraw from all operation and pleasure must fail. His remedies for sorrow (ST I-II q.38) are mostly things one does or receives: pleasure, weeping, the company of friends, contemplating truth, and sleep and baths. And habit is built by repeated acts, not by waiting for inclination (ST I-II q.51 a.2).`}
+],
+theo:{h:"Acedia: the noonday devil", body:`**What it is.** The desert monks knew a temptation that struck around midday. The sun seems to stand still. The monk hates his cell, remembers how much easier life was elsewhere, thinks about visiting someone sick (a *good* reason to leave), and sinks into sleep or flight. Evagrius called it **acedia** and John Cassian brought the word to the West.
+
+**Aquinas's definition.** Following St John Damascene he calls it 'an oppressive sorrow' that so weighs on the mind that one wants to do nothing (ST II-II q.35 a.1). But sorrow about *what*? About a **spiritual good**, above all friendship with God, seen as a burden. That is why it opposes charity: charity *rejoices* in the good of God; acedia is saddened by it (a.2). Its offspring include sluggishness, wandering of the mind and despair (a.4 ad 2). The word 'sloth' misleads. A frantically busy person can be full of acedia.
+
+**The remedy.** Some temptations are beaten by running away, others by staying. With acedia you stay: 'the more we think about spiritual goods, the more pleasing they become to us, and forthwith sloth dies away' (ST II-II q.35 a.1 ad 4). The monks added manual work, a fixed rule and perseverance in the cell. St Benedict's rhythm of prayer and work is behavioural activation for the soul: act by the bell, not by the mood.
+
+**Acedia is not depression.** This distinction protects people.
+
+- Depression is an *illness* affecting sleep, appetite, energy and thought. It is not a sin, and it calls for treatment.
+- Acedia is a *spiritual* condition in which the will consents to its distaste for God. It calls for repentance, patience and grace.
+- They can look alike and can occur together. A depressed person who can't feel anything at Mass is **not** thereby guilty of acedia: responsibility can be lessened or removed by psychological factors (CCC 1735).
+
+When in doubt, treat the person as ill rather than lazy. A good confessor and a good clinician will both ask about sleep.`,
+ terms:[["Acedia","Sorrow at a spiritual good because of the effort it asks; often translated 'sloth'."],["Operation","A power's proper activity; pleasure accompanies it when it is unhindered and good."],["Imputability","The degree to which an act can be charged to a person's responsibility (CCC 1735)."]],
+ read:"ST II-II q.35 a.1–4; ST I-II q.38; ST I-II q.32 a.1; CCC 1735, 2733"},
+terms:[["Behavioural activation","Treatment that increases valued, rewarding activity and reduces avoidance."],["Response-contingent positive reinforcement","Reward that follows from one's own actions."],["Negative reinforcement","Strengthening behaviour by removing something unpleasant."],["Rumination","Repetitive, passive thinking about distress and its causes."],["Mastery and pleasure","Two kinds of reward tracked in activity scheduling."],["TRAP / TRAC","Trigger, response, avoidance pattern; and its alternative-coping counterpart."],["Non-inferiority trial","A trial testing that a new treatment is not meaningfully worse than an established one."],["Task-sharing","Moving defined clinical tasks to trained, supervised non-specialists."],["Values","Chosen directions for living that can guide action but are never completed."]],
+sources:`Dimidjian, S. et al. (2006) Randomized trial of behavioral activation, cognitive therapy, and antidepressant medication. *Journal of Consulting and Clinical Psychology*, 74(4), 658–670. doi:10.1037/0022-006X.74.4.658.
+
+Ekers, D. et al. (2014) Behavioural activation for depression; an update of meta-analysis. *PLoS ONE*, 9(6), e100100. doi:10.1371/journal.pone.0100100.
+
+Jacobson, N.S. et al. (1996) *Journal of Consulting and Clinical Psychology*, 64(2), 295–304. doi:10.1037/0022-006X.64.2.295.
+
+Martell, C.R., Dimidjian, S. & Herman-Dunn, R. (2010) *Behavioral Activation for Depression: A Clinician's Guide*. New York: Guilford.
+
+Patel, V. et al. (2017) The Healthy Activity Program (HAP). *The Lancet*, 389(10065), 176–185. doi:10.1016/S0140-6736(16)31589-6.
+
+Richards, D.A. et al. (2016) Cost and Outcome of Behavioural Activation versus Cognitive Behavioural Therapy for Depression (COBRA). *The Lancet*, 388(10047), 871–880. doi:10.1016/S0140-6736(16)31140-0.`,
+mem:{keys:[["The cycle","Withdrawal → less reward → lower mood → more withdrawal"],["The rule","Act according to a plan, not a mood"],["COBRA","BA by junior workers matched CBT by therapists (both 8.4 on the PHQ-9 at 12 months)"]],
+ cards:[["What is response-contingent positive reinforcement?","Reward that comes because of what you do; Lewinsohn held that depression follows when its rate falls."],["What do TRAP and TRAC stand for?","Trigger, Response, Avoidance Pattern; Trigger, Response, Alternative Coping."],["What did the COBRA trial show?","BA delivered by junior workers was not inferior to CBT by therapists at 12 months, and cost less."],["How does acedia differ from depression?","Acedia is the will's consent to sorrow at a spiritual good; depression is an illness and not a sin."]]}});
+
+L({id:"tx-exposure", title:"Exposure therapy: learning safety", refs:"Foa & Kozak (1986) · Craske et al. (2014) · Rossouw et al. (2018) · ST II-II q.123 a.6; q.126", mins:23,
+outcomes:["Explain how avoidance keeps fear alive, using Mowrer's two-factor theory","Compare habituation, emotional processing and inhibitory learning accounts of exposure","Describe the forms of exposure and how to plan and carry one out","Evaluate the evidence, including South African research","Discuss safety, consent and why exposure is underused","Explain Aquinas's account of fear, fearlessness and fortitude"],
+sections:[
+ {h:"How fear is learned and kept", body:`**Learning a fear.** A dog bites a child. The dog, once neutral, now signals pain, and the sight of any dog brings fear. This is classical conditioning. Fears are also learned by *watching* others and by being *told* that something is dangerous, and some, such as heights and snakes, are learned more easily than others (Seligman's **preparedness**).
+
+**Keeping it.** If the child met friendly dogs every day, the fear would fade. It lasts because the child crosses the road. Orval Hobart Mowrer's **two-factor theory** (1947) explains this: fear is *acquired* by classical conditioning and *maintained* by operant conditioning. Each escape is negatively reinforced by relief, and the child never finds out what would have happened.
+
+[[safety behaviours|Safety behaviours]] do the same more quietly. A person with panic goes to the shop but only with a water bottle, near the exit, on the phone. Nothing bad happens, and she credits the bottle.
+
+[[exposure|Exposure]] reverses this. The person approaches what is feared, deliberately, repeatedly and without escaping or using safety behaviours, long enough to learn something new.`},
+ {h:"Three explanations of why it works", body:`**1. Habituation.** Fear wears off with time, as you stop hearing a clock. This was the early view, and it gave therapists a rule: stay until fear drops by half. But fear falling *during* a session turns out to be a poor predictor of long-term benefit.
+
+**2. Emotional processing.** Edna Foa and Michael Kozak (1986) proposed that fear is stored in a **fear structure**: a network linking the stimulus, the response and their *meaning* ('racing heart means heart attack'). To change it, therapy must **activate** the structure and supply **corrective information** that doesn't fit it.
+
+**3. [[inhibitory learning|Inhibitory learning]].** Michelle Craske and colleagues (2014) built on laboratory work on extinction. The old association is not erased. A second one ('this is safe') is learned and *competes* with it. That explains why fear comes back:
+
+- **Spontaneous recovery**: after time has passed.
+- **Renewal**: in a new place.
+- **Reinstatement**: after a fresh fright.
+
+If the new learning must win a competition, exposure should make it as strong and as easy to recall as possible.`},
+ {h:"Making exposure work better", kind:"pr", body:`From the inhibitory learning account come practical rules:
+
+- **Violate expectations.** Before starting, ask: 'What exactly do you expect to happen, and how sure are you, out of 100?' Design the exposure to test that. Afterwards: 'What happened? What did you learn?'
+- **Drop safety signals and behaviours**, gradually if necessary.
+- **Combine** feared cues once each has been faced alone (**deepened extinction**).
+- **Vary** the place, time, company and intensity. Learning in one room stays in that room.
+- **Label the feeling** aloud: 'I'm scared the spider will jump on me.'
+- **Space** the sessions out over time.
+- **Use reminders** of what was learned.
+
+**The kinds of exposure**
+
+- **In vivo**: the real thing, such as lifts, dogs, parties.
+- **Imaginal**: a feared scenario or traumatic memory, vividly described.
+- [[interoceptive exposure|**Interoceptive**]]: feared bodily sensations, brought on by spinning, running on the spot or breathing through a straw.
+- **Exposure and response prevention (ERP)**: in OCD, meeting the trigger without the ritual.
+- **Virtual reality**: useful where the real thing is hard to arrange.
+
+**A worked example.** Thabo avoids speaking in tutorials: 'I'll go blank and everyone will laugh' (90% sure). He plans to ask one question on Tuesday, without rehearsing it. He stumbles; two people nod; the lecturer answers. What did he learn? 'I stumbled, and nobody cared.' Next week he pauses *on purpose*.`},
+ {h:"The evidence", kind:"ev", body:`- **Specific phobia.** In 33 randomised studies, exposure produced large effects against no treatment and beat both placebo and other active therapies (Wolitzky-Taylor et al., 2008).
+- **OCD.** In 37 trials, CBT (including ERP) had very large effects against waiting list (d = 1.31) and placebo (d = 1.33) and beat antidepressants (d = 0.55). ERP and cognitive therapy did not differ (d = 0.07) (Öst et al., 2015).
+- **PTSD.** Prolonged exposure is among the best-supported treatments; the PTSD lesson gives the figures.
+- **In South Africa.** Rossouw and colleagues (2018) randomised 63 adolescents with PTSD to **prolonged exposure** or supportive counselling, delivered in the community by *nurses* who weren't mental-health specialists. Exposure brought a much greater improvement (d = 1.22 after treatment, d = 1.02 at six months).
+
+That last study answers two common doubts at once: that exposure is too harsh for young people who have been hurt, and that only specialists can give it.`},
+ {h:"Safety, consent and why it is underused", kind:"cl", body:`**Consent comes first.** Exposure is done *with* a person, never *to* them. Explain the rationale, agree each step, and respect a refusal. Surprise exposure is a betrayal of trust, not therapy.
+
+**Check safety.** Is the feared thing truly low-risk? No one should be 'exposed' to an abusive partner or a dangerous street. Check for medical problems before interoceptive exercises (heart disease, epilepsy, pregnancy, asthma).
+
+**Expect distress**, and say so. Discomfort isn't harm.
+
+**Why is it underused?** Often because of the *therapist's* fear: that the client will get worse, drop out or be damaged. Then the therapist avoids, feels relief, and never finds out. The clinician has the same disorder of learning as the client. The remedy is the same too: supervised practice.`},
+ {h:"The Thomistic lens", kind:"th", body:`Aquinas asks which is harder, to attack or to endure, and answers that the principal act of fortitude is *endurance*, 'to stand immovable in the midst of dangers rather than to attack them' (ST II-II q.123 a.6). One of his reasons fits a therapy session exactly: the one who endures 'already feels the presence of danger', and must go on feeling it for a length of time. Exposure is endurance in small doses. And because habits are formed by acts, the client is not only losing a fear but gaining a strength.`}
+],
+theo:{h:"Fortitude: fearing well", body:`**Fear is not the enemy.** For Aquinas, fear is a passion that shrinks from a future evil that is hard to avoid (ST I-II q.41 a.2). It is *born of love*: we fear to lose what we love. So a person who feared nothing would be a person who loved nothing enough. Aquinas lists **fearlessness as a vice**, whether from 'lack of love, pride of soul, or dullness of understanding' (ST II-II q.126 a.1).
+
+**Christ was afraid.** Aquinas teaches that there was true fear in Christ, since his human nature shrank from bodily harm (ST III q.15 a.7). It did not sway his reason, and so it was not a sin or a weakness. In Gethsemane he feared, prayed, and went. No Christian needs to be ashamed of being afraid.
+
+**What fortitude is.** The virtue that holds the will firm in the good against the greatest fears, above all the fear of death (ST II-II q.123 a.4). It stands *between* cowardice and recklessness. Three things follow.
+
+- **Fortitude needs a good to stand for.** Bravery for its own sake is not a virtue; without justice it is dangerous. In therapy too, the question 'What would you do if fear didn't decide?' gives exposure its point.
+- **It is compatible with trembling.** The brave person feels fear and is not ruled by it.
+- **Its allies are patience and perseverance** (ST II-II qq.136–137).
+
+**The gift.** Beyond the acquired virtue, the Holy Spirit gives a *gift* of fortitude: a confidence of reaching the end that no human strength could supply (ST II-II q.139 a.1). The martyrs had it. So, in a smaller way, does the person who asks for help to walk through a door.
+
+**A caution.** Fortitude does not mean putting up with abuse, staying in danger or refusing treatment. Endurance is for the sake of the good, and one's own life and safety are goods.`,
+ terms:[["Fortitude","The cardinal virtue that keeps the will firm in the good amid fear and danger."],["Endurance","Fortitude's principal act: holding fast to the good while feeling the evil."],["Propassion","Aquinas's word for a passion, as in Christ, that begins in the senses but doesn't sway reason."],["Gift of fortitude","The Holy Spirit's strengthening beyond the measure of human virtue."]],
+ read:"ST II-II q.123 a.3–6; ST II-II q.126 a.1; ST I-II q.41–42; ST III q.15 a.7; CCC 1808, 612"},
+terms:[["Two-factor theory","Fear is acquired by classical and maintained by operant conditioning (Mowrer)."],["Safety behaviour","An act that prevents feared outcomes in the short term and learning in the long term."],["Extinction","Weakening of a conditioned response when the signal comes without the outcome."],["Fear structure","A memory network of stimulus, response and meaning (Foa & Kozak)."],["Inhibitory learning","New safety learning that competes with, and doesn't erase, the fear memory."],["Expectancy violation","A mismatch between what is feared and what happens; the engine of new learning."],["Renewal","Return of fear in a new context after extinction."],["Interoceptive exposure","Deliberately bringing on feared bodily sensations."],["Exposure and response prevention","Facing triggers without performing the compulsion."],["Prolonged exposure","A PTSD treatment combining imaginal and in vivo exposure."]],
+sources:`Craske, M.G. et al. (2014) Maximizing exposure therapy: an inhibitory learning approach. *Behaviour Research and Therapy*, 58, 10–23. doi:10.1016/j.brat.2014.04.006.
+
+Foa, E.B. & Kozak, M.J. (1986) Emotional processing of fear: exposure to corrective information. *Psychological Bulletin*, 99(1), 20–35.
+
+Öst, L.-G. et al. (2015) Cognitive behavioral treatments of obsessive-compulsive disorder. *Clinical Psychology Review*, 40, 156–169. doi:10.1016/j.cpr.2015.06.003.
+
+Rossouw, J. et al. (2018) Prolonged exposure therapy and supportive counselling for post-traumatic stress disorder in adolescents: task-shifting randomised controlled trial. *British Journal of Psychiatry*, 213(4), 587–594. doi:10.1192/bjp.2018.130.
+
+Wolitzky-Taylor, K.B. et al. (2008) Psychological approaches in the treatment of specific phobias. *Clinical Psychology Review*, 28(6), 1021–1037. doi:10.1016/j.cpr.2008.02.007.`,
+mem:{keys:[["Why fear lasts","Acquired by association, kept by avoidance (Mowrer)"],["Why exposure works","New safety learning competes with the old fear; it isn't erased"],["Aquinas","The chief act of fortitude is to endure; fearlessness is a vice"]],
+ cards:[["What are the two factors in Mowrer's theory?","Classical conditioning acquires the fear; operant conditioning (relief from avoidance) maintains it."],["Name three ways fear can return after exposure.","Spontaneous recovery, renewal and reinstatement."],["What question should you ask before an exposure?","'What exactly do you expect to happen, and how sure are you?', so that the exposure can violate the expectation."],["What did Rossouw et al. (2018) show in South Africa?","Nurse-delivered prolonged exposure beat supportive counselling for adolescents with PTSD (d = 1.22)."]]}});
+
+L({id:"tx-emdr", title:"EMDR: evidence and controversy", refs:"Shapiro · Lee & Cuijpers (2013) · Cuijpers et al. (2020) · ST I-II q.37 a.1; III q.54 a.4", mins:20,
+outcomes:["Describe the eight phases of EMDR and Shapiro's adaptive information processing model","Summarise the evidence for EMDR in PTSD and its quality","Explain the dispute over eye movements and the working-memory hypothesis","Apply the criteria that separate science from pseudoscience to a real case","Explain what Christian healing of memory does and does not mean"],
+sections:[
+ {h:"What EMDR is", body:`**Eye movement desensitisation and reprocessing** (EMDR) was developed by the American psychologist **Francine Shapiro**. She reported that in 1987, while walking in a park, she noticed that disturbing thoughts lost their force as her eyes moved from side to side. She published a first controlled study in 1989.
+
+In EMDR the client holds a distressing memory in mind, with its image, its negative belief and its bodily feeling, while following the therapist's fingers from side to side. Taps or tones can be used instead. After about half a minute the therapist asks, 'What do you notice now?' and continues from whatever has come up. The client isn't asked to describe the event in detail, which some prefer.
+
+**The eight phases**
+
+- **1. History** and treatment planning.
+- **2. Preparation**: explaining the method, building trust and calming skills.
+- **3. Assessment**: choosing the target image, the negative belief ('I'm powerless'), the wished-for belief ('I have choices now') and rating distress from 0 to 10.
+- **4. Desensitisation**: sets of eye movements until distress falls.
+- **5. Installation**: strengthening the positive belief.
+- **6. Body scan**: checking for leftover tension.
+- **7. Closure**: returning to calm.
+- **8. Re-evaluation** at the next session.`},
+ {h:"Shapiro's theory", body:`Shapiro's **adaptive information processing** (AIP) model says the brain has a natural system for digesting experience. Ordinary bad events are processed: we learn, and the feeling fades. Trauma can overwhelm the system, so that the memory is stored 'raw', with its original images, sensations and beliefs, cut off from everything else we know. Symptoms are that memory being triggered. EMDR is said to restart the processing.
+
+As *description* this fits what survivors often report. As *explanation* it is hard to test: 'the memory was unprocessed' and 'now it is processed' can be said after any outcome. A theory that can't be wrong isn't yet doing scientific work. EMDR's success would not prove AIP, just as aspirin worked long before anyone knew why.`},
+ {h:"Does it work?", kind:"ev", body:`**For PTSD, yes, with caution about how much we know.**
+
+- A Cochrane review of 70 studies (4,761 participants) found EMDR (SMD −1.17) and trauma-focused CBT (SMD −1.62) better than waiting list or usual care, but rated the evidence *very low* in quality (Bisson et al., 2013).
+- A meta-analysis of 76 EMDR trials found a large effect against controls (g = 0.93). But only **4 of 27** of those studies were at low risk of bias, publication bias was likely, and EMDR's apparent edge over other therapies vanished in the better studies (Cuijpers et al., 2020).
+- WHO (2013) and NICE (2018) both recommend EMDR for adults with PTSD, NICE with conditions on the type and timing of trauma.
+
+**For other problems**, the same review concluded that there is not enough evidence to advise it. You'll see EMDR advertised for depression, addiction, performance and much else. Ask for the trials.`},
+ {h:"Do the eyes matter?", body:`Critics replied that whatever works in EMDR is old, and whatever is new in it does nothing. On this view it is exposure and cognitive work with a finger added.
+
+**The test.** Compare the full method with the same method, eyes still. A meta-analysis of 15 clinical and 11 laboratory studies (N = 849) found that eye movements *did* add something: a moderate effect in therapy studies (d = 0.41) and a large one in the laboratory (d = 0.74) (Lee & Cuijpers, 2013). Some researchers dispute the quality of these studies. **Contested.**
+
+**The best current explanation** is **working-memory taxation**. Holding a vivid memory in mind uses limited working memory. So does tracking a moving finger. Do both, and the memory can't be held as vividly; it is then stored again in a slightly fainter form. If so, there is nothing special about *left–right* or about 'connecting the hemispheres'. Any demanding task should do, and laboratory studies have found similar effects for other demanding tasks.`},
+ {h:"A case study in thinking scientifically", kind:"pr", body:`EMDR is a good exercise in avoiding two opposite mistakes.
+
+- **Gullibility**: 'It works, so the theory must be true, so it will work for everything.'
+- **Cynicism**: 'The theory is odd and the marketing was loud, so it can't work.'
+
+Ask four separate questions of *any* therapy:
+
+- **Efficacy**: does it beat no treatment, and an active treatment, in good trials?
+- **Mechanism**: does it work for the reason its founder gives?
+- **Specific ingredient**: does the distinctive part add anything?
+- **Scope**: for which problems is there evidence?
+
+For EMDR today: *yes for PTSD, on weak evidence; doubtful; probably something; PTSD only*. Practise by putting the same four questions to a therapy you like.`},
+ {h:"The Thomistic lens", kind:"th", body:`Aquinas would not be surprised that attention is a limited supply. Since all the soul's powers are rooted in one essence, when attention is strongly drawn to one thing it is withdrawn from another (ST I-II q.37 a.1). He uses this to explain why pain stops us studying. Working-memory taxation turns the same principle to good use: draw some attention away and the memory loses some of its grip. The memory itself, an image kept in the inner senses, isn't destroyed. How it is held is what changes.`}
+],
+theo:{h:"The healing of memory", body:`**Does healing mean forgetting?** When Christ rose, his glorified body was beyond all suffering, yet he kept his wounds. Aquinas asks why (ST III q.54 a.4). Quoting St Bede, he answers that Christ kept them 'not from inability to heal them, but to wear them as an everlasting trophy of His victory'. St Augustine adds that the marks on the martyrs' bodies 'will not be a deformity, but a dignity in them'.
+
+This gives a Christian picture of recovery. The wound isn't erased and isn't denied. It stops bleeding, and it is taken up into a larger story. That is close to what good trauma therapy achieves: the memory becomes *past*.
+
+**What memory is.** Aquinas distinguishes the **sense memory**, which keeps particular experiences *as past* and works through a bodily organ, from the intellect's hold on truths (ST I q.78 a.4; q.79 a.6). Since sense memory is bodily, it can be hurt and helped by bodily means. There is nothing unspiritual about treating it with a clinical method.
+
+**What prayer adds, and doesn't.** The Church prays for the sick and knows healings, but the Catechism is sober: 'even the most intense prayers do not always obtain the healing of all illnesses' (CCC 1508).
+
+- 'Prayer for healing of memories' can be a real comfort. It is **not** a substitute for treatment of PTSD, and it should never press a person to relive events, or suggest memories the person doesn't have. Human memory is open to suggestion.
+- Persisting symptoms are not a sign of weak faith.
+- What grace can do, and therapy cannot, is unite suffering to Christ, so that it is no longer *merely* suffered.
+
+**Hope for the past.** The past can't be changed, but its meaning is not finished. The Easter liturgy even dares to call Adam's sin a 'happy fault'. God doesn't cause evil in order to bring good from it, but no evil is beyond his power to draw good out of.`,
+ terms:[["Sense memory","The inner sense that keeps experiences as past; a power of a bodily organ."],["Glorified wounds","The scars Christ kept after the Resurrection, signs of victory rather than defect."],["Happy fault","From the Easter Exsultet: the fall that won so great a Redeemer."]],
+ read:"ST III q.54 a.4; ST I-II q.37 a.1; ST I q.78 a.4; CCC 645, 1508, 412"},
+terms:[["Bilateral stimulation","Alternating left–right eye movements, taps or tones used in EMDR."],["Adaptive information processing","Shapiro's model: symptoms come from inadequately processed memories."],["SUD scale","Subjective units of disturbance, from 0 to 10."],["Working-memory taxation","A demanding task done during recall makes the memory less vivid."],["Additive design","A trial that adds or removes one ingredient to test its contribution."],["Risk of bias","Features of a study's design that could distort its result."],["Publication bias","The tendency for positive results to be published more often."],["Falsifiability","The property of a claim that some possible observation could show it to be wrong."]],
+sources:`Bisson, J.I. et al. (2013) Psychological therapies for chronic post-traumatic stress disorder (PTSD) in adults. *Cochrane Database of Systematic Reviews*, 12, CD003388. doi:10.1002/14651858.CD003388.pub4.
+
+Cuijpers, P. et al. (2020) Eye movement desensitization and reprocessing for mental health problems: a systematic review and meta-analysis. *Cognitive Behaviour Therapy*, 49(3), 165–180. doi:10.1080/16506073.2019.1703801.
+
+Lee, C.W. & Cuijpers, P. (2013) A meta-analysis of the contribution of eye movements in processing emotional memories. *Journal of Behavior Therapy and Experimental Psychiatry*, 44(2), 231–239. doi:10.1016/j.jbtep.2012.11.001.
+
+National Institute for Health and Care Excellence (2018) *Post-traumatic stress disorder* (NG116).
+
+Shapiro, F. (2018) *Eye Movement Desensitization and Reprocessing (EMDR) Therapy*. 3rd edn. New York: Guilford.
+
+World Health Organization (2013) *Guidelines for the Management of Conditions Specifically Related to Stress*. Geneva: WHO.`,
+mem:{keys:[["Four questions","Efficacy? Mechanism? Specific ingredient? Scope?"],["Evidence","g = 0.93 for PTSD, but only 4 of 27 studies at low risk of bias"],["Christ's wounds","Kept as a trophy, not from inability to heal (ST III q.54 a.4)"]],
+ cards:[["What is the working-memory explanation of EMDR?","Tracking a moving target uses the limited working memory needed to hold the memory, so it becomes less vivid and is stored again in that form."],["For which problem is there adequate evidence for EMDR?","PTSD; Cuijpers et al. (2020) found too little evidence to advise it for other problems."],["What does the AIP model claim, and what is its weakness?","That symptoms come from unprocessed memories; it's hard to test, because it can explain any outcome."],["Why did the risen Christ keep his wounds, according to Aquinas?","As a trophy of victory and to strengthen the disciples' faith, not from inability to heal them (ST III q.54 a.4)."]]}});
+});
+
+A.pack("academy", A => {
+/* PSY 302 at degree depth, part 2: psychodynamic and person-centred therapy, third-wave therapies, relational therapies, outcome research. */
+const L = o => { const p = A.lessons[o.id] || {}; A.lessons[o.id] = Object.assign({track:p.track || "therapy", quiz:p.quiz || []}, o); };
+
+L({id:"tx-dynamic", title:"Psychodynamic and person-centred therapy", refs:"Freud · Rogers (1957) · Leichsenring et al. (2023) · Barkham et al. (2021) · ST II-II q.23 a.1; q.25 a.6", mins:24,
+outcomes:["Explain the aims and methods of psychoanalytic and modern psychodynamic therapy","Define resistance, transference, countertransference and interpretation","Explain Rogers's necessary and sufficient conditions and his theory of change","Evaluate the evidence for both approaches against CBT","Distinguish Freud's and Rogers's methods from their philosophies, following Pius XII's four principles"],
+sections:[
+ {h:"Psychoanalysis: the talking cure", body:`Sigmund Freud's therapy rests on one idea: symptoms have **meaning**. They are compromises between a wish and the forces that keep it out of awareness. Make the conflict conscious, and the symptom loses its job. The classical tools were:
+
+- **Free association**: say whatever comes to mind, however trivial or shameful.
+- **Dream analysis**: move from the dream as remembered (**manifest content**) to its hidden meaning (**latent content**).
+- **Attention to resistance**: forgetting sessions, arriving late, changing the subject. What a person avoids shows where it hurts.
+- **Interpretation**: the analyst's carefully timed suggestion of a hidden meaning.
+- **Working through**: meeting the same conflict again and again, in new forms, until insight becomes change.
+
+The heart of the method is **transference**: the client responds to the therapist with feelings and expectations that belong to earlier relationships. A woman raised by a critical father hears criticism in her therapist's silence. Because the pattern is happening *in the room*, it can be seen and understood. **Countertransference** is the therapist's own emotional reaction. Freud saw it as an obstacle; many now treat it as information, provided the therapist knows what is their own.`},
+ {h:"Psychodynamic therapy today", body:`Few people now lie on a couch four times a week. Modern **psychodynamic therapy** is usually once weekly, face to face, sometimes limited to 16–30 sessions. It keeps the core and drops much of the theory. Jonathan Shedler (2010) lists features that set it apart:
+
+- a focus on **emotion** and its expression;
+- exploring attempts to **avoid** distressing thoughts and feelings;
+- noticing **recurring themes** and patterns;
+- discussing **past experience** and development;
+- a focus on **relationships**, including the one with the therapist;
+- exploring wishes and **fantasies**.
+
+Several schools have shaped it. **Object relations** (Klein, Winnicott) asks how early relationships become internal templates. **Self psychology** (Kohut) asks what a child needs to form a stable sense of self. **Attachment theory** gave these ideas a research base. **Mentalisation-based treatment** (Fonagy, Bateman) teaches people, especially those with borderline personality disorder, to see behaviour in terms of minds: 'What might she have been feeling?'`},
+ {h:"Rogers: person-centred therapy", body:`Carl Rogers turned the model around. The expert on the client's life is the client. Every person has an **actualising tendency**, a drive to grow, and distress comes from **conditions of worth**: a child learns 'I am loved *if* I'm clever, quiet, strong', and hides whatever doesn't fit. The gap between the self as lived and the self as presented is **incongruence**.
+
+In 1957 Rogers made a bold claim: a few conditions are both *necessary and sufficient* for change. Three belong to the therapist.
+
+- **Congruence** (genuineness): the therapist is real, not hiding behind a role.
+- **Unconditional positive regard**: warm acceptance of the person that doesn't depend on what they say or do.
+- **Accurate empathy**: sensing the client's world as if it were your own, without losing the 'as if', and *conveying* it.
+
+The method is listening. The therapist reflects feeling and meaning, and doesn't advise, diagnose or steer. Related approaches add more: **Gestalt therapy** (Perls) works with present awareness; **emotion-focused therapy** (Greenberg) helps clients transform painful emotions with new ones; **existential therapy** (Yalom, Frankl) faces death, freedom, isolation and meaning.`},
+ {h:"What does the evidence say?", kind:"ev", body:`**Psychodynamic therapy.** For a long time it was said to have no evidence. That is out of date.
+
+- For depression, 54 studies (3,946 participants) found short-term psychodynamic therapy better than controls (d = 0.49 to 0.69) and not different from other therapies (Driessen et al., 2015).
+- An umbrella review of recent meta-analyses found high-quality evidence for depressive and somatic symptom disorders and moderate-quality evidence for anxiety and personality disorders (Leichsenring et al., 2023). Several authors practise the therapy, which is worth knowing: see 'allegiance' in the outcome lesson.
+
+**Person-centred therapy.**
+
+- Therapist **empathy** predicts outcome: r = .28 across 82 samples and 6,138 clients (Elliott et al., 2018).
+- The **PRaCTICED** trial randomised 510 people with moderate or severe depression in the English health service to person-centred experiential therapy or CBT. At six months it was not inferior. At twelve months CBT was ahead (Barkham et al., 2021).
+
+**Fair conclusion.** Both help many people, especially with depression. Neither is the first choice where a specific technique is known to matter, such as exposure for phobias or ERP for OCD. And Rogers's strong claim, that the relationship is *sufficient* for everyone, isn't supported.`},
+ {h:"Listening the Rogerian way", kind:"pr", body:`You don't need to be a therapist to practise this. In your next real conversation:
+
+- Give your whole attention. Put the phone out of sight.
+- Before replying, **say back** what you heard, with the feeling: 'So you'd worked hard on it, and it stung that no one noticed.'
+- Check: 'Have I got that right?'
+- Resist three urges: to fix, to compare ('the same happened to me') and to console too soon.
+- Notice what happens after you reflect. People usually go deeper.
+
+**And notice transference in ordinary life.** Whom do you react to more strongly than the facts deserve? Whom do they remind you of?`},
+ {h:"The Thomistic lens", kind:"th", body:`Aquinas would accept Freud's finding that much in us moves without our leave. He taught that the passions have something of their own, that we can be ignorant of our own motives, and that self-knowledge needs 'a careful and subtle inquiry' (ST I q.87 a.1). He wouldn't accept that hidden forces are the *whole* story, for they incline the will and don't replace it. With Rogers he would agree that a person is good by nature and heals by an inner principle that the helper only assists. He would ask what Rogers leaves out: a true good that the growing person must *discover*, not merely choose.`}
+],
+theo:{h:"Loving the person, naming the truth", body:`**Four things to remember about every patient.** In 1953 Pope Pius XII spoke to an international congress of psychotherapists. He encouraged their work, and gave them a formula. Psychology must always consider the human being as
+
+- a **psychic unity and totality** (no drive is the 'real you' behind the rest);
+- a **structured unity in itself** (with a nature that isn't ours to invent);
+- a **social unity** (made for others);
+- a **transcendent unity**, tending towards God.
+
+Test any theory against these. Freud's *method*, attention to unconscious conflict, can be used by people who reject his *philosophy*, in which religion is illusion and conscience only the father's voice. Jacques Maritain and other Thomists drew exactly this line. The first principle rules out making instinct the pilot; the fourth rules out calling the desire for God a symptom.
+
+**Is unconditional positive regard Christian?** Partly, and it helps to see where.
+
+- Aquinas says to love is to will good to another; [[charity]] loves each person *in respect of their nature*, which 'has a capacity for happiness' (ST II-II q.25 a.6). This love isn't earned and can't be forfeited. It is close to what Rogers meant, and deeper, since it rests on what the person *is*: one made and loved by God.
+- But charity wills the person's *true* good. So we love in the sinner 'his being a man capable of bliss' and hate what harms him. Acceptance of the person isn't approval of every act. Jesus says both 'neither will I condemn thee' and 'sin no more' (John 8:11).
+
+**Real guilt.** Pius XII also made a distinction that clinicians need. There is a morbid sense of guilt, which therapy can treat. There is also guilt for something one has really done, which no purely psychological treatment can remove, since the fault is real. That calls for contrition and forgiveness. A good therapist doesn't explain away the second, and a good priest doesn't absolve the first over and over.`,
+ terms:[["Benevolence","Willing good to another; the root of friendship and charity."],["Charity","Friendship with God, and love of neighbour for God's sake (ST II-II q.23 a.1)."],["Reductionism","Explaining a higher reality entirely by a lower one, as when conscience is 'only' a drive."],["Morbid guilt","Guilt without real fault, or out of all proportion to it."]],
+ read:"ST II-II q.25 a.6; ST II-II q.23 a.1; ST I q.87 a.1; CCC 1700–1709; Pius XII, Address of 13 April 1953"},
+terms:[["Free association","Saying whatever comes to mind without censoring it."],["Resistance","Whatever a client does, often unknowingly, to avoid painful material."],["Transference","Responding to the therapist with feelings from earlier relationships."],["Countertransference","The therapist's emotional reactions to the client."],["Interpretation","A suggestion of the hidden meaning of what the client says or does."],["Mentalising","Understanding behaviour in terms of underlying thoughts and feelings."],["Actualising tendency","Rogers's inborn drive toward growth."],["Conditions of worth","Learned terms on which one feels acceptable."],["Congruence","Genuineness; agreement between experience, awareness and expression."],["Unconditional positive regard","Acceptance of the person that doesn't depend on their behaviour."]],
+sources:`Barkham, M. et al. (2021) Person-centred experiential therapy versus cognitive behavioural therapy... (PRaCTICED). *The Lancet Psychiatry*, 8(6), 487–499. doi:10.1016/S2215-0366(21)00083-3.
+
+Driessen, E. et al. (2015) The efficacy of short-term psychodynamic psychotherapy for depression: a meta-analysis update. *Clinical Psychology Review*, 42, 1–15. doi:10.1016/j.cpr.2015.07.004.
+
+Elliott, R. et al. (2018) Therapist empathy and client outcome: an updated meta-analysis. *Psychotherapy*, 55(4), 399–410. doi:10.1037/pst0000175.
+
+Leichsenring, F. et al. (2023) The status of psychodynamic psychotherapy as an empirically supported treatment. *World Psychiatry*, 22(2), 286–304. doi:10.1002/wps.21104.
+
+Pius XII (1953) *Address to the Fifth International Congress on Psychotherapy and Clinical Psychology*, 13 April.
+
+Rogers, C.R. (1957) The necessary and sufficient conditions of therapeutic personality change. *Journal of Consulting Psychology*, 21(2), 95–103.
+
+Shedler, J. (2010) The efficacy of psychodynamic psychotherapy. *American Psychologist*, 65(2), 98–109. doi:10.1037/a0018378.`,
+mem:{keys:[["Transference","Old relationships replayed with the therapist, where they can be seen"],["Rogers's three","Congruence, unconditional positive regard, accurate empathy"],["Pius XII's four unities","Psychic, structured, social, transcendent"]],
+ cards:[["What is transference?","The client's response to the therapist with feelings and expectations from earlier relationships."],["Name Rogers's three therapist conditions.","Congruence, unconditional positive regard and accurate empathy."],["What did the PRaCTICED trial find?","Person-centred experiential therapy was not inferior to CBT at 6 months, but CBT was ahead at 12 months."],["How does charity both resemble and exceed unconditional positive regard?","It loves the person whatever they do, on the basis of what they are; but it wills their true good, so it doesn't approve every act."]]}});
+
+L({id:"tx-third", title:"The third wave: ACT, DBT and mindfulness", refs:"Hayes · Linehan et al. (2006) · Kuyken et al. (2016) · ST II-II q.180 a.3; CCC 2707–2711", mins:23,
+outcomes:["Explain what distinguishes third-wave therapies from classical CBT","Describe the six processes of acceptance and commitment therapy","Explain Linehan's biosocial theory and the structure and skills of DBT","Describe mindfulness-based cognitive therapy and its role in preventing relapse","Evaluate the evidence, including adverse effects of meditation","Compare clinical mindfulness with Christian recollection, meditation and contemplation"],
+sections:[
+ {h:"Changing the relationship, not the thought", body:`Classical CBT asks, 'Is this thought accurate?' The **third wave** asks, 'What happens when you treat this thought as something you *have* rather than something you must obey?'
+
+The reason is a common experience: struggling with a thought can strengthen it. Try hard not to think of a white bear and it keeps returning. Daniel Wegner called this the **ironic process** of thought suppression. Third-wave therapies therefore teach **acceptance**, **mindfulness** (paying attention, on purpose, to the present moment without judging) and **values-guided action**.
+
+Acceptance here doesn't mean approval or giving up. It means letting an inner experience be there without spending your life fighting it.`},
+ {h:"Acceptance and commitment therapy", body:`**ACT**, said as one word, was developed by Steven Hayes and colleagues. Its target isn't symptoms but **psychological inflexibility**: being so governed by thoughts and by avoiding feelings (**experiential avoidance**) that you stop living by what matters. It trains six processes:
+
+- **Acceptance**: making room for unwanted feelings.
+- **Cognitive defusion**: seeing thoughts *as* thoughts. Not 'I'm a failure' but 'I'm having the thought that I'm a failure'.
+- **Contact with the present moment**.
+- **Self-as-context**: the 'you' that notices is more than any thought it notices.
+- **Values**: what you want your life to stand for.
+- **Committed action**: steps in that direction, discomfort included.
+
+A favourite image is the bus. You're the driver; your fears are rowdy passengers shouting directions. You can stop the bus to argue, or drive where they say, or keep driving your route with them aboard.
+
+**Evidence.** In 39 trials (1,821 patients) ACT beat controls (g = 0.57), and did not differ significantly from established treatments such as CBT (A-Tjak et al., 2015).`},
+ {h:"Dialectical behaviour therapy", body:`**Marsha Linehan** developed **DBT** for people who were chronically suicidal, many of them with **borderline personality disorder**. Standard behaviour therapy, all change, felt to them like blame. Pure acceptance felt like being left in hell. DBT holds both. That is the **dialectic**: 'You are doing the best you can, *and* you need to do better.'
+
+**Biosocial theory.** Severe **emotion dysregulation** grows from an exchange between a biologically sensitive temperament and an **invalidating environment**, one that dismisses, punishes or trivialises a child's inner experience. The child learns neither to name feelings nor to trust them, and only extreme displays get a response.
+
+**The full programme** lasts about a year and has four parts: individual therapy, a weekly skills group, telephone coaching, and a **consultation team** for the therapists. Its four sets of skills are:
+
+- **Mindfulness**: finding **wise mind**, where reason and emotion meet.
+- **Distress tolerance**: getting through a crisis without making it worse.
+- **Emotion regulation**: understanding, naming and changing emotions, partly by **opposite action**.
+- **Interpersonal effectiveness**: asking, refusing, and keeping one's self-respect.
+
+**Validation** is central: finding and saying what makes sense in a person's response, given their history.`},
+ {h:"Mindfulness-based cognitive therapy", body:`**MBCT** (Segal, Williams and Teasdale) is an eight-week group course designed not to treat an episode of depression but to **prevent the next one**. After several episodes, an ordinary sad mood can set off the whole old pattern of self-critical thinking. MBCT teaches people to notice the pattern starting and to step back, a skill called **decentring**: 'Thoughts are not facts.' It builds on Jon Kabat-Zinn's mindfulness-based stress reduction, which adapted Buddhist practice for a hospital.`},
+ {h:"The evidence, weighed", kind:"ev", body:`- **MBCT and relapse.** Pooling the individual data of 1,258 patients from nine trials, MBCT cut the risk of relapse within 60 weeks (hazard ratio 0.69), including against active treatments (0.79) (Kuyken et al., 2016).
+- **DBT.** In a trial of 101 women, those who received DBT were half as likely to attempt suicide as those treated by experts in other therapies (Linehan et al., 2006). A meta-analysis of 18 controlled trials found reduced self-directed violence (d = −0.32) but no significant effect on suicidal *ideation* (DeCou et al., 2019).
+- **Mindfulness in general.** Across 142 samples (12,005 participants) it beat no treatment (d = 0.55) and equalled established treatments (d = −0.004) (Goldberg et al., 2018).
+- **It isn't harmless for everyone.** In a review of 83 studies, 65% of studies recorded some adverse effect, most often anxiety or depression; overall prevalence was 8.3%, with large variation between studies (Farias et al., 2020). People with trauma or psychosis need care.
+
+**Is there really a third wave?** Critics say most of it is good CBT with new names. The outcome data, similar effects by different routes, don't refute them. **Contested.**`},
+ {h:"Three skills to try", kind:"pr", body:`- **Defusion.** Take a thought that bothers you. Say it as 'I'm having the thought that…', then 'I notice I'm having the thought that…'. What changes?
+- **Opposite action.** When an emotion doesn't fit the facts, act against its urge, fully: if groundless shame says 'hide', lift your head and join the group.
+- **Name, allow, return.** For two minutes, attend to your breathing. Each time the mind wanders, name it ('planning', 'worrying') without scolding, and return. Wandering isn't failure; *returning* is the exercise.
+
+**When not to.** If sitting still with your thoughts makes you feel panicky, unreal or worse, stop. Walk, look around, talk to someone. That isn't weakness.`},
+ {h:"The Thomistic lens", kind:"th", body:`'I am more than this thought' would not have puzzled Aquinas. The intellect can reflect on its own acts, which is why it isn't identical with any one of them (ST I q.87 a.3). Linehan's **wise mind** echoes his picture of virtue: neither cold reason nor raw feeling but passion that shares in reason. And ACT's values come near to the question that opens his whole treatment of human action: *what is it all for?* (ST I-II q.1). The difference is that for ACT values are *chosen*, while for Aquinas the last end is *given with our nature* and discovered.`}
+],
+theo:{h:"Mindfulness and Christian prayer", body:`Catholics often ask whether mindfulness is allowed. The answer depends on what is meant.
+
+**Three things that look alike from outside**
+
+- **Clinical mindfulness** is a skill of attention. It makes no claims about God or the self, and it aims at health.
+- **Buddhist meditation** is part of a path to liberation from suffering, bound up with teachings about the impermanence of the self and all things.
+- **Christian prayer** is a relationship. The Church calls it a personal and profound dialogue between a human being and God (*Orationis formas*, 1989, no. 3).
+
+**What the Church has said.** The letter *Orationis formas*, from the Congregation for the Doctrine of the Faith, is balanced. One can take what is useful from other methods, as long as the Christian idea of prayer isn't obscured (no. 16). Practices that bring calm can help a person who prays to be at peace (no. 28). But the same paragraph warns that taking pleasant sensations of quiet for the consolations of the Holy Spirit is a serious mistake. Relaxation is good. It just isn't *grace*.
+
+**The Christian ladder**
+
+- **Recollection**: gathering the scattered self to be present to God. The Catechism says we 'gather up' the heart (CCC 2711). As a human act this is closest to mindfulness; its object is different.
+- **Meditation**: *thinking* prayer, which engages thought, imagination, emotion and desire on the mysteries of Christ, as in *lectio divina* or the rosary (CCC 2708).
+- **Contemplation**: a simple loving gaze. Aquinas says we climb to it by many acts, but it is completed in one, 'the contemplation of truth' (ST II-II q.180 a.3), and its delight comes from love, since one delights in seeing whom one loves (a.7). It is finally a gift, not a technique.
+
+**A sensible rule.** Use mindfulness as you'd use physiotherapy: a natural means to a natural good, with thanks. Don't let it replace prayer, and don't use prayer merely to calm down. The examen adds what mindfulness lacks, for it asks not only 'What am I feeling?' but 'Where was God, and how did I answer?'`,
+ terms:[["Recollection","Gathering one's attention inward to be present to God."],["Lectio divina","Prayerful reading of Scripture: reading, meditation, prayer, contemplation."],["Contemplation","A simple, loving gaze on truth, above all on God."],["Orationis formas","The 1989 letter to bishops on some aspects of Christian meditation."]],
+ read:"ST II-II q.180 a.3, a.7; CCC 2705–2719; Orationis formas 3, 16, 28"},
+terms:[["Third wave","Therapies that change one's relationship to thoughts and feelings more than their content."],["Experiential avoidance","Trying to escape unwanted inner experiences, at a cost."],["Psychological flexibility","Being present, open and acting on values."],["Cognitive defusion","Seeing a thought as a thought rather than as a fact or an order."],["Dialectic","Holding two opposite truths together, such as acceptance and change."],["Biosocial theory","Emotion dysregulation arises from sensitivity plus an invalidating environment."],["Validation","Communicating what makes sense in a person's response."],["Wise mind","DBT's meeting point of reason and emotion."],["Opposite action","Acting against the urge of an emotion that doesn't fit the facts."],["Decentring","Stepping back to observe thoughts as passing events."]],
+sources:`A-Tjak, J.G.L. et al. (2015) A meta-analysis of the efficacy of acceptance and commitment therapy. *Psychotherapy and Psychosomatics*, 84(1), 30–36. doi:10.1159/000365764.
+
+Congregation for the Doctrine of the Faith (1989) *Orationis formas: Letter on Some Aspects of Christian Meditation*.
+
+DeCou, C.R., Comtois, K.A. & Landes, S.J. (2019) Dialectical behavior therapy is effective for the treatment of suicidal behavior: a meta-analysis. *Behavior Therapy*, 50(1), 60–72. doi:10.1016/j.beth.2018.03.009.
+
+Farias, M. et al. (2020) Adverse events in meditation practices and meditation-based therapies: a systematic review. *Acta Psychiatrica Scandinavica*, 142(5), 374–393. doi:10.1111/acps.13225.
+
+Goldberg, S.B. et al. (2018) Mindfulness-based interventions for psychiatric disorders. *Clinical Psychology Review*, 59, 52–60. doi:10.1016/j.cpr.2017.10.011.
+
+Kuyken, W. et al. (2016) Efficacy of mindfulness-based cognitive therapy in prevention of depressive relapse. *JAMA Psychiatry*, 73(6), 565–574. doi:10.1001/jamapsychiatry.2016.0076.
+
+Linehan, M.M. et al. (2006) Two-year randomized controlled trial and follow-up of dialectical behavior therapy. *Archives of General Psychiatry*, 63(7), 757–766. doi:10.1001/archpsyc.63.7.757.`,
+mem:{keys:[["ACT","Six processes toward psychological flexibility: have the thought, do what matters"],["DBT","Acceptance and change held together; mindfulness, distress tolerance, emotion regulation, interpersonal effectiveness"],["Prayer","A dialogue with God, not a technique of calm (Orationis formas 3, 28)"]],
+ cards:[["What is cognitive defusion?","Seeing a thought as a passing thought ('I'm having the thought that…') rather than as a fact or an order."],["What two things interact in Linehan's biosocial theory?","A biologically sensitive temperament and an invalidating environment."],["What is MBCT designed to do?","Prevent relapse in people with recurrent depression (hazard ratio 0.69 in Kuyken et al., 2016)."],["How does Christian meditation differ from clinical mindfulness?","Meditation engages thought, imagination and desire on the mysteries of Christ, in dialogue with God; mindfulness trains attention for health."]]}});
+
+L({id:"tx-systems", title:"Interpersonal, group, couple and family therapy", refs:"Bolton et al. (2003) · Burlingame et al. (2016) · Pharoah et al. (2010) · CCC 2205–2206; ST I-II q.28 a.1", mins:22,
+outcomes:["Explain the four problem areas of interpersonal psychotherapy","Describe the therapeutic factors of groups and compare group with individual therapy","Explain systems concepts: circular causality, homeostasis, boundaries, triangles","Describe the main schools of family therapy and the evidence for couple and family work","Relate ubuntu and the Catholic view of the family to relational therapy, including its limits"],
+sections:[
+ {h:"Why treat relationships?", body:`Most therapies treat an individual. But people fall ill *between* people. Bereavement, divorce, isolation and conflict are among the commonest triggers of depression, and a client who improves in the consulting room goes home to the same kitchen. Relational therapies take the relationship itself as the thing to be treated.
+
+This suits South Africa well. *Umuntu ngumuntu ngabantu*, 'a person is a person through other persons', states as wisdom what family therapists worked out as theory.`},
+ {h:"Interpersonal psychotherapy", body:`**Interpersonal psychotherapy** (IPT) was developed by Gerald Klerman and Myrna Weissman in the 1970s as a treatment for depression, usually of 12 to 16 sessions. It makes a simple link: mood affects relationships, and relationships affect mood. The therapist gives the client permission to be ill for a time (the **sick role**), draws up an **interpersonal inventory** of who matters and how, and picks one of four focus areas:
+
+- **Grief**: a death that hasn't been mourned.
+- **Role disputes**: a stuck conflict with a partner, parent or employer.
+- **Role transitions**: a change of life, even a welcome one, such as marriage, parenthood, university or retirement.
+- **Interpersonal sensitivity** (or deficits): long-standing isolation.
+
+IPT doesn't dig into childhood or dispute beliefs. It asks: *What has changed between you and others since this began, and what could be said or done differently this week?*`},
+ {h:"Groups", body:`A therapy group isn't a cheap substitute for the real thing. It offers what no individual therapist can: other sufferers. Irvin Yalom described **therapeutic factors**, among them:
+
+- **Universality**: 'I'm not the only one.'
+- **Instillation of hope**: seeing others further along.
+- **Altruism**: discovering that you can help.
+- **Cohesion**: belonging, the group's version of the alliance.
+- **Interpersonal learning**: finding out, safely, how you come across.
+- **Catharsis**, **information** and **modelling**.
+
+Groups develop. Bruce Tuckman's well-known sequence is **forming, storming, norming, performing** and, later, **adjourning**. The leader protects safety: rules about confidentiality, turn-taking and respect, and careful selection. A person in acute crisis or actively psychotic usually needs something else first.`},
+ {h:"Families as systems", body:`**Systems theory** changed the question from 'What's wrong with this child?' to 'What part does this problem play in this family?' Its main ideas:
+
+- **Circular causality**: he withdraws because she nags; she nags because he withdraws. Asking who started it goes nowhere.
+- **Homeostasis**: families resist change, even good change. When one member improves, another may worsen.
+- **Boundaries**: too loose is **enmeshed**, too rigid is **disengaged**.
+- **Triangulation**: two people in tension pull in a third, often a child.
+- **The identified patient**: the member who carries the symptom for the whole.
+
+**The schools**
+
+- **Structural** (Salvador Minuchin): rebuild clear hierarchy and boundaries. Parents lead together; children are children.
+- **Bowen's intergenerational**: grow in **differentiation**, staying connected without being swallowed. The **genogram** maps patterns over three generations.
+- **Strategic** (Haley): design tasks that interrupt the pattern.
+- **Narrative** (Michael White, David Epston): the person isn't the problem; *the problem is the problem*. The family joins forces against 'the Anger'.
+
+**A caution.** Early theorists blamed mothers for schizophrenia and autism. They were wrong, and they did great harm. 'The family is part of the pattern' never means 'the family caused the illness'.`},
+ {h:"The evidence", kind:"ev", body:`- **IPT.** In 90 studies (11,434 participants) IPT had a moderate-to-large effect on acute depression (g = 0.60) and didn't differ from other therapies (Cuijpers et al., 2016).
+- **IPT in Africa.** In rural **Uganda**, 30 villages were randomised. Local, non-specialist leaders ran 16 weekly IPT groups. Before the trial about nine in ten participants met criteria for major depression. Afterwards it was **6.5%** in the IPT groups against **54.7%** in the control villages (Bolton et al., 2003).
+- **Group v. individual.** When the *same* treatment was given in both formats, in 46 studies, there was no difference (g = −0.01) (Burlingame et al., 2016).
+- **Couple therapy.** Large gains in relationship satisfaction (within-group g = 1.12), while waiting couples hardly changed (Roddy et al., 2020).
+- **Family intervention in schizophrenia.** It may cut relapse nearly by half (risk ratio 0.55, 32 trials), though the authors warn that weak methods may inflate this (Pharoah et al., 2010). It works mainly by education, problem-solving and lowering **expressed emotion**: criticism, hostility and over-involvement.`},
+ {h:"Working safely with families", kind:"cl", body:`- **Violence first.** Ask each partner *separately* about safety before any couple work. Joint therapy with ongoing abuse can put the victim in more danger, and 'circular causality' never makes a victim responsible for being hit.
+- **Children's safety** comes before family unity. The duty to report abuse under the Children's Act 38 of 2005 (section 110) applies.
+- **Secrets.** Agree at the start what will happen if one member tells you something privately.
+- **Who is the family?** In South Africa it may be a grandmother-headed household, siblings, or relatives in two provinces. Draw the genogram of the family that exists, not the one in the textbook.
+- **Respect elders and faith leaders** as possible allies, with consent.
+
+**Try it.** Draw your own genogram over three generations: names, marriages, deaths, closeness and conflict. What pattern do you see? Which one do you hope to pass on, and which will stop with you?`},
+ {h:"The Thomistic lens", kind:"th", body:`Aquinas follows Aristotle in calling the human being by nature a social animal: we need one another to live, to know and to be good. A friend is 'other self', and love is itself a **bond** that makes two in some way one (ST I-II q.28 a.1). So a wound to a relationship is a wound to the person, and healing one can heal the other. But Aquinas keeps something that a strict systems theory loses. The person is a *substance*, never just a position in a network. Each member can choose, and one free act of forgiveness can change the system.`}
+],
+theo:{h:"The family: a communion of persons", body:`**Where relationship comes from.** For Christians, relationship isn't an accident of evolution or a useful arrangement. God *is* a communion: Father, Son and Holy Spirit, one God. The Catechism calls the family 'a sign and image' of that communion (CCC 2205) and a **privileged community** marked by shared thought and cooperation (CCC 2206). The Second Vatican Council puts the general law this way: we find ourselves fully only through a sincere gift of self (*Gaudium et Spes* 24).
+
+**The order of love.** Must I love everyone equally? Aquinas is realistic. We should wish every person eternal life. But we rightly love *more intensely* those joined to us, and owe them more, because the bonds are different (ST II-II q.26 a.7–8). Family is the first school of love, not its limit. **Piety**, the virtue that honours parents and country (ST II-II q.101 a.1), belongs here too, and it is close to African respect for elders and ancestors, whom Christians commend to God in prayer.
+
+**What if my family is the wound?** Take care here.
+
+- Honouring one's parents doesn't mean obeying them in what is wrong, pretending that abuse didn't happen, or staying in danger.
+- Christ himself puts the kingdom of God above family claims (Matthew 10:37). The Church is meant to be family for those who have none.
+- Bowen's *differentiation* has a Christian shape: a man 'shall leave father and mother, and shall cleave to his wife' (Genesis 2:24, Douay-Rheims). Leaving comes before cleaving.
+
+**Forgiveness in families.** The home is where one learns 'generous, even repeated, forgiveness' (CCC 1657). Forgiveness can be given by one; reconciliation needs two, and needs truth and changed behaviour. No one should be hurried from the first to the second.`,
+ terms:[["Communion of persons","A unity of love in which each remains fully a person."],["Piety","The virtue of honour due to parents, kin and country."],["Order of charity","The right ordering of love: God first, then neighbour according to different bonds."],["Domestic church","The Christian home as a small community of faith and love (CCC 1656)."]],
+ read:"ST I-II q.28 a.1; ST II-II q.26 a.7–8; ST II-II q.101 a.1; CCC 1655–1658, 2201–2206; Gaudium et Spes 24"},
+terms:[["Interpersonal inventory","A review of the client's important relationships in IPT."],["Role transition","A life change that requires a new social role."],["Universality","The relief of finding that one isn't alone in a problem."],["Cohesion","Members' sense of belonging to a group; the group's alliance."],["Circular causality","Mutual influence in which each action is both cause and effect."],["Homeostasis","A system's tendency to resist change."],["Enmeshment and disengagement","Boundaries that are too loose or too rigid."],["Triangulation","Drawing a third person into a two-person tension."],["Differentiation of self","Staying connected to others while remaining oneself (Bowen)."],["Expressed emotion","Criticism, hostility and over-involvement in a family; it predicts relapse."]],
+sources:`Bolton, P. et al. (2003) Group interpersonal psychotherapy for depression in rural Uganda. *JAMA*, 289(23), 3117–3124. doi:10.1001/jama.289.23.3117.
+
+Burlingame, G.M. et al. (2016) Outcome differences between individual and group formats. *Psychotherapy*, 53(4), 446–461. doi:10.1037/pst0000090.
+
+Cuijpers, P. et al. (2016) Interpersonal psychotherapy for mental health problems. *American Journal of Psychiatry*, 173(7), 680–687. doi:10.1176/appi.ajp.2015.15091141.
+
+Minuchin, S. (1974) *Families and Family Therapy*. Cambridge, MA: Harvard University Press.
+
+Pharoah, F. et al. (2010) Family intervention for schizophrenia. *Cochrane Database of Systematic Reviews*, 12, CD000088. doi:10.1002/14651858.CD000088.pub2.
+
+Roddy, M.K. et al. (2020) Meta-analysis of couple therapy. *Journal of Consulting and Clinical Psychology*, 88(7), 583–596. doi:10.1037/ccp0000514.
+
+Yalom, I.D. & Leszcz, M. (2020) *The Theory and Practice of Group Psychotherapy*. 6th edn. New York: Basic Books.`,
+mem:{keys:[["IPT's four areas","Grief, role disputes, role transitions, interpersonal sensitivity"],["Systems idea","Circular causality: each action is both cause and effect"],["Uganda, 2003","Major depression 6.5% after group IPT v. 54.7% in control villages"]],
+ cards:[["What are the four problem areas in IPT?","Grief, role disputes, role transitions and interpersonal sensitivity (deficits)."],["Is group therapy weaker than individual therapy?","Not when the same treatment is compared: g = −0.01 across 46 studies (Burlingame et al., 2016)."],["Why must couple therapists ask about violence separately?","Joint sessions can endanger a victim, who may not be able to speak; safety comes first."],["What does Aquinas add to systems theory?","The person is a substance and a free agent, not only a position in a network."]]}});
+
+L({id:"tx-outcome", title:"What makes therapy work? Outcome research", refs:"Smith & Glass (1977) · Flückiger et al. (2018) · Delgadillo et al. (2018) · ST I q.117 a.1", mins:23,
+outcomes:["Trace the history of psychotherapy research from Eysenck to today","Explain the common factors and specific factors positions and weigh the evidence","Define the alliance, its three parts, and how ruptures are repaired","Explain researcher allegiance, drop-out and deterioration","Describe evidence-based practice and routine outcome monitoring","Explain Aquinas's principle that the physician assists nature, and apply it to therapy"],
+sections:[
+ {h:"From 'does it work?' to 'how?'", body:`In 1952 **Hans Eysenck** claimed that about two-thirds of neurotic patients improve within two years whether or not they have psychotherapy. His evidence was weak, but the challenge founded a field.
+
+The reply came in 1977. **Mary Lee Smith and Gene Glass** gathered some 375 controlled studies and combined them with a new method, **meta-analysis**. The average treated person ended up better off than about 75% of those untreated. Therapy works. Later research has confirmed it, with somewhat smaller effects as methods improved.
+
+But Smith and Glass also found that the *type* of therapy seemed to matter little. As early as 1936 **Saul Rosenzweig** had suspected as much, quoting the Dodo in *Alice in Wonderland*: everybody has won, and all must have prizes. The **Dodo bird verdict** has been argued over ever since.`},
+ {h:"Common factors or specific ingredients?", body:`**The common factors view** (Jerome Frank, Bruce Wampold) holds that all good therapies work mainly through what they share: a confiding relationship, a healing setting, a believable explanation of the trouble, and a set of tasks that both people trust. The technique is the vehicle.
+
+**The specific factors view** holds that particular techniques cure particular problems, as particular medicines do.
+
+**The evidence supports parts of both.**
+
+- For **depression**, established therapies perform much alike. CBT's advantage over other therapies was g = 0.06.
+- For **OCD and phobias**, exposure-based treatment is clearly better than general supportive talk. In South African adolescents with **PTSD**, prolonged exposure beat supportive counselling given by the same nurses for the same time (d = 1.22). A good relationship alone was not enough.
+
+**A sound synthesis**: the relationship is needed almost everywhere; for some problems a specific technique is needed too. The two aren't rivals. Someone must trust you before they'll touch the thing they fear.`},
+ {h:"The alliance", kind:"ev", body:`**Edward Bordin** (1979) defined the [[therapeutic alliance|working alliance]] as three things: agreement on **goals**, agreement on **tasks**, and a **bond** of trust.
+
+- Across 295 studies and more than 30,000 patients, the alliance correlated with outcome at r = .278 (d = .579), whatever the type of therapy, measure or country (Flückiger et al., 2018).
+- That is about 8% of the variation in outcome: modest, yet larger than most other single factors.
+- It is a **correlation**. Clients who are already improving may like their therapist more. Studies that measure the alliance before change occurs suggest that influence runs both ways.
+
+**Ruptures.** Every alliance is strained at times. In a **withdrawal** rupture the client goes quiet, agrees too fast, misses sessions. In a **confrontation** rupture they complain or attack. Successful **repair** is linked with better outcome (r = .29; Eubanks et al., 2018). The way to repair is to notice, invite and own your part: 'I think I pushed you too fast just now. How was that for you?'`},
+ {h:"When therapy fails", kind:"ev", body:`**Drop-out.** About one client in five leaves early (19.7% across 669 studies), most often those who are younger, have a personality or eating disorder, or see a trainee (Swift & Greenberg, 2012).
+
+**Getting worse.** In trials for adult depression a median of 4% of treated patients deteriorated. That was *less* than in control groups (risk ratio 0.39), but only 6% of trials reported it at all (Cuijpers et al., 2018).
+
+**Researcher allegiance.** Studies tend to favour the therapy the researchers believe in: r = .26 across 30 meta-analyses (Munder et al., 2013). So always ask who ran the trial, and whether the comparison therapy was delivered by people who believed in *it*.
+
+**Harmful treatments exist.** Single-session debriefing after trauma didn't prevent PTSD, and one trial found *more* PTSD a year later (Rose et al., 2002). Good intentions don't test themselves.`},
+ {h:"Evidence-based practice", kind:"cl", body:`The American Psychological Association (2006) defines **evidence-based practice** as the integration of three things: the best available **research**, **clinical expertise**, and the **client's characteristics, culture and preferences**. Evidence-based doesn't mean manual-bound, and it doesn't mean 'whatever I feel works'.
+
+**Measure as you go.** Therapists are poor at predicting who will deteriorate. In **routine outcome monitoring** clients fill in a brief measure every session, and a computer flags those not on track. In a trial with 2,233 patients in England, those who were not on track ended with fewer symptoms when their therapist got the alert (d ≈ 0.2) (Delgadillo et al., 2018). It is a small gain at almost no cost.
+
+**In South Africa**, check that a measure is translated and tested for the people you're using it with, and remember that most effect sizes come from Europe and North America. **External validity**, whether a finding applies *here*, is always an open question.`},
+ {h:"The Thomistic lens", kind:"th", body:`Aquinas asks whether one person can teach another, and answers by comparing the teacher to the physician. In healing there are two causes: an inner principle, nature, and an outer one, art. Art acts 'not as principal agent, but as helping the principal agent'. So 'the physician strengthens nature, and employs food and medicine, of which nature makes use for the intended end' (ST I q.117 a.1). Change the words, and you have the best summary of outcome research yet written. The client's own powers do the healing, and the therapist strengthens them and supplies what they can use.`}
+],
+theo:{h:"Who heals?", body:`**Three agents in every healing**
+
+- **Nature.** Wounds close, grief softens, minds learn. Aquinas calls this inner principle the *principal* created cause (ST I q.117 a.1). It explains the common factors: many different aids can help one and the same nature.
+- **Art.** The clinician's skill, which imitates and assists nature. It explains the specific factors: some obstacles need the right tool.
+- **God**, the first cause of both. In the same article Aquinas quotes the Psalm: 'Who healeth all thy diseases' (Ps 102:3, Douay numbering). God doesn't compete with doctors. He gives them their powers and works *in* them, as an author works in every character without being one more character.
+
+**This removes a false choice.** 'Did God heal you, or did therapy?' is like asking whether the poem was written by the poet or the pen. Scripture says to honour the physician, 'for the most High hath created him' (Ecclesiasticus 38:1, Douay-Rheims), and in the same chapter to pray.
+
+**Christ the physician.** The Catechism says that he came to heal the whole person, soul and body, and that he is the physician the sick need (CCC 1503). Notice how he treats people: he asks ('What wilt thou that I should do to thee?'), he looks, he touches, he calls the person by name, and he often gives them something to do. Alliance and technique together.
+
+**Humility for helpers.** If you are not the principal cause, then you needn't carry the outcome alone. You can't take all the credit or all the blame. You owe skill, honesty and care. That thought protects against both pride and burnout. The care itself is a **work of mercy**: to counsel the doubtful and comfort the sorrowful are among the spiritual alms (ST II-II q.32 a.2).`,
+ terms:[["Principal cause","The agent that acts by its own power."],["Instrumental or assisting cause","What helps the principal cause to reach its effect."],["Primary and secondary causes","God as first cause, and creatures as real causes under him."],["Spiritual works of mercy","Seven ways of helping another's spirit, including counsel and comfort."]],
+ read:"ST I q.117 a.1; ST II-II q.32 a.2; ST I q.105 a.5; CCC 306–308, 1503–1510; Sirach 38:1–15"},
+terms:[["Dodo bird verdict","The claim that all established therapies work about equally well."],["Common factors","Features shared by effective therapies, such as alliance, hope and rationale."],["Specific factors","Techniques that act on particular problems."],["Working alliance","Agreement on goals and tasks, plus a bond (Bordin)."],["Rupture","A strain or breakdown in the alliance; it may be withdrawal or confrontation."],["Researcher allegiance","Investigators' belief in a therapy, which predicts results in its favour."],["Deterioration","Clinically meaningful worsening during treatment."],["Evidence-based practice","Integrating research, expertise and the client's characteristics and preferences."],["Routine outcome monitoring","Regular measurement of progress, fed back to therapist and client."],["External validity","Whether results apply to other people and settings."]],
+sources:`APA Presidential Task Force on Evidence-Based Practice (2006) Evidence-based practice in psychology. *American Psychologist*, 61(4), 271–285. doi:10.1037/0003-066X.61.4.271.
+
+Cuijpers, P. et al. (2018) Negative effects of psychotherapies for adult depression. *Journal of Affective Disorders*, 239, 138–145. doi:10.1016/j.jad.2018.05.050.
+
+Delgadillo, J. et al. (2018) Feedback-informed treatment versus usual psychological treatment. *The Lancet Psychiatry*, 5(7), 564–572. doi:10.1016/S2215-0366(18)30162-7.
+
+Eubanks, C.F., Muran, J.C. & Safran, J.D. (2018) Alliance rupture repair: a meta-analysis. *Psychotherapy*, 55(4), 508–519. doi:10.1037/pst0000185.
+
+Flückiger, C. et al. (2018) The alliance in adult psychotherapy. *Psychotherapy*, 55(4), 316–340. doi:10.1037/pst0000172.
+
+Munder, T. et al. (2013) Researcher allegiance in psychotherapy outcome research. *Clinical Psychology Review*, 33(4), 501–511. doi:10.1016/j.cpr.2013.02.002.
+
+Rose, S. et al. (2002) Psychological debriefing for preventing PTSD. *Cochrane Database of Systematic Reviews*, 2, CD000560. doi:10.1002/14651858.CD000560.
+
+Smith, M.L. & Glass, G.V. (1977) Meta-analysis of psychotherapy outcome studies. *American Psychologist*, 32(9), 752–760. doi:10.1037/0003-066X.32.9.752.
+
+Swift, J.K. & Greenberg, R.P. (2012) *Journal of Consulting and Clinical Psychology*, 80(4), 547–559. doi:10.1037/a0028226.`,
+mem:{keys:[["Alliance","Goals, tasks, bond; r = .278 with outcome"],["Synthesis","The relationship is needed almost everywhere; for some problems a specific technique is needed too"],["Aquinas","The physician assists nature, which is the principal cause of healing (ST I q.117 a.1)"]],
+ cards:[["What three things make up Bordin's alliance?","Agreement on goals, agreement on tasks, and a bond."],["What is researcher allegiance, and why does it matter?","Investigators' belief in a therapy; it correlates with results in that therapy's favour (r = .26)."],["What are the three parts of evidence-based practice?","Best research evidence, clinical expertise, and the client's characteristics, culture and preferences."],["Why is 'Did God or therapy heal you?' a false choice?","God is the first cause who works in and through nature and human skill; he doesn't compete with them."]]}});
+});
+
+A.pack("academy", A => {
+/* PSY 302 at degree depth, part 3: treatment evidence by condition. General education, no doses. */
+const L = o => { const p = A.lessons[o.id] || {}; A.lessons[o.id] = Object.assign({track:p.track || "clinical", quiz:p.quiz || []}, o); };
+
+L({id:"anx-treat", title:"Treating anxiety disorders", refs:"Carpenter et al. (2018) · Papola et al. (2024) · NICE CG113 · ST I-II q.42 a.5; II-II q.55 a.7", mins:22,
+outcomes:["Describe the CBT model and treatment for panic, social anxiety, generalised anxiety and specific phobia","Summarise the evidence for psychological and drug treatment","Explain stepped care and the place and risks of medication","Discuss treatment of anxious children","Explain Aquinas on solicitude and Christ's teaching on worry, and recognise faith used as a safety behaviour"],
+sections:[
+ {h:"One principle, several treatments", body:`All effective psychological treatments for anxiety share a principle: *approach what you avoid, without your usual protections, and find out what happens*. But each disorder has its own engine, and treatment must aim at it.
+
+- **Panic disorder.** The engine is the **catastrophic misinterpretation** of bodily sensations (David Clark): 'My heart is racing, so I'm dying.' That thought causes more anxiety, which causes more sensations. Treatment: explain the vicious circle, bring on the sensations deliberately, drop safety behaviours.
+- **Social anxiety disorder.** Attention turns *inward*. The person builds a picture of how terrible they must look and takes it for fact (Clark and Wells). Treatment: shift attention outward, use video feedback, drop safety behaviours such as rehearsing, run experiments.
+- **Generalised anxiety disorder** (GAD). The engine is **worry**: chains of 'what if' in words. It feels useful ('worrying shows I care'; 'it keeps me prepared') and it keeps vivid, frightening images at a distance. Treatment: test beliefs *about* worry, learn to tolerate uncertainty, separate solvable problems from hypothetical ones, exposure to the feared image.
+- **Specific phobia.** Graded real-life exposure, sometimes in one long session. In **blood-injection-injury phobia** blood pressure can fall suddenly, so people learn **applied tension**: tensing the large muscles to avoid fainting.
+- **OCD** is now classed separately. Its treatment is exposure and response prevention.`},
+ {h:"The evidence for psychological treatment", kind:"ev", body:`- **Against placebo**, the hardest fair test, CBT had a moderate effect on target symptoms across anxiety and related disorders (g = 0.56; 41 trials, N = 2,843) (Carpenter et al., 2018).
+- **GAD.** In 65 trials (5,048 participants), CBT (SMD −0.74) and third-wave CBT (−0.76) beat usual care. At 3 to 12 months only CBT was still ahead (−0.60). Relaxation helped, but not once the weakest studies were removed (Papola et al., 2024).
+- **Social anxiety.** In 101 trials (13,164 participants), individual CBT had the largest effect of any psychological treatment against waiting list (−1.19). Only individual CBT and SSRI/SNRI medicines beat their proper placebos (Mayo-Wilson et al., 2014).
+- **Children and adolescents.** 49.4% recovered from their main anxiety disorder with CBT against 17.8% on a waiting list (Cochrane, 87 studies; James et al., 2020). Against ordinary treatment the evidence was much weaker.
+
+Notice how effects shrink as the comparison gets tougher. *Against what?* is always the first question to ask of an effect size.`},
+ {h:"Medication", kind:"cl", body:`**First-line medicines** are SSRIs and SNRIs. In 89 trials for GAD (25,441 patients), duloxetine, pregabalin, venlafaxine and escitalopram were effective and reasonably well tolerated (Slee et al., 2019). They take weeks to work, and anxiety may rise at first, so people need warning. About one person in six or seven has discontinuation symptoms that are due to stopping the drug itself, so stopping should be gradual and supervised (Henssler et al., 2024).
+
+**Benzodiazepines** calm quickly. That's the trouble. They bring tolerance, dependence, falls and accidents, and they can work as a chemical safety behaviour, so that the person learns 'I survived because of the pill'. NICE advises against them for panic disorder, and for GAD except briefly in a crisis.
+
+**Stepped care** (NICE CG113) offers the least intensive treatment likely to work, then steps up: information and active monitoring; guided self-help or groups; individual CBT, applied relaxation or medication; then specialist care. In South Africa medication is prescribed by a doctor. A psychologist's part is assessment, therapy and coordination.`},
+ {h:"Anxiety care in South Africa", kind:"cl", body:`In a national survey, only 25.2% of South Africans with a common mental disorder had sought any treatment in the past year, and 5.7% had used a formal mental health service (Seedat et al., 2009). Practical consequences:
+
+- **Bodily presentations** are common. People arrive with chest pain, headaches or 'nerves'. Rule out medical causes, then explain anxiety in terms that make sense to them.
+- **Some danger is real.** If a client fears crime on a route where there *is* crime, the aim is realistic caution, not exposure.
+- **Low-cost formats** (groups, guided self-help, university counselling services, SADAG's lines) reach people whom weekly private therapy never will.
+
+**A tool for worry.** When you notice worry, ask: 'Is this a problem I can act on now?' If yes, choose the next step and do it or schedule it. If no, write it down for a fixed fifteen-minute **worry time** this evening, and return to what you were doing. Most worries, met at their appointed hour, turn out to have lost their force.`},
+ {h:"When faith becomes a safety behaviour", kind:"cl", body:`Faith is usually a strength in anxiety. It can also be drafted into the disorder:
+
+- repeating a prayer until it 'feels right';
+- going to confession again and again for reassurance;
+- asking for sign after sign before a decision;
+- avoiding Mass for fear of an irreverent thought.
+
+The test isn't *what* is done but its **function**. Does it open the person to God and life, or lower anxiety for ten minutes and then demand to be repeated? Work with the client and, with consent, their priest. The aim is not less faith but free faith.`},
+ {h:"The Thomistic lens", kind:"th", body:`Aquinas asked why sudden things frighten us most and gave two reasons. An evil seems greater when we haven't had time to consider it, and we are weaker, being unprepared. So 'fear of a future evil is diminished by thinking about it beforehand' (ST I-II q.42 a.5). That isn't an invitation to worry. Worry *circles* an evil without looking at it. What helps is to look steadily and to find one's remedies, which is what therapy asks for.`}
+],
+theo:{h:"'Sufficient for the day': solicitude and providence", body:`**What is forbidden?** Jesus says, 'Be not solicitous for your life' (Matthew 6:25, Douay-Rheims). Many anxious Christians read this as one more thing to feel guilty about. Aquinas shows that it isn't a ban on planning or on having a feeling.
+
+**Solicitude** (from the Latin for being stirred up) is earnest effort to obtain something. It is good when it is directed well: prudence *includes* foresight. It goes wrong in three ways (ST II-II q.55 a.6):
+
+- by its **object**, when we make temporal things our final goal;
+- by its **measure**, when care for them pulls us away from spiritual goods;
+- by **needless fear**, as though God would fail those who do what they ought.
+
+**And by its timing.** Each season has its own care, he says: the harvest in summer, the vintage in autumn. To fret over the vintage in summer is 'needlessly forestalling the solicitude belonging to a future time' (ST II-II q.55 a.7). 'Sufficient for the day is the evil thereof.' *Worry time* is a clinical version of the same advice.
+
+**Providence.** The Christian answer to 'what if?' isn't 'it won't happen'. It is 'whatever happens, God will be there, and will give what is needed *then*'. We aren't given today the grace for imagined troubles, only for real ones. The Catechism says that Jesus isn't inviting us to idleness but wants to free us from 'nagging worry and preoccupation' (CCC 2830).
+
+**Hope is the opposite of worry.** As a passion, hope reaches for a good that is hard but possible (ST I-II q.40 a.1). As a theological virtue, it leans on God's help (ST II-II q.17 a.1). Both can live alongside a pounding heart.
+
+**A pastoral warning.** An anxiety *disorder* isn't a lack of trust in God. Telling a person with panic to 'just have faith' adds guilt to fear. Better to say: 'This is an illness, it is treatable, and God is not ashamed of you.'`,
+ terms:[["Solicitude","Earnest care about obtaining or keeping something; good or bad by its object, measure and time."],["Providence","God's wise care, leading all things to their end (CCC 302)."],["Hope (virtue)","Trusting desire for eternal life, leaning on God's help."],["Presumption","A false hope that expects God's help without conversion, or success without God."]],
+ read:"ST II-II q.55 a.6–7; ST I-II q.42 a.5; ST II-II q.17 a.1; CCC 302–305, 2830"},
+terms:[["Catastrophic misinterpretation","Reading normal bodily sensations as signs of disaster."],["Self-focused attention","Monitoring oneself instead of the situation; central in social anxiety."],["Intolerance of uncertainty","Finding the merely possible unbearable; central in GAD."],["Applied tension","Tensing muscles to prevent fainting in blood-injury phobia."],["Stepped care","Starting with the least intensive effective treatment and stepping up as needed."],["Tolerance","Needing more of a drug for the same effect."],["Discontinuation symptoms","Effects of stopping or reducing a medicine, especially suddenly."],["Worry time","A fixed daily period to which worries are postponed."],["Network meta-analysis","A synthesis comparing many treatments using direct and indirect evidence."]],
+sources:`Carpenter, J.K. et al. (2018) Cognitive behavioral therapy for anxiety and related disorders. *Depression and Anxiety*, 35(6), 502–514. doi:10.1002/da.22728.
+
+Henssler, J. et al. (2024) Incidence of antidepressant discontinuation symptoms. *The Lancet Psychiatry*, 11(7), 526–535. doi:10.1016/S2215-0366(24)00133-0.
+
+James, A.C. et al. (2020) Cognitive behavioural therapy for anxiety disorders in children and adolescents. *Cochrane Database of Systematic Reviews*, 11, CD013162. doi:10.1002/14651858.CD013162.pub2.
+
+Mayo-Wilson, E. et al. (2014) Psychological and pharmacological interventions for social anxiety disorder in adults. *The Lancet Psychiatry*, 1(5), 368–376. doi:10.1016/S2215-0366(14)70329-3.
+
+National Institute for Health and Care Excellence (2011, updated) *Generalised anxiety disorder and panic disorder in adults* (CG113).
+
+Papola, D. et al. (2024) Psychotherapies for generalized anxiety disorder in adults. *JAMA Psychiatry*, 81(3), 250–259. doi:10.1001/jamapsychiatry.2023.3971.
+
+Seedat, S. et al. (2009) Mental health service use among South Africans for mood, anxiety and substance use disorders. *South African Medical Journal*, 99(5 Pt 2), 346–352.
+
+Slee, A. et al. (2019) Pharmacological treatments for generalised anxiety disorder. *The Lancet*, 393(10173), 768–777. doi:10.1016/S0140-6736(18)31793-8.`,
+mem:{keys:[["Panic / social / GAD","Misread body / inward attention / worry as false protection"],["Ask first","An effect size against what? Placebo-controlled CBT: g = 0.56"],["Aquinas on worry","Each time has its own care; don't forestall tomorrow's (II-II q.55 a.7)"]],
+ cards:[["What keeps panic disorder going, according to Clark?","Catastrophic misinterpretation of bodily sensations, which raises anxiety and so produces more sensations."],["Why are benzodiazepines a poor long-term treatment?","Tolerance, dependence and accidents; and they can act as a safety behaviour that blocks learning."],["How can you tell when a religious practice has become a safety behaviour?","By its function: it lowers anxiety briefly and must be repeated, rather than opening the person to God and life."],["In what three ways does solicitude go wrong, according to Aquinas?","By its object, by its measure, and by needless fear; and also by its timing."]]}});
+
+L({id:"dep-treat", title:"Treating depression", refs:"Cuijpers et al. (2020, 2023) · Cipriani et al. (2018) · NICE NG222 · ST I-II q.38; I q.1 a.8", mins:24,
+outcomes:["Match treatment to the severity of depression and the person's preference","Summarise the evidence for therapy, medication, their combination, exercise and diet","Explain relapse prevention and treatment-resistant depression","Discuss treatment of adolescents and safety when starting medication","Evaluate task-sharing in Africa, including trials that failed","Explain how grace, sacrament and treatment work together"],
+sections:[
+ {h:"Choosing a treatment", body:`Several treatments work for depression, and on average they work about equally well. So the right question is rarely 'Which is best?' but 'Which will *this* person accept, afford and stay with, at *this* severity?'
+
+- **Less severe depression.** NICE (NG222, 2022) advises starting with guided self-help or a psychological treatment (group or individual CBT or behavioural activation, group exercise, mindfulness, interpersonal therapy, counselling, short-term psychodynamic therapy). Antidepressants shouldn't be the *routine* first step unless the person prefers them.
+- **More severe depression.** Offer CBT with an antidepressant, or either alone, or another of the established therapies.
+- **With psychotic symptoms, high suicide risk, or not eating or drinking.** Urgent specialist care. **Electroconvulsive therapy** (ECT), given under anaesthetic, remains one of the most effective treatments for severe, life-threatening depression. Its image comes from films, though it can cause memory loss, which must be discussed.
+
+Before any treatment, check for **bipolar disorder** (antidepressants alone may be unsafe), thyroid disease, anaemia, substance use and medicines that lower mood.`},
+ {h:"What the trials show", kind:"ev", body:`- **Psychotherapy.** CBT against controls: g = 0.79 in 409 trials. Behavioural activation, interpersonal and short-term psychodynamic therapy do about as well.
+- **Antidepressants.** All 21 drugs studied beat placebo in 522 trials with 116,477 participants (odds ratios for response from 1.37 to 2.13) (Cipriani et al., 2018). The average difference is modest, because placebo response is large, and most trials lasted about eight weeks.
+- **Therapy v. medication.** No difference in the short term (RR 0.99). **Combining** them beat therapy alone (RR 1.27) and medication alone (RR 1.25) in 101 studies with 11,910 patients. People were also less likely to drop out of therapy, alone or combined, than out of medication (Cuijpers et al., 2020).
+- **Exercise.** In 218 trials (14,170 participants) walking or jogging (g = −0.62), yoga (−0.55) and strength training (−0.49) helped, more so at higher intensity. Only one trial was at low risk of bias (Noetel et al., 2024).
+- **Diet.** In the small SMILES trial (N = 67), dietary support led to more remission than social support (32.3% v. 8.0%) (Jacka et al., 2017). It is promising, not settled.`},
+ {h:"Medication in practice", kind:"cl", body:`**SSRIs** are the usual first choice because they are safer and better tolerated than older drugs. Things every student should know:
+
+- They take **two to six weeks**. Side effects come first, benefits later, so people stop too soon.
+- **The first weeks need watching.** In 372 trials (99,231 adults), antidepressants raised suicidal behaviour in people under 25 (OR 2.30), had no clear effect from 25 to 64, and lowered it over 65 (Stone et al., 2009). So young people need closer follow-up, not silence.
+- After recovery, continue for **at least six months**; longer after several episodes.
+- **Stop slowly**, with the prescriber. Discontinuation symptoms affect roughly one in six or seven beyond the placebo rate, and are severe in about 3% (Henssler et al., 2024).
+- **Don't promise that depression is 'a chemical imbalance'**. The drugs help, but an umbrella review found no consistent evidence that low serotonin *causes* depression (Moncrieff et al., 2023). Critics of that review say serotonin may still matter in some people. **Contested.**
+
+**Adolescents.** Fluoxetine, alone or with CBT, has the best evidence among medicines in this age group, though confidence in most comparisons is low (Zhou et al., 2020).`},
+ {h:"Staying well", body:`Depression tends to return, and each episode makes the next more likely. **Relapse prevention** is therefore part of treatment:
+
+- continue medication for the agreed time;
+- **mindfulness-based cognitive therapy** for people with recurrent depression (relapse hazard ratio 0.69);
+- CBT's effects tend to last longer than those of drugs that have been stopped;
+- a written plan: my early signs, what helps, whom I'll call.
+
+**Treatment-resistant depression** usually means no adequate response to two antidepressants at a proper dose and duration. Before accepting the label, check the diagnosis, whether the medicine is actually being taken, alcohol, thyroid function, trauma, and whether the person's *life* is what is resistant.`},
+ {h:"Africa: a success, and a failure worth studying", kind:"ev", body:`**The Friendship Bench.** In Harare, Zimbabwe, trained and supervised lay health workers, many of them older women, offered six sessions of **problem-solving therapy** on benches outside clinics. In a trial of 573 people, at six months 13.7% still had depressive symptoms, against 49.9% in the control group (Chibanda et al., 2016).
+
+**Khayelitsha.** In Cape Town 425 pregnant women with depression were randomised to six sessions with community health workers or to routine care with phone calls. There was **no difference** in response three months after the birth (Lund et al., 2020).
+
+Why might it work in one place and not another? The authors ask us to reflect rather than to give up. Consider: how much training and supervision did the workers have? Was the help wanted, or offered after screening? Did phone calls help the control group? Can six sessions touch hunger, violence and abandonment? A careful trial that finds nothing teaches more than ten careless ones that find something.
+
+**The need.** Only about 7% of uninsured South Africans who needed mental health care got public outpatient care in 2016/17, and 86% of spending went to inpatient care (Docrat et al., 2019).`},
+ {h:"The Thomistic lens", kind:"th", body:`Asked how sorrow is relieved, Aquinas gives five remedies in five articles: pleasure, tears, the sympathy of friends, the contemplation of truth, and sleep and baths (ST I-II q.38). Read them beside a modern care plan and the likeness is striking: behavioural activation, emotional expression, the alliance and social support, meaning, and care of the body. He doesn't rank the spiritual above the bodily and dismiss the rest. Sorrow is a passion of a being who is *body and soul*, so help may enter by either door.`}
+],
+theo:{h:"Grace does not replace nature", body:`**The principle.** 'Grace does not destroy nature but perfects it' (ST I q.1 a.8 ad 2). God doesn't usually heal *around* the created order. He made sleep, friendship, medicine and reason, and works through them. To refuse treatment 'because God will heal me' isn't stronger faith. It refuses the gift because of its wrapping.
+
+**Elijah under the broom tree** (1 Kings 19; 3 Kings in older Catholic Bibles). After his greatest triumph the prophet runs away, sits down and asks to die. What does God do? He doesn't rebuke him. He lets him **sleep**. He sends an angel with **food**, twice, saying in effect, 'the journey is too much for you'. Only later, after rest, comes a **question** ('What are you doing here?'), a still, small voice, a **task**, and a **companion**, Elisha. It is a care plan, in the right order.
+
+**What the sacraments give**
+
+- The **Eucharist** is communion with Christ whether or not one *feels* anything. In depression, feeling is what is ill. Faith then lives as fidelity, not as warmth.
+- **Penance** forgives real sins. Depression manufactures false guilt, which no absolution can settle because nothing is there to absolve. A wise confessor will notice, and gently say so.
+- **Anointing of the Sick** is for the seriously ill. Its first grace is 'strengthening, peace and courage' (CCC 1520). Serious mental illness can be serious illness; ask a priest.
+
+None of these is a treatment competing with treatment. The Church receives from Christ the charge to heal the sick, and carries it out *both* by caring for them and by praying for them (CCC 1509).
+
+**Is despair a sin?** Theological **despair** is a choice: refusing to hope for God's mercy (CCC 2091). **Hopelessness** in depression is a symptom. The same words, 'there's no hope for me', can express either. In a depressed person assume the symptom, stay close, ask about safety, and lend your hope until theirs returns. If someone speaks of ending their life, take it seriously and get help the same day.`,
+ terms:[["Grace perfects nature","God's gift heals and raises what he created, and doesn't bypass it."],["Anointing of the Sick","The sacrament that strengthens those who are seriously ill."],["Despair (sin)","The will's refusal to hope for God's mercy."],["Desolation","In Ignatius's sense, a felt loss of faith, hope and love; it may or may not go with illness."]],
+ read:"ST I-II q.38 a.1–5; ST I q.1 a.8; CCC 1499–1523, 2091"},
+terms:[["Response","Usually a fall of at least half in symptom score."],["Remission","Few or no remaining symptoms."],["Relapse and recurrence","Return of the same episode, or a new one after recovery."],["SSRI","Selective serotonin reuptake inhibitor, a common class of antidepressant."],["Number needed to treat","How many people must be treated for one extra to benefit."],["Electroconvulsive therapy","A brief, controlled seizure under anaesthetic for severe depression."],["Treatment-resistant depression","Inadequate response to two proper antidepressant trials."],["Problem-solving therapy","Brief structured help to define problems and work through solutions."],["Treatment gap","The proportion of people who need care and don't receive it."],["Null result","A finding of no reliable difference; informative when the study is sound."]],
+sources:`Chibanda, D. et al. (2016) Effect of a primary care-based psychological intervention... in Zimbabwe. *JAMA*, 316(24), 2618–2626. doi:10.1001/jama.2016.19102.
+
+Cipriani, A. et al. (2018) Comparative efficacy and acceptability of 21 antidepressant drugs. *The Lancet*, 391(10128), 1357–1366. doi:10.1016/S0140-6736(17)32802-7.
+
+Cuijpers, P. et al. (2020) A network meta-analysis of the effects of psychotherapies, pharmacotherapies and their combination. *World Psychiatry*, 19(1), 92–107. doi:10.1002/wps.20701.
+
+Docrat, S. et al. (2019) Mental health system costs, resources and constraints in South Africa. *Health Policy and Planning*, 34(9), 706–719. doi:10.1093/heapol/czz085.
+
+Henssler, J. et al. (2024) *The Lancet Psychiatry*, 11(7), 526–535. doi:10.1016/S2215-0366(24)00133-0.
+
+Jacka, F.N. et al. (2017) The 'SMILES' trial. *BMC Medicine*, 15, 23. doi:10.1186/s12916-017-0791-y.
+
+Lund, C. et al. (2020) Task-sharing of psychological treatment for antenatal depression in Khayelitsha. *Behaviour Research and Therapy*, 130, 103466. doi:10.1016/j.brat.2019.103466.
+
+National Institute for Health and Care Excellence (2022) *Depression in adults* (NG222).
+
+Moncrieff, J. et al. (2023) The serotonin theory of depression: a systematic umbrella review of the evidence. *Molecular Psychiatry*, 28(8), 3243–3256. doi:10.1038/s41380-022-01661-0.
+
+Noetel, M. et al. (2024) Effect of exercise for depression. *BMJ*, 384, e075847. doi:10.1136/bmj-2023-075847.
+
+Stone, M. et al. (2009) Risk of suicidality in clinical trials of antidepressants in adults. *BMJ*, 339, b2880. doi:10.1136/bmj.b2880.
+
+Zhou, X. et al. (2020) Comparative efficacy and acceptability of antidepressants, psychotherapies, and their combination... in children and adolescents. *The Lancet Psychiatry*, 7(7), 581–601. doi:10.1016/S2215-0366(20)30137-1.`,
+mem:{keys:[["Combination","Therapy plus medication beats either alone (RR about 1.25)"],["Two African trials","Friendship Bench 13.7% v. 49.9%; Khayelitsha no difference"],["Elijah","Sleep, food, a question, a task, a companion, in that order"]],
+ cards:[["How do therapy and medication compare for depression?","Equal in the short term (RR 0.99); combining them is better than either alone."],["Why are the first weeks of an antidepressant monitored closely in young people?","Trials show more suicidal behaviour on antidepressants in people under 25 (OR 2.30; Stone et al., 2009)."],["What can be learned from the Khayelitsha trial?","Task-sharing doesn't automatically work; training, need, comparison care and living conditions all matter."],["How does theological despair differ from depressive hopelessness?","Despair is the will's refusal to hope in God's mercy; hopelessness in depression is a symptom."]]}});
+
+L({id:"ptsd-treat", title:"Treating trauma and PTSD", refs:"Cusack et al. (2016) · Rose et al. (2002) · Rossouw et al. (2018) · ST II-II q.108 a.1; q.123 a.6", mins:23,
+outcomes:["Explain what helps in the first days after trauma, and what doesn't","Describe prolonged exposure, cognitive processing therapy and Ehlers and Clark's cognitive therapy","Compare the evidence for psychological treatments and medication","Discuss phased treatment and complex PTSD as a contested issue","Apply safety, consent and reporting duties in South Africa","Explain the Christian meaning of forgiveness and its relation to justice"],
+sections:[
+ {h:"The first days", body:`Most people who live through a terrible event recover without treatment. So the first task is not therapy.
+
+**Don't debrief everyone.** Single-session **psychological debriefing**, making people retell the event soon afterwards, seemed obviously helpful. Trials showed it didn't prevent PTSD, and in one trial more people had PTSD a year later (OR 2.88) (Rose et al., 2002). It may interfere with natural recovery, or press on a wound that needs quiet.
+
+**Do offer psychological first aid**, a humane and practical approach endorsed by the WHO. Its three verbs are **look, listen, link**:
+
+- look for safety and urgent needs;
+- listen, without pressing for the story;
+- link to family, information and services.
+
+**After about a month**, if symptoms are severe or not settling, offer trauma-focused therapy. After sexual assault, *medical* care is urgent: HIV prevention must begin within 72 hours, and injuries and evidence can be attended to at a Thuthuzela Care Centre whether or not the person decides to lay a charge.`},
+ {h:"Three trauma-focused therapies", body:`**Prolonged exposure** (Edna Foa). Avoidance keeps the memory raw. The client tells the memory aloud, in the present tense, again and again, records it and listens to it at home, and gradually returns to safe situations they've been avoiding. The memory becomes a story with an end.
+
+**Cognitive processing therapy** (Patricia Resick), developed with rape survivors. Trauma leaves **stuck points**: 'It was my fault', 'No one can be trusted'. Some people bend the event to fit old beliefs (**assimilation**: 'Good things happen to good people, so I must have deserved it'). Others change all their beliefs to fit the event (**over-accommodation**: 'Nowhere is safe'). Twelve sessions work through safety, trust, power, esteem and intimacy.
+
+**Cognitive therapy for PTSD** (Anke Ehlers and David Clark, 2000). PTSD persists when the person processes the past as a **current threat**. The memory is poorly placed in time, its meaning is catastrophic, and safety behaviours block change. Treatment **updates** the worst moments: while recalling 'I'm going to die', the client brings in what they know now, 'I lived; I'm at my sister's; that was years ago.'
+
+**EMDR** has its own lesson. **Narrative exposure therapy** was designed for survivors of repeated trauma, such as refugees. The person lays out their whole life as a line, with stones for the terrible events and flowers for the good ones.`},
+ {h:"The evidence", kind:"ev", body:`- A review of 64 trials found large effects for several of these, with high strength of evidence for exposure therapy, moderate for cognitive processing therapy and cognitive therapy, and low to moderate for EMDR and narrative exposure. Fewer than four people needed treatment for one more to lose the diagnosis (Cusack et al., 2016).
+- **Medication** helps less. SSRIs beat placebo, but the effect was small (SMD −0.28) (Hoskins et al., 2021). It is useful when therapy isn't available, isn't wanted, or when depression is severe.
+- **It still fails many.** Only about two-thirds of patients respond adequately to trauma-focused CBT, and most people with PTSD never get it, above all in poorer countries (Bryant, 2019).
+- **Adolescents and non-specialists.** In a community trial in the United States, 61 girls with PTSD after sexual abuse did better with prolonged exposure than with supportive counselling, though their counsellors were new to the method (Foa et al., 2013). In South Africa, nurses obtained the same result with 63 adolescents (d = 1.22) (Rossouw et al., 2018).`},
+ {h:"Complex trauma: stabilise first?", body:`ICD-11 recognises **complex PTSD**: the core symptoms of PTSD plus lasting trouble with emotion, self-worth and relationships, usually after repeated trauma from which escape was hard, such as childhood abuse, captivity or domestic violence.
+
+Many clinicians use **phased treatment**, following Judith Herman: **safety and stabilisation**, then **remembrance and mourning**, then **reconnection**. Others argue that long stabilisation delays what works, and that most people can begin trauma-focused therapy without it. **Contested.** Both sides agree about two things. Nobody should be pushed into memory work while in danger or without support. And nobody should be *denied* it because a therapist finds the story hard to hear.`},
+ {h:"Working in South Africa", kind:"cl", body:`- **Is it over?** Much trauma here is **continuous**. A child who hears gunfire every weekend doesn't have a *post*-traumatic problem yet. Vigilance may be sensible. Work first on real safety, then on what the fear has spread to beyond the danger.
+- **Know the law.** Reasonable belief that a child is being abused must be reported (Children's Act 38 of 2005, s 110). Knowledge of a sexual offence against a child must be reported to the police (Act 32 of 2007, s 54). Tell clients about these limits *before* they confide.
+- **Know the doors.** Thuthuzela Care Centres, Rape Crisis, Lifeline, FAMSA, SADAG, and the social worker at the clinic.
+- **Look after yourself.** **Vicarious trauma** is the slow change that comes from hearing terrible things. Supervision, limits on caseload, prayer, friends and rest are professional duties, not luxuries.`},
+ {h:"The Thomistic lens", kind:"th", body:`Aquinas says that 'a hurtful thing hurts yet more if we keep it shut up, because the soul is more intent on it', while speech and tears let the soul's attention spread outward (ST I-II q.38 a.2). This is his reason why weeping relieves sorrow, and it also explains why telling the story, to someone safe, at the right time, helps. And to go back, freely, to what one has fled, for the sake of life, is **endurance**, the chief act of fortitude (ST II-II q.123 a.6). Survivors who do this aren't weak people being repaired. They are practising courage.`}
+],
+theo:{h:"Forgiveness without pretending", body:`Few Christian words have been used more carelessly with survivors than *forgiveness*. Precision protects people.
+
+**What forgiveness is not**
+
+- *Not excusing*: 'He couldn't help it.' If it can be excused, there's nothing to forgive.
+- *Not forgetting*. The Catechism is frank: 'It is not in our power not to feel or to forget an offense' (CCC 2843).
+- *Not trusting again*. Trust must be earned.
+- *Not reconciliation*. That takes two, and needs truth, repentance and safety.
+- *Not dropping the charge*.
+
+**What it is.** An act of the will, helped by grace, that gives up hatred and the wish for the offender's ruin, and wills even that person's true good, which includes repentance and may include prison. Feelings follow slowly or not at all. The heart that offers itself to the Holy Spirit can turn 'injury into compassion' (CCC 2843).
+
+**Justice isn't revenge.** Aquinas asks whether punishing wrongdoers can be virtuous. It depends on the intention. To take pleasure in the other's suffering is hatred, and forbidden. To seek the offender's amendment, the safety of others and the upholding of justice can be right (ST II-II q.108 a.1). So a survivor may forgive *and* testify in court. The two aren't opposed. Both refuse to call evil good.
+
+**When?** Not on demand, and never as a condition of care. Christ asks for it, and gives what he asks for. A person may honestly pray for now, 'Lord, I am not able to forgive; you do it in me,' and that is already a beginning.
+
+**Lament comes first.** A third of the Psalms are complaints: 'Why, O Lord, hast thou retired afar off?' Scripture gives sufferers words for anger *to* God. Christ prayed one on the cross. Telling God the truth isn't a failure of faith. It is faith, still speaking.
+
+**And false guilt.** Survivors often feel guilty for having survived, frozen or not told. Where there was no free consent there was no sin. St Augustine said this plainly of women raped in the sack of Rome: purity is a virtue of the will, and another's lust cannot take it away.`,
+ terms:[["Forgiveness","Giving up hatred and willing the offender's true good; an act of the will aided by grace."],["Reconciliation","The restoring of a relationship; requires truth and change on the offender's side."],["Vindication","Just punishment sought for amendment, protection and justice (ST II-II q.108)."],["Lament","Prayer that brings complaint and grief before God."]],
+ read:"ST II-II q.108 a.1; ST I-II q.38 a.2; CCC 2839–2845; Psalms 12, 21 and 87 (Douay numbering); Augustine, City of God I.16–19"},
+terms:[["Psychological first aid","Humane early support: look, listen, link."],["Debriefing","A single early session retelling the trauma; not recommended."],["Stuck points","Beliefs that block recovery in cognitive processing therapy."],["Assimilation / over-accommodation","Bending the event to fit beliefs, or beliefs to fit the event."],["Sense of current threat","Ehlers and Clark's core of persistent PTSD."],["Complex PTSD","PTSD plus lasting disturbance in emotion, self-concept and relationships (ICD-11)."],["Phased treatment","Safety, then memory work, then reconnection (Herman)."],["Continuous traumatic stress","Living under ongoing, realistic threat."],["Vicarious trauma","Lasting change in helpers from exposure to others' trauma."]],
+sources:`Bryant, R.A. (2019) Post-traumatic stress disorder: a state-of-the-art review. *World Psychiatry*, 18(3), 259–269. doi:10.1002/wps.20656.
+
+Cusack, K. et al. (2016) Psychological treatments for adults with posttraumatic stress disorder. *Clinical Psychology Review*, 43, 128–141. doi:10.1016/j.cpr.2015.10.003.
+
+Ehlers, A. & Clark, D.M. (2000) A cognitive model of posttraumatic stress disorder. *Behaviour Research and Therapy*, 38(4), 319–345. doi:10.1016/S0005-7967(99)00123-0.
+
+Foa, E.B. et al. (2013) Prolonged exposure vs supportive counseling for sexual abuse-related PTSD in adolescent girls. *JAMA*, 310(24), 2650–2657. doi:10.1001/jama.2013.282829.
+
+Hoskins, M.D. et al. (2021) Pharmacological therapy for post-traumatic stress disorder. *European Journal of Psychotraumatology*, 12(1), 1802920. doi:10.1080/20008198.2020.1802920.
+
+Rose, S. et al. (2002) *Cochrane Database of Systematic Reviews*, 2, CD000560. doi:10.1002/14651858.CD000560.
+
+Rossouw, J. et al. (2018) *British Journal of Psychiatry*, 213(4), 587–594. doi:10.1192/bjp.2018.130.
+
+World Health Organization (2011) *Psychological First Aid: Guide for Field Workers*. Geneva: WHO.`,
+mem:{keys:[["Early help","Look, listen, link; don't debrief"],["Three therapies","Prolonged exposure (avoidance), CPT (stuck points), CT-PTSD (current threat)"],["Forgiveness","Gives up hatred; doesn't excuse, forget, trust or drop justice"]],
+ cards:[["Why is single-session debriefing not recommended?","It didn't prevent PTSD, and one trial found more PTSD at one year (OR 2.88)."],["What is a 'stuck point' in cognitive processing therapy?","A trauma-related belief, such as 'it was my fault', that blocks recovery."],["What keeps PTSD going, according to Ehlers and Clark?","A sense of current threat, from a poorly contextualised memory, catastrophic meanings and safety behaviours."],["Can a Christian survivor forgive and still press charges?","Yes. Forgiveness gives up hatred; justice may seek amendment, protection and right order (ST II-II q.108 a.1)."]]}});
+
+L({id:"bp-treat", title:"Treating bipolar disorder", refs:"Cipriani et al. (2011, 2013) · BALANCE (2010) · Miklowitz et al. (2021) · ST I-II q.77 a.7", mins:21,
+outcomes:["Distinguish treatment of acute mania, bipolar depression and maintenance","Explain the role and monitoring of lithium and the problem with antidepressants","Describe psychoeducation, family-focused therapy and interpersonal and social rhythm therapy","Draw up an early-warning and relapse plan","Explain responsibility in mania and the discernment of extraordinary religious experience"],
+sections:[
+ {h:"Three phases, three aims", body:`Treating bipolar disorder means treating a *course*, not only an episode.
+
+- **Acute mania**: bring the person down safely. This often needs hospital care, sometimes without the person's consent under the **Mental Health Care Act 17 of 2002**, because insight is lost and danger is real.
+- **Bipolar depression**: where people spend most of their ill time, and where most suicides happen. It is the hardest phase to treat.
+- **Maintenance**: preventing the next episode. This is the work of years.
+
+**Medication is the foundation.** Unlike in mild depression or many anxiety disorders, psychotherapy alone isn't an adequate treatment for bipolar I disorder. It is an *addition*, and a valuable one.`},
+ {h:"What the medicines do", kind:"ev", body:`- **Mania.** In a comparison of many drugs, antipsychotics such as haloperidol (SMD −0.56), risperidone and olanzapine worked best and fastest; lithium (−0.37) and valproate (−0.20) also beat placebo (Cipriani et al., 2011).
+- **Prevention.** The **BALANCE** trial followed 330 people with bipolar I disorder. New episodes occurred in 54% on lithium plus valproate, 59% on lithium, and 69% on valproate alone (Geddes et al., 2010). Lithium, alone or combined, beat valproate alone.
+- **Suicide.** Lithium has a benefit no other drug has shown so clearly. In 48 trials (6,674 participants) it reduced suicide compared with placebo (OR 0.13; 95% CI 0.03–0.66) and death from any cause (OR 0.38) (Cipriani et al., 2013). The number of events was small, so the exact size is uncertain.
+- **Antidepressants.** In a trial with 366 people with bipolar depression, adding an antidepressant to a mood stabiliser didn't help: durable recovery was 23.5% with it and 27.3% with placebo (Sachs et al., 2007). An antidepressant *without* a mood stabiliser may also trigger mania.
+
+**Lithium needs respect.** The gap between a helpful and a harmful level is narrow. It needs regular blood tests for level, kidney and thyroid function. Dehydration, vomiting, some painkillers (such as ibuprofen) and some blood-pressure drugs can raise it dangerously. **Valproate** shouldn't be used in women who could become pregnant unless nothing else works, because of serious risks to the unborn child.`},
+ {h:"What therapy adds", kind:"ev", body:`In 39 trials (3,863 participants), manual-based therapy added to medication was linked with fewer recurrences (OR 0.56). Psychoeducation with skills practice worked best in *family or group* form (Miklowitz et al., 2021). In the American STEP-BD trial, 293 people with bipolar depression had either intensive therapy for nine months or a three-session control. More recovered with intensive therapy (64.4% v. 51.5%), and sooner. The three therapies compared did equally well (Miklowitz et al., 2007).
+
+- **Group psychoeducation.** In Barcelona, 21 sessions gave benefits that were still visible *five years* later: 3.86 recurrences on average against 8.37, and 154 days acutely ill against 586 (Colom et al., 2009).
+- **Family-focused therapy** (Miklowitz): education, communication and problem-solving, with the family as allies.
+- **Interpersonal and social rhythm therapy** (Ellen Frank): bipolar disorder is partly a disorder of **rhythm**. Events that disturb daily routines (travel, exams, a new baby) disturb body clocks, and may set off an episode. The client records when they wake, eat, meet people and sleep, and steadies those times.
+- **CBT**: for depressive symptoms, unhelpful beliefs about medication, and all-or-nothing striving.`},
+ {h:"Living well: a practical plan", kind:"pr", body:`**An early-warning list**, made when well and shared with someone trusted:
+
+- *Going up*: sleeping less without being tired, fast talk, new projects, spending, irritability, 'I've never felt so clear'.
+- *Going down*: sleeping more, cancelling, slow thinking, guilt, early waking.
+
+**A plan for each**: 'If I sleep under five hours two nights running, I'll phone my doctor, hand my card to my sister and cancel the weekend.' It is an agreement with one's future self, written in calm for use in storm.
+
+**The basics**: the same waking time every day, seven days a week; no all-night study; caution with alcohol and cannabis; medicine when *well*, which is when people stop it.
+
+**Why do people stop?** Side effects, and also grief. They miss the highs, the energy and the self they were. A good clinician doesn't scold. Ask: 'What does the medicine take from you? What does the illness take?'`},
+ {h:"In the clinic", kind:"cl", body:`- **Screen every depressed person for past highs**, and ask a relative as well. Hypomania is rarely reported as a problem.
+- **Assess suicide risk** at every contact, especially in mixed states, after discharge from hospital, and when insight returns and the person sees what was lost.
+- **Physical health**: weight, blood pressure, glucose. People with bipolar disorder die younger, and mostly from ordinary diseases.
+- **Hope with honesty.** This is usually a lifelong condition, and many people with it study, marry, lead and create.`},
+ {h:"The Thomistic lens", kind:"th", body:`Why should *times of waking and eating* affect the mind? For a dualist it's a puzzle. For Aquinas it isn't. The passions belong to the composite of soul and body, and their movement 'depends not only on the appetitive power, but also on the disposition of the body' (ST I-II q.17 a.7). A steady body steadies feeling. The monastic day, with its fixed hours, was built on the same insight. And a relapse plan is a work of **prudence**, which provides now for what one can't trust oneself to see later.`}
+],
+theo:{h:"Mania, responsibility and the voice of God", body:`**'I did terrible things when I was ill. Am I guilty?'** People recovering from mania ask this with real anguish: the debts, the affair, the words said. Aquinas gives a clear answer. If a passion is 'so strong as to take away the use of reason altogether', and its cause wasn't voluntary but natural, 'if anyone through sickness or some such cause fall into such a passion as deprives him of the use of reason, his act is rendered wholly involuntary, and he is entirely excused from sin' (ST I-II q.77 a.7).
+
+Three distinctions make this usable.
+
+- **Degrees.** Reason may be clouded, not lost. Then responsibility is lessened, not absent. The Catechism agrees that psychological factors can diminish or even nullify it (CCC 1735).
+- **Causes.** If someone, while well and understanding the risk, freely threw away treatment, some responsibility may attach to *that* choice. But illness itself undermines the judgement that treatment is needed, so be slow to say it.
+- **Repair.** Even where there is no sin there can be harm, and it is right to apologise and repay what one can. That is justice and love, not guilt.
+
+**'God spoke to me.'** In mania people often feel chosen, commissioned or flooded with meaning. How can one tell illness from grace? The Church has always been slow to accept extraordinary claims. 'Prove all things; hold fast that which is good' (1 Thess 5:21). Aquinas adds that sound judgement needs the senses in good order (ST I q.84 a.8). Useful questions are:
+
+- **Sleep and speech**: did the message come with three nights awake and racing thoughts?
+- **Content**: does it make the person humbler and more loving, or uniquely important?
+- **Obedience**: is the person willing to wait, and to be tested by others? Real mystics were. St Teresa of Ávila told her sisters to consider bodily causes and temperament first.
+- **Fruits over time**: charity, joy, peace, patience (Gal 5:22); or debts, quarrels and exhaustion?
+
+**Don't mock.** A person may have a manic episode *and* a genuine faith. When well, the faith remains, and it often turns out quieter and stronger. Treat the illness, and honour the person's search for God.`,
+ terms:[["Voluntary in its cause","An act not free in itself but arising from an earlier free choice."],["Discernment of spirits","Judging whether an inner movement comes from God, oneself or evil."],["Fruits of the Spirit","The signs of the Spirit's work (Gal 5:22–23; CCC 1832)."],["Reparation","Making good the harm one has done, even when one wasn't fully responsible."]],
+ read:"ST I-II q.77 a.7; ST I-II q.17 a.7; ST I q.84 a.8; CCC 1734–1737, 1832"},
+terms:[["Mood stabiliser","A medicine that prevents mood episodes; lithium is the classic example."],["Maintenance treatment","Long-term treatment to prevent recurrence."],["Therapeutic window","The range between an effective and a harmful drug level."],["Affective switch","A change from depression into mania or hypomania."],["Psychoeducation","Structured teaching about an illness and how to live with it."],["Social rhythm therapy","Steadying daily routines to protect body clocks and mood."],["Prodrome","Early signs that an episode is starting."],["Mixed features","Manic and depressive symptoms together; a high-risk state."],["Insight","Awareness that one is ill; often lost in mania."]],
+sources:`Cipriani, A. et al. (2011) Comparative efficacy and acceptability of antimanic drugs in acute mania. *The Lancet*, 378(9799), 1306–1315. doi:10.1016/S0140-6736(11)60873-8.
+
+Cipriani, A. et al. (2013) Lithium in the prevention of suicide in mood disorders. *BMJ*, 346, f3646. doi:10.1136/bmj.f3646.
+
+Colom, F. et al. (2009) Group psychoeducation for stabilised bipolar disorders: 5-year outcome. *British Journal of Psychiatry*, 194(3), 260–265. doi:10.1192/bjp.bp.107.040485.
+
+Geddes, J.R. et al. (2010) Lithium plus valproate combination therapy versus monotherapy (BALANCE). *The Lancet*, 375(9712), 385–395. doi:10.1016/S0140-6736(09)61828-6.
+
+Miklowitz, D.J. et al. (2007) Psychosocial treatments for bipolar depression. *Archives of General Psychiatry*, 64(4), 419–426. doi:10.1001/archpsyc.64.4.419.
+
+Miklowitz, D.J. et al. (2021) Adjunctive psychotherapy for bipolar disorder. *JAMA Psychiatry*, 78(2), 141–150. doi:10.1001/jamapsychiatry.2020.2993.
+
+National Institute for Health and Care Excellence (2014, updated) *Bipolar disorder: assessment and management* (CG185).
+
+Sachs, G.S. et al. (2007) Effectiveness of adjunctive antidepressant treatment for bipolar depression. *New England Journal of Medicine*, 356(17), 1711–1722. doi:10.1056/NEJMoa064135.`,
+mem:{keys:[["Foundation","Medication, with therapy added; lithium also lowers suicide"],["Rhythm","Steady waking, meals and sleep protect mood"],["Responsibility","Acts done without use of reason through illness are excused (I-II q.77 a.7)"]],
+ cards:[["What did the BALANCE trial show?","Lithium, alone or with valproate, prevented relapse better than valproate alone in bipolar I disorder."],["Why avoid an antidepressant alone in bipolar disorder?","It may trigger mania, and even when added to a mood stabiliser it didn't improve recovery (Sachs et al., 2007)."],["What is the idea behind social rhythm therapy?","Disrupted routines disturb body clocks and can set off episodes, so steadying daily times protects mood."],["What does Aquinas say about acts done when illness removes the use of reason?","They are wholly involuntary, and the person is entirely excused from sin (ST I-II q.77 a.7)."]]}});
+
+L({id:"adhd-treat", title:"Treating ADHD", refs:"MTA (1999, 2009) · Cortese et al. (2018) · Daley et al. (2014) · NICE NG87 · ST I-II q.17 a.7; q.63 a.1", mins:22,
+outcomes:["Compare medication, behavioural treatment and their combination using the MTA study and its follow-ups","Summarise the benefits, harms and limits of ADHD medication","Describe parent training, classroom strategies and CBT for adults","Plan support for a student with ADHD in South Africa","Explain how Aquinas relates bodily disposition, habit and responsibility"],
+sections:[
+ {h:"The MTA study: a lesson in reading evidence", kind:"ev", body:`The **Multimodal Treatment Study of Children with ADHD** (MTA) is the most important trial in the field. In the 1990s, 579 children aged 7 to 9 were randomised for 14 months to carefully managed **medication**, intensive **behavioural treatment**, the **combination**, or ordinary **community care**.
+
+**At 14 months** (MTA Cooperative Group, 1999): for core ADHD symptoms, managed medication and the combination were better than behavioural treatment or community care. The combination didn't beat medication for core symptoms, but it had modest advantages for other things: aggression, anxiety, social skills, reading and relations with parents.
+
+**At 6 to 8 years** (Molina et al., 2009): the original groups no longer differed in nearly every analysis. Medication use had fallen by 62%. What predicted later functioning was the child's *early course*, whichever treatment they'd had. As a group they still did worse than classmates on 91% of measures.
+
+**Into adulthood** (Sibley et al., 2022): only 9.1% had *recovered* for good, and just 10.8% had stable, unchanging ADHD. Most (63.8%) moved in and out of remission.
+
+**What to conclude?** Not 'medication doesn't work'. It works *while it is taken*, like spectacles. And ADHD is a long-term condition that fluctuates, so care should be long-term and flexible too.`},
+ {h:"Medication", kind:"ev", body:`**Stimulants** (methylphenidate; amphetamines such as lisdexamfetamine) raise dopamine and noradrenaline activity in networks for attention and control. **Non-stimulants** (atomoxetine, guanfacine) are alternatives.
+
+- In 133 trials, at about 12 weeks, all the medicines studied beat placebo in children: amphetamines (SMD −1.02), methylphenidate (−0.78), atomoxetine (−0.56). Weighing benefit against tolerability, the authors preferred methylphenidate for children and amphetamines for adults (Cortese et al., 2018). These are among the largest drug effects in psychiatry.
+- **Common harms**: loss of appetite, trouble sleeping, raised pulse and blood pressure, irritability, slightly slower growth. Height, weight, pulse and blood pressure are monitored.
+- **Longer-term safety.** Among 148,578 people with ADHD in Sweden, starting medication was linked with lower mortality over two years (39 v. 48 per 10,000), mainly from *unnatural* causes such as accidents (Li et al., 2024). It is an observational study: it can't fully rule out that people who start treatment differ in other ways.
+- **Limits.** Most trials last about three months. Medication improves focus. It doesn't teach organisation, repair a friendship or fill three years of missed mathematics.
+
+**Misuse.** Stimulants are scheduled medicines. Giving them to a friend before exams is illegal and can be dangerous for someone with a heart condition or bipolar disorder.`},
+ {h:"Behavioural and psychological help", body:`**Parent training** teaches parents of young children to notice and reward what goes well, give short clear instructions, use consistent consequences and keep routines. For children under five it comes *before* medication (NICE NG87).
+
+**Does it reduce ADHD?** Here is a subtle finding. When ratings came from people who *knew* the child was being treated, ADHD symptoms improved (SMD 0.35). When raters were probably **blind**, that effect vanished. But better parenting (0.63) and fewer conduct problems (0.31) held up even under blinded rating (Daley et al., 2014). So behavioural help is worth having, for the right reasons.
+
+**In the classroom**: a seat near the teacher, one instruction at a time, tasks in short pieces with movement between, immediate feedback, a visible timetable, a daily report card home.
+
+**CBT for adults** teaches external systems: one calendar, one task list, breaking work down, managing distractions, and changing 'I'm lazy' into 'I need a system'. In 86 medicated adults with remaining symptoms, 67% responded to CBT against 33% to relaxation with support (Safren et al., 2010).`},
+ {h:"Strategies that work with the brain you have", kind:"pr", body:`- **Make time visible**: a clock you can see running down, and alarms named after the *action* ('stand up, shoes on').
+- **Shrink the start.** The hard part is beginning. Work for five minutes with permission to stop.
+- **If–then plans**: 'If I sit down at my desk, then I open the textbook before my laptop.'
+- **Body doubling**: work in the same room as someone else who is working.
+- **Externalise everything.** Working memory is the weak link, so use paper, whiteboards and reminders. Don't 'try to remember'.
+- **Protect sleep and exercise.** Both affect attention directly.
+- **Bring rewards close.** A distant deadline has no pull; a coffee after this paragraph does.`},
+ {h:"South African practice", kind:"cl", body:`- Medication is prescribed by doctors. Psychologists assess, teach skills, support families and link with schools. The South African Society of Psychiatrists has guidelines for adults, and they say frankly that many people in the public sector can't get the recommended medicines (Schoeman & Liebenberg, 2017).
+- **School support** runs through the policy on Screening, Identification, Assessment and Support (**SIAS**) and the School-Based Support Team. Concessions such as extra time, a separate venue or a prompter are applied for *early*, with supporting reports.
+- **At university**: register with the disability unit in first semester, not the week before exams.
+- **Beware both errors**: medicating a child whose real trouble is hunger, trauma or a class of sixty; and refusing help to a bright girl who is quietly failing because she isn't disruptive.`},
+ {h:"The Thomistic lens", kind:"th", body:`Is medication a crutch that weakens character? Aquinas helps. Every power that works through a bodily organ depends 'not only on a power of the soul, but also on the disposition of that corporeal organ'. Just as sight depends on the condition of the eye, so sense appetite and inner attention depend on the body, and that condition 'is not subject to the command of reason' (ST I-II q.17 a.7). One can't *decide* to have a different brain, any more than different eyes. Treating the organ gives freedom something to work with.`}
+],
+theo:{h:"Temperament, virtue and patience with oneself", body:`**We don't start level.** Aquinas asks whether virtue is in us by nature. All of us have its seeds. But as individuals 'some are disposed either well or ill to certain virtues' by the condition of the body (ST I-II q.63 a.1): one is naturally gentle, another naturally temperate. By the same rule some people start further back with order, punctuality and self-control.
+
+**Two consequences**
+
+- **Don't judge.** The orderly person may have climbed no hill at all. The disorganised one may have fought harder this morning, to arrive ten minutes late, than you have all week. God sees the climb.
+- **Don't despair.** A disposition isn't a destiny. Virtue is a **habit**, built by repeated acts (ST I-II q.51 a.2–3), and acts can be made possible by means: a timetable, a pill, a friend, a rule of life. To choose fitting means *is* prudence (ST II-II q.47).
+
+**Is inattention at prayer a sin?** Aquinas asks whether attention is necessary for prayer. He answers that the mind can't stay long on high things because of our weakness, that wandering *against one's will* isn't a sin and doesn't take away the fruit of prayer, and that the first intention carries the prayer forward (ST II-II q.83 a.13). St Francis de Sales gave the same counsel: bring the heart back gently, and if you did nothing the whole hour but bring it back, the hour was well spent. For someone with ADHD this isn't second-class prayer. It may be a hundred acts of love.
+
+**Ways to pray that suit a restless body**: walking the rosary, praying aloud, short prayers often, the Hours in small pieces, writing to God, serving at the altar. The Church has always prayed with the body.
+
+**Responsibility remains, scaled to reality.** ADHD explains lateness. It doesn't remove the duty to apologise and to build a better system. Self-mastery is 'a long and exacting work' for everyone (CCC 2342). Be as patient with yourself as God is.`,
+ terms:[["Natural disposition","A bodily leaning, from birth, toward or away from certain virtues."],["Seeds of virtue","The natural beginnings of virtue present in every rational nature."],["Virtual intention","An intention made at the start that carries an act on even when attention lapses."],["Habit","A stable disposition, built by acts, that makes acting well easier."]],
+ read:"ST I-II q.63 a.1; ST I-II q.17 a.7; ST I-II q.51 a.2–3; ST II-II q.83 a.13; CCC 2342, 2729"},
+terms:[["Stimulant","A medicine that raises dopamine and noradrenaline activity and improves attention in ADHD."],["Multimodal treatment","Combining medication, behavioural and educational help."],["Blinded rating","Outcome judged by someone who doesn't know who was treated."],["Parent training","Teaching parents behavioural skills for managing a child's behaviour."],["Remission and recovery","Symptoms below threshold now; or lastingly so."],["Executive function","Planning, inhibition, working memory and flexible control."],["If–then plan","A link between a cue and an action (implementation intention)."],["Concession / accommodation","An adjustment that gives fair access without lowering the standard."],["SIAS","South Africa's policy for identifying and supporting learners who need help."]],
+sources:`Cortese, S. et al. (2018) Comparative efficacy and tolerability of medications for ADHD. *The Lancet Psychiatry*, 5(9), 727–738. doi:10.1016/S2215-0366(18)30269-4.
+
+Daley, D. et al. (2014) Behavioral interventions in ADHD: a meta-analysis. *Journal of the American Academy of Child & Adolescent Psychiatry*, 53(8), 835–847. doi:10.1016/j.jaac.2014.05.013.
+
+Li, L. et al. (2024) ADHD pharmacotherapy and mortality. *JAMA*, 331(10), 850–860. doi:10.1001/jama.2024.0851.
+
+Molina, B.S.G. et al. (2009) The MTA at 8 years. *Journal of the American Academy of Child & Adolescent Psychiatry*, 48(5), 484–500. doi:10.1097/CHI.0b013e31819c23d0.
+
+MTA Cooperative Group (1999) A 14-month randomized clinical trial of treatment strategies for ADHD. *Archives of General Psychiatry*, 56(12), 1073–1086. doi:10.1001/archpsyc.56.12.1073.
+
+National Institute for Health and Care Excellence (2018) *Attention deficit hyperactivity disorder* (NG87).
+
+Safren, S.A. et al. (2010) Cognitive behavioral therapy vs relaxation with educational support for medication-treated adults with ADHD. *JAMA*, 304(8), 875–880. doi:10.1001/jama.2010.1192.
+
+Schoeman, R. & Liebenberg, R. (2017) SASOP/PsychMg management guidelines for adult ADHD. *South African Journal of Psychiatry*, 23, 1060. doi:10.4102/sajpsychiatry.v23i0.1060.
+
+Sibley, M.H. et al. (2022) Variable patterns of remission from ADHD in the MTA. *American Journal of Psychiatry*, 179(2), 142–151. doi:10.1176/appi.ajp.2021.21010032.`,
+mem:{keys:[["MTA","Medication best for core symptoms at 14 months; group differences gone by 6–8 years"],["Blinded finding","Behavioural help improves parenting and conduct more than core ADHD"],["Prayer","Unwilled wandering isn't sin; the first intention carries it (II-II q.83 a.13)"]],
+ cards:[["What did the MTA find at 14 months and at 6–8 years?","At 14 months managed medication was better for core symptoms; by 6–8 years the original groups no longer differed."],["What happens to behavioural treatment's effect on ADHD symptoms when raters are blind?","It disappears, but gains in parenting and conduct problems remain (Daley et al., 2014)."],["How does Aquinas justify treating the body to help attention?","Acts of powers with bodily organs depend on the organ's condition, which reason can't command directly (ST I-II q.17 a.7)."],["Is a wandering mind in prayer a sin?","Not when it is against one's will; the first intention still gives the prayer its fruit (ST II-II q.83 a.13)."]]}});
+});
+
+A.pack("academy", A => {
+/* PSY 303 at degree depth: assessment process, psychometrics, testing in South Africa, clinical judgement, ethics (2). */
+const L = o => { const p = A.lessons[o.id] || {}; A.lessons[o.id] = Object.assign({track:"therapy", quiz:p.quiz || []}, o); };
+
+L({id:"ass-interview", title:"Clinical assessment: interview, mental state and formulation", refs:"DSM-5-TR · Poston & Hanson (2010) · ST I q.57 a.4; II-II q.60 a.4", mins:22,
+outcomes:["Explain what psychological assessment is and how it differs from testing","Plan and carry out a clinical interview and choose its structure","Describe the mental status examination","Write a five-P case formulation and explain how it differs from a diagnosis","Use the DSM's cultural formulation approach in South Africa","Explain what one person can and cannot know of another, according to Aquinas"],
+sections:[
+ {h:"Assessment is more than testing", body:`A **test** gives a score. An **assessment** answers a question about a person. It brings together several sources, weighs them, and says something useful: *Why is this boy failing? Is this memory loss dementia or depression? What would help?*
+
+Good assessors follow the **multi-method, multi-informant** rule. Each source has its own errors, so agreement between different sources is worth more than one impressive result.
+
+- **Interview** with the person, and with others who know them.
+- **Observation**: in the room, at home, in class.
+- **Records**: school reports, medical notes, earlier assessments.
+- **Tests and questionnaires**.
+- **Physical causes** excluded by a doctor.
+
+The process runs in steps: clarify the **referral question**, gather information, form **hypotheses**, test them (looking for what would prove you *wrong*), integrate, give **feedback**, and review.`},
+ {h:"The clinical interview", body:`Interviews differ in **structure**.
+
+- **Unstructured**: flexible and good for rapport, but two interviewers may reach two conclusions.
+- **Semi-structured**: set questions with freedom to follow up. The SCID for DSM disorders is an example.
+- **Structured**: fixed wording and order, usable by trained lay interviewers, as with the MINI.
+
+Structure buys **reliability** and costs some warmth. Many clinicians open freely and then use structure where it matters.
+
+**What to cover**: the present problem and its history; past difficulties; medical history, medication, alcohol and drugs; family; development and schooling; relationships; work; faith and values; strengths; and **risk**.
+
+**How to ask.** Begin open ('Tell me what brought you here') and narrow gradually. Reflect feelings. Leave silences. Ask plainly about hard things. Asking about suicide does **not** put the idea in someone's head; it tells the person that the subject can be spoken of here.`},
+ {h:"The mental status examination", body:`The **mental status examination** (MSE) is psychology's version of the physical examination. It is a structured description of how the person is *now*, in observable terms.
+
+- **Appearance and behaviour**: dress, eye contact, movement, agitation or slowing.
+- **Attitude** to the interviewer.
+- **Speech**: rate, volume, amount.
+- **Mood** (what the person says they feel) and **affect** (what you see): its range, and whether it fits.
+- **Thought form**: does one idea lead to the next?
+- **Thought content**: worries, obsessions, delusions, thoughts of death or harm.
+- **Perception**: hallucinations.
+- **Cognition**: orientation, attention, memory.
+- **Insight and judgement**.
+
+Write what you *see*, not what you conclude. 'Looked at the floor, answered in single words, wept when speaking of his son' is worth more than 'depressed'.`},
+ {h:"Formulation: the story that explains", kind:"cl", body:`A **diagnosis** says what a person's problem has in common with other people's. A **formulation** says why *this* person has *this* problem *now*, and what keeps it going. It is a hypothesis, best made together, and it changes. A common frame is the **five Ps**:
+
+- **Presenting**: the problem in the person's words.
+- **Predisposing**: what made them vulnerable.
+- **Precipitating**: what set it off.
+- **Perpetuating**: what maintains it. Treatment usually aims here.
+- **Protective**: strengths, faith, people, skills.
+
+**Example.** Lerato, 20, panics before tests. *Predisposing*: an anxious temperament; first in her family at university. *Precipitating*: failing a first test after her grandmother's death. *Perpetuating*: avoiding lectures, studying all night, telling no one. *Protective*: a close sister, her church choir, real ability. Notice that 'panic attacks' alone would never have told you to ask about the grandmother.`},
+ {h:"Culture in the consulting room", kind:"cl", body:`DSM-5-TR includes a **Cultural Formulation Interview**. Its questions are simple and useful for anyone: *What do you call this problem? What do you think caused it? What do people close to you think? What has helped? What are you most worried about in coming here?*
+
+In South Africa, someone may understand distress as *amafufunyana*, *ukuthwasa* (a calling to become a healer), bewitchment, a neglected duty to ancestors, or a spiritual attack. Some rules of thumb:
+
+- **Ask before you interpret.** Hearing an ancestor's voice may be ordinary in one setting and a symptom in another. What matters is distress, loss of function, and what the person's *own community* thinks.
+- **Work with a trained interpreter**, not a child or a cousin. Speak to the *client*, not to the interpreter.
+- **Don't explain everything by culture either.** Psychosis occurs in every culture, and 'it's cultural' has delayed treatment for many.`},
+ {h:"Feedback is part of the treatment", kind:"ev", body:`Being assessed can itself help. In 17 studies (1,496 participants), assessment with personalised, collaborative feedback had a medium effect (d = 0.42), with the largest gains in the process of therapy itself (Poston & Hanson, 2010).
+
+So never leave people with only a number. Explain what the results mean and don't mean, in plain words. Begin with strengths, invite disagreement ('Does this fit?'), and end with what happens next.
+
+**Practise the MSE.** Watch a two-minute interview with a public figure, sound on. Write five sentences of pure description. Then ask a friend which of your sentences are really conclusions.`},
+ {h:"The Thomistic lens", kind:"th", body:`How can one know another's mind at all? Aquinas says that a secret thought is known in two ways. It may be known 'in its effect': by actions, by a changed face, by the pulse (he notes that physicians can tell some passions from the pulse). Or it may be known as it is in the mind, and in that way 'God alone can know the thoughts of hearts' (ST I q.57 a.4). That is the charter of assessment. We read *effects*, with skill, and infer. The person always remains more than our reading.`}
+],
+theo:{h:"The secret of the heart", body:`**Why can't a psychologist, or even an angel, read minds?** Aquinas gives a reason that matters morally. The thoughts of the heart depend on the *will*, and the will is subject to God alone (ST I q.57 a.4). Your inner life isn't hidden merely because skulls are opaque. It is *yours to disclose*. Every disclosure in a consulting room is a free gift.
+
+**What follows for the assessor**
+
+- **Reverence.** Each person bears God's image, and that image isn't something found by testing. 'Person', Aquinas says, 'signifies what is most perfect in all nature' (ST I q.29 a.3).
+- **Interpret for the best.** 'Unless we have evident indications of a person's wickedness, we ought to deem him good, by interpreting for the best whatever is doubtful about him' (ST II-II q.60 a.4). He foresees the objection that this will sometimes fool us, and replies that it is better to err often by thinking well of a bad person than rarely by thinking ill of a good one, since the second does an injury (ad 1).
+- **But judge *things* as they are.** In the same article he distinguishes judging *persons* from judging *things* (ad 2). When safety is at stake, a clinician must assess facts coolly: the bruise, the plan, the missed medication. Charity about motives and realism about risk belong together.
+
+**'Judge not.'** Does Matthew 7:1 forbid assessment? No. It forbids **rash judgement**: assuming a moral fault without sufficient grounds (CCC 2477). A formulation is the opposite of that. It takes trouble, seeks causes, holds its conclusions loosely, and exists to help.
+
+**And the assessor is assessed.** St Paul says that God alone will bring to light 'the counsels of the hearts' (1 Cor 4:5). That is a comfort to a client who has been misjudged, and a warning to anyone who writes reports.`,
+ terms:[["Secret of the heart","Inner thought and will, known directly only by God and disclosed freely by the person."],["Rash judgement","Assuming another's moral fault without sufficient reason (CCC 2477)."],["Person","An individual of a rational nature; what is most perfect in nature (ST I q.29)."]],
+ read:"ST I q.57 a.4; ST II-II q.60 a.2–4; ST I q.29 a.3; CCC 1700–1706, 2477–2478"},
+terms:[["Referral question","The specific question an assessment is asked to answer."],["Multi-method assessment","Using several kinds of source so that errors don't all run the same way."],["Semi-structured interview","Set questions with freedom to follow up."],["Mental status examination","A structured description of a person's present mental state."],["Mood and affect","What the person reports feeling; what the observer sees."],["Insight","Awareness of one's own difficulties and their nature."],["Case formulation","A hypothesis about the causes and maintenance of one person's problems."],["Perpetuating factor","What keeps a problem going; often the target of treatment."],["Cultural Formulation Interview","DSM-5-TR questions about the client's own understanding of the problem."]],
+sources:`American Psychiatric Association (2022) *Diagnostic and Statistical Manual of Mental Disorders*. 5th edn, text revision. Washington, DC: APA.
+
+Foxcroft, C. & de Kock, F. (eds) (2023) *Introduction to Psychological Assessment in the South African Context*. 6th edn. Cape Town: Oxford University Press Southern Africa.
+
+Poston, J.M. & Hanson, W.E. (2010) Meta-analysis of psychological assessment as a therapeutic intervention. *Psychological Assessment*, 22(2), 203–212. doi:10.1037/a0018679.`,
+mem:{keys:[["The five Ps","Presenting, predisposing, precipitating, perpetuating, protective"],["MSE","Describe what you see now, not what you conclude"],["Aquinas","We know others' minds through effects; only God knows the heart (I q.57 a.4)"]],
+ cards:[["How does a formulation differ from a diagnosis?","A diagnosis says what the problem shares with others'; a formulation explains why this person has it now and what keeps it going."],["What is the difference between mood and affect?","Mood is what the person reports; affect is what the observer sees."],["Does asking about suicide put the idea in someone's head?","No. It shows that the subject can be spoken about and is part of safe assessment."],["How may we know another's thoughts, according to Aquinas?","By their effects (acts, face, pulse); only God knows them directly in the mind (ST I q.57 a.4)."]]}});
+
+L({id:"tx-psychometrics", title:"Psychometrics: reliability, validity and norms", refs:"Cronbach & Meehl (1955) · Cholera et al. (2014) · ST I q.87 a.1", mins:23,
+outcomes:["Explain classical test theory and the standard error of measurement","Describe the kinds of reliability and what each controls","Explain validity as evidence for the use of a score","Interpret norms, standard scores and percentiles","Explain sensitivity, specificity and predictive value with South African data","Explain Aquinas's principle that powers are known through acts"],
+sections:[
+ {h:"Every score contains error", body:`**Classical test theory** starts from one line: **observed score = true score + error**. Weigh yourself three times and you'll get three slightly different numbers. A person's test score also moves with tiredness, luck, mood, noise and the particular items chosen.
+
+**Reliability** is the share of the differences between people's scores that is *not* error. It runs from 0 to 1. Tests used to make decisions about individuals should usually reach .90; for group research .70 is often accepted.
+
+Reliability lets us say how far to trust one score. The **standard error of measurement** (SEM) for an IQ-type scale (SD 15) with a reliability of .95 is about 3.4 points. So an observed 100 is best reported as 'about 93 to 107' (95% confidence). With a reliability of .90 the band widens to roughly 91 to 109. A report that gives a bare number is hiding something.`},
+ {h:"Kinds of reliability", body:`- **Test–retest**: the same people, twice. It controls error from *time*. Expect it for stable traits, not for mood.
+- **Parallel forms**: two equivalent versions. It controls error from the *items chosen*.
+- **Internal consistency**: do items that should measure one thing hang together? Usually reported as **Cronbach's alpha**, or increasingly **omega**. Beware: alpha rises simply with more items, and a very high value may mean that you asked the same question ten times.
+- **Inter-rater**: do two judges agree? **Cohen's kappa** corrects for agreement by chance.
+
+Reliability is **necessary but not sufficient**. A scale that always reads 5 kg too heavy is perfectly reliable and wrong.`},
+ {h:"Validity: what does the score mean?", body:`We say loosely that 'this test is valid'. Strictly, **validity** belongs to an *interpretation* or *use* of a score, for certain people, for a certain purpose. A maths test in English may be valid for maths among English speakers and largely a test of English for others.
+
+Evidence comes from several directions.
+
+- **Content**: do the items cover the whole field? Experts judge.
+- **Criterion**: does the score relate to something that matters, now (**concurrent**) or later (**predictive**)?
+- **Construct** (Lee Cronbach and Paul Meehl, 1955): does it behave as theory says it should? It should correlate with measures of the same thing (**convergent**) and not with measures of different things (**discriminant**). Construct validity is never 'finished'. It is a programme of research.
+- **Factor structure**: do the items group as they should?
+- **Consequences**: what happens to people because the test is used? Samuel Messick argued that this belongs to validity too. **Contested**, and hard to dismiss in South Africa.
+
+**Face validity**, merely *looking* right, isn't evidence at all, though it affects cooperation.`},
+ {h:"Norms and scores", body:`A raw score of 34 means nothing until it's compared.
+
+- **Norm-referenced**: compared with other people. **Criterion-referenced**: compared with a standard ('can do long division').
+- A **z-score** says how many standard deviations you are from the mean. **T-scores** have a mean of 50 and SD of 10. **IQ-type scores** have a mean of 100 and SD of 15. **Stanines** run from 1 to 9.
+- A **percentile rank** of 84 means that you scored as well as or better than 84% of the norm group. It isn't 84%.
+
+The crucial question is always *which people?* Norms get old: average IQ scores rose through the twentieth century (the **Flynn effect**), so an old test flatters. And norms from Minneapolis may mislead in Mamelodi. The next lesson is about that.`},
+ {h:"Screening: why most positives can be wrong", kind:"ev", body:`**Sensitivity** is the proportion of people *with* the condition whom a test detects. **Specificity** is the proportion *without* it whom the test correctly clears.
+
+In a Johannesburg clinic, 397 patients completed the **PHQ-9** and a full diagnostic interview. At the usual cut-off of 10, sensitivity was 78.7% and specificity 83.4%, and 11.8% of patients really had depression (Cholera et al., 2014). It sounds good. Now work it through for 1,000 such patients:
+
+- 118 are depressed; the test finds about **93** and misses 25.
+- 882 are not; the test wrongly flags about **146**.
+- So of 239 who screen positive, only 93, or **39%**, are depressed (**positive predictive value**).
+- Of those who screen negative, about **97%** are truly well (**negative predictive value**).
+
+A positive screen therefore means 'look more closely', never 'diagnosed'. And the rarer the condition, the more false alarms. This is the **base-rate** effect. Forgetting it is one of the commonest errors in all of health care.`},
+ {h:"Read a test like a critic", kind:"pr", body:`Before trusting any questionnaire, including the ones on Instagram, ask:
+
+- What exactly is it for, and for *whom*?
+- How large and how similar to this person was the norm group? When was it collected?
+- What is its reliability, and so its band of error?
+- What evidence links the score to real life?
+- Who gains from my believing it?
+
+Try these five on the Myers-Briggs type indicator, or on any 'What is your attachment style?' quiz.`},
+ {h:"The Thomistic lens", kind:"th", body:`Psychometrics rests on an old principle. We can't see a person's intelligence or courage. We see what they *do*, and reason back. Aquinas says that everything is knowable 'so far as it is in act'. Powers are known by their acts, and acts by their objects (ST I q.87 a.1; q.77 a.3). A test item is a small, standard occasion for an act. The principle also sets a limit. A few acts, on one morning, in one language, are thin evidence for a power, and no evidence of its *absence*.`}
+],
+theo:{h:"Measure, number and the worth of a person", body:`**A God of measure.** 'Thou hast ordered all things in measure, and number, and weight' (Wisdom 11:21, Douay-Rheims). Medieval Christians loved this verse. Because the world comes from a wise Creator, it is orderly, and counting it isn't irreverent. A Catholic has no quarrel with statistics.
+
+**Quantity of what?** Aquinas distinguishes the *quantity* of a body from the 'quantity' of a perfection, how fully a power or virtue is possessed (ST I q.42 a.1 ad 1). We may speak of 'more' or 'less' understanding or patience without imagining that these are stuff in a jar. That is a useful warning against **reification**, the mistake of thinking that because we have a number, 'IQ' must be a *thing* in the head.
+
+**What can never be measured.** People differ greatly in talents, and Aquinas doesn't pretend otherwise. They don't differ in **dignity**. That rests on what a human being *is*: a creature with a rational soul, made in God's image and called to friendship with him (CCC 1700, 1934). The image is present, he says, in everyone, 'inasmuch as man possesses a natural aptitude for understanding and loving God' (ST I q.93 a.4). It is there in the person with profound intellectual disability, the infant, and the old man who no longer knows his daughter. No score subtracts from it.
+
+**The talents.** In the parable (Matthew 25:14–30) servants get five, two and one 'according to his proper ability'. The master doesn't ask why the second didn't earn five more. He praises the first two in *identical words*. What is judged is faithfulness with what was given. An assessment is good when it helps a person find out what they've been given, and what stands in the way of using it.`,
+ terms:[["Known through its act","Powers are known by what they do, and acts by their objects."],["Reification","Treating an abstraction or a score as if it were a thing."],["Image of God","The human aptitude to know and love God; the ground of dignity."],["Dignity","The unearned worth every person has by nature and calling."]],
+ read:"ST I q.87 a.1; ST I q.77 a.3; ST I q.93 a.4; CCC 356–357, 1700, 1934–1937"},
+terms:[["True score","The score a person would average over endless testings."],["Standard error of measurement","The typical spread of observed scores around the true score."],["Cronbach's alpha","An index of internal consistency; it rises with test length."],["Cohen's kappa","Agreement between raters, corrected for chance."],["Construct validity","Evidence that scores behave as the theory of the construct predicts."],["Convergent and discriminant evidence","Relates to similar measures; doesn't relate to different ones."],["Percentile rank","Percentage of the norm group at or below a score."],["Sensitivity and specificity","Proportion of true cases detected; proportion of non-cases cleared."],["Positive predictive value","The chance that a positive result is correct; it depends on the base rate."],["Base rate","How common a condition is in the group being tested."]],
+sources:`Cholera, R. et al. (2014) Validity of the Patient Health Questionnaire-9 to screen for depression in a high-HIV burden primary healthcare clinic in Johannesburg, South Africa. *Journal of Affective Disorders*, 167, 160–166. doi:10.1016/j.jad.2014.06.003. (Predictive values are Anima's calculation from the published figures.)
+
+Cronbach, L.J. & Meehl, P.E. (1955) Construct validity in psychological tests. *Psychological Bulletin*, 52(4), 281–302.
+
+Foxcroft, C. & de Kock, F. (eds) (2023) *Introduction to Psychological Assessment in the South African Context*. 6th edn. Cape Town: Oxford University Press Southern Africa.
+
+Kroenke, K., Spitzer, R.L. & Williams, J.B.W. (2001) The PHQ-9. *Journal of General Internal Medicine*, 16(9), 606–613. doi:10.1046/j.1525-1497.2001.016009606.x.`,
+mem:{keys:[["Test theory","Observed = true + error; report a band, not a bare number"],["Validity","Belongs to the use of a score, not to the test"],["Johannesburg PHQ-9","Only about 39% of positive screens were truly depressed"]],
+ cards:[["Can a test be reliable but not valid?","Yes. A scale that always reads 5 kg too heavy is consistent and wrong."],["What does positive predictive value depend on besides accuracy?","The base rate: the rarer the condition, the more positives are false alarms."],["What does a percentile rank of 84 mean?","The person scored as well as or better than 84% of the norm group."],["On what does a person's dignity rest?","On human nature and its calling, the aptitude to know and love God; never on a score (ST I q.93 a.4)."]]}});
+
+L({id:"ass-testing", title:"Testing in South Africa: intelligence, personality and fairness", refs:"Shuttleworth-Edwards et al. (2004) · Employment Equity Act s 8 · Laher et al. (2024) · ST II-II q.58 a.1; q.63", mins:23,
+outcomes:["Describe the main theories and tests of intelligence and their uses","Compare objective and projective personality measures","Recount how tests were misused in South Africa","Distinguish bias, fairness and equivalence, and explain the role of quality of education","State the current law, including the change of January 2025","Apply Aquinas's account of justice and respect of persons to testing"],
+sections:[
+ {h:"Intelligence and its tests", body:`**What is it?** Charles Spearman (1904) noticed that people who do well on one mental test tend to do well on others, and proposed a **general factor, g**. Raymond Cattell separated **fluid intelligence** (reasoning about something new) from **crystallised intelligence** (knowledge built up through learning). The **Cattell–Horn–Carroll** (CHC) model, now the standard, places *g* above a handful of broad abilities: reasoning, comprehension-knowledge, visual processing, working memory, processing speed and others.
+
+**Individual tests.** The **Wechsler scales** (WAIS for adults, WISC for children) give a full-scale score and index scores such as verbal comprehension, working memory and processing speed. They are used to identify intellectual disability and giftedness, to clarify learning problems and to assess brain injury. The *pattern*, and how a person works, often says more than the total.
+
+**Non-verbal tests** such as Raven's Matrices were meant to be 'culture-free'. They aren't. Reasoning about abstract patterns on paper is itself a schooled skill. The honest aim is **culture-reduced**.`},
+ {h:"Personality and other measures", body:`**Self-report ('objective') inventories** have fixed questions and scoring.
+
+- The **MMPI** family screens for psychopathology and has **validity scales** that detect careless, defensive or exaggerated answering.
+- **Big Five** measures (such as the NEO) describe normal personality.
+- The **South African Personality Inventory (SAPI)** project worked the other way round. It began from how people describe one another in all eleven official spoken languages, and found a structure in which **social-relational** traits have much more weight than in Western models.
+
+**Projective tests** ask for a response to something ambiguous: an inkblot (**Rorschach**), a picture (**TAT**), a drawing. The hope is to get past conscious control. The problems are weak reliability and validity for many of the traditional interpretations. Some Rorschach scores have support; most drawing 'signs' don't. They can open a conversation. They shouldn't close a case.
+
+**Neuropsychological tests** examine attention, memory, language and executive function after injury or in dementia.`},
+ {h:"A history to know", body:`Testing in South Africa was never innocent. In the 1920s and 1930s tests made and normed on white, schooled, English- or Afrikaans-speaking people were given to Black children with little schooling, and low scores were read as inborn inferiority. **M.L. Fick** drew that conclusion. **Simon Biesheuvel**, in *African Intelligence* (1943), answered that the environments weren't comparable, so neither were the scores. The conclusion had political uses, though, and it survived. Under apartheid tests were used to sort people for jobs reserved by race.
+
+By the early 1990s some trade unions wanted psychological testing banned. The new democracy chose to *regulate* it instead.
+
+Remember this history when a test result seems to confirm what powerful people already believe. The numbers weren't lies. The *inference* was false.`},
+ {h:"Bias, fairness and the schooling effect", kind:"ev", body:`Three words are often confused.
+
+- **Bias** is a technical fault: a score means different things for people from different groups who have the same ability. It can be tested statistically.
+- **Equivalence** (or invariance) is evidence that a test measures the *same thing, on the same scale*, across groups or languages. Translation alone doesn't secure it.
+- **Fairness** is a judgement about *use*: are people treated justly by the decisions made with it?
+
+**A landmark South African finding.** Ann Shuttleworth-Edwards and colleagues (2004) gave the WAIS-III in English to young adults grouped by first language and by *quality of education*. Black African first-language speakers with **advantaged** schooling scored on a par with white English speakers and with American norms. Those from **disadvantaged** schools scored significantly lower. What looked like a racial difference was largely a difference in *schooling*. Without norms that take account of this, a healthy graduate of a poor school may be diagnosed with brain damage.`},
+ {h:"The law now", kind:"cl", body:`**Employment Equity Act 55 of 1998, section 8.** Psychological testing and similar assessment of an employee (or applicant) is prohibited unless the test
+
+- has been scientifically shown to be **valid and reliable**;
+- can be applied **fairly** to all employees; and
+- is **not biased** against any employee or group.
+
+**This changed recently.** A fourth requirement, certification by the HPCSA, was **deleted with effect from 1 January 2025** by the Employment Equity Amendment Act 4 of 2022. Older textbooks and notes still list it. The duty of fairness hasn't gone. The burden of showing it now rests even more squarely on whoever uses the test.
+
+**The HPCSA** still *classifies* instruments as psychological tests or not, and only registered practitioners may use classified tests, within their scope. Judging a test's *quality* is a different matter. Since 2022 **Assessment Standards South Africa (ASSA)**, an independent body, has reviewed tests against published standards (Laher et al., 2024).
+
+**In practice**: choose the least biased tool available; test in the language the person thinks in; use local or stratified norms; report limitations plainly; and never let a score alone decide someone's schooling or job.`},
+ {h:"The Thomistic lens", kind:"th", body:`Aquinas defines justice as the habit by which one 'renders to each one his due by a constant and perpetual will' (ST II-II q.58 a.1). Notice *constant*: one careless report is one too many. Distributive justice gives shares in proportion to a *relevant* ground. To give a post to the person able to do it is just. To let an irrelevant feature decide is the vice he calls **respect of persons** (ST II-II q.63 a.1). A biased test commits that vice by machinery, whatever its user intends.`}
+],
+theo:{h:"Respect of persons: an ancient word for discrimination", body:`**The vice.** In older English 'respect of persons' doesn't mean respecting people. It means *favouritism*: looking at the *who* where only the *what* should count. Aquinas gives an example. To promote someone to a teaching post because he has the knowledge is to consider the due cause. To promote him because he is rich, or is Peter or Martin, is respect of persons (ST II-II q.63 a.1). It is a sin **against justice**, since it takes from someone what was owed.
+
+**Scripture is blunt.** St James describes a church where the man with the gold ring gets a good seat and the poor man is told to stand, and says: 'if you have respect to persons, you commit sin' (James 2:9, Douay-Rheims). St Peter had to learn it: 'God is not a respecter of persons' (Acts 10:34).
+
+**The Church on race.** The Catechism teaches that every form of social or cultural discrimination in fundamental personal rights, on grounds of sex, race, colour, social condition, language or religion, must be curbed as incompatible with God's design (CCC 1935). In 1957 South Africa's Catholic bishops called apartheid intrinsically evil. That is a judgement about the *thing itself*, not merely its excesses.
+
+**Equality and difference.** The Catechism holds two truths together (CCC 1934–1937). All have the same nature, origin and dignity. And talents are distributed unequally, so that we need one another and share. *Sinful* inequalities, those made by injustice, are something else, and must be fought. An assessor has to ask of every low score: is this a different gift, or a debt that society owes?
+
+**Restitution.** Justice doesn't end at being sorry. What was taken must be restored as far as possible (ST II-II q.62). For psychology that means building local norms, developing tests in African languages, and training psychologists who can use them.`,
+ terms:[["Justice","The constant will to give each person what is due."],["Distributive justice","Fair sharing of common goods and burdens, in proportion to relevant grounds."],["Respect of persons","Deciding by who someone is rather than by the relevant cause; favouritism."],["Restitution","Restoring what was unjustly taken or withheld."]],
+ read:"ST II-II q.58 a.1; ST II-II q.61 a.1; ST II-II q.63 a.1; ST II-II q.62 a.1–2; CCC 1934–1938"},
+terms:[["General factor (g)","What different mental tests have in common (Spearman)."],["Fluid and crystallised intelligence","Reasoning with the new; knowledge gained through learning."],["CHC model","The leading hierarchical model of cognitive abilities."],["Validity scales","Scales that detect careless or distorted responding."],["Projective test","A test inviting a response to ambiguous material."],["Test bias","A score that systematically misrepresents a group's standing."],["Measurement equivalence","Evidence that a test works the same way across groups."],["Quality of education effect","Differences in schooling that produce differences in scores."],["Test classification","The HPCSA's decision that an instrument is a psychological test and who may use it."]],
+sources:`Employment Equity Act 55 of 1998, s 8, as amended by the Employment Equity Amendment Act 4 of 2022 (in force 1 January 2025).
+
+Foxcroft, C. & de Kock, F. (eds) (2023) *Introduction to Psychological Assessment in the South African Context*. 6th edn. Cape Town: Oxford University Press Southern Africa.
+
+Fetvadjiev, V.H. et al. (2015) The South African Personality Inventory (SAPI). *Psychological Assessment*, 27(3), 827–837.
+
+Laher, S. et al. (2024) Ensuring ethical test use in South Africa: the role of Assessment Standards South Africa. *African Journal of Psychological Assessment*, 7, a167. doi:10.4102/ajopa.v7i0.167.
+
+Shuttleworth-Edwards, A.B. et al. (2004) Cross-cultural effects on IQ test performance. *Journal of Clinical and Experimental Neuropsychology*, 26(7), 903–920. doi:10.1080/13803390490510824.
+
+Southern African Catholic Bishops' Conference (1957) *Statement on Apartheid*. Pretoria: SACBC.`,
+mem:{keys:[["2004 finding","With advantaged schooling, Black and white South Africans scored alike on the WAIS-III"],["The law since 2025","Valid, reliable, fair, unbiased; HPCSA certification no longer required"],["Respect of persons","Deciding by who, not by the relevant cause (II-II q.63)"]],
+ cards:[["What did Shuttleworth-Edwards et al. (2004) show?","Quality of education, not race, accounted for much of the difference in WAIS-III scores in South Africa."],["What changed in section 8 of the Employment Equity Act on 1 January 2025?","The requirement that tests be certified by the HPCSA was deleted; validity, reliability, fairness and absence of bias remain."],["How do bias and fairness differ?","Bias is a technical fault in what a score means; fairness is a judgement about how it is used."],["What is 'respect of persons' in Aquinas?","Deciding by an irrelevant fact about who someone is rather than by the due cause; a sin against justice."]]}});
+
+L({id:"ass-judgement", title:"Clinical judgement and its errors", refs:"Meehl · Grove et al. (2000) · Regier et al. (2013) · ST II-II q.49; q.60 a.2–3", mins:21,
+outcomes:["Explain why clinical judgement goes wrong, using heuristics and biases","Compare clinical with statistical prediction","Evaluate the reliability and validity of psychiatric diagnosis","Discuss categorical and dimensional models","Apply practical safeguards to judgement","Use Aquinas's parts of prudence as a checklist for good judgement"],
+sections:[
+ {h:"Experts are human", body:`Clinicians decide under uncertainty, quickly, about people they want to help. The mind copes by using **heuristics**, mental shortcuts that usually work and sometimes mislead.
+
+- **Confirmation bias**: having guessed 'borderline' in ten minutes, we notice everything that fits.
+- **Anchoring**: the referral letter's word sticks.
+- **Availability**: after one tragic suicide, risk seems to be everywhere; after a quiet year, nowhere.
+- **Representativeness**: she *seems* like a typical case, so we forget how rare the condition is (**base-rate neglect**).
+- **Overshadowing**: once someone has a diagnosis of schizophrenia or intellectual disability, new symptoms, even a broken bone, are put down to it.
+- **Hindsight bias**: afterwards it all looks obvious.
+- **Fundamental attribution error**: we explain the late client by his character and our own lateness by the traffic.
+
+Experience helps less than we'd hope, because feedback is poor. A surgeon sees the bleeding. A psychologist rarely learns what became of the person who didn't come back. **Confidence grows with experience faster than accuracy does.**`},
+ {h:"Clinical or statistical prediction?", kind:"ev", body:`In 1954 **Paul Meehl** asked an uncomfortable question. When we must predict something (relapse, violence, success in training), who does better: an expert combining the information in the head, or a simple formula combining the *same* information?
+
+A later meta-analysis of studies of human health and behaviour found that formulas were on average about **10% more accurate**. They were clearly better in 33–47% of studies, and clinicians were clearly better in only 6–16% (Grove et al., 2000). Oddly, clinicians did relatively *worse* when they had interview data.
+
+**Why?** Formulas are consistent. They weigh the same facts the same way on Friday afternoon as on Monday morning.
+
+**What it doesn't mean.** Formulas can't build trust, notice what nobody thought to measure, or decide what is *worth* predicting. They're only as fair as the data behind them: an algorithm trained on an unjust past will repeat it, at speed. The lesson is to use structured tools *in* judgement, not in place of it.`},
+ {h:"Diagnosis under the microscope", body:`Diagnosis has real uses: communication, research, access to treatment, and often relief ('It has a name'). It also has real weaknesses.
+
+**Reliability.** In the DSM-5 field trials two clinicians separately interviewed the same patients. Of 23 diagnoses studied, 5 had very good agreement, 9 good, 6 questionable and 3 unacceptable (Regier et al., 2013). Post-traumatic stress disorder did well. Major depressive disorder, surprisingly, fell in the *questionable* range.
+
+**Validity.** Two people can both have major depression and share only one symptom. Many people meet criteria for several disorders at once (**comorbidity**), which may mean that the borders are drawn in the wrong places. **Dimensional** models describe *how much* rather than *whether*. The ICD-11's approach to personality disorder now works mainly by severity.
+
+**Labels stick.** In 1973 **David Rosenhan** reported that sane volunteers who claimed to hear voices were admitted to hospital and kept there for weeks. The study became a legend. A later investigation by the journalist Susannah Cahalan raised serious doubts about whether parts of it were true. The lesson about labels is reasonable on other grounds. The lesson about *famous studies* is just as useful.`},
+ {h:"Safeguards that work", kind:"pr", body:`- **Write your hypothesis down, then list what would prove it wrong.** Go and look for that first.
+- **Consider the opposite.** Force yourself to argue for one other explanation.
+- **Ask the base rate**: how common is this, here, among people like this?
+- **Use a checklist** or a structured tool for things that must not be missed: suicide, violence, abuse, substance use, medical causes.
+- **Delay the label.** 'Provisional' is an honourable word.
+- **Get another pair of eyes**: supervision, peer consultation, a second rater.
+- **Measure outcomes**, so that you learn whether you were right.
+
+**Try it.** Think of someone you've recently judged. What did you see, and what did you *infer*? Write down two other explanations that fit what you saw.`},
+ {h:"The limits of prediction", kind:"cl", body:`Families and courts ask, 'Is he dangerous?' 'Will she try again?' For *individuals* and *rare events*, no method predicts well. Suicide risk scales miss many people who later die, and flag many who don't. So good practice has moved from *predicting* to **understanding and planning**: what drives the danger, what lessens it, what we will do together this week.
+
+Say what you don't know. 'I can't predict this with certainty; here is what I'm concerned about, and here is the plan' is more honest, and safer, than 'low risk' in a box.`},
+ {h:"The Thomistic lens", kind:"th", body:`Aquinas lists three ways in which judgement goes wrong (ST II-II q.60 a.2): when it lacks **justice** (we want it to be true), when it lacks **authority** (it isn't ours to make), and when 'the reason lacks certainty', as when someone judges 'without any solid motive' about what is doubtful or hidden. This last he calls **rash judgement**. Asked where suspicion comes from, he answers that when we dislike someone 'slight indications' are enough, 'because everyone easily believes what he desires' (q.60 a.3). It is as neat a description of confirmation bias as one could wish.`}
+],
+theo:{h:"Prudence: the virtue of good judgement", body:`Rules can't decide particular cases, because particular cases are endless. What decides well is a *person* formed to see truly and choose rightly. Aquinas calls this virtue **prudence**, 'right reason applied to action' (ST II-II q.47 a.2). It isn't caution, and it isn't cunning.
+
+**Its three acts** (q.47 a.8): **take counsel** (inquire), **judge** what you have found, and **command** (act on it). A clinician can fail at any of them: by asking too little, concluding badly, or knowing what to do and not doing it. The third is the chief act.
+
+**Its eight parts** (qq.48–49) make a checklist for every case conference:
+
+- **Memory**: an honest record of what has happened before.
+- **Understanding**: a true grasp of the facts of *this* case.
+- **Docility**: readiness to be taught. 'In matters of prudence man stands in very great need of being taught by others' (q.49 a.3). That is the charter of supervision.
+- **Shrewdness**: a quick, sound guess when there's no time.
+- **Reasoning**: moving well from what is known to what isn't.
+- **Foresight**: where will this lead?
+- **Circumspection**: does a good plan suit *these* circumstances?
+- **Caution**: what evil could come mixed with this good?
+
+**The exceptional case.** Aquinas adds a small virtue called **gnome**: the ability to judge what the ordinary rules didn't foresee, by higher principles (q.51 a.4). It isn't permission to ignore rules. It belongs to people who know them so well that they can see the reason behind them.
+
+**Grace.** The Holy Spirit's gift of **counsel** perfects prudence (q.52). Hence an old custom that costs nothing: before a hard decision, stop, and ask for light.`,
+ terms:[["Prudence","Right reason applied to action; the virtue that directs the others."],["Docility","Willingness to learn from others; a part of prudence."],["Circumspection","Attention to the circumstances of the particular case."],["Gnome","Sound judgement in cases the ordinary rules don't cover."],["Gift of counsel","The Holy Spirit's help in deciding what to do."]],
+ read:"ST II-II q.47 a.2, a.8; ST II-II q.48–49; ST II-II q.51 a.4; ST II-II q.60 a.2–3; CCC 1806"},
+terms:[["Heuristic","A mental shortcut that is usually useful and sometimes misleading."],["Confirmation bias","Seeking and noticing what supports one's belief."],["Diagnostic overshadowing","Attributing new symptoms to an existing diagnosis."],["Base-rate neglect","Ignoring how common something is."],["Actuarial (statistical) prediction","Prediction by a fixed rule derived from data."],["Comorbidity","Having two or more disorders together."],["Categorical and dimensional models","Disorder as present or absent; or as a matter of degree."],["Kappa","Agreement between raters beyond chance."],["Structured professional judgement","Expert judgement guided by an evidence-based checklist."]],
+sources:`Cahalan, S. (2019) *The Great Pretender*. New York: Grand Central.
+
+Dawes, R.M., Faust, D. & Meehl, P.E. (1989) Clinical versus actuarial judgment. *Science*, 243(4899), 1668–1674. doi:10.1126/science.2648573.
+
+Grove, W.M. et al. (2000) Clinical versus mechanical prediction: a meta-analysis. *Psychological Assessment*, 12(1), 19–30.
+
+Regier, D.A. et al. (2013) DSM-5 field trials in the United States and Canada, Part II. *American Journal of Psychiatry*, 170(1), 59–70. doi:10.1176/appi.ajp.2012.12070999.
+
+Rosenhan, D.L. (1973) On being sane in insane places. *Science*, 179(4070), 250–258.`,
+mem:{keys:[["Meehl's question","Formulas match or beat clinicians; about 10% more accurate on average"],["Best safeguard","Write what would prove you wrong, and look for it first"],["Prudence","Take counsel, judge, command; docility is one of its parts"]],
+ cards:[["What is diagnostic overshadowing?","Putting new symptoms down to an existing diagnosis instead of investigating them."],["What did Grove et al. (2000) find about clinical and mechanical prediction?","Mechanical prediction was about 10% more accurate on average and rarely worse."],["What are the three acts of prudence?","To take counsel, to judge, and to command, which is the chief act (ST II-II q.47 a.8)."],["Which part of prudence supports the practice of supervision?","Docility, readiness to be taught by the experienced (ST II-II q.49 a.3)."]]}});
+
+L({id:"tx-ethics", title:"Professional ethics and the law in South Africa", refs:"Health Professions Act 56 of 1974 · HPCSA ethical rules · POPIA · ST II-II q.58; q.110", mins:24,
+outcomes:["Explain how psychology is regulated and what 'scope of practice' means now","State the main ethical duties of psychologists under the HPCSA rules","Explain valid informed consent and its elements","Explain the rules on multiple relationships and sexual contact","Relate professional ethics to principles, virtue and natural law"],
+sections:[
+ {h:"Who regulates psychology", body:`The [[hpcsa|Health Professions Council of South Africa]] (HPCSA) works under the **Health Professions Act 56 of 1974**. Its **Professional Board for Psychology** sets standards for training, keeps the register, publishes rules, and investigates complaints. No one may practise psychology for gain without being registered.
+
+**The register** includes **psychologists** (in categories such as clinical, counselling, educational, industrial, research, neuropsychology and forensic), **registered counsellors**, **psychometrists**, interns and students. The usual route to clinical psychology is an accredited master's degree, an internship, a year of community service and the board examination.
+
+**Scope of practice: a cautionary tale.** Detailed regulations of 2011 set out what each category may do. In 2016 a court order, agreed between the parties, declared them invalid because the *process* of making them was flawed, and gave 24 months to correct it. Draft replacements appeared in 2018 and were dropped in 2019. The Minister stated then that the **2008 regulations (R.993)** remain in force. The question matters for medical-scheme payments and careers. Check the Board's current notices before relying on any summary, including this one.`},
+ {h:"The rules", kind:"cl", body:`The **Ethical Rules of Conduct** (2006, amended since) apply to all registered professions, and an annexure sets out rules for psychology. In summary:
+
+- **Competence.** Work only within the limits of your education, training and supervised experience. Keep learning; in emergencies help, then hand over.
+- **Informed consent** before assessment, therapy or research, in writing, in language the person understands.
+- **Confidentiality**, with explained limits.
+- **Assessment.** Use suitable, current instruments; explain results; keep test materials secure; don't give raw data to people unqualified to read it.
+- **Avoiding harm and exploitation**, including over fees.
+- **Records** that are accurate, secure and kept long enough. HPCSA guidance is at least six years after the file goes dormant and, for children, until they turn 21.
+- **Ending well.** Stop when therapy isn't helping. Don't abandon people. Prepare, and refer.
+- **Research**: ethics approval, no deception about serious risks, debriefing.
+- **Honesty in public**: no false claims, no testimonials from clients.`},
+ {h:"Informed consent", body:`Consent isn't a signature. It is a *process*, and it is valid only if four things are true:
+
+- **Capacity**: the person can understand, weigh and decide.
+- **Information**: the nature, purpose, risks, benefits, alternatives, costs and limits of confidentiality, in plain words.
+- **Voluntariness**: no pressure, open or hidden. Think of the student 'volunteering' for her own lecturer's study.
+- **Expression**: agreement is given, and can be withdrawn.
+
+**Children** give **assent**: they're told in their own terms and asked, while a parent or guardian gives permission. The Children's Act 38 of 2005 gives older children more say in some matters. Know the rule for *your* setting.
+
+**In a language they understand.** An isiZulu-speaking grandmother nodding at an English form hasn't consented. Ask her to tell you, in her words, what she has agreed to.`},
+ {h:"Boundaries", kind:"cl", body:`A **multiple relationship** is one in which you are, or soon will be, something else to the client as well: friend, employer, relative, business partner, fellow parishioner. It isn't always wrong. It is wrong when it could cloud your judgement or exploit the person. In a small town or parish it may be unavoidable. Then talk about it openly, set clear limits, and consult.
+
+**Sexual contact** with a current client is prohibited absolutely. So is contact with a client's close relatives or partner. With a former client it is forbidden for at least **24 months** after the professional relationship ends, and even then the psychologist must be able to show that there was no exploitation. Nor may a psychologist take a former sexual partner as a client. Why so strict? Because consent given inside such an imbalance of power, need and trust isn't free.
+
+**Boundary crossings and violations.** Accepting a small gift of home-made jam may respect the person and the culture. Accepting money isn't the same. Ask: *Whose need is this serving? Would I be content to tell my supervisor?*`},
+ {h:"Questions students ask", kind:"pr", body:`- *Can I counsel friends?* Be a friend. Listen, stay, help them to find help. Don't be their therapist, and don't present yourself as one.
+- *Can I post about a client if I change the name?* No. Details identify people, and South Africa is smaller than it looks.
+- *Can I use a psychological test in my research?* Only within the rules for classified tests, with ethics approval and a registered supervisor.
+- *May I pray with a client?* Only at the client's wish, within your competence, serving *their* need, and discussed with your supervisor. Never as pressure.
+- *I saw a colleague do wrong. What now?* If safe, speak to them first. If it is serious or continues, report it.
+
+**Write your own code.** In five sentences, say what kind of professional you intend to be. Keep it. Read it again in ten years.`},
+ {h:"The Thomistic lens", kind:"th", body:`Codes tell us the least we may do. Aquinas asks what makes the *doer* good. **Justice** is a constant will to give each one what is due (ST II-II q.58 a.1), and a client is due competence, truth and freedom. **Truthfulness** is owed too. For Aquinas every lie is wrong, since words are 'naturally signs of intellectual acts' (ST II-II q.110 a.3), though he allows that one may prudently keep silent about the truth. **Temperance** guards boundaries before temptation arrives. A person who has these virtues seldom needs the rule book, and is glad it exists for the bad days.`}
+],
+theo:{h:"Why should I be good? Four answers and one foundation", body:`Ethics courses offer several theories. Each sees something true.
+
+- **Duty** (Kant): treat persons as ends, never merely as means. *It protects the one from the many.*
+- **Consequences** (Mill): do what brings the most good. *It reminds us that results matter.*
+- **Four principles** (Beauchamp and Childress): autonomy, beneficence, non-maleficence, justice. *They are practical and widely shared, but they don't say what to do when they conflict.*
+- **Ubuntu**: I am through others; do what builds community. *It corrects a lonely individualism.*
+
+**Natural law and virtue** give these a foundation. Aquinas holds that reason can grasp what human beings *are for*. The first precept is that 'good is to be done and pursued, and evil is to be avoided' (ST I-II q.94 a.2), and particular goods follow from our nature: life, family, truth, society. So:
+
+- **Autonomy** is precious because freedom is how a rational creature reaches the good. It isn't the *source* of the good.
+- Some acts are always wrong, whatever the benefit, because they contradict the good of the person (I-II q.18; CCC 1756). Sexual exploitation of a client is one.
+- Rules serve persons. Virtue makes them second nature.
+
+**Conscience** is reason judging a particular act (ST I q.79 a.13). It must be followed, *and* it must be formed (CCC 1783, 1790). That matters in a pluralist profession. A Catholic psychologist may not be asked to act against conscience. But conscience doesn't license contempt, abandonment or deceit. One explains early, courteously, and helps the client to find care. The laws and guidelines on conscientious refusal differ by issue, so know them.
+
+**The oldest summary**: 'All things therefore whatsoever you would that men should do to you, do you also to them' (Matthew 7:12). Imagine yourself on the other chair.`,
+ terms:[["Natural law","The rational creature's share in God's wise ordering, known by reason."],["Intrinsically evil act","An act wrong by its object, whatever the intention or result."],["Conscience","Reason's judgement about the goodness of a particular act."],["Truthfulness","The virtue of showing oneself truly in word and deed."]],
+ read:"ST I-II q.94 a.2; ST II-II q.58 a.1; ST II-II q.110 a.3; ST I q.79 a.13; CCC 1750–1761, 1776–1794"},
+terms:[["Scope of practice","What a category of practitioner is trained and permitted to do."],["Informed consent","Voluntary, informed agreement by someone able to give it."],["Assent","A child's own agreement, alongside a guardian's permission."],["Multiple relationship","Holding a second role with a client."],["Boundary crossing / violation","A departure from usual limits that may be harmless; one that harms or exploits."],["Beneficence and non-maleficence","Doing good; not doing harm."],["Fiduciary relationship","One of trust, in which the stronger party must serve the weaker's interest."],["Unprofessional conduct","Behaviour that breaches the profession's standards and may be disciplined."]],
+sources:`Children's Act 38 of 2005.
+
+Department of Health (2019) Government Notice 1169, *Government Gazette* 42702, 13 September [decision not to proceed with the 2018 scope regulations].
+
+Health Professions Act 56 of 1974; Regulations Defining the Scope of the Profession of Psychology, GN R.993 of 16 September 2008.
+
+Health Professions Council of South Africa (2006, as amended) *Ethical Rules of Conduct for Practitioners Registered under the Health Professions Act, 1974* (GN R.717), including the annexure for psychology.
+
+Health Professions Council of South Africa (2022) *Booklet 9: Guidelines on the Keeping of Patient Records*. Pretoria: HPCSA.`,
+mem:{keys:[["Valid consent","Capacity, information, voluntariness, expression"],["Former clients","No sexual contact for at least 24 months, and never if exploitative"],["Foundation","Good is to be done and evil avoided (I-II q.94 a.2)"]],
+ cards:[["What four things make consent valid?","Capacity, information, voluntariness and expression (which can be withdrawn)."],["Why can't a client validly consent to a sexual relationship with a therapist?","The imbalance of power, need and trust means that consent isn't free; the rules prohibit it absolutely."],["Which scope regulations did the Minister say remained in force in 2019?","The 2008 regulations, R.993, after the 2011 rules were set aside and the 2018 draft was dropped."],["What is the difference between a boundary crossing and a violation?","A crossing departs from usual limits and may be harmless or helpful; a violation harms or exploits."]]}});
+
+L({id:"eth-dilemmas", title:"Confidentiality and ethical dilemmas", refs:"Jansen van Vuuren v Kruger (1993) · Children's Act s 110 · ST II-II q.70 a.1; CCC 2491", mins:21,
+outcomes:["Explain why confidentiality matters and where it comes from in South African law","State its main exceptions, including reporting duties","Explain Tarasoff and the unsettled position in South Africa","Use a step-by-step model to reason through a dilemma","Distinguish professional confidentiality from the seal of confession","Apply Aquinas's teaching on secrets and on double effect"],
+sections:[
+ {h:"Why keep secrets?", body:`Without confidentiality there is no therapy. People tell a psychologist what they haven't told their spouse, on one condition.
+
+In South Africa the duty has several roots:
+
+- the **Constitution** (section 14): the right to privacy;
+- the **common law**. In **Jansen van Vuuren v Kruger** (1993) a doctor told two colleagues, during a game of golf, that his patient had HIV. The Appellate Division, then the highest court, held that he had wrongfully breached the patient's confidence. That the listeners were themselves health professionals was no excuse;
+- the **National Health Act 61 of 2003** (section 14);
+- the **Protection of Personal Information Act 4 of 2013** (POPIA), which treats health information as *special* personal information;
+- the **HPCSA rules**.
+
+Confidentiality covers more than the session: whether someone *is* a client, what is on your screen, the voice note, the corridor, the case you tell at supper 'without names'.`},
+ {h:"The exceptions", kind:"cl", body:`Confidentiality is strong, not absolute. Information may, and sometimes must, be disclosed:
+
+- **With consent**, in writing and to a named person for a stated purpose.
+- **When a law requires it.** Under the **Children's Act 38 of 2005, section 110**, certain professionals, psychologists among them, who conclude on reasonable grounds that a child has been abused or deliberately neglected **must report**. Under the **Sexual Offences Amendment Act 32 of 2007, section 54**, *anyone* who knows of a sexual offence against a child must report it to the police. Older persons and people with mental disability have protections too.
+- **When a court orders it.** South African law gives *lawyers* privilege. Psychologists don't have it. One may respectfully object and ask that disclosure be limited, but must obey a final order.
+- **To protect someone from serious harm**: the client or others.
+
+**The rule of the minimum.** Disclose only what is needed, only to those who need it. Tell the client first where that is safe. Write down what you did and why.
+
+**Say it at the start.** 'What you tell me stays here, except…' No client should discover the exceptions after having spoken.`},
+ {h:"Tarasoff, and the unsettled question", body:`In 1969 Prosenjit Poddar told his psychologist at the University of California that he intended to kill a young woman. The campus police were told, and let him go. *She* wasn't warned. He killed her. Her name was **Tatiana Tarasoff**. In 1976 the Supreme Court of California held that when a therapist knows, or should know, that a patient presents a serious danger to another, there is a **duty to take reasonable care to protect** the intended victim.
+
+**In South Africa** no court has laid down exactly the same duty. The HPCSA rules *permit* disclosure to protect others from harm, and general principles of negligence could make a silent practitioner liable. Lawyers describe it as walking a tightrope: disclose too much and you may breach confidence; too little, and you may have failed to prevent a death. So in practice: assess carefully, consult *at once* with a senior colleague and a legal adviser, act to protect life, and document.`},
+ {h:"A way through a dilemma", kind:"pr", body:`A **dilemma** is a conflict between real duties, not a temptation. When you're in one, go step by step:
+
+- **1. Facts.** What do I know, and what am I assuming? Who is affected?
+- **2. Name the conflict**, for example privacy against a child's safety.
+- **3. Rules.** What do the law and the HPCSA rules say? If they settle it, act.
+- **4. Consult** a supervisor, a colleague, an ethics or legal helpline. Never decide alone at eleven at night.
+- **5. Options**, at least three. List likely effects on each person.
+- **6. Test.** Could I defend this openly? Would I want it done to me? Does any option use an evil means?
+- **7. Act**, and write it down.
+- **8. Review.** What did I learn, and what should change so that this doesn't happen again?
+
+**Practise on this.** A 16-year-old tells you she's in a relationship with her 24-year-old teacher and begs you to tell no one. Work through the steps. (Step 3 matters. Who has authority over whom, what counts as an offence, and what must be reported?)`},
+ {h:"The Thomistic lens", kind:"th", body:`Aquinas discusses secrets with a clinician's precision (ST II-II q.70 a.1 ad 2). What is told in **confession** may never be revealed, 'because he knows such things, not as man but as God's minister'. Other secrets are different. Some are such that one is *bound* to make them known, for instance when they threaten the spiritual or bodily harm of a community or a person. Others must be kept, and to betray them would be a breach of faith that not even a superior's command can justify. Two poles, and between them prudence: it is recognisably our modern law.`}
+],
+theo:{h:"The seal, the secret and the lesser evil", body:`**The seal of confession is absolute.** A priest may not reveal a penitent's sins in words, by hints or by any use of what he learned, 'under very severe penalties', with no exception (CCC 1467). Not to save a life, not to save his own. St John Nepomuk is venerated as a martyr for this silence.
+
+**Why is the psychologist's rule different?** Not because the sacrament is a stricter profession. It is a different *kind* of thing. The penitent speaks to **God**, and the priest hears as God's instrument. The client speaks to a skilled human being who also owes duties to others. So the Catechism teaches that professional secrets must be kept, 'save in exceptional cases' where silence would cause very grave harm that can be avoided only by telling (CCC 2491). A priest who is also a psychologist must make plain which chair he is sitting in.
+
+**May I do evil to prevent a greater evil?** No. St Paul rejects doing evil that good may come (Rom 3:8). What we may sometimes do is act rightly while *foreseeing* harm we don't want. Aquinas treats the classic case, self-defence, by noticing that one act may have two effects, only one of which is intended (ST II-II q.64 a.7). Later writers framed the **principle of double effect**:
+
+- the act itself must be good or neutral;
+- the good effect is what is intended;
+- the bad effect isn't the *means* to the good;
+- there is a proportionately serious reason.
+
+**Applied.** Reporting a child's abuser breaks a confidence, distresses the client and may end the therapy. The act (protecting a child, as the law requires) is good. The distress is foreseen, not wanted. The reason is grave. You may do it, and you must, with sorrow and without guilt.
+
+**Lying to protect?** Aquinas holds that no lie is permitted, though the truth may be prudently hidden (ST II-II q.110 a.3 ad 4). 'I can't discuss who is or isn't a client' is no lie. It's the professional's daily bread.`,
+ terms:[["Sacramental seal","The absolute secrecy of confession (CCC 1467)."],["Entrusted secret","A secret received on condition of silence; it binds, but not without limit."],["Double effect","Reasoning about acts with a good intended effect and a foreseen bad one."],["Formal and material cooperation","Sharing another's wrong intention; or assisting without sharing it."]],
+ read:"ST II-II q.70 a.1; ST II-II q.64 a.7; ST II-II q.110 a.3; CCC 1467, 1753–1756, 2488–2492"},
+terms:[["Confidentiality","The duty not to disclose what is learned in a professional relationship."],["Privilege","A legal right to refuse disclosure even in court; in South Africa it belongs to legal advice."],["Special personal information","POPIA's protected class of data, including health information."],["Mandatory reporting","A legal duty to report certain harms, such as child abuse."],["Duty to protect","The Tarasoff duty to take reasonable care for an identifiable victim."],["Minimum disclosure","Revealing only what is needed, to those who need it."],["Ethical dilemma","A conflict between genuine duties, in which something of value is lost either way."],["Documentation","A contemporaneous record of reasons and actions."]],
+sources:`Children's Act 38 of 2005, s 110. Criminal Law (Sexual Offences and Related Matters) Amendment Act 32 of 2007, s 54.
+
+Health Professions Council of South Africa (2006, as amended) *Ethical Rules of Conduct* (GN R.717), annexure for psychology.
+
+*Jansen van Vuuren and Another NNO v Kruger* 1993 (4) SA 842 (A); [1993] ZASCA 145.
+
+National Health Act 61 of 2003, s 14. Protection of Personal Information Act 4 of 2013.
+
+Steyn, C.R. Breach of confidentiality and the duty to warn in medical law: examples from clinical psychiatry. *Journal for Juridical Science* (University of the Free State).
+
+*Tarasoff v. Regents of the University of California*, 551 P.2d 334 (Cal. 1976).`,
+mem:{keys:[["Exceptions","Consent, law, court order, serious harm; always the minimum"],["Must report","Child abuse (s 110) and sexual offences against children (s 54)"],["Seal and secret","The seal has no exceptions; professional secrets have grave ones (CCC 1467, 2491)"]],
+ cards:[["What did Jansen van Vuuren v Kruger decide?","A doctor who disclosed a patient's HIV status to colleagues had wrongfully breached confidence, although they were health professionals too."],["What did Tarasoff establish in California?","A duty to take reasonable care to protect an identifiable person from a patient's serious danger."],["Do South African psychologists have legal privilege?","No. Only lawyers do; a psychologist may object but must obey a final court order."],["What are the four conditions of double effect?","A good or neutral act; the good effect intended; the bad effect not the means; a proportionate reason."]]}});
+});
+
+A.pack("academy", A => {
 /* Original diagrams for the lessons. Theme-aware SVG (classes in polish.css), 360 units wide so text stays readable on a phone.
    Each figure is attached to a lesson section by heading. */
 const T = (x, y, s, c = "", a = "middle") => `<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${s}</text>`;
@@ -4449,6 +5951,38 @@ put("mean", "th-virtue", "The mean", 184, P("M20 128Q180 -30 340 128", "f-ac") +
 put("laws", "th-law-grace", "What law is", 216, B(90, 6, 180, 38, "Eternal law|God’s wisdom", "f-t") + B(8, 88, 160, 44, "Natural law|known by reason", "f-a") + B(192, 88, 160, 44, "Divine law|known by revelation", "f-a") + B(8, 168, 160, 42, "Human law|made by authority", "f-b") + AR(150, 46, 92, 86) + AR(210, 46, 268, 86) + AR(88, 132, 88, 166) + TL(270, 182, "Old Law and New Law:|the way to God", "f-m"),
   "Aquinas’s four kinds of law (ST I-II q.91). Each reaches us from God’s wisdom, by reason or by revelation.", "Eternal law leads to natural law, known by reason, and divine law, known by revelation; human law derives from natural law.");
 
+/* ---- PSY 302 ---- */
+put("cbtloop", "tx-cbt", "Beck's cognitive model", 250, B(110, 6, 140, 36, "Situation", "f-b") + AR(180, 43, 180, 60) + B(120, 64, 120, 42, "Thoughts|“she’s angry”", "f-t") + B(6, 124, 112, 42, "Feelings|anxious, low", "f-a") + B(242, 124, 112, 42, "Body|tight chest", "f-a") + B(120, 184, 120, 42, "Behaviour|avoid her", "f-a") + ["M118 92L84 120", "M242 92L276 120", "M84 170L118 196", "M276 170L242 196", "M168 110V180", "M121 145H239"].map(d => `<path d="${d}" class="f-l" marker-start="url(#ah)" marker-end="url(#ah)"/>`).join("") + T(180, 245, "therapy can enter at any point", "f-m"),
+  "The cognitive model as a loop. Each part affects the others, so a change in one can spread to the rest.", "A situation leads to thoughts; thoughts, feelings, body and behaviour are joined by two-way arrows.");
+put("politic", "tx-cbt", "The Thomistic lens", 172, B(100, 6, 160, 38, "Reason and will", "f-t") + B(8, 112, 140, 44, "The limbs|obey at once", "f-b") + B(212, 112, 140, 44, "The passions|can resist", "f-a") + AR(140, 46, 84, 109) + AR(218, 46, 276, 109) + AR(296, 109, 240, 46, "f-ds") + TL(72, 78, "despotic|rule", "f-m") + TL(312, 72, "politic|rule", "f-m"),
+  "Two kinds of rule (ST I q.81 a.3 ad 2). The passions answer back, so they must be persuaded.", "Reason rules the limbs despotically and the passions politically; a dashed arrow shows the passions resisting.");
+put("spiral", "tx-ba", "Depression as a shrinking life", 226, B(116, 6, 128, 40, "Low mood", "f-a") + B(228, 78, 126, 44, "Withdraw,|cancel, stay in", "f-b") + B(116, 156, 128, 44, "Less pleasure|and mastery", "f-b") + B(6, 78, 126, 44, "“What’s the|point?”", "f-b") + AR(246, 34, 290, 76) + AR(290, 124, 246, 170) + AR(114, 170, 70, 124) + AR(70, 76, 114, 34) + P("M336 178L288 152", "f-ac", 1) + TL(300, 200, "BA breaks in here:|act by plan", "f-s"),
+  "The withdrawal cycle. Behavioural activation breaks it at the point of action.", "Cycle: low mood, withdrawal, less pleasure and mastery, hopeless thoughts, back to low mood; behavioural activation enters at withdrawal.");
+put("expo", "tx-exposure", "How fear is learned and kept", 206, P("M34 12V152H350") + P("M40 148C56 60 70 34 84 30L92 146", "f-n") + P("M112 148C128 56 142 26 156 22L164 146", "f-n") + P("M196 148C210 60 218 40 232 36C256 40 262 110 282 146", "f-ac") + P("M292 148C300 106 306 90 314 88C328 90 332 124 346 146", "f-ac") + T(18, 82, "Fear", "") + T(100, 170, "Escape") + T(272, 170, "Exposure") + TL(100, 190, "relief now, more fear next time", "f-s") + TL(278, 190, "stay, and learn", "f-s"),
+  "Escape brings quick relief and keeps the fear. Staying lets new learning happen, and the next peak is usually lower. Illustrative curves, not data.", "Graph: escaping cuts fear sharply but the next peak is higher; staying lets fear fall and the next peak is lower.");
+put("alliance", "tx-outcome", "The alliance", 178, P("M180 34L64 138H296Z", "f-ds") + B(118, 6, 124, 42, "Bond|trust", "f-t") + B(6, 118, 124, 44, "Goals|where to?", "f-a") + B(230, 118, 124, 44, "Tasks|how?", "f-a") + TL(180, 100, "working|alliance"),
+  "Bordin’s three parts of the working alliance. A rupture is a strain in any one of them.", "Triangle of bond, goals and tasks around the working alliance.");
+put("heals", "tx-outcome", "The Thomistic lens", 222, B(100, 4, 160, 40, "God|first cause", "f-t") + B(8, 90, 150, 46, "Nature|the inner principle", "f-a") + B(202, 90, 150, 46, "Art|the clinician’s skill", "f-b") + B(110, 176, 140, 38, "Healing", "f-t") + AR(140, 46, 90, 88) + AR(220, 46, 270, 88) + AR(200, 113, 161, 113) + AR(90, 138, 140, 174) + T(180, 104, "assists", "f-xs"),
+  "Who heals? God works through nature; skill assists nature (ST I q.117 a.1).", "God as first cause of nature and art; art assists nature, and nature brings about healing.");
+put("circular", "tx-systems", "Families as systems", 148, B(8, 48, 120, 46, "She nags", "f-a") + B(232, 48, 120, 46, "He withdraws", "f-a") + P("M70 46C100 6 260 6 290 44", "f-ac", 1) + P("M290 96C260 136 100 136 70 98", "f-ac", 1) + T(180, 34, "so he…", "f-m") + T(180, 112, "so she…", "f-m") + T(180, 76, "Who started it?", "f-m"),
+  "Circular causality. Each step is both cause and effect, so blaming one person misses the pattern.", "Loop: she nags, so he withdraws, so she nags.");
+put("panic", "anx-treat", "One principle, several treatments", 214, B(112, 4, 136, 36, "Trigger", "f-b") + AR(180, 41, 180, 58) + B(112, 61, 136, 40, "“Something’s|wrong!”", "f-t") + B(230, 126, 124, 40, "Anxiety", "f-a") + B(6, 126, 124, 40, "Racing heart,|dizziness", "f-a") + AR(250, 92, 288, 124) + AR(228, 146, 133, 146) + AR(72, 124, 110, 92) + T(180, 190, "The misreading keeps the circle turning.", "f-m"),
+  "Clark’s vicious circle of panic. Treatment breaks it by testing the frightening interpretation.", "Trigger leads to catastrophic interpretation, anxiety, bodily sensations and back to the interpretation.");
+put("mta", "adhd-treat", "The MTA study: a lesson in reading evidence", 196, P("M40 12V150H350") + P("M52 40C90 96 110 112 128 114C200 112 280 98 344 96", "f-ac") + P("M52 40C90 74 110 80 128 80C200 92 280 98 344 100", "f-n") + P("M128 20V150", "f-ds") + T(22, 84, "ADHD", "f-s") + T(128, 168, "14 months") + T(318, 168, "8 years") + TL(196, 128, "managed medication", "f-s") + TL(212, 70, "behavioural treatment", "f-s") + T(196, 188, "clear difference at first, none later", "f-m"),
+  "The shape of the MTA result: groups differed at 14 months and had come together by 8 years. A sketch, not the data.", "Two lines: medication group lower at fourteen months; lines meet by eight years.");
+
+/* ---- PSY 303 ---- */
+put("fivep", "ass-interview", "Formulation: the story that explains", 236, B(6, 6, 108, 46, "Predisposing|vulnerability", "f-a") + B(126, 6, 108, 46, "Precipitating|what set it off", "f-a") + B(246, 6, 108, 46, "Perpetuating|what keeps it on", "f-t") + AR(74, 54, 150, 96) + AR(180, 54, 180, 96) + AR(286, 54, 210, 96) + B(96, 100, 168, 46, "Presenting problem|in the person’s words", "f-b") + AR(180, 184, 180, 149) + B(62, 186, 236, 44, "Protective|strengths, faith, people, skills", "f-t"),
+  "The five Ps. Treatment usually aims at what keeps the problem going, and builds on what protects.", "Predisposing, precipitating and perpetuating factors lead to the presenting problem; protective factors support from below.");
+put("targets", "tx-psychometrics", "Kinds of reliability", 158, [["Reliable and valid", 62, [[0, 0], [5, -4], [-5, 3], [3, 6], [-4, -5]]], ["Reliable, not valid", 180, [[20, -18], [25, -14], [17, -13], [22, -22], [27, -19]]], ["Neither", 298, [[-24, 10], [14, 26], [26, -12], [-8, -26], [6, 8]]]].map(t => [40, 26, 11].map(r => `<circle cx="${t[1]}" cy="50" r="${r}" class="f-l"/>`).join("") + t[2].map(d => `<circle cx="${t[1] + d[0]}" cy="${50 + d[1]}" r="3.6" class="f-dot"/>`).join("") + TL(t[1], 118, t[0].replace(", ", ",|").replace(" and ", "|and "), "f-s")).join(""),
+  "Reliability is a tight cluster; validity is hitting the centre. You can have the first without the second.", "Three targets: tight cluster at centre; tight cluster off centre; scattered shots.");
+put("screen", "tx-psychometrics", "Screening: why most positives can be wrong", 236, B(110, 4, 140, 38, "1 000 patients", "f-b") + AR(140, 43, 90, 66) + AR(220, 43, 270, 66) + B(20, 68, 140, 38, "118 depressed", "f-t") + B(200, 68, 140, 38, "882 not", "f-b") + AR(60, 107, 46, 130) + AR(120, 107, 132, 130) + AR(240, 107, 226, 130) + AR(300, 107, 314, 130) + B(8, 132, 76, 44, "93|positive", "f-t") + B(94, 132, 76, 44, "25|missed", "f-b") + B(190, 132, 76, 44, "146|positive", "f-a") + B(276, 132, 76, 44, "736|cleared", "f-b") + T(180, 202, "Of 239 positives, 93 are right: 39%") + T(180, 224, "PHQ-9 at a Johannesburg clinic, 2014", "f-m"),
+  "The base-rate effect in a real South African clinic. A positive screen means ‘look closer’.", "Tree: of 1000 patients, 118 depressed of whom 93 screen positive, 882 not depressed of whom 146 screen positive.");
+put("prud", "ass-judgement", "The Thomistic lens", 172, B(4, 6, 106, 44, "Take counsel|inquire", "f-a") + AR(112, 28, 124, 28) + B(127, 6, 106, 44, "Judge|conclude", "f-a") + AR(235, 28, 247, 28) + B(250, 6, 106, 44, "Command|act on it", "f-t") + TL(180, 78, "the three acts of prudence", "f-m") + TL(92, 122, "memory · understanding|docility · shrewdness|reasoning", "f-s", 17) + TL(272, 122, "foresight|circumspection|caution", "f-s", 17) + T(180, 166, "its eight parts", "f-m"),
+  "Prudence: three acts and eight parts (ST II-II q.47 a.8; q.48).", "Take counsel, judge, command; with memory, understanding, docility, shrewdness, reasoning, foresight, circumspection and caution.");
+put("tight", "eth-dilemmas", "The exceptions", 190, B(80, 4, 200, 40, "Keep the confidence", "f-t") + T(180, 66, "unless", "f-m") + B(4, 80, 82, 48, "The client|consents", "f-b") + B(94, 80, 82, 48, "The law|requires", "f-a") + B(184, 80, 82, 48, "A court|orders", "f-a") + B(274, 80, 82, 48, "Serious|harm", "f-a") + T(180, 156, "Then: the least that is needed,") + T(180, 176, "to those who need it, and write it down."),
+  "The shape of professional confidentiality: strong, but not absolute.", "Keep the confidence unless the client consents, the law requires, a court orders, or serious harm threatens; then disclose the minimum.");
+
 Object.entries(F).forEach(([id, f]) => { const l = A.lessons[f.lesson], s = l && l.sections.find(x => x.h === f.sec); if(s) s.fig = id; else (A.figMiss = A.figMiss || []).push(id); });
 A.addFig = (id, lesson, sec, h, body, cap, alt) => { F[id] = {lesson, sec, svg: svg(h, body), cap, alt}; const l = A.lessons[lesson], s = l && l.sections.find(x => x.h === sec); if(s) s.fig = id; else (A.figMiss = A.figMiss || []).push(id); };
 A.figKit = {T, TL, B, AR, P};
@@ -4509,12 +6043,12 @@ A.programme = {
        lessons:["adhd-what","adhd-assess","path-conduct","asd-what","asd-school"]},
       {code:"PSY 302", title:"Psychological interventions", credits:16, color:"#2C5A7A", prereq:["PSY 301","PSY 305"],
        desc:"How therapy works and what the evidence shows for each condition.",
-       outcomes:["Explain the mechanisms of CBT, behavioural activation, exposure and EMDR","Summarise treatment evidence for the six conditions studied","Explain common factors and the alliance in therapy outcome"],
-       lessons:["tx-cbt","tx-ba","tx-exposure","tx-emdr","anx-treat","dep-treat","adhd-treat","ptsd-treat","bp-treat","tx-outcome"]},
+       outcomes:["Explain the theory and methods of the main psychotherapies, from psychodynamic to third-wave","Weigh the treatment evidence for anxiety, depression, trauma, bipolar disorder and ADHD","Explain common factors, the alliance and outcome research","Explain how nature, clinical skill and grace work together in healing"],
+       lessons:["tx-cbt","tx-ba","tx-exposure","tx-emdr","tx-third","tx-dynamic","tx-systems","tx-outcome","anx-treat","dep-treat","ptsd-treat","bp-treat","adhd-treat"]},
       {code:"PSY 303", title:"Assessment and professional ethics", credits:16, color:"#4A4A6A", prereq:["PSY 101"],
-       desc:"Psychometrics in South Africa and the HPCSA's ethical rules.",
-       outcomes:["Evaluate tests for reliability, validity and fairness in South Africa","Apply the HPCSA ethical rules to practice dilemmas"],
-       lessons:["tx-psychometrics","tx-ethics"]},
+       desc:"Interviewing, formulation, testing and judgement, and the law and ethics of practice in South Africa.",
+       outcomes:["Conduct and interpret a clinical interview, mental status examination and formulation","Evaluate tests for reliability, validity and fairness in South Africa","Recognise and reduce errors in clinical judgement","Apply the law, the HPCSA rules and moral principles to dilemmas in practice"],
+       lessons:["ass-interview","tx-psychometrics","ass-testing","ass-judgement","tx-ethics","eth-dilemmas"]},
       {code:"PSY 304", title:"Community and critical psychology", credits:16, color:"#34664A", prereq:["PSY 203"],
        desc:"Prevention, ecology and empowerment; liberation and decolonial psychology in South Africa.",
        outcomes:["Apply ecological and prevention frameworks to South African problems","Explain empowerment and participatory action research","Evaluate critical, liberation and decolonial critiques of psychology"],
