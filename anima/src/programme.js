@@ -66,9 +66,9 @@ A.programme = {
     ]},
     {n:4, title:"Honours", sub:"Integration seminar", modules:[
       {code:"INT 401", title:"Psychology and the Catholic vision of the person", credits:32, color:"#B08A1E", prereq:["PHI 201","PSY 302"],
-       desc:"Integrating psychology with Thomistic anthropology and pastoral practice.",
-       outcomes:["Explain the Catholic Christian Meta-Model of the Person","Assess the contributions of Allers, Baars and Terruwe, and Vitz","Apply integration to scrupulosity, spiritual direction and work with Catholic clients"],
-       lessons:["int-metamodel","int-pioneers","int-scrupulosity","int-direction","int-clients"]}
+       desc:"Bringing it together: a Catholic picture of the person, its pioneers, virtue and suffering in therapy, scrupulosity, spiritual direction and work with clients of every faith.",
+       outcomes:["Compare ways of relating faith and psychology, and explain the Catholic Christian Meta-Model","Assess the contributions of Allers, Stein, Arnold, Terruwe and Baars, and Vitz","Use virtue, forgiveness and gratitude in therapy without moralising or harm","Respond to suffering and religious struggle with evidence and with honest theology","Plan shared care for scrupulosity, and refer between therapy and direction","Work ethically with clients of any faith or none, on the Church\u2019s own principle of freedom of conscience"],
+       lessons:["int-metamodel","int-pioneers","int-virtue","int-suffering","int-scrupulosity","int-direction","int-clients"]}
     ]}
   ]
 };
