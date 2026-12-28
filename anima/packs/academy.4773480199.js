@@ -6361,6 +6361,778 @@ mem:{keys:[["Three criteria","Limited intelligence, limited adaptive functioning
 });
 
 A.pack("academy", A => {
+/* PSY 201 at degree depth, part 1: from conception to middle childhood. */
+const L = o => { const p = A.lessons[o.id] || {}; A.lessons[o.id] = Object.assign({track:p.track || "core", quiz:p.quiz || []}, o); };
+const S = (id, h, x) => { const s = A.lessons[id].sections.find(y => y.h.startsWith(h)); if(!s) throw new Error("no section " + id + " / " + h); return Object.assign({h:s.h, kind:s.kind, body:s.body}, x || {}); };
+
+L({id:"core-development", title:"Development across the lifespan: ideas and methods", refs:"Baltes et al. (1999) · Watts et al. (2018) · Richter et al. (2007) · ST II-II q.24 a.9; III q.72 a.8", mins:22,
+outcomes:["State the main questions of developmental psychology","Explain the lifespan principles, including selection, optimisation and compensation","Compare cross-sectional, longitudinal and sequential designs","Explain Bronfenbrenner's ecological systems in a South African setting","Evaluate the marshmallow studies as a lesson in reading evidence","Explain Aquinas's stages of growth in charity"],
+sections:[
+ {h:"Four questions that never go away", body:`Developmental psychology studies how and why people *change* and how they *stay the same*, from conception to death. Four questions run through all of it.
+
+- **Nature or nurture?** Always both, and entangled. Genes affect which environments we meet, and environments affect which genes are switched on.
+- **Continuous or in stages?** Does a child grow like a tree (more and more), or like a butterfly (one form, then another)?
+- **Stability or change?** Is the shy toddler the shy pensioner? On average, somewhat.
+- **Universal or particular?** Every baby babbles. Not every baby is carried on a back, sleeps alone, or minds a younger brother at six.
+
+**Three strands** are plaited together: **physical**, **cognitive** and **psychosocial**. Many of us would add a fourth, **moral and spiritual**. A change in one pulls on the others. A baby who starts to crawl discovers fear of heights, her mother's 'No!', and the cat.`},
+ {h:"Development doesn't stop at eighteen", body:`For a long time the field meant *child* psychology. **Paul Baltes** changed that. His lifespan view holds that development
+
+- is **lifelong**: no age is the summit;
+- is always **gain and loss** together: a baby who tunes in to the sounds of isiZulu loses the ability to hear some sounds of Hindi;
+- is **plastic**: it can be changed at every age, within limits that narrow;
+- is **embedded** in history. To be twenty in 1976, in 1994 or in 2020 isn't the same thing.
+
+**How do people age well?** By **selection** (fewer goals), **optimisation** (practise those) and **compensation** (find another way) (Baltes et al., 1999). The story usually told is of the pianist Arthur Rubinstein in old age. He played *fewer pieces*, practised them *more*, and *slowed down* before the fast passages so that these would seem faster.
+
+It works at twenty as well. You can't do everything this semester.`},
+ {h:"A child inside circles", body:`**Urie Bronfenbrenner** drew the child in the middle of nested systems.
+
+- **Microsystem**: those she's with daily. Home, crèche, friends, church.
+- **Mesosystem**: how those *connect*. Do her teacher and gogo know each other?
+- **Exosystem**: settings that she never enters but which reach her. Her mother's night shift. The taxi association.
+- **Macrosystem**: laws, beliefs, the economy. The Children's Act; what people think a girl is for.
+- **Chronosystem**: time. A strike in Grade 1. A pandemic.
+
+He later added that what drives development is **proximal processes**: regular, two-way activity that grows more complex, with someone who is, in his phrase, *crazy about the child*. The rest matters because it makes those hours possible or impossible.
+
+**An example.** Sipho can't read at nine. Micro: no books at home. Meso: the school calls only when there's trouble. Exo: his mother leaves at 4:30 for work. Macro: apartheid put her two buses away from it. Which level will you work on?`},
+ {h:"How do we know? Three designs", kind:"ev", body:`- **Cross-sectional**: compare people of different ages *today*. Quick and cheap. But a 70-year-old differs from a 20-year-old in *generation* as well as age: schooling, food, war. This is the **cohort effect**. It once made people believe that intelligence collapses after thirty.
+- **Longitudinal**: follow the *same* people. It shows real change, but takes decades, loses people on the way (**attrition**), and studies only one generation.
+- **Sequential**: follow *several* generations and overlap them. The best, and the dearest.
+
+**South Africa's own.** **Birth to Twenty** enrolled children born in Soweto-Johannesburg in the seven weeks after Nelson Mandela's release in 1990, and has followed them ever since. They're known as *Mandela's children* (Richter et al., 2007). It's among the largest and longest-running such studies in Africa.
+
+**A cautionary tale.** Walter Mischel offered four-year-olds one marshmallow now or two later. Those who waited did better years on, and a generation of parents began to train their toddlers. Then a larger and more varied sample was studied. The link with achievement at fifteen was about *half* the size, and shrank by two-thirds once family background and early ability were taken into account (Watts et al., 2018). A child who has learned that promised sweets often don't come is *sensible* to eat the first.`},
+ {h:"Read your own circles", kind:"pr", body:`Draw five rings around yourself at the age of ten. Write two things in each: who and what was there. Then mark one thing that helped and one that harmed.
+
+- Which of them did your parents choose?
+- Which did *nobody* you knew choose?
+
+**When you read a headline** such as 'Teenagers who eat breakfast do better', ask: Which design? Which generation? What else differs between breakfast homes and others?`},
+ {h:"The Thomistic lens", kind:"th", body:`Aquinas would find lifespan psychology natural, because for him to *live* is to move from potency to act. A child's powers are really there from the start, *as powers*, and they unfold. He adds something that psychology can't measure: that there is an *end* toward which the unfolding goes. Without one, 'development' simply means 'change'. We can only call something growth if we know what it is growing *into*.`}
+],
+theo:{h:"The three ages of the inner life", body:`Is there a *spiritual* development as well? Aquinas says so in a famous article, and builds it on ordinary child development (ST II-II q.24 a.9). We speak of an infant before the use of reason, he notes, then of a child who speaks and thinks, then of one who reaches puberty. In a similar way love grows in three stages, each with its own chief task.
+
+- **Beginners**: to keep away from sin and resist the desires that pull against charity. Love here must be 'fed or fostered lest it be destroyed'. It's a nursery, and needs protection.
+- **Proficients**: to *grow* in good, and strengthen love by adding to it.
+- **The perfect**: to cling to God and enjoy him. They still do the work of the first two, but their hearts have moved house.
+
+**A stage theory with a difference.**
+
+- There's no fixed timetable. 'The various ages of the body do not affect the soul' (III q.72 a.8). A child may be old in grace, and he quotes Wisdom on the point: venerable old age isn't counted by years. Carlo Acutis was fifteen. A professor of sixty may be a beginner.
+- It doesn't happen by itself. It is *received* and *answered*. Charity grows because God gives more of it, and because each act of love disposes us for the next (II-II q.24 a.6).
+- **There's no ceiling.** Charity in this life can always increase, since it shares in an infinite Love (II-II q.24 a.7). No other developmental line has that. Memory peaks and falls. This one doesn't have to.
+
+**Practical use.** Many good people are discouraged because they expect a proficient's peace while doing a beginner's work. Know your stage. A beginner who fights the same temptation all week isn't failing. *That is the task.*
+
+**Gain and loss.** St Paul would have smiled at Baltes: 'Though our outward man is corrupted, yet the inward man is renewed day by day' (2 Corinthians 4:16).`,
+ terms:[["Beginners, proficients, perfect","Aquinas's three stages of growth in charity."],["Potency and act","What a thing can be, and what it actually is."],["Final cause","The end or goal for whose sake something develops."],["Charity","Friendship with God, from which love of neighbour flows."]],
+ read:"ST II-II q.24 a.6–9; ST III q.72 a.8; CCC 1308, 2013–2015"},
+terms:[["Lifespan perspective","Development as lifelong, with gains and losses, plastic and set in history."],["SOC","Selection, optimisation, compensation."],["Cohort effect","A difference due to generation rather than age."],["Cross-sectional design","Comparing different ages at one time."],["Longitudinal design","Following the same people over time."],["Sequential design","Following several cohorts over time."],["Ecological systems theory","Bronfenbrenner's nested settings of development."],["Proximal processes","Regular, two-way interactions that drive development."],["Plasticity","The capacity to change with experience."]],
+sources:`Baltes, P.B., Staudinger, U.M. & Lindenberger, U. (1999) Lifespan psychology. *Annual Review of Psychology*, 50, 471–507. doi:10.1146/annurev.psych.50.1.471.
+
+Bronfenbrenner, U. (1979) *The Ecology of Human Development*. Cambridge, MA: Harvard University Press.
+
+Richter, L. et al. (2007) Cohort profile: Mandela's children: the 1990 Birth to Twenty study in South Africa. *International Journal of Epidemiology*, 36(3), 504–511. doi:10.1093/ije/dym016.
+
+Watts, T.W., Duncan, G.J. & Quan, H. (2018) Revisiting the marshmallow test. *Psychological Science*, 29(7), 1159–1177. doi:10.1177/0956797618761661.`,
+mem:{keys:[["Baltes","Lifelong, gains with losses, plastic, set in history"],["Cohort","A 70-year-old differs in generation as well as age"],["Three ages of love","Beginners resist, proficients grow, the perfect rest in God (II-II q.24 a.9)"]],
+ cards:[["What is a cohort effect?","A difference between age groups that is due to generation, not to ageing."],["What are selection, optimisation and compensation?","Choosing fewer goals, practising them, and finding other means when ability declines."],["What happened to the marshmallow effect in a larger sample?","It halved, and shrank by two-thirds more after controlling for family background and early ability."],["What are the three stages of growth in charity?","Beginners (avoid sin), proficients (grow in good), the perfect (cling to God)."]]}});
+
+L({id:"dev-prenatal", title:"Before birth and the first thousand days", refs:"May et al. (2013) · Black et al. (2017) · Thomas & Chess (1977) · ST I q.118 a.2; I q.76 a.1; CCC 366, 2270", mins:23,
+outcomes:["Describe the three prenatal periods","Explain teratogens and critical periods","Describe FASD and its importance in South Africa","Explain birth, the newborn and early brain development","Explain temperament and goodness of fit","Explain the Church's teaching on the beginning of the person"],
+sections:[
+ S("dev-prenatal", "Three prenatal periods"),
+ S("dev-prenatal", "Teratogens"),
+ S("dev-prenatal", "FASD"),
+ {h:"The first thousand days", kind:"ev", body:`From conception to the second birthday is about a thousand days. In that time the brain grows faster than it ever will again, and makes far more connections than it'll keep. Experience does the choosing. What is *used* is strengthened, and what isn't is **pruned**.
+
+Two kinds of experience matter.
+
+- **Expectant**: what every human brain is waiting for, such as light, voices, a face. If it's missing at the critical time (an untreated cataract, for instance), the loss is hard to repair.
+- **Dependent**: what differs between people, such as a language or a skill. The door stays open.
+
+**Harvard's phrase 'serve and return'** describes the best kind. The baby babbles (serves), and someone answers (returns). It costs nothing. It needs only someone who isn't exhausted, depressed or looking at a phone.
+
+**What gets in the way.** An estimated **250 million** children under five in poorer countries, 43%, are at risk of not reaching their potential because of stunting and poverty (Black et al., 2017). In South Africa **28.8%** of children under five are **stunted**, too short for their age through long undernourishment and illness (HSRC, 2023).
+
+**But not destiny.** 'It's all over by three' is a myth. Early is *easier*, and later is possible.`},
+ S("dev-prenatal", "Birth and the newborn"),
+ S("dev-prenatal", "Temperament"),
+ {h:"If you're asked by a young mother", kind:"pr", body:`- **No alcohol**: no safe amount is known, and *stopping today helps*, at whatever month. Say it without blame. Many women drank before they knew.
+- **HIV**: with treatment, transmission to the baby is now rare.
+- **How are *you*?** About one mother in three in some South African settlements has been found depressed. Ask.
+- **Talk to the bump.** From about the sixth month the baby hears your voice, and will know it at birth.
+- **Rest.** A baby needs *good enough* parents, not perfect ones.
+
+**If you lost a baby**, whether early or late, it was a real child and a real grief. Tonight's reading comes back to this.`}
+],
+theo:{h:"When does someone begin?", body:`**What Aquinas held.** The rational soul can't be produced by matter, or by parents. It is *created by God* directly (ST I q.118 a.2). The Church teaches the same: every spiritual soul 'is created immediately by God' (CCC 366). Your parents gave you a body. Who you are was given by Someone else, who wanted *you*.
+
+**Where his biology failed.** Following Aristotle, he believed that the embryo first lived with a vegetative soul, then a sensitive one, and only after some weeks received a rational soul, when the body had been formed enough. He was working without a microscope. He didn't know that from fertilisation there is a new organism, with its own complete genetic makeup, which directs *its own* growth from within.
+
+**What his principle implies today.** The soul is the *form* of a living body, that which makes it one organism of its kind (I q.76 a.1). If what we have from the start is one living human organism unfolding itself, then many Thomists conclude that its form must be the human one from the start. The Church hasn't defined the philosophical question of the exact moment. It teaches something plainer. Human life 'must be respected and protected absolutely from the moment of conception', and a human being must be recognised from the first moment as having the rights of a person (CCC 2270). Where a person *may* be, one doesn't shoot.
+
+**Small doesn't mean less.** Dignity doesn't come in degrees that grow with size, skill or being wanted. 'From the first moment' includes the child with Down syndrome, the unplanned child, and the one whom only God has seen.
+
+**With women, not against them.** The same faith that protects the child asks what would make it *possible* for this mother to welcome him: money, safety, a father who stays, a parish that brings food. If someone has had an abortion, she will find no harshness in a true confessor. St John Paul II wrote to women who had had one that the Father of mercies is ready to give them forgiveness and peace (*Evangelium Vitae* 99).
+
+**When a baby dies before birth.** The Church entrusts children who die without baptism to God's mercy, and hopes for their salvation, remembering how Jesus called the little ones to him (CCC 1261). Name the child, if it helps. Ask for Mass to be offered. *Someone* existed whom you'll want to meet.`,
+ terms:[["Creation of the soul","God directly creates each rational soul (CCC 366)."],["Delayed animation","The medieval view that the rational soul came some weeks after conception."],["Substantial form","What makes a thing one thing of its kind."],["Evangelium Vitae","St John Paul II's encyclical on the value of human life (1995)."]],
+ read:"ST I q.118 a.2; ST I q.76 a.1; CCC 366, 1261, 2270–2275; Evangelium Vitae 60, 99; Psalm 138"},
+terms:[["Germinal, embryonic, fetal","The three prenatal periods: to week 2, weeks 3–8, week 9 to birth."],["Teratogen","An agent that can harm the unborn."],["Critical or sensitive period","A time when an influence has its greatest effect."],["FASD","The range of harm from alcohol before birth."],["Synaptic pruning","Loss of unused connections."],["Serve and return","Back-and-forth responses between baby and adult."],["Stunting","Low height for age from long undernourishment."],["Temperament","Early, biologically based style of reacting."],["Goodness of fit","Match between a child's temperament and what surrounds her."],["Apgar score","A quick rating of a newborn's condition."]],
+sources:A.lessons["dev-prenatal"].sources + `
+
+Black, M.M. et al. (2017) Early childhood development coming of age: science through the life course. *Lancet*, 389(10064), 77–90. doi:10.1016/S0140-6736(16)31389-7.
+
+Human Sciences Research Council (2023) *National Food and Nutrition Security Survey: National Report*. Pretoria: HSRC.`,
+mem:{keys:[["Weeks 3–8","Organs form; harm is greatest"],["Serve and return","Baby serves, someone answers; brains are built this way"],["The soul","Not made by parents but created directly by God (I q.118 a.2)"]],
+ cards:[["When is the embryo most vulnerable to structural harm, and why?","In weeks 3 to 8, because the organs are being formed."],["What is goodness of fit?","The match between a child's temperament and the demands and responses of the environment."],["How do experience-expectant and experience-dependent development differ?","The first needs input every human brain awaits; the second depends on particular experiences."],["Where did Aquinas's biology mislead him about the embryo?","He thought the body was formed over weeks before it could receive a rational soul; he didn't know of a self-directing organism from fertilisation."]]}});
+
+L({id:"dev-theories", title:"Theories of cognitive and psychosocial development", refs:"Piaget · Vygotsky (1978) · Erikson (1950) · Wellman et al. (2001) · ST I q.101 a.2; I q.117 a.1", mins:24,
+outcomes:["Explain Piaget's mechanisms and stages, and evaluate them","Explain theory of mind and its development","Explain Vygotsky's zone of proximal development and scaffolding","Describe Erikson's eight crises and Marcia's identity statuses","Apply the theories to a learner","Explain Aquinas on what a teacher does"],
+sections:[
+ S("dev-theories", "Piaget: the child"),
+ {h:"Piaget at the kitchen table", body:`**Object permanence.** You hide the keys under a cloth. At six months she looks at you, and the keys are gone from the world. At ten months she pulls the cloth away. Hide them under a *second* cloth while she watches, and she looks under the *first* (the **A-not-B error**).
+
+**Conservation.** Two equal glasses of juice. Pour one into a tall, thin glass. 'Which has more?' At four: 'The tall one!' She attends to one feature (**centration**) and can't mentally pour it back (**reversibility**). At seven she laughs at the question.
+
+**Egocentrism.** He nods on the phone. He chooses a toy truck for his mother's birthday. That isn't selfishness: he can't yet stand where you stand.
+
+**Animism.** 'The moon is following us.'
+
+**Formal thought.** 'If all glurks are purple and this is a glurk…' A ten-year-old says, 'There's no such thing.' A fourteen-year-old says, 'Purple.' She can think about what *isn't*, and so she begins to argue about what *ought to be*, usually with you.
+
+**The mechanism matters more than the stages.** New experience is fitted into what we know (**assimilation**). When it won't fit, what we know must change (**accommodation**). A child calls every four-legged animal 'dog'; then she meets a cow. The discomfort of not fitting, **disequilibrium**, is what drives thought. A teacher who never lets a child be puzzled never lets her learn.`},
+ S("dev-theories", "Piaget's legacy"),
+ S("dev-theories", "Vygotsky"),
+ S("dev-theories", "Erikson"),
+ S("dev-theories", "Comparing the theories"),
+ S("dev-theories", "Why children do not reason")
+],
+theo:{h:"What does a teacher really do?", body:`Can one person *teach* another? It sounds like a silly question. Aquinas thought it one of the deepest, and gave it an article (ST I q.117 a.1).
+
+**Two wrong answers.** *Pouring*: the teacher has knowledge and transfers it, as one pours water into a jug. Then why do thirty children in the same class learn thirty different things? *Uncovering*: it was all there already, and the teacher only wipes off the dust. Then why does it take so long?
+
+**His answer is medical.** When someone recovers, who healed him? Chiefly, *nature did*. The doctor strengthens nature and supplies what it can use. So the outward art acts 'not as principal agent, but as helping the principal agent, which is the interior principle'. In the same way there is in every human being a natural light of the mind, and first principles that no one taught her. **The learner is the main cause of her own learning.** The teacher helps in two ways: by providing instruments (examples, comparisons, things less general that she can judge from what she already knows), and by *setting out the steps in order*, which she perhaps couldn't have linked together by herself.
+
+**Beside the moderns.** That is Piaget's active learner *and* Vygotsky's helper with a scaffold, seven centuries early, held together without a quarrel. It also explains why one can't make anyone understand. You can only make it easier for her to see, and wait.
+
+**The light itself.** Aquinas goes one step further. The light by which any of us understands anything is itself given by God, 'a participated likeness of the uncreated light' (I q.84 a.5). So Augustine could say that there's one inner Teacher. When a child's face changes and she says 'Oh!', something has happened that no lesson plan produced. A Christian teacher takes off her shoes, as it were.
+
+**For parents and tutors**
+
+- Ask before you tell.
+- Begin from what the child can already see.
+- Don't do for her what she can do with a bit of help.
+- Respect the silence before the answer. She isn't doing nothing. It is where the learning is.
+
+**Childlike, not childish.** Jesus set a child in the middle and said, 'Unless you be converted, and become as little children, you shall not enter into the kingdom of heaven' (Matthew 18:3). He didn't mean egocentric or illogical. He meant that a child knows how to *receive*.`,
+ terms:[["Agent intellect","The mind's own light, by which it draws understanding from experience."],["First principles","Truths grasped by everyone at once, such as that a whole is greater than its part."],["Principal and instrumental cause","The main agent, and what it uses."],["Inner teacher","Augustine's name for Christ, the light within the mind."]],
+ read:"ST I q.101 a.2; ST I q.117 a.1; ST I q.84 a.5; CCC 2221–2226"},
+terms:[["Schema","A mental framework for organising experience."],["Assimilation and accommodation","Fitting the new into a schema; changing the schema to fit."],["Object permanence","Knowing that things exist when unseen."],["Conservation","Knowing that amount stays the same when shape changes."],["Egocentrism","Difficulty taking another's point of view."],["Theory of mind","Understanding that others have beliefs of their own."],["Zone of proximal development","What a child can do with help but not alone."],["Scaffolding","Support that fits the learner and is gradually removed."],["Psychosocial crisis","Erikson's turning point at each stage of life."],["Identity status","Marcia: diffusion, foreclosure, moratorium, achievement."]],
+sources:A.lessons["dev-theories"].sources,
+mem:{keys:[["Piaget","Assimilate, accommodate; puzzlement drives thought"],["Vygotsky","First between people, then within; work in the zone"],["Aquinas on teaching","The learner is the principal cause; the teacher helps (I q.117)"]],
+ cards:[["What is the difference between assimilation and accommodation?","Assimilation fits new experience into a schema; accommodation changes the schema."],["What do false-belief tasks test, and when are they usually passed?","Theory of mind; between about three and five years."],["What is the zone of proximal development?","The gap between what a child can do alone and with skilled help."],["According to Aquinas, how is a teacher like a doctor?","Both help an inner principle, nature or the mind's own light, which is the principal cause."]]}});
+
+L({id:"core-attachment", title:"Attachment", refs:"Bowlby (1969) · Tomlinson et al. (2005) · Cooper et al. (2009) · Nelson et al. (2007) · ST I-II q.25 a.2; q.26 a.4; q.28 a.2", mins:24,
+outcomes:["Explain Bowlby's theory and the evidence behind it","Describe the Strange Situation and the four patterns","Evaluate how far attachment is passed on and how far it predicts later life","Describe South African findings and the Khayelitsha trial","Explain adult attachment","Relate attachment to love in Aquinas and to images of God"],
+sections:[
+ {h:"Why babies cry when you leave", body:`Until the 1950s most experts thought that babies love their mothers because mothers *feed* them. Hospitals allowed parents to visit for an hour a week, so as not to upset the children.
+
+Then came three witnesses.
+
+- **Harry Harlow** raised baby monkeys with two 'mothers': a wire one that gave milk and a soft cloth one that didn't. They clung to the cloth all day and crossed to the wire only to drink. (The experiments were cruel, and helped to bring about today's ethical rules.)
+- **René Spitz** filmed babies in clean, well-fed, loveless institutions. They withered, and some died.
+- **James Robertson** filmed two-year-old Laura, eight days alone in hospital, trying not to cry. Hospitals changed.
+
+**John Bowlby** drew it together. Attachment is a *biological system* of its own, as basic as hunger. When frightened, tired or ill, a child seeks closeness to a particular person (**safe haven**). Reassured, she goes off to explore (**secure base**). From thousands of such moments she builds an **internal working model**: *Am I worth coming to? Do people come?*
+
+**It takes time**: from about seven months she protests at separation and is wary of strangers. She can attach to several people, usually with one she prefers.`},
+ {h:"Four patterns", body:`**Mary Ainsworth**, after watching mothers and babies in Uganda, designed the **Strange Situation**: a playroom, a stranger, two short separations. The telling moment isn't the parting. It is the *return*.
+
+- **Secure** (about 60–65%): upset, goes to her, is comforted, goes back to playing.
+- **Avoidant**: seems not to care, turns away. Her heart is racing. She has learned that showing need drives people off.
+- **Resistant** (ambivalent): clings *and* pushes away, can't be soothed. Comfort has been unpredictable.
+- **Disorganised**: freezes, approaches backwards, falls down. Often the parent is frightened or frightening. *Where do you run, when the person you run to is what you fear?*
+
+These are patterns *in a relationship*. A child may be secure with his grandmother and avoidant with his father. And they aren't diagnoses. Insecure patterns are clever solutions to an actual home.
+
+**What makes it secure?** Mostly **sensitivity**: noticing the signal, reading it rightly, responding soon and suitably. Not constantly. Even in good pairs the two are often out of step. What matters is **repair**.`},
+ {h:"What the numbers say", kind:"ev", body:`- **Everywhere?** Nearly 2,000 classifications from eight countries showed secure attachment to be the commonest pattern in all. Differences *within* countries were larger than those between them (van IJzendoorn & Kroonenberg, 1988).
+- **Passed on?** In 95 samples (4,819 pairs) parents who could speak coherently about their own childhood tended to have secure children (r = .31), a smaller link than was once believed (Verhage et al., 2016). Notice: *coherently*, not *happily*. People with hard childhoods who have made sense of them can raise secure children.
+- **Does it matter later?** Insecure attachment was modestly linked with aggressive and disruptive behaviour (d = 0.31 in 69 samples), more so where it was disorganised (Fearon et al., 2010). It's a risk among others, not a sentence.
+- **Can it be changed?** Yes. Short programmes with a clear focus on behaviour did better than long ones: *less is more* (Bakermans-Kranenburg et al., 2003).
+- **How bad is having no one?** In Bucharest abandoned babies were randomly assigned to stay in an institution or go to foster families. Those who went to families gained in intelligence, most of all the youngest (Nelson et al., 2007).`},
+ {h:"Khayelitsha", kind:"ev", body:`In a settlement outside Cape Town, amid poverty and much depression, **61.9%** of babies were securely attached, about the same as in rich countries. But **25.8%** were disorganised. Remote or intrusive mothering at two months predicted trouble at eighteen (Tomlinson et al., 2005).
+
+So the team trained *local women*, mothers themselves without formal qualifications, to visit new mothers at home from late pregnancy until the baby was about five months. In a randomised trial mothers became more sensitive, and **74%** of their babies were secure, against 63% of the others (Cooper et al., 2009). It's one of the finest pieces of South African psychology, and it needed no psychologists at the door.
+
+**A caution about 'mother'.** Many of our children are raised by a gogo, an aunt, an older sister. In much of Africa a child belongs to a household, not to a couple. Attachment theory has no quarrel with that: a *few* steady people are enough. What harms is a *stream* of changing ones.`},
+ {h:"Grown up", body:`Hazan and Shaver (1987) found that adults describe love in the same three voices. Researchers now use two scales.
+
+- **Anxiety**: 'Do you really love me? Why didn't you answer?'
+- **Avoidance**: 'I'm fine by myself. You're too much.'
+
+Low on both is **secure**. An anxious and an avoidant person often find each other, and dance: the more she follows, the more he withdraws.
+
+**Three misuses.** It isn't a *horoscope*: styles vary between relationships and over years. It isn't an *excuse*. And it isn't your mother's *fault*: childhood explains only part, and temperament, later friendships and choices the rest.
+
+**Earned security.** People do change, through a good marriage, a steady friend, therapy, or a faith in which they come to feel held.
+
+**Try it.** Think of the last time that you were frightened or ill. Did you tell someone, or hide it? Did you believe that they'd come? That's your working model speaking. Is it still true?`},
+ S("core-attachment", "The Thomistic lens")
+],
+theo:{h:"'Our Father': attachment and the face of God", body:`**The finding.** Children tend to picture God in the colours of those who raised them. For some believers God is like a *safe haven*. For others he's distant, or watches for mistakes. Researchers speak of attachment to God. Interestingly, two paths appear. Some people with loving parents simply carry the trust over (**correspondence**). Others, whose parents failed them, turn to God *because* they had no one (**compensation**), sometimes in a sudden conversion.
+
+**The Church knows about this.** The Catechism warns that before we make the first words of the Lord's Prayer our own we must humbly cleanse our hearts of false images from our personal and cultural history, since these influence our relation with God. The Father transcends the categories of the created world (CCC 2779). God isn't your father written large. If anything it goes the other way: all fatherhood is named *after* him, and measured by him (cf. Ephesians 3:15; CCC 239).
+
+**Which love?** Aquinas divides love in two (ST I-II q.26 a.4). **Love of concupiscence** wants something *for myself*. **Love of friendship** wants good *for the other*. A baby's love begins wholly as need, and nothing is wrong with that. By being loved for her own sake, she slowly becomes able to love so. 'Let us therefore love God, because God first hath loved us' (1 John 4:19): it's the whole of attachment theory in ten words.
+
+**Mutual indwelling.** What does love do? The beloved comes to *live in* the lover, says Aquinas, and the lover in the beloved (q.28 a.2). Bowlby's 'internal working model' is a cool name for something warm: *I carry you in me when you aren't here.*
+
+**If no one came.** Then the first commandment to trust may feel like an order to fly. Don't force feelings. Use what is available: the *body* of the Church, which is to say actual people, who keep turning up. God usually heals attachment through attachments. Isaiah has God say to those who feel forgotten: 'Behold, I have graven thee in my hands' (Isaias 49:16).
+
+**And for those who'll be parents.** You will be, for a while, the only Bible that your child can read. You needn't be perfect. *Repair* preaches the Gospel better than perfection does. 'I was cross, and it wasn't your fault. I'm sorry.'`,
+ terms:[["Love of concupiscence","Wanting a good for oneself (ST I-II q.26 a.4)."],["Love of friendship","Wanting good for another for their sake."],["Mutual indwelling","The effect of love by which each is present in the other (I-II q.28 a.2)."],["Correspondence and compensation","Two paths by which early attachment shapes faith."]],
+ read:"ST I-II q.25 a.2; ST I-II q.26 a.4; ST I-II q.28 a.2; ST II-II q.23 a.1; CCC 239, 2779–2785"},
+terms:[["Attachment","A lasting bond in which one seeks closeness to a particular person when distressed."],["Secure base and safe haven","A person from whom to explore, and to whom to return."],["Internal working model","Expectations about oneself and others built from early care."],["Strange Situation","Ainsworth's test of separation and reunion."],["Disorganised attachment","No consistent strategy; linked with frightening care."],["Sensitivity","Noticing, reading and answering a child's signals well."],["Transmission gap","The part of attachment passed on that sensitivity doesn't explain."],["Anxiety and avoidance","The two dimensions of adult attachment."],["Earned security","Security reached after insecure beginnings."]],
+sources:`Bakermans-Kranenburg, M.J., van IJzendoorn, M.H. & Juffer, F. (2003) Less is more. *Psychological Bulletin*, 129(2), 195–215. doi:10.1037/0033-2909.129.2.195.
+
+Cooper, P.J. et al. (2009) Improving quality of mother–infant relationship and infant attachment in socioeconomically deprived community in South Africa: randomised controlled trial. *BMJ*, 338, b974. doi:10.1136/bmj.b974.
+
+Fearon, R.P. et al. (2010) The significance of insecure attachment and disorganization in the development of children's externalizing behavior. *Child Development*, 81(2), 435–456. doi:10.1111/j.1467-8624.2009.01405.x.
+
+Nelson, C.A. et al. (2007) Cognitive recovery in socially deprived young children: the Bucharest Early Intervention Project. *Science*, 318(5858), 1937–1940. doi:10.1126/science.1143921.
+
+Tomlinson, M., Cooper, P. & Murray, L. (2005) The mother–infant relationship and infant attachment in a South African peri-urban settlement. *Child Development*, 76(5), 1044–1054. doi:10.1111/j.1467-8624.2005.00896.x.
+
+van IJzendoorn, M.H. & Kroonenberg, P.M. (1988) Cross-cultural patterns of attachment. *Child Development*, 59(1), 147–156.
+
+Verhage, M.L. et al. (2016) Narrowing the transmission gap. *Psychological Bulletin*, 142(4), 337–366. doi:10.1037/bul0000038.
+
+` + A.lessons["core-attachment"].sources,
+mem:{keys:[["The telling moment","The return, not the parting"],["Khayelitsha","74% secure with home visits by local women, 63% without"],["Repair","Not perfection but putting it right"]],
+ cards:[["What did Harlow's monkeys show?","Comfort, not food, is the basis of attachment."],["What is the disorganised pattern linked with?","A caregiver who is frightened or frightening, so that the child has no workable strategy."],["What did the Khayelitsha trial show?","Home visits by trained local women made mothers more sensitive and raised secure attachment from 63% to 74%."],["How do love of concupiscence and love of friendship differ?","The first wants a good for oneself; the second wants good for the other for their sake (I-II q.26 a.4)."]]}});
+
+L({id:"dev-middle", title:"Childhood: parents, play and school", refs:"Pinquart (2017) · Gershoff & Grogan-Kaylor (2016) · Amato (2001) · Stats SA (2026) · ST I-II q.95 a.1; II-II q.168 a.2", mins:24,
+outcomes:["Describe the parenting styles and evaluate the evidence","Discuss physical punishment, the evidence and South African law","Explain what play does","Describe friendship, bullying and school in middle childhood","Describe South African families and the effects of divorce","Explain discipline and play in Aquinas and the family as domestic church"],
+sections:[
+ {h:"Warm and firm: styles of parenting", body:`**Diana Baumrind** watched families and saw two dimensions: **warmth** and **control**. Together they make four styles.
+
+- **Authoritative** (warm *and* firm): clear rules, reasons, listening. 'I know you're having fun. We leave in five minutes.'
+- **Authoritarian** (firm, not warm): 'Because I say so.'
+- **Permissive** (warm, not firm): 'All right, five more. All right, ten.'
+- **Neglectful** (neither).
+
+*Authoritative* and *authoritarian* sound alike and are nearly opposites.
+
+**Which control?** The word hides two things. **Behavioural control** is knowing where they are and setting limits. **Psychological control** is ruling through guilt and the withdrawal of love: 'After all I've done for you.' The first helps, and the second harms.
+
+**Discipline that teaches** is **inductive**: it points out what the act did to *someone*. 'Look at her face. How do you think that felt?' Children so treated develop more conscience than those who are merely frightened.`},
+ {h:"What the evidence says", kind:"ev", body:`Pinquart (2017) combined **1,435** studies on parenting and behaviour problems. Warmth, sensible limits and room to choose went with *fewer* problems, harsh and psychological control with *more*. But notice two things.
+
+- The effects are **small**. Parents matter and aren't everything. Genes, friends and neighbourhoods matter as well.
+- They run **both ways**. Difficult children draw out harshness, and harshness makes children more difficult.
+
+**Smacking.** In studies of 160,927 children, spanking was linked with *more* aggression and distress, not less, and poorer relations with parents (Gershoff & Grogan-Kaylor, 2016). Critics say that the most harmful cases drive the result, and that parents smack children who already behave badly. Yet no body of research shows that it *helps* in the long run.
+
+**The law here.** Corporal punishment in schools was abolished in 1996. In 2019 the **Constitutional Court** ruled in the *Freedom of Religion South Africa* case that parents too no longer have a special defence of 'reasonable chastisement'. A parent who hits a child can be charged with assault, though courts and social workers look first to help families.
+
+**Culture.** In dangerous neighbourhoods strictness may be protective, and children read it as love *when it is accompanied by love*. Judge a home by its warmth before its volume.`},
+ {h:"Play is the work of childhood", body:`From about two, playing *beside* others becomes playing *with* them. Four chairs become a taxi. What is being learned?
+
+- **Self-control.** The driver may not get out, however much he wants to. Vygotsky said that in play a child is always 'a head taller than himself', since he obeys rules that he has set.
+- **Other minds.** 'You be the baby and I'll be the mother.'
+- **Bargaining, losing, starting again.**
+- **Joy**, which is a purpose in itself.
+
+Paediatricians now give *prescriptions for play* (Yogman et al., 2018). It builds planning and attention, eases stress, and is most needed where life is hardest. **Rough-and-tumble**, often with fathers, teaches how hard is too hard.
+
+Our street games, such as *diketo*, *kgati*, *morabaraba* and three tins, do the lot, for nothing. A tablet does little of it.`},
+ {h:"Friends, bullies, reading", body:`**Middle childhood** (six to twelve) looks quiet, and isn't. Erikson's question is *industry or inferiority: can I do things?*
+
+**Friends** change from 'someone who plays with me' to 'someone who keeps my secrets'. Children who are *rejected* fare worse than those merely *overlooked*. A single good friend protects.
+
+**Bullying** is repeated, deliberate harm where power is unequal. There are always *bystanders*, and they decide. Programmes that move the whole school work better than advice to the victim. 'Just ignore it' has rarely stopped anyone. Online it follows a child to bed.
+
+**Reading.** In 2021, **81%** of South African Grade 4 learners couldn't read for meaning in any language (PIRLS 2021, a study led here by the University of Pretoria). Up to Grade 3 a child learns to read. After that she reads to learn, and one who can't falls further behind every year. No single skill does more for a child. *Twenty minutes a day with someone and a book* is within anyone's reach.`},
+ {h:"Families as they are", kind:"cl", body:`**South Africa, 2025.** Fewer than one child in three (**31.4%**) lives with both parents; **45.9%** with their mother only; 18.5% with neither; and 11.2% have lost at least one parent (Stats SA, General Household Survey 2025). Behind this lie migrant labour, unemployment, *lobola* that young men can't afford, violence and AIDS. An absent father isn't always an uncaring one. Many children have a wide net of kin who are *not* counted in the table.
+
+**Divorce.** On average, children of divorced parents do somewhat worse at school, in behaviour and in mood (Amato, 2001). The difference is *small*, and most do well. What harms most is **conflict**, before and after. What helps: both parents in their lives, no messages carried through the child, few other changes at once, and the words 'It's not because of you', said more than once.
+
+**Stepfamilies** take years, not months. The step-parent does best as a friend first and disciplinarian late.
+
+**For someone who works with a family**: ask 'Who are the people who love this child?' and draw *that*, whatever shape it takes.`},
+ {h:"The Thomistic lens", kind:"th", body:`Why do children need discipline at all? Aquinas: we have 'a natural aptitude for virtue', but its perfection comes 'by means of some kind of training' (ST I-II q.95 a.1), as we have hands by nature and must learn to use them. The young need help above all with pleasures. For those well disposed, he says, a parent's training 'by admonitions' is enough: words, not blows. So authority exists for the child's *growth in freedom*, and it aims to make itself unnecessary. Discipline that only produces obedience has stopped half-way.`}
+],
+theo:{h:"The bow that is never unstrung", body:`**Aquinas on play.** Someone once found St John the Evangelist playing with his disciples, and was scandalised. John asked a man who had a bow to shoot, and again, and again. Could he go on for ever? No, the bow would break. So would the mind, said John, if its tension were never relaxed (ST II-II q.168 a.2).
+
+He goes further. There is a *virtue* about play, which Aristotle called **eutrapelia**, a happy turning, and the lack of it is a fault. A person without mirth, who never says anything funny and spoils it for others, is 'burdensome to others' (q.168 a.4). So it can be a *sin* to be a wet blanket. Those who raise children or teach them should have this read aloud once a year.
+
+**Play and worship.** Play has no use outside itself. That's precisely its dignity. The Mass, too, is in that sense 'useless': it is done for its own sake, for joy in God. Scripture says of divine Wisdom that she was 'playing before him at all times; playing in the world' (Proverbs 8:30–31). A child who has really played has practised for heaven.
+
+**The home as a church.** The Second Vatican Council called the family the *domestic church* (CCC 1656). It is 'the first school of Christian life' and of human enrichment, where one learns endurance and the joy of work, love between brothers, generous and repeated forgiveness, and prayer (CCC 1657). Not a home where the candles are straight. One where people say sorry.
+
+**What of homes with one parent, or none?** Jesus grew up in a household that no survey form would fit. The Church says that many remain without a human family, often through poverty, and that the doors of the great family which is the Church must be open to them: 'No one is without a family in this world' (cf. CCC 1658). That's a claim on *us*, on Sunday, at the door.
+
+**Parents aren't owners.** They have the *first* responsibility for bringing up their children (CCC 2223), and God lends them. When a child obeys from fear, you have a servant. When she does right with no one there, you've helped to raise a free woman.`,
+ terms:[["Eutrapelia","The virtue of playing and joking well."],["Domestic church","The Christian family as a small church (CCC 1655–1658)."],["Inductive discipline","Correction that points to what the act does to others."],["Formation","The shaping of a whole person toward the good."]],
+ read:"ST II-II q.168 a.2–4; ST I-II q.95 a.1; CCC 1655–1658, 2221–2231"},
+terms:[["Authoritative parenting","Warm and firm."],["Authoritarian parenting","Firm and not warm."],["Permissive and neglectful","Warm without limits; neither warm nor limiting."],["Psychological control","Ruling through guilt or withdrawal of love."],["Bidirectional effects","Children shape parents as parents shape children."],["Reasonable chastisement","A former legal defence for hitting one's child, struck down in 2019."],["Rough-and-tumble play","Play-fighting that teaches limits."],["Industry versus inferiority","Erikson's crisis of the school years."],["Bystander","One who sees bullying and can change it."]],
+sources:`Amato, P.R. (2001) Children of divorce in the 1990s. *Journal of Family Psychology*, 15(3), 355–370. doi:10.1037/0893-3200.15.3.355.
+
+Department of Basic Education & University of Pretoria (2023) *PIRLS 2021: South African Preliminary Highlights Report*. Pretoria.
+
+*Freedom of Religion South Africa v Minister of Justice and Constitutional Development* [2019] ZACC 34.
+
+Gershoff, E.T. & Grogan-Kaylor, A. (2016) Spanking and child outcomes. *Journal of Family Psychology*, 30(4), 453–469. doi:10.1037/fam0000191.
+
+Pinquart, M. (2017) Associations of parenting dimensions and styles with externalizing problems of children and adolescents. *Developmental Psychology*, 53(5), 873–932. doi:10.1037/dev0000295.
+
+Statistics South Africa (2026) *General Household Survey 2025*. Pretoria: Stats SA.
+
+Yogman, M. et al. (2018) The power of play. *Pediatrics*, 142(3), e20182058. doi:10.1542/peds.2018-2058.`,
+mem:{keys:[["Authoritative","Warm and firm, with reasons"],["2019","The Constitutional Court ended the defence of 'reasonable chastisement'"],["Eutrapelia","The virtue of playing well; a person without mirth is burdensome (II-II q.168)"]],
+ cards:[["How do authoritative and authoritarian parents differ?","Both are firm; the authoritative parent is also warm and gives reasons."],["What did Pinquart's meta-analysis show about the direction of effects?","They run both ways: parenting shapes behaviour and behaviour shapes parenting, with small effects."],["What harms children most when parents part?","Conflict between them, before and after."],["What is eutrapelia?","The virtue of playing and joking well (ST II-II q.168 a.2)."]]}});
+});
+
+A.pack("academy", A => {
+/* PSY 201 at degree depth, part 2: conscience, adolescence, adversity, adulthood, ageing, death. */
+const L = o => { const p = A.lessons[o.id] || {}; A.lessons[o.id] = Object.assign({track:p.track || "core", quiz:p.quiz || []}, o); };
+const S = (id, h, x) => { const s = A.lessons[id].sections.find(y => y.h.startsWith(h)); if(!s) throw new Error("no section " + id + " / " + h); return Object.assign({h:s.h, kind:s.kind, body:s.body}, x || {}); };
+
+L({id:"dev-moral", title:"Moral development", refs:"Kohlberg (1981) · Gilligan (1982) · Jaffee & Hyde (2000) · ST I q.79 a.12–13; II-II q.45 a.2; q.47", mins:23,
+outcomes:["Describe Kohlberg's levels and stages, and Piaget's before them","Evaluate the critiques from culture, care and intuition","Explain moral emotion, moral identity and how conscience grows","Compare several theories on one case","Distinguish synderesis, conscience and prudence","Explain judging by reasoning and judging by connaturality"],
+sections:[
+ {h:"Eleven broken cups", body:`Piaget told children two stories. John opens a door, not knowing that a tray stands behind it, and breaks *fifteen* cups. Henry climbs up to steal jam while his mother is out, and breaks *one*. Who is naughtier?
+
+Before about seven, many say John: *fifteen!* They judge by damage. Later they say Henry: *he was doing wrong*. They judge by intention. Piaget called the first **heteronomous** morality (rules come from outside, like the weather) and the second **autonomous** (rules are agreed between people and can be fair or unfair). He thought that children learn the second mostly from *each other*, playing marbles and quarrelling about the rules, with no adult to decide.
+
+It's rougher than he thought. Even three-year-olds notice intentions if the story makes them plain. They also know, without being told, that hitting is wrong *even if the teacher allows it*, whereas wearing pyjamas to school is wrong only because there's a rule. Elliot Turiel called these the **moral** and the **conventional** domains. Small children already hold a kind of natural law.`},
+ S("dev-moral", "Kohlberg's stages"),
+ S("dev-moral", "Critiques"),
+ {h:"How a conscience grows", kind:"ev", body:`**Grazyna Kochanska** followed children from babyhood. What made for a strong conscience at five? Two things: a warm bond in which parent and child *enjoy cooperating*, and discipline gentle enough that the child hears the message and not only the shouting. **Temperament** matters. A fearful child learns from a raised eyebrow. A fearless one hardly notices threats, and learns through *affection*. Fear won't make him good. Wanting to please someone he loves may.
+
+**Guilt and shame** aren't the same. Guilt says, 'I *did* something bad', and moves one to repair. Shame says, 'I *am* bad', and moves one to hide or attack (June Tangney). Ashamed people reoffend. Guilty people apologise.
+
+**Moral identity.** Why do some *act*? Those who have rescued others at great risk rarely describe a dilemma. They say, 'What else could I have done?' Being decent had become *who they were*.
+
+**Knowing isn't doing.** Reasoning at a higher stage predicts better conduct only modestly. Kohlberg's own project, the *just community* school, concluded that people learn justice by living in a place that practises it.`},
+ S("dev-moral", "Applying it"),
+ S("dev-moral", "Synderesis, conscience")
+],
+theo:{h:"Two ways of knowing what is right", body:`Ask a moral philosopher whether a certain act is chaste, and he'll reason it out. Ask a chaste person, perhaps an old woman who left school at eleven, and she'll simply *know*. Aquinas says that both can judge rightly (ST II-II q.45 a.2).
+
+- One judges by **the perfect use of reason**: he has 'learnt the science of morals'.
+- The other judges 'by a kind of **connaturality**': she has the virtue, so goodness *tastes* right to her, as a musician hears a wrong note without naming the interval.
+
+Kohlberg measured only the first. That explains his strangest result, that hardly anyone reached the top. His test was of moral *philosophy*. Many saints would have scored a three.
+
+**'Such a man is, such does the end seem to him'**, says Aristotle, and Aquinas agrees (I-II q.58 a.5). This is the hardest sentence in ethics. What we *see* as good depends on what we've become. A greedy man doesn't argue himself into greed: the money simply shines. So a clear conscience needs more than information. It needs *virtue*. And one can't have full prudence without the moral virtues (same article). Kohlberg's opposite view, that the one who knows the good will choose it, is as old as Plato, and Aquinas thought it half true.
+
+**Forming a conscience.** The Church calls it 'a lifelong task' (CCC 1784). The parts, in order of what a child needs:
+
+1. **Example.** Seen, before it's explained.
+2. **Affection and trust.** One imitates those whom one loves.
+3. **Practice.** Small repeated acts: sharing, owning up, saying thank you.
+4. **Reasons**, as soon as they can be understood.
+5. **The word of God and prayer**, the witness of others, and the Church's teaching (CCC 1785).
+6. **Examination.** Two minutes each night: *What went well? Where did I hurt someone? What will I do tomorrow?*
+
+**Must I follow my conscience?** Yes: one must always obey its *certain* judgement (CCC 1790). But one can be sincerely wrong. So there are two duties: to follow it, and to keep forming it. 'I followed my conscience' is a complete answer only for someone who has also *taught* it something.
+
+**The gift.** By charity, says Aquinas, we even become connatural with *God*, and begin to judge as friends do, who know without being told what the other would like. It's called the gift of **wisdom**, and it's given to simple people more often than to clever ones.`,
+ terms:[["Synderesis","The natural habit of the first principles of what is to be done."],["Connaturality","Knowing by likeness or inclination, as a virtuous person senses what is good."],["Prudence","Right reason in action; it needs the moral virtues."],["Examination of conscience","Looking over one's acts before God."]],
+ read:"ST I q.79 a.12–13; ST I-II q.58 a.5; ST II-II q.45 a.2; CCC 1776–1794, 1831"},
+terms:[["Heteronomous and autonomous morality","Rules from outside; rules understood and agreed (Piaget)."],["Preconventional, conventional, postconventional","Kohlberg's three levels."],["Moral and conventional domains","What is wrong in itself; what is wrong because of a rule (Turiel)."],["Ethic of care","Gilligan's focus on relationships and responsibility."],["Social intuitionism","Haidt: judgement comes first, reasons after."],["Guilt and shame","'I did wrong'; 'I am bad'."],["Moral identity","How central being good is to who one is."],["Inductive discipline","Pointing to the effect on others."]],
+sources:A.lessons["dev-moral"].sources + `
+
+Kochanska, G. & Aksan, N. (2006) Children's conscience and self-regulation. *Journal of Personality*, 74(6), 1587–1617.
+
+Piaget, J. (1932) *The Moral Judgment of the Child*. London: Kegan Paul.
+
+Tangney, J.P., Stuewig, J. & Mashek, D.J. (2007) Moral emotions and moral behavior. *Annual Review of Psychology*, 58, 345–372.
+
+Turiel, E. (1983) *The Development of Social Knowledge*. Cambridge: Cambridge University Press.`,
+mem:{keys:[["Guilt or shame","'I did wrong' repairs; 'I am bad' hides or attacks"],["Kohlberg","He measured reasoning, which predicts action only modestly"],["Connaturality","The virtuous person senses the good as a musician hears a wrong note"]],
+ cards:[["What did Piaget's cup stories show?","Younger children tend to judge by damage, older ones by intention."],["What is the difference between moral and conventional rules?","Moral wrongs are wrong even if allowed; conventional ones only because of a rule."],["In what two ways can a person judge rightly about morals, according to Aquinas?","By reasoning with moral science, or by connaturality through having the virtue (II-II q.45 a.2)."],["What two duties do we have toward conscience?","To follow its certain judgement and to keep forming it (CCC 1784, 1790)."]]}});
+
+L({id:"dev-adolescence", title:"Adolescence", refs:"Steinberg (2008) · Gardner & Steinberg (2005) · Orth et al. (2018) · Kessler et al. (2005) · ST I-II q.40 a.6; II-II q.49 a.3; q.133 a.1", mins:24,
+outcomes:["Describe puberty and the effects of its timing","Explain the dual-systems model and its limits","Explain peer influence and risk","Explain identity, self-esteem and life online","Recognise when to be worried","Explain vocation, magnanimity and chastity as tasks of youth"],
+sections:[
+ S("dev-adolescence", "Puberty"),
+ S("dev-adolescence", "The adolescent brain"),
+ S("dev-adolescence", "Peers and risk"),
+ {h:"Who am I? Identity and self", body:`At eight you are what you *do*. At fourteen you begin to wonder who is doing it. **David Elkind** noticed two illusions that come with this new self-consciousness: the **imaginary audience** (everyone is looking at my pimple) and the **personal fable** (no one has ever felt this, and it won't happen to *me*).
+
+**James Marcia** asked two questions: *Have you explored? Have you committed?*
+
+- **Diffusion**: neither. 'Whatever.'
+- **Foreclosure**: committed without exploring. 'I've always been going to be a doctor. Like my father.'
+- **Moratorium**: exploring, not yet committed. Uncomfortable and healthy.
+- **Achievement**: explored, and chosen.
+
+People go round more than once: 'achieved' at twenty, in moratorium again at forty. And foreclosure isn't always a failure. In families and cultures where who I am is first of all *whose* I am, one may receive an identity gratefully and make it one's own.
+
+**Self-esteem.** Across 331 samples it rises from four to eleven, holds level from **eleven to fifteen**, then climbs strongly to thirty and peaks about **sixty** (Orth et al., 2018). So the famous teenage collapse isn't true *on average*, and if you feel unsure at nineteen, you're on the early part of a long rise.
+
+**In South Africa** young people build identity across languages: one at home, another at school, a third with friends. That's hard work, and a wealth that single-language psychology hardly sees.`},
+ {h:"Life online", kind:"ev", body:`Did phones break a generation? Adolescent distress has risen in many countries since about 2012. Large studies find that the *average* link between screen time and wellbeing is small, and causes run both ways: lonely people scroll, and scrolling makes some lonelier. A fair reading asks *what, when, who* rather than *how long*.
+
+- **What**: comparing bodies and lives is worse than talking to friends.
+- **When**: phones in bed steal sleep, which is where much of the harm lies.
+- **Who**: some young people are far more vulnerable, particularly girls in early puberty, and those already low.
+- **Instead of what?** An hour on the phone is an hour *not* spent asleep, outside or bored. Boredom has been the mother of most hobbies.
+
+Two real dangers deserve plain speech: **pornography**, which many meet by twelve or so and which teaches them that people are for use; and **sextortion**, threats to share a picture. If it happens: *don't pay, don't delete, tell an adult, report it.* It has happened to clever people. No picture is worth a life.`},
+ S("dev-adolescence", "Identity and the onset", {h:"When to worry", kind:"cl", body:`Most teenagers aren't in crisis. 'Storm and stress' is the exception. That's *why* a real change should be taken seriously, and not waved away as 'just hormones'.
+
+**Half of all lifetime disorders had begun by 14, three-quarters by 24** (Kessler et al., 2005).
+
+Look twice at
+
+- a *change* lasting more than two weeks: sleep, eating, friends, marks;
+- giving up what they loved;
+- self-harm, talk of being a burden, giving things away;
+- suspicion, strange ideas, withdrawal over months;
+- drinking to cope.
+
+**How to ask.** In the car, side by side, not face to face. 'I've noticed you haven't been to soccer. I'm not cross. I'm wondering how you are.' Then drive on slowly and keep quiet.
+
+**Confidentiality.** A child of 12 may consent to medical treatment in South Africa if mature enough to understand (Children's Act, s 129). Tell young people *early* what you can keep private and what you can't.`}),
+ S("dev-adolescence", "Youth abounds in hope")
+],
+theo:{h:"Say not: I am a child", body:`Adolescence, as psychology describes it, is mostly a list of dangers. Scripture sees it differently. God seems to have a liking for teenagers.
+
+Samuel was a boy when he was called by night. David was the youngest, forgotten in the field. Jeremiah objected, and was told: 'Say not: I am a child: for thou shalt go to all that I shall send thee' (Jeremias 1:7). Mary was probably in her mid-teens. St Paul writes to Timothy: 'Let no man despise thy youth: but be thou an example of the faithful' (1 Timothy 4:12).
+
+**Who am I?** Marcia's answer is: *explore, and commit*. It's a good answer. The Christian adds that identity is not only constructed. It is first *given*, and discovered by answering. **Vocation** means being *called*, and one is called by name. 'Before I formed thee in the bowels of thy mother, I knew thee' (Jeremias 1:5). So the deepest question isn't 'What do I want to be?' but 'Who is calling, and what for?' This takes away a great weight. You needn't invent yourself out of nothing.
+
+**Freedom to choose.** Aquinas is clear that, once past childhood, a person is free in what concerns the ordering of his own state of life, even against his parents' wish, provided they aren't in serious need of him (ST II-II q.189 a.6). The Church says so to parents today: don't press your children about a profession or a spouse; give counsel (CCC 2230).
+
+**Two sins of the young, one of them unexpected.** Everyone warns them about *presumption*, trying more than they can do. Aquinas names the opposite as well. **Pusillanimity**, smallness of soul, is to refuse what one *is* capable of. It's a sin, and he gives as his example the servant who buried his master's money in the ground because he was afraid (II-II q.133 a.1). The virtue is **magnanimity**, 'stretching forth of the mind to great things' (q.129 a.1). A Church which only told young people what *not* to do would be teaching them to bury the talent.
+
+**Chastity**, too, is usually put to them as a 'no'. The Catechism puts it as *integration*: 'the successful integration of sexuality within the person' (CCC 2337). It means that my body tells the truth. It isn't learned in a week. It grows through stages marked by imperfection, and often by sin (CCC 2343), with confession as its ordinary tool and patience as its climate. A young person who falls and gets up a hundred times is not a hypocrite. He's in training.
+
+**Docility.** Find one older person whom you'd like to resemble, and ask them for coffee. In matters of prudence, says Aquinas, we stand 'in very great need of being taught by others, especially by old folk' (II-II q.49 a.3). He was himself locked up by his family for a year at about nineteen for wanting to join the Dominicans. He knew what he was talking about on both counts.`,
+ terms:[["Vocation","God's call to a person, and the way of life in which it is answered."],["Magnanimity","Greatness of soul: stretching out to great things worth doing."],["Pusillanimity","Smallness of soul: refusing what one is capable of."],["Chastity","The integration of sexuality within the person, according to one's state of life."],["Docility","Readiness to be taught; a part of prudence."]],
+ read:"ST I-II q.40 a.6; ST II-II q.49 a.3; ST II-II q.129 a.1; ST II-II q.133 a.1; CCC 2230, 2337–2345"},
+terms:[["Puberty","The biological change to reproductive maturity."],["Dual-systems model","Reward sensitivity rises early; self-control matures late."],["Hot and cold cognition","Thinking when aroused or with peers; thinking when calm."],["Imaginary audience","The feeling of being always watched."],["Personal fable","The belief that one is unique and can't be harmed."],["Diffusion, foreclosure, moratorium, achievement","Marcia's identity statuses."],["Primary and secondary sex characteristics","Reproductive organs; other bodily signs of maturity."],["Sextortion","Threatening to share intimate pictures to get money or more pictures."]],
+sources:A.lessons["dev-adolescence"].sources + `
+
+Orth, U., Erol, R.Y. & Luciano, E.C. (2018) Development of self-esteem from age 4 to 94 years. *Psychological Bulletin*, 144(10), 1045–1080. doi:10.1037/bul0000161.
+
+Orben, A. & Przybylski, A.K. (2019) The association between adolescent well-being and digital technology use. *Nature Human Behaviour*, 3(2), 173–182. doi:10.1038/s41562-018-0506-1.`,
+mem:{keys:[["Same person, two brains","Sensible alone and calm; reckless when hot and watched"],["Self-esteem","Level from 11 to 15, climbs to 60"],["Two faults","Presumption tries too much; pusillanimity buries the talent (II-II q.133)"]],
+ cards:[["What are Marcia's two questions?","Has the person explored? Has the person committed?"],["What does the dual-systems model claim?","Reward sensitivity rises around puberty while cognitive control matures slowly, so risk peaks in between."],["What happens to average self-esteem between 11 and 15?","It stays level; there's no general collapse."],["What is pusillanimity?","Refusing what one is capable of, like the servant who buried his talent (II-II q.133 a.1)."]]}});
+
+L({id:"dev-adversity", title:"Adversity, resilience and the rights of the child", refs:"Felitti et al. (1998) · Masten (2001) · Children's Act 38 of 2005 · ST I-II q.85 a.2; II-II q.10 a.12; CCC 2285, 2389", mins:23,
+outcomes:["Summarise the ACE study and its limits","Explain how adversity affects body, mind and relationships","Explain resilience as a process","Describe the kinds of maltreatment and how to respond to a disclosure","Apply the Children's Act and reporting duties","Explain the dignity of the child in the Gospel and the Church's duty to protect"],
+sections:[
+ S("dev-adversity", "Adverse childhood"),
+ S("dev-adversity", "How adversity gets"),
+ S("dev-adversity", "Resilience"),
+ {h:"Recognising and answering", kind:"cl", body:`**Four kinds of maltreatment**: physical, sexual and emotional abuse, and **neglect**, the commonest and the least noticed.
+
+**Signs** are never proof: injuries that don't fit the story; fear of going home; knowledge of sex beyond her years; a sudden change; a child who's always hungry, always early, always last to be fetched; a child who is *too* good.
+
+**When a child tells you**
+
+- Stay calm. Your face is the first answer.
+- Listen. Don't press or put words in her mouth.
+- 'I believe you. You were right to tell me. It isn't your fault.'
+- Don't promise to keep it secret. 'I have to tell people whose job it is to keep you safe.'
+- Write down her exact words, soon.
+- **Report it the same day**: a social worker, the police (10111), Childline South Africa (116, free).
+- Don't confront the person named.
+
+Most children who are abused are harmed by someone they *know*. 'Stranger danger' misses it. Teach instead: *your body is yours; secrets that make your tummy hurt are for telling; I'll never be angry with you for telling me.*
+
+**Not only victims.** Most abused children do *not* become abusers. Say so, clearly, to any adult who was one and is afraid of having children.`},
+ S("dev-adversity", "Children's rights"),
+ S("dev-adversity", "Applying it"),
+ S("dev-adversity", "Wounded, not destroyed")
+],
+theo:{h:"The child in the middle", body:`In the ancient world a child counted for little. Unwanted babies were left on rubbish heaps, and no law forbade it. Into this, Jesus does something odd. His disciples are arguing about who's the greatest. He calls a child and *sets him in the middle*.
+
+'He that shall receive one such little child in my name, receiveth me' (Matthew 18:5). It isn't that children are sweet. He *identifies himself* with someone who has no power. Then come his most frightening words: whoever scandalises one of these little ones, 'it were better for him that a millstone should be hanged about his neck, and that he should be drowned in the depth of the sea' (18:6). Early Christians were known, among other things, for collecting the babies from the rubbish heaps.
+
+**The Church's own sin.** It must be said here and not left to others: priests and religious have abused children, and bishops have covered it up, in many countries, including ours. The Catechism calls such abuse, by those entrusted with the young, an offence made worse by the scandalous harm that it does; the young 'will remain scarred by it all their lives' (CCC 2389). Scandal is gravest when given by those who by nature or office are bound to teach (CCC 2285). It wasn't a failure of rules only. It was a betrayal of the child in the middle.
+
+Since 2019 Church law (*Vos estis lux mundi*) obliges clerics and religious to report abuse and cover-ups to Church authorities, *without* replacing the duty to report to the state. If you know something, tell the **police or a social worker first**. No loyalty to the Church is greater than this one. It *is* the loyalty.
+
+**Whose child is it?** Aquinas defends parents. A young child is held in their care as in a 'spiritual womb', and it's against natural justice to take him from it (ST II-II q.10 a.12). This protects families from an overreaching state, and he applied it to Jewish families, whose children some wished to baptise against their parents' will. But a womb is *for* the child. When it becomes a danger, those who intervene don't break the order of nature. They defend it.
+
+**Healing.** Nature is wounded and not destroyed: the root always remains (I-II q.85 a.2). Survivors often say that what helped was *one person*. A teacher. A gogo. A priest who was decent. Masten calls it ordinary magic. Christians call it by other names, and it may be you.
+
+**To someone who was hurt by the Church**, and is reading this: you owe it nothing. If you're still here, that's grace of a high order. If you can't come near, God isn't waiting on the other side of the door that hurt you. He's outside with you.`,
+ terms:[["Scandal","An attitude or act that leads another to do evil or lose faith (CCC 2284–2287)."],["Subsidiarity","Larger bodies should support, not replace, families, unless the family fails the child."],["Safeguarding","Policies and habits that keep children and vulnerable people safe."],["Vos estis lux mundi","Church law of 2019, made permanent in 2023, on reporting abuse and cover-up."]],
+ read:"ST I-II q.85 a.2; ST II-II q.10 a.12; CCC 2284–2287, 2388–2389; Matthew 18:1–14"},
+terms:[["Adverse childhood experiences","Forms of abuse, neglect and household difficulty before 18."],["Dose–response relationship","More exposure, more harm."],["Toxic stress","Prolonged stress without a buffering adult."],["Resilience","Doing well despite serious risk, as a process."],["Protective factor","Something that lowers the effect of risk."],["Neglect","Failure to meet a child's basic needs."],["Best interests of the child","The paramount standard in South African law (Constitution s 28; Children's Act s 9)."],["Mandatory reporting","The legal duty to report suspected abuse (s 110)."]],
+sources:A.lessons["dev-adversity"].sources + `
+
+Francis (2019; revised 2023) *Vos estis lux mundi*. Vatican City.`,
+mem:{keys:[["ACEs","More kinds of adversity, more illness; a risk for groups, not a fate for one"],["Ordinary magic","Resilience comes mostly from ordinary people and systems"],["When a child tells","Believe, don't press, don't promise secrecy, report today"]],
+ cards:[["Why can't an ACE score predict one child's future?","It counts kinds of adversity without severity, timing or protective factors, and describes risk in groups."],["What does s 110 of the Children's Act require?","Listed professionals who reasonably conclude that a child is abused or deliberately neglected must report it."],["What should you never promise a child who discloses?","That you'll keep it secret."],["What does Aquinas say is never lost in human nature through sin?","The root of the inclination to virtue (I-II q.85 a.2)."]]}});
+
+L({id:"dev-adult", title:"Adulthood: love and work", refs:"Arnett (2000) · Roberts et al. (2006) · Erikson (1950) · Stats SA (2026) · ST II-II q.26 a.11; q.187 a.3; CCC 1601–1658, 2427–2428", mins:24,
+outcomes:["Describe emerging adulthood and evaluate its limits in South Africa","Explain intimacy, mate choice and what keeps couples together","Describe how personality changes in adulthood","Explain the psychological importance of work and unemployment","Explain the adjustment to parenthood","Explain marriage, single life and work as vocations"],
+sections:[
+ {h:"Neither here nor there: emerging adulthood", body:`Ask a twenty-one-year-old, 'Are you an adult?' The commonest answer is 'In some ways yes, in some ways no.' **Jeffrey Arnett** (2000) argued that in rich countries a new stage has opened between about eighteen and twenty-five: an age of trying things out, instability, self-focus, feeling in-between, and *possibility*.
+
+What makes you an adult? People used to name events: marriage, a job, a child. Now they say: *taking responsibility for myself, making my own decisions, paying my own way.*
+
+**Whose stage is it?** Arnett himself says that it exists only where young people are *allowed* a long time to explore. In South Africa it splits in two. For some there are degrees and gap years. For others there's **waithood**, a word used across Africa: finished with school, ready to work, marry and build a house, and unable to begin any of it. A man who can't pay lobola isn't exploring. He's *waiting*. And many are adults at fourteen, raising brothers and sisters.
+
+**Black tax** is the name for what a first earner owes to those who got him there. It's a burden and an honour, and both should be said.`},
+ {h:"Intimacy", body:`For Erikson the task is **intimacy or isolation**. Intimacy needs an identity, since I can only give away a self that I have. Rushing in *to get* a self through someone else is a common way of losing both.
+
+**Whom do we choose?** Mostly someone *near* and *like us*, in age, faith, schooling, values. 'Opposites attract' is largely false.
+
+**What keeps couples together?** John Gottman filmed couples as they argued. Four habits foretold trouble; he called them the *four horsemen*:
+
+- **criticism** of the person ('You never…') rather than the act;
+- **contempt**: sarcasm, eye-rolling. The worst;
+- **defensiveness**;
+- **stonewalling**: shutting down.
+
+Their antidotes: begin gently; build a habit of respect; own your share; take a break of twenty minutes *and come back*. Stable couples had about five good moments for each bad one, *during a quarrel*. (His claims to *predict* divorce with 90% accuracy were never properly tested on new couples, and should be taken with salt.) About two-thirds of what couples quarrel over never goes away. Happy ones learn to talk about it with humour.
+
+**Deciding, not sliding.** Couples who *drift* into living together, since the lease is up, tend to do worse than those who *choose* each step.`},
+ {h:"Do people change?", kind:"ev", body:`William James thought that character was 'set like plaster' by thirty. He was wrong. In 92 longitudinal samples people became, on average, more *conscientious*, more emotionally *stable* and more *confident* socially, above all between twenty and forty (Roberts et al., 2006). Openness rises in youth and falls in old age. This is called the **maturity principle**.
+
+What drives it? Partly biology. Mostly **roles**. A job, a marriage or a child *asks* you to be reliable, and slowly you become so. It's an encouraging finding: we grow by being needed.
+
+**But**: averages hide people who go the other way, and the *rank order* is fairly steady. The tidiest in Grade 7 is probably still among the tidier.`},
+ {h:"Work and the lack of it", body:`Work gives more than money. **Marie Jahoda**, who studied an Austrian village after its only factory closed in 1930, named its hidden gifts: a *structure* to the day, *contact* beyond the family, a shared *purpose*, *standing*, and regular *activity*. The unemployed men of Marienthal had all the time in the world. They stopped reading, walked more slowly, and couldn't say what they'd done that day.
+
+In the third quarter of **2026**, **47.3%** of South Africans aged 15 to 34 in the labour force were unemployed (Stats SA). That's not a sum of personal failures. It is Marienthal on the scale of a country, and one should think of it when depression, drink and violence are discussed.
+
+**If it's you.** Keep a structure: up at a fixed time, dressed, one thing for someone else each day. You are unemployed. You aren't *an* unemployed.
+
+**Three ways of seeing the same job** (Amy Wrzesniewski): a *job* (for pay), a *career* (for advancement), a *calling* (for its own sake). Later, among hospital cleaners, she met some who spoke of themselves as part of the healing, and did their work quite differently from those for whom it was only mopping.`},
+ {h:"Becoming parents", kind:"cl", body:`On average, satisfaction with the marriage *drops* after the first child, mostly through lack of sleep and quarrels about who does what. For most couples it's a dip and not a collapse. For a few it's a rise.
+
+**What helps**: agree on tasks *before* the birth; talk about money; sleep in shifts; go out together, however briefly; accept help from gogos and don't fight about how she folds the nappy.
+
+**Fathers** matter in their own right. Their brains and hormones change *through caring for the baby*. The more they hold the child, the more fatherly they become.
+
+**Not everyone.** Infertility touches roughly one person in six at some time of life (WHO, 2023), and it's a hidden grief. Mothers' Day Mass can be the hardest hour of the year. Don't ask 'So, when are you two…?'
+
+**Single people** aren't waiting to begin. Many do most of the caring in a family or parish and are thanked least.
+
+**A conversation to have before you marry**: money; children; faith; your parents; what we do when we're angry; what we'd do if one of us fell ill. If you can't talk about these, that *is* the information.`},
+ {h:"The Thomistic lens", kind:"th", body:`Whom should one love more, parents or spouse? Aquinas answers with a distinction worth framing (ST II-II q.26 a.11). With respect to what they *are* to us, the source of our life, parents claim more *reverence*. With respect to *union*, a man's wife is one flesh with him, and so he loves her 'more intensely'. Not *less* of one and *more* of the other, but two kinds. A great many quarrels about in-laws come from treating them as one scale.`}
+],
+theo:{h:"Two callings and a workbench", body:`**Love is the vocation of everyone.** God who created us out of love also calls us to love, 'the fundamental and innate vocation of every human being' (CCC 1604). *How* differs. There are two great ways of giving oneself wholly: marriage, and celibacy for the Kingdom.
+
+**What marriage is.** For the Church it isn't a feeling that a ceremony makes official. It is a *covenant*: a man and a woman give and receive each other for the whole of life, for each other's good and for children (CCC 1601). Hence it's *one*, *faithful*, *lasting* and *open to life* (1643–1654). These aren't rules added to love. They're what love says when it means it: *only you, always, all of me.*
+
+Aquinas saw in marriage a very great friendship. In the *Summa contra Gentiles* (III.123) he argues that the greater a friendship, the more solid and lasting it should be, and that there seems to be the greatest friendship between husband and wife, who share not only their bodies but their whole domestic life. That was written by a celibate friar in the 13th century, when many clerics spoke of wives as a danger.
+
+**A sacrament** means that the couple aren't left to manage by their own strength. Christ stays with them, gives them the strength to take up their crosses, to rise again after they have fallen, to forgive (cf. CCC 1642). The spouses *are* the ministers. Every kindness at the sink is, so to speak, part of the sacrament.
+
+**When it breaks.** Violence isn't a cross that anyone must lie down on. When living together has become practically impossible, the Church permits separation (CCC 1649). The divorced remain in the Church, and must not think themselves cut off from her (1651). A decree of nullity says that something essential was lacking *from the start*. It doesn't say that the love was unreal or the children illegitimate.
+
+**Single by circumstance.** The Catechism has a tender paragraph on those who live alone, often not by choice. They are 'especially close to Jesus' heart' (CCC 1658).
+
+**Work.** Aquinas gives four purposes for manual labour: food, the avoidance of idleness, mastery of desire, and having something to give (II-II q.187 a.3). St John Paul II added something deeper: through work a person not only makes things but *becomes more* himself (*Laborem Exercens* 9). God spent thirty years of his life on earth in obscurity, most of them, it seems, at a workbench. If you ever think your work too small, consider who has done it before you.
+
+**And those who can't find any?** The Church says that access to work is owed to all without unjust discrimination (CCC 2433), and that society must help. An economy that leaves half its young people standing isn't merely inefficient. It wrongs them.`,
+ terms:[["Covenant","A bond of persons who give themselves, not merely a contract about things."],["Indissolubility","The lasting nature of a valid, consummated Christian marriage."],["Decree of nullity","A judgement that a valid marriage never came to be."],["Celibacy for the Kingdom","Renouncing marriage to belong wholly to Christ and serve."],["Laborem Exercens","St John Paul II's encyclical on human work (1981)."]],
+ read:"ST II-II q.26 a.11; ST II-II q.187 a.3; SCG III.123; CCC 1601–1658, 2427–2436"},
+terms:[["Emerging adulthood","Arnett's stage from about 18 to 25 where long exploration is possible."],["Waithood","Prolonged waiting to become adult through lack of means."],["Intimacy versus isolation","Erikson's crisis of young adulthood."],["Four horsemen","Criticism, contempt, defensiveness, stonewalling."],["Maturity principle","People grow more conscientious, stable and confident through early adulthood."],["Latent functions of work","Structure, contact, purpose, status, activity (Jahoda)."],["Calling orientation","Seeing work as worth doing for its own sake."],["Homogamy","The tendency to choose a partner like oneself."]],
+sources:`Arnett, J.J. (2000) Emerging adulthood. *American Psychologist*, 55(5), 469–480. doi:10.1037/0003-066X.55.5.469.
+
+Gottman, J.M. & Silver, N. (1999) *The Seven Principles for Making Marriage Work*. New York: Crown.
+
+Heyman, R.E. & Slep, A.M.S. (2001) The hazards of predicting divorce without crossvalidation. *Journal of Marriage and Family*, 63(2), 473–479.
+
+Honwana, A. (2012) *The Time of Youth: Work, Social Change, and Politics in Africa*. Sterling, VA: Kumarian.
+
+Jahoda, M., Lazarsfeld, P.F. & Zeisel, H. (1933/2002) *Marienthal: The Sociography of an Unemployed Community*. New Brunswick, NJ: Transaction.
+
+Roberts, B.W., Walton, K.E. & Viechtbauer, W. (2006) Patterns of mean-level change in personality traits across the life course. *Psychological Bulletin*, 132(1), 1–25. doi:10.1037/0033-2909.132.1.1.
+
+Statistics South Africa (2026) *Quarterly Labour Force Survey, Quarter 3: 2026*. Pretoria: Stats SA.
+
+Wrzesniewski, A. et al. (1997) Jobs, careers, and callings. *Journal of Research in Personality*, 31(1), 21–33.
+
+Wrzesniewski, A. & Dutton, J.E. (2001) Crafting a job. *Academy of Management Review*, 26(2), 179–201.
+
+World Health Organization (2023) *Infertility Prevalence Estimates, 1990–2021*. Geneva: WHO. Thomas Aquinas, *Summa contra Gentiles* III.123. John Paul II (1981) *Laborem Exercens*.`,
+mem:{keys:[["Four horsemen","Criticism, contempt, defensiveness, stonewalling; contempt is the worst"],["We grow by being needed","Roles make people more conscientious and stable, mostly between 20 and 40"],["Parents and spouse","More reverence for the first, more intense love for the second (II-II q.26 a.11)"]],
+ cards:[["What did Jahoda say work gives besides pay?","Structure to the day, contact, shared purpose, standing and activity."],["Why is Gottman's 90% prediction of divorce doubtful?","It wasn't properly tested on new couples (no cross-validation)."],["What is the maturity principle?","On average people become more conscientious, stable and socially confident in early adulthood."],["How does Aquinas compare love of parents and of a wife?","Parents are owed greater reverence; a wife is loved more intensely because of the union (II-II q.26 a.11)."]]}});
+
+L({id:"dev-ageing", title:"Midlife and ageing", refs:"Schaie (1994) · Carstensen et al. (1999) · Levy et al. (2002) · Galambos et al. (2020) · Holt-Lunstad et al. (2010) · ST II-II q.63 a.3; q.49 a.3", mins:23,
+outcomes:["Evaluate the idea of a midlife crisis","Explain what declines, what lasts and what grows in the ageing mind","Explain socioemotional selectivity and the paradox of ageing","Describe ageing in South Africa, including elder abuse","Explain what makes for a good old age","Explain honour for the old and wisdom in Scripture and Aquinas"],
+sections:[
+ {h:"The middle", body:`Erikson: **generativity or stagnation**. By forty or so the question isn't 'Who am I?' but 'What am I *for*? What will outlast me?' Children, pupils, a business, a garden, a parish hall. People who only look after themselves at this age grow, oddly, less happy with the self that they're looking after.
+
+**Is there a midlife crisis?** The sports car is mostly a joke. Only a minority report a crisis at that age, and crises occur at every other age too. There is a claim that happiness follows a **U-shape**, lowest in the forties. Researchers still argue about it: comparisons of different age groups at one time can mislead, following the same people gives mixed results, and many old people look back on midlife as a *good* time (Galambos et al., 2020). Treat it as an open question.
+
+**The sandwich.** Many people in midlife carry children on one arm and parents on the other. In South Africa there may be a third layer: grandchildren.
+
+**The body**: reading glasses; for women the **menopause**, commonly about fifty, with hot flushes and broken sleep for many, and grief for some, and relief for others; for men a slower change. These deserve good medicine and plain talk.`},
+ {h:"What happens to the mind?", kind:"ev", body:`K. Warner **Schaie** tested more than 5,000 adults in Seattle, some for 35 years. When you compare age groups, ability seems to sink from thirty onward. When you follow the *same people*, most abilities hold until about **sixty**, and real, noticeable loss usually comes much later, and never in all abilities at once (Schaie, 1994). Much of the 'decline' was generation: the older ones had had less schooling.
+
+**Fluid and crystallised** (Raymond Cattell).
+
+- **Fluid** intelligence, speed and solving what's quite new, peaks in the twenties or thirties and slides.
+- **Crystallised** intelligence, vocabulary, knowledge and judgement, rises for decades.
+
+A young chess player calculates faster. The old one looks at fewer moves, and better ones.
+
+**What fades**: speed, doing two things at once, names. **What lasts**: skills, meanings, emotional understanding. **What helps**: walking, hearing aids, learning something *hard*, and people.
+
+**Training?** 'Brain games' mostly make you better at that game. Learn a language or an instrument, or teach a child to read. At least you'll have a language.`},
+ {h:"The paradox of ageing", kind:"ev", body:`They lose strength, friends and hearing. One would expect them to be miserable. On average, up to very old age, they are *not*. They report fewer negative feelings than the young.
+
+**Laura Carstensen's** explanation is about *time*, not age. When the future seems endless, we collect: contacts, skills, information. When time feels short, we *choose*: the people and things that matter. Her **socioemotional selectivity theory** predicts that young people facing a move or an illness should do the same, and they do (Carstensen et al., 1999). So an old person with a small circle isn't necessarily lonely. She may have *pruned*.
+
+**Attitude reaches the body.** In a study of 660 people over fifty, those with a more positive view of their own ageing lived **7.5 years** longer than those with a negative one, even allowing for health, income and loneliness (Levy et al., 2002). It's one observational study. Still, jokes about being 'over the hill' may not be harmless.
+
+**Company.** Across 148 studies, people with stronger social ties had **50%** better odds of surviving over the follow-up, an effect comparable to that of giving up smoking (Holt-Lunstad et al., 2010).`},
+ {h:"Growing old in South Africa", kind:"cl", body:`The **gogo** holds a great part of this country together. On an old-age grant she feeds children, pays for uniforms and buries the dead. Millions of children live in households headed by a grandparent. It's a source of honour and of exhaustion.
+
+**Risks.** Poverty, long clinic queues, loneliness in the suburbs, and **elder abuse**: money taken, neglect, violence, usually by family. Old women have been attacked as 'witches' because of dementia. The **Older Persons Act 13 of 2006** protects women from 60 and men from 65, and *anyone* who suspects that an older person is being abused must report it to the Department of Social Development or the police (s 26).
+
+**Ageism in the clinic.** 'What do you expect at your age?' Depression is *not* normal in old age, and treatment works. Speak to *her*, not to her daughter. Don't say 'dear'.
+
+**Life review.** Robert Butler noticed that the old look back, and that this isn't senility but *work*. **Reminiscence** therapy uses it: photographs, music, 'Tell me about the house where you were born.' It lifts mood a little, and gives grandchildren a treasure. Record it on your phone. This holiday.`},
+ {h:"Integrity or despair", kind:"pr", body:`Erikson's last question: *Looking back, can I say yes to it?* Not that all went well. That it was *mine*, and that I'd not trade it for someone else's. The virtue is **wisdom**. He and his wife Joan, in their eighties and nineties, added that everything comes back once more: trust when you must be washed by strangers, autonomy when they take away the car keys.
+
+**Three questions for an old person**, and one for you.
+
+- What are you proud of that nobody knows?
+- What would you tell yourself at twenty?
+- Whom would you like to see?
+- (For you) *What would I need to begin now, to be able to say yes at eighty?*`},
+ {h:"The Thomistic lens", kind:"th", body:`When Aquinas explains why prudence needs teachers, he sends us to the old, 'who have acquired a sane understanding of the ends in practical matters' (ST II-II q.49 a.3). Practical life has endlessly many particulars; it takes *time* to have met them. That's Cattell's crystallised intelligence, with a moral edge: not only knowing how things go, but what they're for. A society that puts its old people away is discarding its prudence.`}
+],
+theo:{h:"The outward man and the inward", body:`**Honour isn't a reward.** 'Rise up before the hoary head, and honour the person of the aged man' (Leviticus 19:32). Aquinas asks why. We honour someone chiefly for *virtue*. The aged are honoured because old age is a *sign* of virtue, 'though this sign fail at times' (ST II-II q.63 a.3). He's no sentimentalist: there are wicked old men. And he quotes Wisdom: 'venerable old age is not that of long time, nor counted by the number of years; but the understanding of a man is grey hairs' (Wisdom 4:8–9). Honour the sign. Hope for the thing.
+
+**What grows when everything shrinks?** 'Though our outward man is corrupted, yet the inward man is renewed day by day' (2 Corinthians 4:16). Every psychological curve that we've drawn turns down in the end. Charity needn't (II-II q.24 a.7). This isn't a pretty thought for the sick. It is a *claim*: that the important growth is still open to a woman who can't leave her bed. She can love, forgive, pray, suffer with someone. These are the works of the contemplative life, which Aquinas holds to be in itself the higher (II-II q.182 a.1). Old age may be a kind of monastery that nobody applied for.
+
+**Simeon and Anna.** When the Child was carried into the Temple, the important people missed him. Two old people knew him: a man who had waited all his life, and a widow of eighty-four who 'departed not from the temple, by fastings and prayers serving night and day' (Luke 2:37). Simeon's words are prayed by the Church every night: 'Now thou dost dismiss thy servant, O Lord, according to thy word in peace' (Luke 2:29). It is Erikson's integrity, set to music.
+
+**Letting oneself be helped.** The young Christian learns to give. The old one must learn something harder, to *receive*. Jesus said to Peter: 'When thou shalt be old, thou shalt stretch forth thy hands, and another shall gird thee, and lead thee whither thou wouldst not' (John 21:18). St John Paul II let the whole world watch him shake and drool. Some said that he should hide. He seemed to think that it was part of the job.
+
+**The commandment, late.** 'Honour thy father and thy mother' is addressed to *adults*. The Catechism says that grown children, as much as they can, must give parents material and moral support in old age, illness, loneliness and distress (CCC 2218). Ring them. Go on a Wednesday, when nobody does. Ask a question to which you don't know the answer.`,
+ terms:[["Honour","Recognition of another's excellence, shown outwardly."],["Contemplative life","A life directed above all to knowing and loving God."],["Nunc dimittis","Simeon's prayer, said at Compline each night."],["Respect of persons","Unjustly favouring someone for irrelevant reasons, such as wealth."]],
+ read:"ST II-II q.49 a.3; ST II-II q.63 a.3; ST II-II q.182 a.1; CCC 2214–2218; Luke 2:22–38"},
+terms:[["Generativity versus stagnation","Erikson's crisis of midlife."],["Integrity versus despair","Erikson's crisis of old age."],["Fluid and crystallised intelligence","Solving the new; accumulated knowledge."],["Socioemotional selectivity theory","As time shortens we choose emotionally meaningful goals."],["Positivity effect","Older people's tendency to attend to the good."],["Ageism","Prejudice on grounds of age."],["Life review","Looking back to make sense of one's life."],["Elder abuse","Harm to or neglect of an older person by someone trusted."]],
+sources:`Carstensen, L.L., Isaacowitz, D.M. & Charles, S.T. (1999) Taking time seriously: a theory of socioemotional selectivity. *American Psychologist*, 54(3), 165–181. doi:10.1037/0003-066X.54.3.165.
+
+Galambos, N.L., Krahn, H.J., Johnson, M.D. & Lachman, M.E. (2020) The U shape of happiness across the life course: expanding the discussion. *Perspectives on Psychological Science*, 15(4), 898–912. doi:10.1177/1745691620902428.
+
+Holt-Lunstad, J., Smith, T.B. & Layton, J.B. (2010) Social relationships and mortality risk. *PLoS Medicine*, 7(7), e1000316. doi:10.1371/journal.pmed.1000316.
+
+Levy, B.R. et al. (2002) Longevity increased by positive self-perceptions of aging. *Journal of Personality and Social Psychology*, 83(2), 261–270. doi:10.1037/0022-3514.83.2.261.
+
+Older Persons Act 13 of 2006 (South Africa).
+
+Schaie, K.W. (1994) The course of adult intellectual development. *American Psychologist*, 49(4), 304–313. doi:10.1037/0003-066X.49.4.304.`,
+mem:{keys:[["Hold until sixty","Most abilities stay steady until about 60 when the same people are followed"],["Time, not age","When time feels short we choose what matters"],["Honour the old","Old age is a sign of virtue, 'though this sign fail at times' (II-II q.63)"]],
+ cards:[["What is the difference between fluid and crystallised intelligence?","Fluid is speed and solving the new, and declines early; crystallised is knowledge and judgement, and grows for decades."],["What does socioemotional selectivity theory say?","When time seems limited, people turn to emotionally meaningful goals and people."],["What must anyone in South Africa do who suspects abuse of an older person?","Report it to the Department of Social Development or the police (Older Persons Act 13 of 2006, s 26)."],["Why should the aged be honoured, according to Aquinas?","Because old age is a sign of virtue, though the sign sometimes fails (II-II q.63 a.3)."]]}});
+
+L({id:"dev-death", title:"Dying, death and grief", refs:"Bonanno et al. (2002) · Stroebe & Schut (1999) · Lundorff et al. (2017) · Temel et al. (2010) · ST I-II q.38 a.2; I q.89; II-II q.164 a.1; CCC 1005–1032", mins:25,
+outcomes:["Explain how children come to understand death","Evaluate Kübler-Ross's stages","Explain the dual process model, continuing bonds and patterns of grief","Recognise prolonged grief and know who needs treatment","Describe good care for the dying","Explain Christian teaching on death, judgement, purgatory and resurrection"],
+sections:[
+ {h:"What a child understands", body:`'When is Oupa coming back?' A child of four isn't in denial. She doesn't yet know that death is **final**. Between about five and nine children put together four ideas: it's *irreversible*; the body *stops working*; it happens to *everyone*, me too; and it has a *cause*.
+
+**Tell the truth, in small words.** 'Oupa died. His body stopped working and can't be mended. We can't see him any more, and it's very sad.'
+
+- *Don't* say 'He went to sleep' (now she's afraid of bed) or 'We lost him' (then look for him!) or 'God needed another angel' (then God is a thief).
+- You *can* say: 'We believe that he's with God, and that we'll see him again. And we're still sad.'
+- Let her come to the funeral if she wants to, with someone whose only task is to look after *her*.
+- She'll cry, and then ask for ice cream. Children grieve in **puddles**, stepping in and out.
+- Watch for a secret fear: *Was it because I was cross with him?*`},
+ {h:"The five stages, and what is wrong with them", body:`In 1969 the psychiatrist **Elisabeth Kübler-Ross** did what no one did: she sat down beside dying people and *asked*. It changed medicine. From about two hundred conversations she described denial, anger, bargaining, depression and acceptance.
+
+They've become the best-known theory in psychology, and they're largely misunderstood.
+
+- They came from people who were *dying*, not from the bereaved.
+- They were a gathering of impressions, without a method that would allow testing.
+- People *don't* go through them in order. Many never feel some of them.
+- Worse, they've been turned into a *duty*. 'You haven't got to anger yet.'
+
+What survives: that all of these are *normal*, and that dying people want to be talked with. Those are worth more than the ladder.`},
+ {h:"How people really grieve", kind:"ev", body:`**Different paths.** George Bonanno's team had the rare luck of studying 205 people *before* they were widowed, and then for eighteen months. The commonest pattern was **resilience**: sorrow, waves of longing, and life going on. It wasn't coldness or denial. Others recovered slowly, some had been depressed all along, and some *improved*, having nursed someone through long suffering (Bonanno et al., 2002). There's no correct amount of tears.
+
+**To and fro.** Margaret Stroebe and Henk Schut (1999) describe a **dual process**. We turn to the *loss* (photographs, weeping), then to *restoration* (the bank, the tap that he always fixed, a laugh), and back again. Both are needed. *Rest from grief is part of grieving.*
+
+**Continuing bonds.** Freud thought that one must detach. Today we see that most people keep a relationship: they talk at the grave, cook his recipe, ask 'What would she say?' African traditions never thought otherwise. In isiZulu and isiXhosa homes **ukuzila** (mourning dress and restraint), the cleansing, the gathering a year later and the unveiling of the stone give grief a *shape* and an *end*, and don't leave anyone to do it alone.
+
+**When it gets stuck.** About one bereaved adult in ten (**9.8%**) develops **prolonged grief disorder**, with intense, disabling yearning that doesn't ease (Lundorff et al., 2017). It is more likely after a sudden or violent death or the loss of a child.
+
+**Does counselling help?** For *everyone*, no: small effects that fade. For those who are *stuck*, yes, clearly (Currier et al., 2008). Most need company, food and time. A few need treatment, and should get it.`},
+ {h:"Care of the dying", kind:"cl", body:`Ask people what a good death would be, and they say much the same: without pain; not alone; at home; at peace with others; not a burden; *still myself*.
+
+**Palliative care** aims at just that. In a trial with 151 people with advanced lung cancer, those who had it *early*, alongside normal treatment, felt better and were less depressed (16% against 38%). They had less aggressive treatment at the end, and lived **longer**: 11.6 months against 8.9 (Temel et al., 2010).
+
+**Dignity therapy** (Harvey Chochinov): the dying person is asked, 'What do you most want your family to know or remember?' The answers are written up and given to them. In a trial it didn't lower measured distress, which was already low, but patients felt that it had helped and gave their families something (Chochinov et al., 2011).
+
+**At the bedside**
+
+- Sit *down*. It makes five minutes feel like twenty.
+- 'What are you hoping for? What are you afraid of?'
+- Four things that people need to say: *Please forgive me. I forgive you. Thank you. I love you.* (Ira Byock)
+- Hearing is thought to go last. Go on talking.
+- Morphine rightly used doesn't kill people. Untreated pain isn't holy.`},
+ {h:"What to say, and what not", kind:"pr", body:`**Don't say**: 'He's in a better place.' 'At least she had a long life.' 'I know how you feel.' 'God never gives us more than we can bear.' 'Let me know if you need anything.' (She won't.)
+
+**Do say**: 'I'm so sorry.' 'I don't know what to say.' 'I remember when he…' *Say the name.*
+
+**Do**: bring supper on *Thursday*, in a dish that needn't come back. Fetch the children. Write in the diary *three months* on, and the birthday, and the anniversary. That's when everyone else has gone.
+
+**If it's you.** You're not mad. You may hear her step in the passage; most widowed people do. Eat something. Sleep. Put off large decisions. Grief isn't an illness, and it isn't a test. If after many months you can't get out from under it, or you think of joining the one who died, *tell someone today*: SADAG 0800 567 567.`},
+ {h:"The Thomistic lens", kind:"th", body:`Aquinas treats weeping as *medicine*. 'Tears and groans naturally assuage sorrow' (ST I-II q.38 a.2): grief shut in hurts more, and weeping suits a person in sorrow, so there's even a certain ease in it. His whole list of remedies is: some pleasure, tears, the sympathy of friends, contemplating the truth and, last of all, a bath and a good sleep. A century that tells people to be strong could learn from his bedside manner.`}
+],
+theo:{h:"'My soul is not I': what Christians hope for", body:`Christians often comfort one another with something that isn't quite Christianity: *The body is only a shell. She's free now. Death is natural.* Aquinas would have interrupted.
+
+**Death is an enemy.** With regard to matter, it's natural to us, since our bodies are made of what comes apart. With regard to the soul it isn't, and God had given us, at the start, a gift that held it off (ST II-II q.164 a.1). 'God made not death' (Wisdom 1:13). When Jesus stood at the grave of his friend, knowing that he was about to raise him, he didn't say 'He's in a better place.' 'And Jesus wept' (John 11:35). *You may be sad.* It's an accurate response.
+
+**The soul goes on.** It is the kind of thing that doesn't fall apart (I q.75 a.6). At death it goes to meet God, in a **particular judgement**. St John of the Cross: at the evening of life we shall be judged on love (CCC 1022).
+
+**But it isn't enough.** Commenting on St Paul, Aquinas says one of the most startling things he ever wrote: *anima mea non est ego*, 'my soul is not I'. If only my soul is saved, *I* am not saved. A human being is body and soul. A soul without its body exists in a state that isn't according to its nature (cf. I q.89 a.1), and it *waits*. That's why the Creed doesn't say 'I believe in the immortality of the soul'. It says: 'I believe in the resurrection of the body.' The very hands. St Paul: 'It is sown in corruption, it shall rise in incorruption' (1 Corinthians 15:42).
+
+**Purgatory** isn't a second chance or a smaller hell. It's the final cleansing of those who die in God's friendship and are assured of heaven, but aren't quite ready for so much light (CCC 1030–1031). Many have thought of it as love that burns what isn't love. And so *we can help them*: by prayer, by almsgiving, above all by the Mass (CCC 1032). This is the Christian form of a *continuing bond*, and a much better one than the grave. You can still *do* something for him. Visit the cemetery in November. Have a Mass said. Tell him about it.
+
+**Do they know about us?** By natural knowledge, no, says Aquinas. But the blessed, who see God, see in him what concerns them, and pray for us; the greater their charity, the more they pray (I q.89 a.8; II-II q.83 a.11).
+
+**Those of whom we aren't sure.** We never know what passes between a soul and God in the last instant. The Church has declared many people to be in heaven. She has never declared of any named person that he's in hell. She prays for *all*.
+
+**How to grieve.** St Paul doesn't say 'don't be sorrowful'. He says: not 'as others who have no hope' (1 Thessalonians 4:12). Hope doesn't cancel sorrow. It gives it somewhere to go. The preface of the funeral Mass says that for God's faithful 'life is changed, not ended' (CCC 1012).
+
+**And you.** 'Remember that you will die' is not a morbid sentence. Carstensen showed that people who know that time is short choose better. The Church has been saying so every Ash Wednesday. Whom should you ring?`,
+ terms:[["Particular judgement","The meeting of each soul with Christ at death (CCC 1021–1022)."],["Resurrection of the body","God's raising of our bodies and reunion with our souls at the last day."],["Purgatory","The final purification of those who die in God's friendship (CCC 1030–1032)."],["Communion of saints","The bond between the faithful on earth, in purgatory and in heaven."],["Viaticum","Communion for the dying, food for the journey."],["Suffrages","Prayers and Masses offered for the dead."]],
+ read:"ST I-II q.38 a.1–5; ST I q.75 a.6; ST I q.89 a.1, a.8; ST II-II q.83 a.11; ST II-II q.164 a.1; CCC 988–1060, 2299–2301"},
+terms:[["Irreversibility, universality","Two of the ideas that make up a mature concept of death."],["Five stages","Kübler-Ross's denial, anger, bargaining, depression, acceptance; not a sequence."],["Dual process model","Moving between loss and restoration."],["Continuing bonds","An ongoing relationship with the dead."],["Prolonged grief disorder","Disabling yearning that persists; about one bereaved adult in ten."],["Anticipatory grief","Grief before an expected death."],["Disenfranchised grief","Grief that others don't recognise, such as after a miscarriage."],["Palliative care","Relief of suffering for the seriously ill, best begun early."],["Dignity therapy","Recording what the dying wish to leave behind."]],
+sources:`Bonanno, G.A. et al. (2002) Resilience to loss and chronic grief. *Journal of Personality and Social Psychology*, 83(5), 1150–1164. doi:10.1037/0022-3514.83.5.1150.
+
+Chochinov, H.M. et al. (2011) Effect of dignity therapy on distress and end-of-life experience in terminally ill patients. *Lancet Oncology*, 12(8), 753–762. doi:10.1016/S1470-2045(11)70153-X.
+
+Currier, J.M., Neimeyer, R.A. & Berman, J.S. (2008) The effectiveness of psychotherapeutic interventions for bereaved persons. *Psychological Bulletin*, 134(5), 648–661. doi:10.1037/0033-2909.134.5.648.
+
+Klass, D., Silverman, P.R. & Nickman, S.L. (eds) (1996) *Continuing Bonds*. Washington, DC: Taylor & Francis.
+
+Kübler-Ross, E. (1969) *On Death and Dying*. New York: Macmillan.
+
+Lundorff, M. et al. (2017) Prevalence of prolonged grief disorder in adult bereavement. *Journal of Affective Disorders*, 212, 138–149. doi:10.1016/j.jad.2017.01.030.
+
+Stroebe, M. & Schut, H. (1999) The dual process model of coping with bereavement. *Death Studies*, 23(3), 197–224. doi:10.1080/074811899201046.
+
+Temel, J.S. et al. (2010) Early palliative care for patients with metastatic non-small-cell lung cancer. *New England Journal of Medicine*, 363(8), 733–742. doi:10.1056/NEJMoa1000678.
+
+Thomas Aquinas, *Super I Epistolam ad Corinthios*, on 1 Corinthians 15 (lectio 2).`,
+mem:{keys:[["To and fro","Loss and restoration; rest from grief is part of grieving"],["Who needs treatment","About one in ten get stuck; the rest need company, food and time"],["'My soul is not I'","Christian hope is the resurrection of the body, not only an immortal soul"]],
+ cards:[["Name two things wrong with the way the five stages are used.","They came from dying people, not the bereaved, and people don't pass through them in order."],["What is the dual process model?","Healthy grieving moves back and forth between facing the loss and rebuilding life."],["What did early palliative care do in Temel's trial?","Improved quality of life and mood, reduced aggressive treatment, and lengthened survival (11.6 v. 8.9 months)."],["Why does Aquinas say 'my soul is not I'?","A human being is body and soul; so hope is for the resurrection of the body, not only the soul's survival."]]}});
+});
+
+A.pack("academy", A => {
 /* PSY 301 at degree depth, part 1. S(id, h) reuses a section already checked in an earlier pass. */
 const L = o => { const p = A.lessons[o.id] || {}; A.lessons[o.id] = Object.assign({track:p.track || "clinical", quiz:p.quiz || []}, o); };
 const S = (id, h, x) => { const s = A.lessons[id].sections.find(y => y.h.startsWith(h)); if(!s) throw new Error("no section " + id + " / " + h); return Object.assign({h:s.h, kind:s.kind, body:s.body}, x || {}); };
@@ -7606,6 +8378,24 @@ put("addict", "path-substance", "The circle in the brain", 246, B(90, 4, 180, 48
 put("threeD", "path-neurocog", "Three Ds", 172, P("M24 46H346") + [["hours", 60], ["weeks", 180], ["years", 300]].map(r => `<circle cx="${r[1]}" cy="46" r="7" class="f-dot"/>` + T(r[1], 26, r[0], "f-m")).join("") + B(4, 66, 112, 98, "Delirium|comes and goes|inattentive|EMERGENCY", "f-t") + B(124, 66, 112, 98, "Depression|“I don’t know”|low, slowed|treatable", "f-a") + B(244, 66, 112, 98, "Dementia|slow decline|attentive|early on", "f-b"),
   "How fast did it come? The first question to ask about any confused older person.", "Delirium develops in hours, depression in weeks, dementia in years.");
 
+/* ---- PSY 201 ---- */
+put("rings", "core-development", "A child inside circles", 262, [[176, 126, "f-b"], [140, 101, "f-a"], [104, 76, "f-b"], [66, 50, "f-a"]].map(r => `<ellipse cx="180" cy="130" rx="${r[0]}" ry="${r[1]}" class="${r[2]}"/>`).join("") + `<circle cx="180" cy="140" r="19" class="f-t"/>` + T(180, 145, "child") + T(180, 104, "Micro: home, school", "f-xs") + T(180, 70, "Meso: how they connect", "f-xs") + T(180, 46, "Exo: mother’s night shift", "f-xs") + T(180, 20, "Macro: laws, beliefs, money", "f-xs"),
+  "Bronfenbrenner’s nested systems. Time (the chronosystem) runs through them all.", "Nested ellipses: child, microsystem, mesosystem, exosystem, macrosystem.");
+put("organs", "dev-prenatal", "Teratogens and critical periods", 176, T(180, 16, "weeks of pregnancy", "f-m") + P("M20 40H350") + [[20, "0"], [38, "2"], [92, "8"], [350, "38"]].map(r => P(`M${r[0]} 36v8`) + T(r[0], 32, r[1], "f-m")).join("") + B(20, 56, 18, 34, "", "f-b") + B(40, 56, 52, 34, "organs", "f-t") + B(94, 56, 256, 34, "growth and function", "f-a") + B(40, 98, 310, 34, "Brain: sensitive all the way through", "f-t") + T(180, 160, "Stopping alcohol helps in any week.", "f-m"),
+  "Sensitive periods, simplified. Structural harm is likeliest in weeks 3 to 8; the brain stays vulnerable until birth and beyond.", "Timeline: organs form weeks 3 to 8, growth to week 38, brain sensitive throughout.");
+put("khaya", "core-attachment", "Khayelitsha", 118, [["Home visits", 74, "f-t"], ["Usual care", 63, "f-a"]].map((r, i) => { const y = 10 + i * 44; return T(92, y + 21, r[0], "f-m", "end") + `<rect x="100" y="${y}" width="240" height="32" rx="7" class="f-b"/><rect x="100" y="${y}" width="${2.4 * r[1]}" height="32" rx="7" class="${r[2]}"/>` + T(92 + 2.4 * r[1], y + 21, r[1] + "%", "", "end"); }).join("") + T(220, 112, "securely attached at 18 months", "f-m"),
+  "The Khayelitsha trial (Cooper et al., 2009). The visitors were local mothers, trained and supervised.", "Bars: 74 percent secure with home visits, 63 percent without.");
+put("baum", "dev-middle", "Warm and firm: styles of parenting", 226, T(200, 14, "firm", "f-m") + T(200, 222, "not firm", "f-m") + T(38, 116, "not|warm".split("|")[0], "f-m") + T(38, 131, "warm", "f-m") + T(340, 122, "warm", "f-m") + B(66, 24, 130, 84, "Authoritarian|“Because I|say so”", "f-a") + B(204, 24, 112, 84, "Authoritative|“We leave|in five”", "f-t") + B(66, 114, 130, 90, "Neglectful|…", "f-b") + B(204, 114, 112, 90, "Permissive|“All right,|ten more”", "f-a"),
+  "Baumrind’s styles, with Maccoby and Martin’s fourth. Warmth and limits aren’t opposites.", "Two by two grid: authoritative is warm and firm; authoritarian firm, not warm; permissive warm, not firm; neglectful neither.");
+put("dual", "dev-adolescence", "The adolescent brain", 196, P("M36 12V150H350") + P("M36 128C90 124 120 40 170 34C220 30 270 74 350 82", "f-ac") + P("M36 136C120 126 220 80 350 32", "f-n") + T(150, 24, "reward", "f-m") + T(318, 26, "control", "f-m", "end") + [[36, "8"], [120, "13"], [200, "18"], [350, "26"]].map(r => T(r[0], 168, r[1], "f-m")).join("") + T(190, 188, "age", "f-m") + P("M150 40V104", "f-ds") + T(158, 122, "the gap", "f-m", "start"),
+  "The dual-systems idea, as a sketch and not as data. The gap is widest in mid-adolescence, and shows when feelings run high.", "Two curves over age 8 to 26: reward sensitivity rises early and falls; control rises slowly.");
+put("marcia", "dev-adolescence", "Who am I? Identity and self", 212, T(136, 14, "not explored", "f-m") + T(274, 14, "explored", "f-m") + TL(36, 66, "commit-|ted", "f-m") + TL(36, 156, "not|yet", "f-m") + B(72, 24, 132, 84, "Foreclosure|“like my father”", "f-a") + B(212, 24, 132, 84, "Achievement|“I’ve chosen”", "f-t") + B(72, 114, 132, 84, "Diffusion|“whatever”", "f-b") + B(212, 114, 132, 84, "Moratorium|“still looking”", "f-a"),
+  "Marcia’s four statuses come from two questions. People travel round more than once.", "Grid: foreclosure is committed without exploring; achievement explored and committed; diffusion neither; moratorium exploring.");
+put("fluid", "dev-ageing", "What happens to the mind?", 188, P("M36 12V146H350") + P("M36 92C60 40 80 30 104 32C190 42 280 104 350 132", "f-ac") + P("M36 120C100 80 200 46 270 42C310 42 330 50 350 60", "f-n") + T(84, 22, "fluid", "f-m") + T(262, 32, "crystallised", "f-m") + [[36, "10"], [104, "25"], [190, "45"], [262, "65"], [350, "85"]].map(r => T(r[0], 164, r[1], "f-m")).join("") + T(190, 182, "age", "f-m"),
+  "A sketch of Cattell’s two kinds of ability. Speed goes early; knowledge and judgement keep rising for decades.", "Two curves: fluid ability peaks about 25 and falls; crystallised rises to about 65 then dips slightly.");
+put("oscil", "dev-death", "How people really grieve", 178, B(6, 24, 148, 116, "Loss|photographs, tears,|the empty chair,|“why?”", "f-t") + B(206, 24, 148, 116, "Restoration|the bank, the tap,|a new routine,|a laugh", "f-a") + P("M156 60Q180 40 202 60", "f-ac", 1) + P("M204 104Q180 124 158 104", "f-ac", 1) + T(180, 14, "back and forth, for as long as it takes", "f-m") + T(180, 166, "Resting from grief is part of grieving.", "f-m"),
+  "Stroebe and Schut’s dual process model. Neither side is the ‘right’ one.", "Two boxes, loss and restoration, with arrows going both ways.");
+
 Object.entries(F).forEach(([id, f]) => { const l = A.lessons[f.lesson], s = l && l.sections.find(x => x.h === f.sec); if(s) s.fig = id; else (A.figMiss = A.figMiss || []).push(id); });
 A.addFig = (id, lesson, sec, h, body, cap, alt) => { F[id] = {lesson, sec, svg: svg(h, body), cap, alt}; const l = A.lessons[lesson], s = l && l.sections.find(x => x.h === sec); if(s) s.fig = id; else (A.figMiss = A.figMiss || []).push(id); };
 A.figKit = {T, TL, B, AR, P};
@@ -7639,9 +8429,9 @@ A.programme = {
     ]},
     {n:2, title:"Year 2", sub:"The person in development and society", modules:[
       {code:"PSY 201", title:"Developmental psychology", credits:16, color:"#34664A", prereq:["PSY 102"],
-       desc:"The lifespan from conception to adolescence: prenatal risks, stage theories, attachment, moral growth, adversity and resilience.",
-       outcomes:["Explain prenatal development, teratogens and FASD in South Africa, and temperament","Compare Piaget, Vygotsky and Erikson and evaluate the evidence for each","Explain attachment theory and its research base","Evaluate theories of moral development alongside Aquinas's account of conscience and prudence","Explain adolescent brain development, peer influence and the onset of disorder","Evaluate ACE and resilience research and apply the Children's Act 38 of 2005"],
-       lessons:["core-development","dev-prenatal","dev-theories","core-attachment","dev-moral","dev-adolescence","dev-adversity"]},
+       desc:"The whole lifespan, from conception to death: prenatal life, attachment, family and school, conscience, adolescence, adversity, love and work, ageing, and grief.",
+       outcomes:["Explain prenatal development, teratogens and FASD in South Africa, and temperament","Compare Piaget, Vygotsky and Erikson and evaluate the evidence for each","Explain attachment theory and its research base","Evaluate theories of moral development alongside Aquinas's account of conscience and prudence","Explain adolescent brain development, peer influence and the onset of disorder","Evaluate ACE and resilience research and apply the Children's Act 38 of 2005","Explain parenting, play and family life in South Africa","Explain love, work, ageing, dying and grief, with the Church's teaching on vocation, honour for the old and the resurrection"],
+       lessons:["core-development","dev-prenatal","dev-theories","core-attachment","dev-middle","dev-moral","dev-adolescence","dev-adversity","dev-adult","dev-ageing","dev-death"]},
       {code:"PSY 202", title:"Theories of personality", credits:16, color:"#5A2A55", prereq:["PSY 101"],
        desc:"Psychodynamic, humanistic and existential, trait and social-cognitive theories, and the evidence for each.",
        outcomes:["Explain and critique psychodynamic, humanistic, trait and social-cognitive theories","Evaluate personality research using replication and meta-analytic evidence","Relate personality theory to Aquinas on passions, habits and the last end"],

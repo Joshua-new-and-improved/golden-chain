@@ -26,9 +26,9 @@ A.programme = {
     ]},
     {n:2, title:"Year 2", sub:"The person in development and society", modules:[
       {code:"PSY 201", title:"Developmental psychology", credits:16, color:"#34664A", prereq:["PSY 102"],
-       desc:"The lifespan from conception to adolescence: prenatal risks, stage theories, attachment, moral growth, adversity and resilience.",
-       outcomes:["Explain prenatal development, teratogens and FASD in South Africa, and temperament","Compare Piaget, Vygotsky and Erikson and evaluate the evidence for each","Explain attachment theory and its research base","Evaluate theories of moral development alongside Aquinas's account of conscience and prudence","Explain adolescent brain development, peer influence and the onset of disorder","Evaluate ACE and resilience research and apply the Children's Act 38 of 2005"],
-       lessons:["core-development","dev-prenatal","dev-theories","core-attachment","dev-moral","dev-adolescence","dev-adversity"]},
+       desc:"The whole lifespan, from conception to death: prenatal life, attachment, family and school, conscience, adolescence, adversity, love and work, ageing, and grief.",
+       outcomes:["Explain prenatal development, teratogens and FASD in South Africa, and temperament","Compare Piaget, Vygotsky and Erikson and evaluate the evidence for each","Explain attachment theory and its research base","Evaluate theories of moral development alongside Aquinas's account of conscience and prudence","Explain adolescent brain development, peer influence and the onset of disorder","Evaluate ACE and resilience research and apply the Children's Act 38 of 2005","Explain parenting, play and family life in South Africa","Explain love, work, ageing, dying and grief, with the Church's teaching on vocation, honour for the old and the resurrection"],
+       lessons:["core-development","dev-prenatal","dev-theories","core-attachment","dev-middle","dev-moral","dev-adolescence","dev-adversity","dev-adult","dev-ageing","dev-death"]},
       {code:"PSY 202", title:"Theories of personality", credits:16, color:"#5A2A55", prereq:["PSY 101"],
        desc:"Psychodynamic, humanistic and existential, trait and social-cognitive theories, and the evidence for each.",
        outcomes:["Explain and critique psychodynamic, humanistic, trait and social-cognitive theories","Evaluate personality research using replication and meta-analytic evidence","Relate personality theory to Aquinas on passions, habits and the last end"],
