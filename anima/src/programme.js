@@ -42,7 +42,7 @@ A.programme = {
        outcomes:["Explain the will, free choice, the voluntary and the structure of the human act","Apply object, end and circumstances, intrinsic evil and double effect to ethical cases","Explain the eleven passions and their moral value, and apply Aquinas's remedies and categories clinically","Explain habit, virtue, the mean and the connection of the virtues, compared with positive psychology","Explain natural law and grace, and how grace and psychotherapy relate"],
        lessons:["th-will","th-act","th-passions","th-eleven","th-habits","th-virtue","th-law-grace"]}
     ]},
-    {n:3, title:"Year 3", sub:"Psychopathology and intervention", modules:[
+    {n:3, title:"Year 3", sub:"Psychopathology, intervention and research", modules:[
       {code:"PSY 301", title:"Adult psychopathology", credits:16, color:"#7A2E3A", prereq:["PSY 202"],
        desc:"What counts as a disorder, how disorders are classified, and the major adult conditions in depth, from anxiety to addiction and dementia, each with its theology.",
        outcomes:["Evaluate definitions and classification systems, including DSM-5-TR, ICD-11 and HiTOP","Describe the presentation and assessment of anxiety, OCD, depression, bipolar, psychotic, personality, eating, somatic, trauma-related, dissociative, substance use and neurocognitive disorders","Assess suicide risk and build a safety plan","Build a biopsychosocial formulation that includes culture","Use privation, habit, passion and the use of reason to think about illness, freedom and responsibility"],
@@ -62,7 +62,11 @@ A.programme = {
       {code:"PSY 304", title:"Community and critical psychology", credits:16, color:"#34664A", prereq:["PSY 203"],
        desc:"People in their settings: prevention, care for a whole country, poverty, research with people, and critical, liberation and African psychology, with Catholic social teaching.",
        outcomes:["Apply ecological and prevention frameworks to South African problems","Explain the treatment gap, task-sharing and the lessons of Life Esidimeni","Explain how poverty and mental illness cause each other","Plan a small participatory project with sound ethics","State and evaluate critical, liberation, decolonial and African psychologies fairly","Apply dignity, the common good, subsidiarity, solidarity and the universal destination of goods"],
-       lessons:["com-community","com-prevention","com-services","com-poverty","com-par","com-critical","com-decolonial"]}
+       lessons:["com-community","com-prevention","com-services","com-poverty","com-par","com-critical","com-decolonial"]},
+      {code:"PSY 306", title:"Research methodology", credits:16, color:"#5B6470", prereq:["PSY 101"],
+       desc:"How psychology finds things out: paradigms, questions, sampling, designs, analysis, listening to people, judging evidence, ethics, and writing a proposal and dissertation.",
+       outcomes:["Choose and defend a paradigm, a question and a design","Judge validity, sampling, measurement and statistical claims","Plan an interview study and a reflexive thematic analysis","Appraise single studies, reviews and meta-analyses, and apply them to one person","Meet the ethical and legal requirements for research in South Africa","Write a research proposal and see a dissertation through","Use studiousness, truthfulness, prudence and perseverance to think about good research"],
+       lessons:["res-paradigms","res-question","res-sampling","res-designs","res-analysis","res-qual","res-appraisal","res-ethics","res-proposal"]}
     ]},
     {n:4, title:"Honours", sub:"Integration seminar", modules:[
       {code:"INT 401", title:"Psychology and the Catholic vision of the person", credits:32, color:"#B08A1E", prereq:["PHI 201","PSY 302"],
