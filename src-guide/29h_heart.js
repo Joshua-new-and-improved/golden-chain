@@ -19,7 +19,14 @@ const HEART_IDX={"2026-12-21":["He comes leaping over the mountains","Augustine,
  "2027-01-07":["Deliverance to the captives", "On the habit you cannot break, and the love that makes us beautiful"],
  "2027-01-08":["He touched him", "On shame, and the hand that is not afraid of you"],
  "2027-01-09":["He must increase", "On growing smaller, being overtaken, and letting go without bitterness"],
- "2027-01-10":["You are my beloved", "On your baptism, and the voice that spoke before you had done anything"]};
+ "2027-01-10":["You are my beloved", "On your baptism, and the voice that spoke before you had done anything"],
+ // from here on: Sundays and feasts
+ "2027-01-17":["Someone is calling your name", "On hearing God when you do not yet know his voice"],
+ "2027-01-24":["The second time", "For anyone who once ran away from God"],
+ "2027-01-31":["Pulled in pieces", "On the anxious, divided heart, and the voice that makes it quiet"],
+ "2027-02-02":["Arms that can let go", "On holding the people we love, and handing them to God"],
+ "2027-02-07":["The long nights", "For those who are ill, sleepless, or tired of living like this"],
+ "2027-02-10":["Remember that you are dust", "Ash Wednesday: on coming back with nothing in your hands"]};
 function heartHas(iso){return !!HEART_IDX[iso];}
 function heartHTML(d){
   const P=a=>(a||[]).map(x=>`<p>${x}</p>`).join("");

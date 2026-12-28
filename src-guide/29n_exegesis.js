@@ -47,7 +47,7 @@ function exgBind(host){
 }
 async function exgFill(host,iso,e){
   if(host.dataset.done)return;
-  try{await packLoad(["exg"]);}catch(err){host.innerHTML=`<p class="muted">The study could not load. Check your connection and open this card again.</p>`;return;}
+  try{await packLoad([iso>="2027-01-11"?"exg2":"exg"]);}catch(err){host.innerHTML=`<p class="muted">The study could not load. Check your connection and open this card again.</p>`;return;}
   const X=EXG[iso];if(!X){host.innerHTML=`<p class="muted">No study for this day yet.</p>`;return;}
   host.innerHTML=exgHTML(X,e,iso);host.dataset.done="1";exgBind(host);
 }
