@@ -152,3 +152,4 @@ gen_ccc_slugs.js
 78_design.js
 79_penance.js
 81_wrapped.js
+82_report.js
