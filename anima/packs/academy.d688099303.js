@@ -6361,6 +6361,1095 @@ mem:{keys:[["Three criteria","Limited intelligence, limited adaptive functioning
 });
 
 A.pack("academy", A => {
+/* PSY 301 at degree depth, part 1. S(id, h) reuses a section already checked in an earlier pass. */
+const L = o => { const p = A.lessons[o.id] || {}; A.lessons[o.id] = Object.assign({track:p.track || "clinical", quiz:p.quiz || []}, o); };
+const S = (id, h, x) => { const s = A.lessons[id].sections.find(y => y.h.startsWith(h)); if(!s) throw new Error("no section " + id + " / " + h); return Object.assign({h:s.h, kind:s.kind, body:s.body}, x || {}); };
+
+L({id:"path-models", title:"What is a mental disorder? Models and classification", refs:"Wakefield (1992) · Engel (1977) · Kotov et al. (2017) · Stein et al. (2008) · ST I q.48 a.3; I-II q.10 a.3", mins:25,
+outcomes:["Define mental disorder and criticise each criterion","Compare the DSM-5-TR and ICD-11 with dimensional and network alternatives","Explain biological, psychological and sociocultural models and their integration","State how common mental disorders are in South Africa","Trace changing explanations of madness from antiquity to today","Explain evil as privation and use it to think about disorder"],
+sections:[
+ S("path-models", "Defining abnormality"),
+ {h:"A short history of explanations", body:`Three kinds of explanation have competed for as long as there are records.
+
+- **Supernatural**: possession, curse, punishment.
+- **Natural**: something wrong in the body. Hippocrates (5th century BC) insisted that epilepsy was no more 'sacred' than other illnesses and blamed the brain. Galen's theory of four **humours** lasted fifteen centuries.
+- **Moral and psychological**: something wrong in a life, in learning or in relationships.
+
+The Middle Ages are often painted as an age of witch-burning. In fact most medieval physicians and theologians took natural causes seriously, and hospitals run by religious orders took in the mad; the great witch-hunts came *later*, in the 16th and 17th centuries. In the late 18th century Philippe Pinel in Paris and the Quaker William Tuke in York replaced chains with **moral treatment**: kindness, order and work. The asylums that followed grew vast and grim. After 1950, medicines, scandal and human-rights campaigns led to **deinstitutionalisation**, often without the community care that was promised.
+
+South Africa has its own warning. In 2016, 144 psychiatric patients died after the Gauteng health department moved them from **Life Esidimeni** homes to unlicensed NGOs to save money. No theory of madness excuses a failure of care.`},
+ S("path-models", "Classification"),
+ S("path-models", "Causal models"),
+ {h:"How common are they here?", kind:"ev", body:`The **South African Stress and Health** study interviewed 4,351 adults across the country. **30.3%** had met criteria for a disorder at some point: anxiety disorders 15.8%, substance use disorders 13.4%, mood disorders 9.8% (Stein et al., 2008). Substance use disorders were unusually common by world standards, and began earliest (median age 21).
+
+The survey is now two decades old and left out psychosis and dementia. No national study has replaced it. So quote it, with its date.
+
+One figure should trouble every student: only about one in four people with a disorder had sought *any* treatment in the past year.`},
+ S("path-models", "New frameworks"),
+ S("path-models", "In the clinic"),
+ S("path-models", "When the body binds reason")
+],
+theo:{h:"What is wrong with 'something wrong'? Evil as privation", body:`To say that something is *disordered*, we need some idea of *order*. This is where philosophy enters, whether invited or not.
+
+**Aquinas's definition.** Evil isn't a thing. It is a **privation**: the absence of a good that *ought to be there*. Not every absence counts. A man isn't badly off because he lacks a deer's speed or a lion's strength. But 'the privation of sight is called blindness' (ST I q.48 a.3), because eyes are *for* seeing.
+
+**Compare Wakefield.** He says that a disorder is a *harmful dysfunction*: a mechanism failing to do what it is *for*, with harm as a result. It is nearly the same analysis, seven centuries later. Both need the idea of **natural function**. Remove that idea, and 'disorder' comes to mean only 'what we dislike'. That is how dissidents came to be declared insane in the Soviet Union, and how American doctors in the 1850s could call the wish of enslaved people to escape a *disease* ('drapetomania').
+
+**What follows**
+
+- A disorder is something wrong *with* a good nature, not a different or worse nature. The person remains good, and the illness is a lack *in* that good (ST I q.48 a.3–4).
+- **Suffering isn't always disorder.** Grief is love meeting loss. To feel nothing would be the privation.
+- **Disorder isn't always sin.** Aquinas separates the evil we *suffer* (**evil of pain**) from the evil we *do* (**evil of fault**) (I q.48 a.5). Illness belongs to the first. When a mind is ill, the second may be lessened or absent.
+- **Healing is restoration**: helping a power to do again what it is for.
+
+**Demons?** The Church believes that evil spirits exist, and is slow to see them. The Catechism requires that, before an exorcism, it be made certain that one is dealing with 'the presence of the Evil One, and not an illness' (CCC 1673). The normal path runs through a doctor. A Catholic who tells a person with psychosis that he only needs deliverance is acting *against* the Church's own rule.`,
+ terms:[["Privation","The lack of a good that ought to be present, as blindness in the eye."],["Natural function","What a power or part is for."],["Evil of pain and evil of fault","What we suffer; what we do wrong (ST I q.48 a.5)."],["Major exorcism","A solemn rite, performed only by a priest with the bishop's permission after illness has been excluded."]],
+ read:"ST I q.48 a.1–5; ST I-II q.10 a.3; CCC 309–311, 1673"},
+terms:[["Harmful dysfunction","Wakefield's definition: failure of a natural function that causes harm."],["Categorical classification","A person has the disorder or hasn't."],["Comorbidity","Two or more disorders together."],["Diathesis–stress model","Disorder arises when stress exceeds a person's vulnerability."],["Biopsychosocial model","Engel's integration of biological, psychological and social levels."],["RDoC","Research framework of dimensions from genes to behaviour."],["HiTOP","A hierarchy of symptom dimensions based on how symptoms go together."],["Network model","Symptoms that cause and sustain one another."],["Deinstitutionalisation","Moving care from large hospitals to the community."],["Lifetime prevalence","The share of people who have ever had a condition."]],
+sources:A.lessons["path-models"].sources + `
+
+Stein, D.J. et al. (2008) Lifetime prevalence of psychiatric disorders in South Africa. *British Journal of Psychiatry*, 192(2), 112–117. doi:10.1192/bjp.bp.106.029280.`,
+mem:{keys:[["Wakefield","Disorder = harmful dysfunction: a natural function failing, with harm"],["South Africa","30.3% lifetime prevalence; substance use unusually common"],["Aquinas","Evil is the privation of a good that ought to be there (I q.48 a.3)"]],
+ cards:[["What are the two parts of Wakefield's definition?","A factual part (failure of a natural function) and an evaluative part (harm by social values)."],["How do HiTOP and DSM differ?","HiTOP groups symptoms on dimensions by how they co-occur; the DSM uses categories with thresholds."],["Why isn't lacking a lion's strength an evil for a man, while blindness is?","Evil is the privation of a good that ought to be there; sight is due to the eye, a lion's strength isn't due to man."],["What must be established before a major exorcism?","That one is dealing with the presence of evil and not with an illness (CCC 1673)."]]}});
+
+L({id:"anx-what", title:"Anxiety disorders: nature and causes", refs:"Hettema et al. (2001) · Clauss & Blackford (2012) · Clark (1986) · ST I-II q.41–44; II-II q.19", mins:23,
+outcomes:["Distinguish fear, anxiety and anxiety disorder","Describe the main anxiety disorders and tell them apart","Explain genetic, temperamental, brain and learning factors","Explain the cognitive models of panic, social anxiety and worry","Explain Aquinas's kinds of fear, including the fear of the Lord"],
+sections:[
+ {h:"Fear, anxiety and disorder", body:`**Fear** is the alarm for a danger that is *here*: the heart pounds, muscles tense, and we fight, flee or freeze. **Anxiety** is preparation for a danger that *may come*: tension, vigilance, worry. **Panic** is the fear alarm going off when nothing is there.
+
+All three are gifts. A person without fear wouldn't live long. Anxiety becomes a **disorder** when it is out of proportion to the real danger, lasts (usually six months or more), and costs the person something: a course, a friendship, sleep, freedom.
+
+**South Africa.** Anxiety disorders are the commonest mental disorders here: 15.8% of adults at some time in life (Stein et al., 2008). They start early, tend to last, and are treated late.`},
+ {h:"The disorders", body:`- **Generalised anxiety disorder**: worry about many things, hard to control, with tension, fatigue, irritability and broken sleep. *'What if…?'*
+- **Panic disorder**: repeated *unexpected* attacks, a surge of fear that peaks within minutes with palpitations, breathlessness, dizziness and a sense of dying or going mad, followed by fear of the next one.
+- **Agoraphobia**: avoiding places where escape would be hard or help far away, such as taxis, queues, open spaces, being out alone.
+- **Social anxiety disorder**: fear of being watched and judged, *because I'll show it, and they'll think less of me*. It isn't shyness, which is a temperament and often a pleasant one.
+- **Specific phobia**: animals, heights, storms, injections, flying.
+- **Separation anxiety disorder** and **selective mutism**, mostly in children. A child who speaks freely at home and never at school isn't being stubborn.
+
+**Telling them apart.** Ask *what* is feared. In a crowded mall: 'I'll have a heart attack' (panic), 'I won't get out' (agoraphobia), 'They're all looking at me' (social), 'Someone will hurt me, like last time' (PTSD), 'I'll catch something' (OCD). The place is the same. The fear isn't.`},
+ {h:"Why some people?", kind:"ev", body:`- **Family and genes.** Close relatives of someone with an anxiety disorder have 4 to 6 times the usual odds. Twin studies put heritability at about 43% for panic disorder and 32% for generalised anxiety (Hettema et al., 2001). So most of the difference between people isn't genetic.
+- **Temperament.** About 15% of small children show strong **behavioural inhibition**: they freeze or cling at anything new. In a meta-analysis of seven studies, they had more than *seven times* the odds of later social anxiety disorder (OR 7.59) (Clauss & Blackford, 2012). Many of them never develop it. Gentle, steady encouragement to approach, rather than rescue or force, seems to help.
+- **Brain.** The **amygdala** detects threat quickly and roughly; the **prefrontal cortex** and **hippocampus** check, and place it in context. In anxiety the alarm is sensitive and the checking weaker. These are differences of degree.
+- **Learning.** Direct conditioning, watching a frightened parent, and hearing warnings.
+- **Life.** Threat and unpredictability, especially in childhood. *Loss* tends to bring depression, *danger* anxiety.
+- **Society.** Crime, debt, insecure work and academic pressure aren't 'in the mind'.`},
+ {h:"How fear is learned: a century of argument", body:`**Watson and Rayner** (1920) paired a white rat with a loud noise until a baby known as Little Albert cried at the rat. By today's standards it was unethical, and it was badly reported. But it launched the idea that phobias are *conditioned*.
+
+**Mowrer** (1947) added the second half. Fear is *learned* by association (classical conditioning) and *kept* by avoidance, because avoiding brings relief (operant conditioning). This is **two-factor theory**.
+
+**The problems.** Many people with phobias recall no frightening event, and many who had one developed no phobia. So the theory grew.
+
+- **Rachman's three pathways**: direct experience, *watching* someone else's fear, and being *told*.
+- **Preparedness** (Seligman): we acquire fear of snakes, heights and strangers more easily than of cars and plugs, though the plugs kill more.
+- **History matters.** A child bitten after years of happy play with dogs is partly protected; one bitten at the first meeting isn't. Whether the event could be *controlled* matters as well (Mineka & Zinbarg, 2006).
+
+**Barlow's triple vulnerability** (2000) puts it together: (1) an inherited tendency to strong emotion; (2) an early sense that life can't be predicted or controlled; (3) a specific lesson about *what* to fear, such as 'bodily sensations are dangerous' or 'people will laugh'. The first two explain why someone becomes anxious at all. The third explains *which* disorder.`},
+ {h:"What keeps it going", body:`**Attention** goes to threat first. **Interpretation** takes the ambiguous as dangerous. **Avoidance** prevents the test. Beyond this, each disorder has its own circle.
+
+- **Panic** (David Clark, 1986): sensation → 'I'm dying' → fear → more sensation.
+- **Social anxiety** (Clark and Wells): attention turns inward, the person sees an imagined film of a blushing fool, and misses the friendly faces outside.
+- **Worry** (Thomas Borkovec): verbal worry keeps vivid *images* of disaster, and the fear they carry, at arm's length. So it is rewarded. It also feels responsible: 'If I stop worrying, it'll happen.' Since nearly all feared things don't happen, worry gets the credit.
+
+**Safety behaviours** (sitting by the door, rehearsing sentences, carrying tablets 'just in case') quietly protect every one of these circles.`},
+ {h:"Watch your own", kind:"pr", body:`Pick something that makes you moderately anxious. Fill in four lines:
+
+- *What exactly do I fear will happen?*
+- *How likely is it, honestly, out of 100?*
+- *What do I do to prevent it?*
+- *What has that stopped me from finding out?*
+
+The fourth line is where change begins.
+
+If anxiety is taking over your days, you deserve more than a worksheet. Student Counselling is free to UP students, and the UP Student Careline is 0800 747 747.`},
+ {h:"The Thomistic lens", kind:"th", body:`Aquinas's map of fear is remarkably precise. Its object is 'a future evil, difficult and irresistible' (ST I-II q.41 a.2). We fear most what is *great*, *near* and *sudden*. Fear contracts the body, makes the voice and limbs tremble (q.44 a.1, a.3), and, when intense, disturbs thought so much that a person 'can find no counsel' (q.44 a.2 ad 2). Modest fear helps us act with care (q.44 a.4). He had seen the curve that Yerkes and Dodson drew six centuries later.`}
+],
+theo:{h:"Which fear is the beginning of wisdom?", body:`Scripture says 'Fear not', over and over. It also says that 'the fear of the Lord is the beginning of wisdom' (Psalm 110:10). Aquinas untangles this by asking what each fear *is afraid of* (ST II-II q.19 a.2).
+
+- **Worldly fear**: I turn from God because I'm afraid of losing comfort or approval. This is the disordered one.
+- **Servile fear**: I turn to God because I'm afraid of punishment. It is the fear of a servant. It's a beginning, and it can be good as far as it goes.
+- **Initial fear**: some of both, in a person who is growing.
+- **Filial fear**: I'm afraid of *offending* or being separated from someone I love. It is the fear of a good son or daughter.
+
+As charity grows, servile fear shrinks, 'perfect charity casteth out fear' (1 John 4:18). Filial fear *grows*, because the more you love, the more you'd hate to wound (II-II q.19 a.9–10). In heaven it remains as pure reverence.
+
+**Why it matters clinically.** Many anxious believers live entirely in servile fear, and think that this is holiness. Their God is a security camera. The gift of the Holy Spirit called **fear of the Lord** isn't that. It is awe with its hand in its Father's. A good question for such a client, or for oneself, is: *When you imagine God looking at you, what is his face like?*
+
+**Is anxiety a sin?** The feeling isn't; a passion isn't praised or blamed in itself (ST I-II q.24 a.1; CCC 1767). Christ himself 'began to fear and to be heavy' (Mark 14:33). An anxiety disorder is an illness of the powers that feel fear. God doesn't ask people with anxiety to feel calm. He asks them to trust him, shaking if need be, and to accept help.`,
+ terms:[["Servile fear","Turning to God through fear of punishment."],["Filial fear","Fear of offending one who is loved; it grows with charity."],["Fear of the Lord","A gift of the Holy Spirit: reverent awe before God."],["Worldly fear","Fear of losing created goods that turns one from God."]],
+ read:"ST I-II q.41 a.2; ST I-II q.44 a.1–4; ST II-II q.19 a.2, a.9–10; ST I-II q.24 a.1; CCC 1767, 1831"},
+terms:[["Two-factor theory","Fear is learned by association and kept by avoidance (Mowrer)."],["Triple vulnerability","Barlow: inherited, general psychological and specific psychological vulnerability."],["Fear, anxiety, panic","Response to present danger; anticipation of danger; alarm without danger."],["Behavioural inhibition","A temperament of wariness toward the new."],["Agoraphobia","Fear of places where escape or help would be difficult."],["Amygdala","A brain structure central to detecting threat."],["Attentional bias","Noticing threat before anything else."],["Cognitive avoidance","Using worry or distraction to keep feared images away."],["Heritability","The share of differences in a population linked to genes."],["Selective mutism","Consistent failure to speak in some settings despite speaking in others."]],
+sources:`Barlow, D.H. (2000) Unraveling the mysteries of anxiety and its disorders from the perspective of emotion theory. *American Psychologist*, 55(11), 1247–1263. doi:10.1037/0003-066X.55.11.1247.
+
+Mineka, S. & Zinbarg, R. (2006) A contemporary learning theory perspective on the etiology of anxiety disorders. *American Psychologist*, 61(1), 10–26. doi:10.1037/0003-066X.61.1.10.
+
+Clark, D.M. (1986) A cognitive approach to panic. *Behaviour Research and Therapy*, 24(4), 461–470.
+
+Clauss, J.A. & Blackford, J.U. (2012) Behavioral inhibition and risk for developing social anxiety disorder. *JAACAP*, 51(10), 1066–1075. doi:10.1016/j.jaac.2012.08.002.
+
+Hettema, J.M., Neale, M.C. & Kendler, K.S. (2001) A review and meta-analysis of the genetic epidemiology of anxiety disorders. *American Journal of Psychiatry*, 158(10), 1568–1578. doi:10.1176/appi.ajp.158.10.1568.
+
+Stein, D.J. et al. (2008) *British Journal of Psychiatry*, 192(2), 112–117. doi:10.1192/bjp.bp.106.029280.
+
+American Psychiatric Association (2022) *DSM-5-TR*. World Health Organization (2022) *ICD-11*.`,
+mem:{keys:[["Ask what is feared","Same mall, five fears, five disorders"],["Inhibited toddlers","About 7.6 times the odds of later social anxiety; many never develop it"],["Two fears of God","Servile (punishment) shrinks with love; filial (offending) grows"]],
+ cards:[["How do fear and anxiety differ?","Fear responds to danger that is present; anxiety prepares for danger that may come."],["Why does worry persist, according to Borkovec?","It keeps vivid frightening images at a distance and seems to prevent what wouldn't have happened anyway."],["What is behavioural inhibition?","A temperament of freezing or clinging at the new, a strong risk factor for social anxiety."],["What is filial fear?","The fear of offending or losing someone loved; it grows with charity (ST II-II q.19)."]]}});
+
+L({id:"anx-assess", title:"Assessing anxiety", refs:"DSM-5-TR · GAD-7 · Cultural Formulation Interview · ST II-II q.30 a.1; I-II q.14 a.3", mins:20,
+outcomes:["Take a focused history of an anxiety problem","Carry out a functional analysis of a recent episode","Exclude medical causes and recognise danger signs","Use measures suitably in South African settings","Write a formulation of an anxiety case","Explain mercy as the root of good listening"],
+sections:[
+ {h:"Six questions to open", body:`- *Tell me about the last time it happened.* A particular moment is worth ten summaries.
+- *What went through your mind? What was the worst thing that could have happened?*
+- *What did you feel in your body?*
+- *What did you do then?* Listen for escape, avoidance and safety behaviours.
+- *What does this stop you doing?* Work, study, church, sleep, love.
+- *When did it begin, and what was going on in your life then?*
+
+Then widen: earlier episodes, family history, trauma, low mood, alcohol, cannabis, coffee, medicines, and always thoughts of suicide. About half of people with one anxiety disorder also have another, or depression.
+
+**People hide avoidance.** They don't say 'I avoid lifts'. They say 'I prefer the stairs'. Ask: *What would you do differently next week if the fear were simply gone?*`},
+ {h:"Slow the film down: functional analysis", kind:"pr", body:`Take one episode and go through it frame by frame, using **A–B–C**.
+
+- **A, antecedents**: where, when, who, what sensation or thought came first?
+- **B, behaviour**: thoughts, feelings, actions.
+- **C, consequences**: what happened next? What did the action *spare* you?
+
+**Example.** Naledi, 19, leaves a lecture. *A*: the lecturer begins asking questions around the room; her heart thumps. *B*: 'I'll go red and stammer. Everyone will see I don't belong here'; she packs up and goes. *C*: relief in the passage, then shame; she borrows notes; next week she sits by the door.
+
+The relief explains why it will happen again. The thought explains what treatment must test. The words 'I don't belong here' tell you that this isn't only about blushing.`},
+ S("anx-assess", "Rule out the body first", {body:`Some illnesses look like anxiety: an overactive thyroid, asthma, heart rhythm problems, low blood sugar, anaemia, inner-ear disorders, and, rarely, an adrenal tumour. So can substances: too much caffeine or energy drink, stimulants, some asthma pumps, cannabis, and *withdrawal* from alcohol or sedatives, which can be dangerous.
+
+**Send someone to a doctor promptly** if there's chest pain on effort, fainting, a first attack after about 45, weight loss, fever or fits. Someone can have panic attacks *and* heart disease.
+
+But don't let testing become the problem. One careful medical examination reassures. The seventh keeps the fear alive.`}),
+ {h:"Naledi, worked through", body:`After the first interview, a student psychologist writes this.
+
+**Presenting problem.** Fear of being asked to speak in class; leaves early or stays away; has missed two tests. Worst fear: 'They'll see that I don't belong at this university.'
+
+**Predisposing.** A cautious child; mother 'also shy'. First in her family to study. Teased at school for her English.
+
+**Precipitating.** In March a lecturer corrected her pronunciation and the class laughed.
+
+**Perpetuating.** She leaves (relief); she watches her own face from the inside; she borrows notes, so no one notices she's struggling; she is alone on weekends and has time to replay it.
+
+**Protective.** Determined; close to an aunt; sings in the church choir (*sings*, before three hundred people, without fear).
+
+**What to notice**
+
+- The choir shows that the fear isn't of being *seen*. It is of being *judged as not belonging*. That is also a social fact, and not only a thought error. Has anyone at the university made her welcome?
+- **Differential.** Not panic disorder: attacks come only when she's watched. Not generalised anxiety: worries keep to this theme. Depression? Low since April, so *ask again*. Autism? Friendships at home are easy. No.
+- **Hypothesis to test**: 'If she stays, and speaks once, she'll find that nobody laughs, and that the voice in her head is louder than the room.'
+
+**Share it with her.** 'This is how I've understood it so far. What have I got wrong?' A formulation belongs to two people.`},
+ {h:"Measures, and their limits", kind:"cl", body:`The **GAD-7** has seven short questions and tracks general anxiety. The **PDSS** is for panic, the **SPIN** or **LSAS** for social anxiety, and the **SCARED** for children. Structured interviews (MINI, SCID-5) improve diagnostic reliability.
+
+**In South Africa** ask three things: has it been translated *and tested* in this language? Is the cut-off right for this population? Does 'being on edge' mean anything in the person's idiom? In isiZulu and isiXhosa distress is often told through the heart: a *sore*, *heavy* or *frightened* heart. Learn the words your clients use.
+
+**Bodily and spiritual presentations.** Many people first bring headaches, burning feet or 'high blood', or say that they're bewitched. Don't argue. Ask what they think is causing it, what they've tried, who else they've seen. An explanation you've been *told* is one you can work with.`},
+ S("anx-assess", "Formulation"),
+ {h:"The Thomistic lens", kind:"th", body:`An assessment is a kind of **counsel** (*consilium*), and Aquinas says that counsel properly means several people sitting together, because in particular, uncertain matters there are many circumstances that one person easily misses and several can see (ST I-II q.14 a.3). The client is one of the several. She is the expert on her own life. An interview in which only one person takes counsel is an interrogation.`}
+],
+theo:{h:"Mercy: a heart that aches with another's", body:`Techniques of interviewing can be learned in a year. What makes them *safe* is something older.
+
+**The word.** Following St Augustine, Aquinas defines **mercy** as 'heartfelt sympathy for another's distress, impelling us to succour him if we can'. *Misericordia* comes from *miserum cor*, a heart made sorrowful by another's sorrow (ST II-II q.30 a.1).
+
+**Two halves.** Note both parts of the definition. *Sympathy* alone is a feeling that may drown us, and *help* alone may be cold. Mercy is feeling that turns into help, governed by reason (a.3). That is the difference between empathy that burns people out and compassion that sustains them. Aquinas adds that we grieve over another's trouble as our own either because love makes us one with them, or because we know that the same could happen to us (a.2). So the proud, who think themselves beyond misfortune, lack mercy. To have known fear oneself is a qualification.
+
+**God first.** Mercy belongs to God above all. In him there is no sorrow, but there is supremely the *work* of mercy, driving out distress (ST I q.21 a.3). The Catechism, too, speaks of Christ's compassion for all who suffer, so close that he identifies himself with them: 'I was sick and you visited me' (CCC 1503).
+
+**Listening as a work of mercy.** To *comfort the sorrowful* and *counsel the doubtful* are spiritual works of mercy (II-II q.32 a.2). The first gift to an anxious person is usually neither. It is unhurried attention: the sense that someone can hear the worst of it and not be afraid.
+
+**A small examination** before you see someone: *Am I here to be helpful, or to be thought helpful? Am I listening, or waiting? If this were my sister, what would I want for her?*`,
+ terms:[["Mercy","Sympathy for another's distress that moves us to help, ruled by reason."],["Counsel (consilium)","Inquiry about what to do, best made together."],["Works of mercy","Seven bodily and seven spiritual ways of helping others."]],
+ read:"ST II-II q.30 a.1–4; ST I q.21 a.3; ST I-II q.14 a.3; CCC 1503, 2447"},
+terms:[["Functional analysis","Examining what comes before and after a behaviour to see what maintains it."],["Antecedent","What comes immediately before a behaviour."],["Medical mimic","A physical illness that resembles a mental disorder."],["GAD-7","A seven-item measure of general anxiety."],["Idiom of distress","A culture's way of expressing suffering."],["Explanatory model","A person's own account of what is wrong and why."],["Structured interview","A diagnostic interview with set questions."],["Perpetuating factor","What keeps the problem going."]],
+sources:A.lessons["anx-assess"].sources + `
+
+Foxcroft, C. & de Kock, F. (eds) (2023) *Introduction to Psychological Assessment in the South African Context*. 6th edn. Cape Town: Oxford University Press Southern Africa.`,
+mem:{keys:[["Start with","'Tell me about the last time it happened'"],["A–B–C","Antecedent, behaviour, consequence; relief explains the repeat"],["Mercy","Sympathy that moves us to help, governed by reason (II-II q.30)"]],
+ cards:[["What does the C in a functional analysis reveal?","What the behaviour achieves, usually relief, and so why it's repeated."],["When does an anxious person need a doctor promptly?","Chest pain on effort, fainting, a first attack after about 45, weight loss, fever or fits."],["What is an explanatory model?","The person's own account of what is wrong, what caused it and what would help."],["What two elements make up mercy, according to Aquinas?","Heartfelt sympathy for another's distress, and the impulse to help, ruled by reason."]]}});
+
+L({id:"path-ocd", title:"Obsessive-compulsive and related disorders", refs:"Salkovskis (1985) · Öst et al. (2015) · ST I q.79 a.13; I-II q.19 a.5", mins:23,
+outcomes:["Define obsessions and compulsions and their common themes","Describe the related disorders","Explain the cognitive model and thought–action fusion","Plan exposure and response prevention","Recognise scrupulosity and work with a priest","Explain conscience, certainty and temptation in Catholic teaching"],
+sections:[
+ S("path-ocd", "Obsessions and compulsions"),
+ {h:"What it feels like", body:`A mother of a newborn is at the sink with a knife. An image flashes: *hurting the baby*. She is horrified. *What kind of person thinks that?* She locks up the knives, won't be alone with him, asks her husband every night whether she's dangerous. She isn't. She is probably among the *least* likely mothers to harm her child. What frightens her is precisely that it is the last thing she'd want.
+
+This is the cruelty of OCD. It goes for what you *love*. The gentle fear violence, the careful fear fire, the devout fear blasphemy. Obsessions are **ego-dystonic**: they feel foreign and unwanted. That distinguishes them from the wishes of someone who truly intends harm, and an assessor must know the difference, since *treating an obsession as a risk* confirms the person's worst fear.
+
+**Shame delays help**, often for many years. So ask everyone kindly: *Do you ever get thoughts that shock you, that you'd never want to act on?*`},
+ S("path-ocd", "The related disorders"),
+ S("path-ocd", "Why intrusive thoughts stick"),
+ S("path-ocd", "Treatment"),
+ {h:"Families and reassurance", kind:"cl", body:`Families join the rituals out of love: washing hands on arrival, answering 'Are you *sure* I locked it?' for the fortieth time. This is **family accommodation**. It lowers distress tonight and feeds the illness tomorrow.
+
+Teach a kinder answer. Not 'Don't be silly', and not 'Yes, it's locked', but: *'That sounds like OCD asking. I love you, and I'm not going to answer it. Shall we have tea?'* Agree on it together *beforehand*.
+
+**Try it.** Rate how much you'd like *certainty* that you didn't make an error in the last message you sent. Now don't check. Watch what the urge does over ten minutes.`},
+ S("path-ocd", "Scrupulosity"),
+ S("path-ocd", "Conscience and certainty")
+],
+theo:{h:"Scruples: when conscience is ill", body:`*Scrupulus* is Latin for a small sharp stone, the kind that gets into a sandal. Every step hurts, and the stone is tiny.
+
+**Conscience isn't a feeling.** Aquinas calls it an *act*: applying what we know to what we've done or are about to do (ST I q.79 a.13). Feeling guilty isn't the same as being guilty. A smoke alarm that goes off for toast isn't telling you about fire. It is telling you about the *alarm*.
+
+**Thoughts aren't sins.** Classical moral theology distinguishes three steps:
+
+- **suggestion**: a thought or image arrives (no sin);
+- **delight**: it pulls at us (not yet sin, if unwanted);
+- **consent**: the will freely says yes. *Only here* can there be sin.
+
+In OCD the thought is not only not consented to, it is *hated*. Horror at a blasphemous thought is evidence of love of God.
+
+**How certain must I be?** Not absolutely. For practical life **moral certainty** is enough. Pastoral theologians such as St Alphonsus Liguori, who suffered from scruples himself, gave the scrupulous person strong permissions: act *against* the doubt; treat doubtful sins as *no* sins; don't repeat confessions; obey one wise confessor even when you feel he hasn't understood. A scrupulous person who follows these isn't being lax. Lax people don't worry about being lax.
+
+**An erroneous conscience binds** (I-II q.19 a.5), but a *scrupulous* conscience isn't a judgement at all. It is a fear dressed as a judgement. One is bound to follow conscience, not anxiety.
+
+**St Ignatius of Loyola** confessed the same sins over and over, and was tempted to despair, until he resolved not to confess past sins again. He later wrote rules about scruples for others. St Thérèse of Lisieux suffered from them for more than a year. If you do, you're in good company, and there is a way out.
+
+**For priests and therapists together.** The confessor sets *one* clear rule ('Monthly, five minutes, nothing doubtful'). The therapist helps the person to bear the uncertainty. Neither gives reassurance on demand. It is the most effective partnership of clergy and clinic there is.`,
+ terms:[["Scruple","An unfounded fear of sin; from the Latin for a small sharp stone."],["Suggestion, delight, consent","The three stages of temptation; only consent can be sin."],["Moral certainty","Certainty that excludes reasonable doubt; enough for acting."],["Lax conscience","The opposite error: judging something lawful without sufficient reason."]],
+ read:"ST I q.79 a.13; ST I-II q.19 a.5; ST I-II q.74 a.8; CCC 1776–1794; St Ignatius, Spiritual Exercises 345–351"},
+terms:[["Obsession","A recurrent, unwanted thought, image or urge that causes distress."],["Compulsion","A repeated act or mental ritual meant to reduce distress or prevent harm."],["Ego-dystonic","Felt as foreign to oneself and one's values."],["Thought–action fusion","Believing that thinking something is like doing it or makes it likelier."],["Inflated responsibility","Believing one must prevent every possible harm."],["Family accommodation","Relatives taking part in or making room for rituals."],["Exposure and response prevention","Meeting triggers without performing the ritual."],["Body dysmorphic disorder","Preoccupation with a flaw that others barely see."],["Scrupulosity","OCD with religious or moral themes."]],
+sources:A.lessons["path-ocd"].sources + `
+
+Ignatius of Loyola (1548) *Spiritual Exercises*, nos 345–351.`,
+mem:{keys:[["The cruelty of OCD","It attacks what you love; obsessions are unwanted"],["ERP","Meet the trigger, don't do the ritual, let uncertainty be"],["Three steps","Suggestion, delight, consent; only consent can be sin"]],
+ cards:[["What does ego-dystonic mean?","The thought feels foreign and contrary to the person's values, unlike a real intention."],["What is thought–action fusion?","The belief that having a thought is as bad as acting on it or makes it more likely."],["How should a family respond to reassurance-seeking?","Kindly, without answering the doubt: name it as OCD and turn to something else, as agreed beforehand."],["How certain must one be before acting?","Morally certain: beyond reasonable doubt, not beyond every doubt."]]}});
+
+L({id:"ptsd-what", title:"Trauma and PTSD: nature and causes", refs:"Atwoli et al. (2013) · Koenen et al. (2017) · Brewin et al. (2000) · ST I q.78 a.4; I-II q.37 a.1", mins:23,
+outcomes:["Describe PTSD, acute stress disorder and complex PTSD","Compare trauma and PTSD in South Africa with other countries","Explain who develops PTSD and why","Explain the brain and memory theories of PTSD","Explain moral injury","Relate lament and the Cross to traumatic suffering without explaining it away"],
+sections:[
+ S("ptsd-what", "Trauma is common"),
+ S("ptsd-what", "The core features"),
+ {h:"Who develops it?", kind:"ev", body:`In surveys of 24 countries, **3.9%** of people had had PTSD at some time, and **5.6%** of those exposed to trauma. Half of the cases lasted a long time. In poorer countries fewer than one in four sought any treatment (Koenen et al., 2017).
+
+**What raises the risk?** A meta-analysis of 14 risk factors found that things *during and after* the event, its severity, **lack of social support** and further stress, mattered somewhat more than what the person brought to it, such as earlier trauma or psychiatric history (Brewin et al., 2000).
+
+Read that again as a neighbour rather than a student. What people do *afterwards* is among the strongest influences on whether a person recovers. Being believed, being accompanied, being brought a meal: these are not extras.
+
+**What the event was** matters as well. Harm done *deliberately by other people*, especially sexual violence, carries more risk than accidents or disasters. In South Africa **witnessing** violence carried unusual risk (Atwoli et al., 2013), perhaps because so much of it happens in public, and near home.`},
+ {h:"How trauma stays present", body:`- **Fear conditioning.** Sights, sounds and smells that were there become alarms. A braai can bring back a fire.
+- **Memory.** Chris Brewin's **dual representation** theory: under extreme stress, vivid *sensory* memory is stored strongly, while the *contextual* memory (where, when, 'and then it ended') is stored weakly. So the past returns as *now*, without a date.
+- **Meaning.** 'The world is dangerous; I'm helpless; I'm to blame.' Trauma may shatter beliefs that a good life rested on.
+- **Brain.** The amygdala is over-active, the medial prefrontal cortex is less able to quiet it, and the hippocampus, which supplies context, is on average smaller. Studies of twins suggest that a smaller hippocampus is partly a *vulnerability* rather than a wound.
+- **Body.** Some people become numb and unreal rather than frightened. This is **dissociation**, the freezing of a creature that can't fight or flee. Many survivors of rape reproach themselves for not having struggled. *Freezing isn't consent.* It's a reflex.`},
+ {h:"When the danger isn't over", body:`The very name *post*-traumatic assumes that it's finished. In the 1980s South African clinicians, among them Gill Straker, who counselled young activists hiding from the police, saw that for many people it wasn't. They spoke of **continuous traumatic stress**. Gillian Eagle and Debra Kaminer (2013) have revived the idea for places with gang wars, xenophobic attacks or violent homes.
+
+**It changes the questions.**
+
+- Is this vigilance a symptom or good sense? A mother in Hanover Park who makes her children sleep on the floor isn't 'hypervigilant'.
+- Treatment that says 'You're safe now' would be a lie. The first task is to tell *real* danger from *remembered* danger, and to build what safety there is.
+- The treatment for some of it is *policing, housing and justice*, not therapy.
+
+**Complex PTSD** describes something related but different: the mark left by long, inescapable harm, often in childhood and by people who should have protected one. To the usual symptoms it adds trouble in managing feelings, a settled sense of being worthless, and difficulty in being close to anyone. ICD-11 recognises it; DSM-5-TR doesn't list it separately.
+
+**A whole people?** Trauma can be shared and handed down: through silence, fear, harsh discipline, poverty. The **Truth and Reconciliation Commission** gave some of it a public hearing. Many who testified felt honoured. Many also said that telling, without repair, wasn't enough. Both are worth remembering in a consulting room.`},
+ S("ptsd-what", "Moral injury"),
+ {h:"What helps a friend", kind:"pr", body:`- **Believe them.** The first response is remembered for life.
+- **Don't press for details.** 'You can tell me as much or as little as you like.'
+- **Don't explain it.** Not 'Everything happens for a reason'.
+- **Give back control.** Offer choices: 'Shall I stay, or fetch your sister?'
+- **Be there on ordinary days**, in week six, when everyone else has gone.
+- **After sexual assault**, medical care within 72 hours matters. Offer to go with them.
+
+**If this is you.** What happened wasn't your fault, and what you feel now isn't weakness. In South Africa: GBV Command Centre 0800 428 428, SADAG 0800 567 567, emergencies 112 or 10111.`},
+ S("ptsd-what", "The Thomistic lens")
+],
+theo:{h:"The Cross doesn't explain. It accompanies.", body:`**The temptation to explain.** Job's friends did one thing right: they sat with him in silence for seven days. Then they began to *explain*, and God was angry with them. The New Testament never gives survivors a theory of why it happened to *them*. When the tower of Siloam fell and killed eighteen people, Jesus refused the idea that they were worse than others (Luke 13:4).
+
+**What Aquinas does say.**
+
+- God doesn't will evil. He *permits* it, being able to bring good even out of evil (ST I q.2 a.3 ad 1; q.19 a.9; CCC 311). 'Permits' isn't 'plans for your benefit'. No one should tell a raped woman that God meant it for good.
+- Much evil comes from *human freedom*. God has bound himself to that gift. The guilt is the offender's.
+- What good God may draw out of it is usually not visible for a long time, and it isn't for bystanders to announce.
+
+**Christ and trauma.** He was betrayed, stripped, mocked, tortured in public, and abandoned. He 'began to grow sorrowful and to be sad' (Matthew 26:37). He asked for company, and his friends slept. He cried out that God had forsaken him. So a survivor who feels all this isn't far from Christ. She is where he was.
+
+**Holy Saturday.** Between Good Friday and Easter there is a day on which nothing seems to happen. God is silent, and the disciples lock the door. Christians tend to hurry past it. Trauma is a long Holy Saturday, and the Church's task is to *keep watch there*, not to shout 'Alleluia' through the keyhole. The descent into hell means that there is no place so dark that Christ hasn't been in it (CCC 632–635).
+
+**Then, gently, hope.** The risen Christ didn't reproach his frightened friends. He came through locked doors, said 'Peace be to you', and *showed them his wounds*.`,
+ terms:[["Permission of evil","God allows evil without willing it, able to draw good from it."],["Lament","Prayer that brings grief and protest to God."],["Holy Saturday","The day of Christ in the tomb; the Church's silence and waiting."],["Descent into hell","Christ's going down to the dead to free them (CCC 632–637)."]],
+ read:"ST I q.2 a.3; ST I q.19 a.9; ST III q.15 a.5–6; CCC 309–314, 632–637; Job 2:11–13; Psalm 87"},
+terms:[["Acute stress disorder","Similar symptoms from three days to a month after trauma."],["Re-experiencing","Intrusive memories, nightmares or flashbacks."],["Hypervigilance","Constant scanning for danger."],["Conditional risk","The chance of PTSD among those exposed to a trauma."],["Dual representation","Brewin's theory of separate sensory and contextual trauma memories."],["Dissociation","Disconnection of awareness, memory, identity or perception."],["Tonic immobility","Involuntary freezing under extreme threat."],["Continuous traumatic stress","The effect of living under danger that is real and hasn't ended."],["Moral injury","Lasting harm from acts that violate deep moral beliefs."],["Post-traumatic growth","Positive change some report after struggling with trauma; never to be demanded."]],
+sources:A.lessons["ptsd-what"].sources + `
+
+Brewin, C.R., Andrews, B. & Valentine, J.D. (2000) Meta-analysis of risk factors for posttraumatic stress disorder. *Journal of Consulting and Clinical Psychology*, 68(5), 748–766. doi:10.1037/0022-006X.68.5.748.
+
+Eagle, G. & Kaminer, D. (2013) Continuous traumatic stress: expanding the lexicon of traumatic stress. *Peace and Conflict: Journal of Peace Psychology*, 19(2), 85–99. doi:10.1037/a0032485.
+
+Kaminer, D. & Eagle, G. (2010) *Traumatic Stress in South Africa*. Johannesburg: Wits University Press.
+
+Koenen, K.C. et al. (2017) Posttraumatic stress disorder in the World Mental Health Surveys. *Psychological Medicine*, 47(13), 2260–2274. doi:10.1017/S0033291717000708.`,
+mem:{keys:[["Most recover","About 5.6% of those exposed develop PTSD worldwide; 3.5% in South Africa"],["Afterwards matters","Lack of support is among the strongest risks"],["Freezing","A reflex, not consent"]],
+ cards:[["Which factors predict PTSD somewhat more strongly: before, or during and after?","During and after: severity, lack of social support and further life stress (Brewin et al., 2000)."],["What is the dual representation theory?","Sensory trauma memory is stored strongly and context weakly, so the past returns as if it were now."],["What is moral injury?","Lasting guilt, shame and loss of trust after acts that violate deep moral beliefs."],["What does it mean that God 'permits' evil?","He doesn't will it, but allows it and can draw good from it; it doesn't mean he planned the harm."]]}});
+
+L({id:"dep-what", title:"Depression: nature and causes", refs:"Tomlinson et al. (2009) · Kendler et al. (1999) · Howard et al. (2019) · ST I-II q.35–39; II-II q.20", mins:24,
+outcomes:["Describe major depressive disorder, persistent depression and prolonged grief","Distinguish sadness, grief, depression, acedia and the dark night","Summarise the epidemiology of depression in South Africa","Explain genetic, stress, cognitive, behavioural and inflammatory accounts","Explain why depression is commoner in women","Explain Aquinas on sorrow and Christ's own sorrow"],
+sections:[
+ {h:"What depression is", body:`Sadness visits everyone. **Major depressive disorder** is different in depth, breadth and duration. In summary: for at least two weeks, most of the day, nearly every day, there is **low mood** or **loss of interest and pleasure** (*anhedonia*), together with several other changes:
+
+- sleep and appetite, too little or too much;
+- energy; movement slowed or restless;
+- concentration and decisions;
+- worthlessness or excessive guilt;
+- thoughts of death.
+
+It may look like tears. Often it looks like *nothing*: a flat face, a silent phone, dishes in the sink. In men it may look like anger, drink or overwork. In children, irritability and stomach-aches. In older people, complaints about memory. In many South Africans, pain.
+
+**Varieties**: with **melancholic** features (no pleasure in anything, worse in the morning, early waking); with **psychotic** features; with **peripartum onset**, around pregnancy and birth; **persistent depressive disorder**, milder but lasting two years or more, so that people think it's their character.`},
+ {h:"What it isn't", body:`- **Grief.** In grief, pain comes in *waves*, tied to memories of the dead, and warmth and even laughter are possible between them. Self-worth usually survives. In depression the grey is constant and the self is the target. The two can occur together. **Prolonged grief disorder** describes intense yearning that stays disabling: for at least a year in adults in DSM-5-TR, six months in ICD-11.
+- **Bipolar depression.** It may look identical *today*. Only the history tells.
+- **Burnout**: exhaustion and cynicism tied to work. It can slide into depression.
+- **Acedia** and the **dark night** are discussed tonight.
+
+**Codes.** ICD-11: single episode 6A70, recurrent 6A71, dysthymic disorder 6A72, prolonged grief disorder 6B42. DSM-5-TR: F32, F33, F34.1.`},
+ {h:"How common?", kind:"ev", body:`In the national survey **9.7%** of South African adults had had major depression at some time, and 4.9% in the past year. Rates were higher in women and in people with little education. More than **90%** of those affected said that it had impaired their lives (Tomlinson et al., 2009).
+
+**Women** are affected about twice as often as men from puberty onward. No single cause explains it. Candidates include hormones, more sexual abuse and domestic violence, more poverty and unpaid care, a more ruminative style of coping, and men's reluctance to say so. Men die by suicide more often, so 'men get less depressed' may partly mean 'men tell fewer people'.`},
+ {h:"Causes", kind:"ev", body:`- **Genes**: heritability about **37%** (Sullivan et al., 2000), lower than for bipolar disorder. A study of 807,553 people found 102 genetic variants, each of tiny effect, many of them concerned with synapses in the prefrontal cortex (Howard et al., 2019).
+- **Stress.** In the month of a serious life event, the odds of an episode were about **5.6** times higher. By comparing identical twins, the researchers estimated that about two-thirds of the link is *causal*; the rest arises because vulnerable people also drift into more stressful lives (Kendler et al., 1999). **Humiliation** and **entrapment** are especially depressing.
+- **Thinking**: Beck's triad; **learned helplessness** and hopelessness (Seligman, Abramson): 'It's my fault, it's always like this, it spoils everything'; and **rumination**, which of six coping styles in 114 studies had the strongest link with psychopathology (Aldao et al., 2010).
+- **Behaviour**: withdrawal and loss of reward.
+- **Body**: disturbed stress hormones (the HPA axis), sleep, and in some people low-grade **inflammation**. The simple story of 'low serotonin' isn't supported.
+- **Relationships and society**: isolation, conflict, unemployment, hunger.
+
+These aren't rival theories. They're strands of one rope.`},
+ {h:"The great theories, side by side", body:`**Freud** (1917): in *Mourning and Melancholia* he noticed that the mourner's *world* has become poor, while in melancholia it's the *self*. He thought that anger at a lost person had been turned inward. The mechanism is doubtful. The observation still helps in telling grief from depression.
+
+**Beck** (1967): early experience lays down **schemas** ('I'm only lovable if I succeed'). They sleep until an event wakes them. Then the **negative triad** (self, world, future) runs of its own accord. *Evidence*: depressed people do think so, and changing it helps. *Doubt*: does the thinking cause the mood, or follow it? Both.
+
+**Seligman**: dogs given shocks that they couldn't escape later didn't try, even when they could: **learned helplessness**. Abramson, Seligman and Teasdale (1978) added *how we explain* bad events: internal, stable and global ('It's me, it's for ever, it's everything'). Forty years later Maier and Seligman (2016) turned the theory round. On the evidence from the brain, passivity is the *unlearned* first response to long hardship. What is *learned* is **control**. So therapy doesn't remove helplessness; it teaches that what I do makes a difference.
+
+**Lewinsohn**: too little rewarding contact with the world.
+
+**Brown and Harris** (1978) went from door to door in Camberwell, London. Severe events led to depression above all in women *without a confiding relationship*, with several young children at home, with no job outside it, or who had lost their mother before the age of eleven. It's a psychology of kitchens and rent. A single person to confide in made a very large difference.
+
+**Which is right?** Ask what each lets you *do*: change a thought, an action, a relationship, a wage.`},
+ {h:"A vicious circle, drawn by you", kind:"pr", body:`Think of a low week. Draw five boxes in a ring: *what happened*, *what I told myself*, *what I felt*, *what I stopped doing*, *what that led to*. Which box would be the easiest to change?
+
+**If you're in it now.** Depression tells you that nothing will help and that you're a burden. Those are symptoms, not facts. Tell one person today. UP Student Careline 0800 747 747; SADAG Suicide Crisis Helpline 0800 567 567, both free, day and night.`},
+ S("dep-what", "Is depression a spiritual problem?")
+],
+theo:{h:"Four sorrows, and the sorrow of Christ", body:`Holy people have confused these four, and others have been hurt by it.
+
+**1. Fitting sorrow.** Aquinas treats sorrow as a natural response to a present evil. To be sad at what *is* sad is a sign of a good heart: it shows that one judges and feels rightly (ST I-II q.39 a.1). 'Blessed are they that mourn' (Matthew 5:5).
+
+**2. Depression.** An illness in which the power of sorrow has lost its measure. Aquinas knew sorrow could become so heavy that it 'depresses' the soul, blocks action and harms the body more than any other passion (q.37 a.4). It needs treatment.
+
+**3. Acedia.** The will's weariness with *God's* good. It needs repentance and perseverance.
+
+**4. The dark night.** St John of the Cross describes how God weans a person of prayer from consolations, so that they may love him for himself. He gives signs that distinguish it from 'melancholy or some other humour' (*Dark Night* I.9): the person finds no comfort in the things of God *nor in anything else*; but they keep a painful care about serving God; and they can no longer meditate as before. He himself says that illness may be the cause, or may be mixed in. Practically: in a dark night a person usually goes on functioning, working and loving. In depression, functioning collapses. When unsure, *treat the depression*. God isn't offended by a doctor.
+
+**Christ was sorrowful.** 'My soul is sorrowful even unto death' (Matthew 26:38). Aquinas defends this against those who thought sadness unworthy of a perfect man. There was true sorrow in Christ, without sin and without losing his reason (ST III q.15 a.6). Sadness, even deadly sadness, isn't a lack of faith. The Son of God has felt it.
+
+**What about guilt?** Depression produces guilt as a fever produces heat. A helpful rule: *real* guilt is about something particular, is in proportion, and is relieved by confession. Depressive guilt is about everything, grows on inspection, and comes back an hour after absolution. The first needs a priest. The second needs a priest who'll say, 'This isn't sin, it's your illness. Go and see someone.'`,
+ terms:[["Fitting sorrow","Sadness in right measure at a real evil; a mark of right judgement."],["Dark night","A purification of prayer in which consolations are withdrawn (St John of the Cross)."],["Melancholy","The old medical name for depression, thought to come from black bile."],["Consolation and desolation","Felt increase, or loss, of faith, hope and love (St Ignatius)."]],
+ read:"ST I-II q.37 a.4; ST I-II q.39 a.1; ST III q.15 a.6; ST II-II q.20 a.4; CCC 2729–2731, 1501"},
+terms:[["Anhedonia","Loss of interest and pleasure."],["Melancholic features","Severe depression with lack of reactivity, early waking and morning worsening."],["Persistent depressive disorder","Low mood on most days for two years or more."],["Prolonged grief disorder","Disabling yearning that persists long after a death (a year in DSM-5-TR for adults, six months in ICD-11)."],["Learned helplessness","Giving up after uncontrollable events."],["Rumination","Passive, repetitive focus on distress."],["HPA axis","The hormonal stress system: hypothalamus, pituitary, adrenals."],["Kindling hypothesis","Later episodes needing less stress to start."],["Peripartum depression","Depression beginning in pregnancy or soon after birth."]],
+sources:`Abramson, L.Y., Seligman, M.E.P. & Teasdale, J.D. (1978) Learned helplessness in humans: critique and reformulation. *Journal of Abnormal Psychology*, 87(1), 49–74. doi:10.1037/0021-843X.87.1.49.
+
+Brown, G.W. & Harris, T. (1978) *Social Origins of Depression*. London: Tavistock.
+
+Maier, S.F. & Seligman, M.E.P. (2016) Learned helplessness at fifty: insights from neuroscience. *Psychological Review*, 123(4), 349–367. doi:10.1037/rev0000033.
+
+Aldao, A., Nolen-Hoeksema, S. & Schweizer, S. (2010) Emotion-regulation strategies across psychopathology. *Clinical Psychology Review*, 30(2), 217–237. doi:10.1016/j.cpr.2009.11.004.
+
+Howard, D.M. et al. (2019) Genome-wide meta-analysis of depression identifies 102 independent variants. *Nature Neuroscience*, 22(3), 343–352. doi:10.1038/s41593-018-0326-7.
+
+Kendler, K.S., Karkowski, L.M. & Prescott, C.A. (1999) Causal relationship between stressful life events and the onset of major depression. *American Journal of Psychiatry*, 156(6), 837–841. doi:10.1176/ajp.156.6.837.
+
+Sullivan, P.F., Neale, M.C. & Kendler, K.S. (2000) Genetic epidemiology of major depression. *American Journal of Psychiatry*, 157(10), 1552–1562. doi:10.1176/appi.ajp.157.10.1552.
+
+Tomlinson, M. et al. (2009) The epidemiology of major depression in South Africa. *South African Medical Journal*, 99(5 Pt 2), 367–373.
+
+American Psychiatric Association (2022) *DSM-5-TR*. World Health Organization (2022) *ICD-11*. St John of the Cross, *Dark Night of the Soul*, I.9.`,
+mem:{keys:[["Two core symptoms","Low mood or loss of pleasure, with other changes, for two weeks or more"],["Causes","Heritability about 37%; serious life events raise the odds about 5.6 times"],["Four sorrows","Fitting sorrow, depression, acedia, dark night"]],
+ cards:[["How does grief usually differ from depression?","Grief comes in waves tied to the loss and self-worth survives; depression is constant and attacks the self."],["What did Kendler et al. (1999) estimate about stress and depression?","Serious life events raised the odds about 5.6 times that month, and about two-thirds of the link is causal."],["How can you tell depressive guilt from real guilt?","Real guilt is particular, proportionate and relieved by confession; depressive guilt is global, grows and returns."],["Was Christ ever sorrowful?","Yes, truly, 'even unto death', without sin and without losing the use of reason (ST III q.15 a.6)."]]}});
+
+L({id:"dep-assess", title:"Assessing depression", refs:"PHQ-9 · Cholera et al. (2014) · Mental Health Care Act 17 of 2002 · ST I-II q.38 a.2–3; II-II q.106", mins:20,
+outcomes:["Interview for depression in a way that opens conversation","Exclude bipolar disorder, medical illness and substance use","Judge severity and choose a level of care","Use the PHQ-9 properly in South Africa","Explain the kinds of care under the Mental Health Care Act","Explain why being heard relieves sorrow"],
+sections:[
+ {h:"Opening the door", body:`Depressed people speak slowly, blame themselves, and expect to be a nuisance. So slow down. Leave silences. Ask short questions.
+
+- *How have you been in yourself lately?*
+- *What do you still enjoy? When did you last laugh?*
+- *What's the worst part of the day?*
+- *What have you stopped doing?*
+- *What do you find yourself thinking about yourself?*
+- *Sometimes when people feel like this they think that life isn't worth living. Has that happened to you?*
+
+Then ask about the beginning (what changed?), earlier episodes and what helped, family history, losses, trauma, alcohol, and what a normal day looks like.
+
+**Don't argue with the darkness.** 'But you have so much to be grateful for' tells her that you haven't understood. 'It sounds as if everything has become very heavy' tells her that you're beginning to.`},
+ {h:"Four things not to miss", body:`- **Bipolar disorder.** *Have you ever had a time, for days, when you needed very little sleep, and felt unusually energetic, talkative or irritable, not like yourself?* Ask a relative too.
+- **Medical illness**: an underactive thyroid, anaemia, vitamin B12 deficiency, diabetes, HIV, TB, sleep apnoea, chronic pain; medicines such as steroids and some contraceptives. A physical check and basic bloods belong in every first assessment.
+- **Alcohol and drugs.** Alcohol is a depressant. Mood often lifts after some weeks without it.
+- **Psychosis**: *Have you felt that you deserved punishment, or heard anyone speaking when no one was there?*
+
+And one more: **violence at home**. Ask when alone. Someone who is being hurt doesn't chiefly need a thought record.`},
+ {h:"Measuring", kind:"cl", body:`The **PHQ-9** covers the nine symptoms and gives 0 to 27: 5 mild, 10 moderate, 15 moderately severe, 20 severe. In the Johannesburg study, a score of 10 or more caught 79% of cases, and *most positives weren't depressed*. So it opens an interview and doesn't replace one. It serves well for **tracking** the same person over time.
+
+**Item nine** asks about thoughts of death or self-harm. *Never* file a form without looking at it. Any answer above zero needs a conversation the same day.
+
+The **BDI-II**, **HADS** (for people with physical illness) and **EPDS** (around childbirth, used in the Khayelitsha trial) have their own uses.
+
+**Language.** Few African languages have one word for 'depression'. People speak of thinking too much, a sore heart, being finished. Ask what words the person uses, and keep them in your notes.`},
+ {h:"How severe, and where to?", body:`Severity depends on the number of symptoms, how strong they are, and above all **function and safety**.
+
+- **Mild**: managing, with effort. Guided self-help, exercise, support; review soon.
+- **Moderate**: work, study or home is failing. A psychological therapy or medication.
+- **Severe**: hardly functioning, or psychotic, or at high risk. Combined treatment, a psychiatrist, perhaps hospital.
+
+**Under the Mental Health Care Act 17 of 2002**, care may be
+
+- **voluntary**: the person agrees;
+- **assisted**: the person can't make an informed decision but *doesn't refuse*;
+- **involuntary**: the person can't decide, *refuses*, and is likely to come to or cause serious harm.
+
+Involuntary care requires an application, two independent examinations, a 72-hour assessment and an independent **Review Board**. These steps exist because people were once locked away without them. They protect the patient, and you.`},
+ {h:"Mr Botha, worked through", body:`Mr Botha is 58, a retrenched boilermaker from Pretoria West. His daughter brings him because he 'sits in the garage'. He says that he's only tired. PHQ-9: 17. Item nine: 1.
+
+**What you might miss, in order**
+
+1. *Item nine.* You ask at once. 'Sometimes I think that they'd manage better with the insurance.' That is burdensomeness, plainly said. You ask about plans, and whether anything he might use is within reach. He agrees that his brother will take it away and keep it. You write a safety plan together *before anything else*.
+2. *His body.* Weight loss, a cough, thirst. You refer him for blood sugar, TB and thyroid tests. Tiredness has many fathers.
+3. *Alcohol.* 'A few brandies.' How many? Every day? He has shaking hands in the mornings: he mustn't stop suddenly by himself.
+4. *Bipolar?* No past highs, and his daughter agrees.
+
+**Formulation.** A man whose worth was his work (*predisposing*) lost it in June (*precipitating*). He drinks, sleeps by day, has stopped going to church because people ask how he is (*perpetuating*). His daughter, his skill with his hands and an old friend from the shift are still there (*protective*).
+
+**Severity**: moderately severe, with risk. **Plan**: a doctor this week, medication discussed, an appointment in three days, his daughter's number, and one small thing: on Thursday the friend wants help with a gate.
+
+**What made the difference?** Asking the question that he'd hoped someone would ask.`},
+ S("dep-assess", "Formulation"),
+ {h:"The Thomistic lens", kind:"th", body:`Why does it help merely to *tell* someone? Aquinas gives two reasons that a clinician could use. A pain 'hurts yet more if we keep it shut up', since the soul is fixed on it; speaking spreads attention outward (ST I-II q.38 a.2). And when a friend shares our sorrow, it seems as though others were bearing the burden with us, 'striving, as it were, to lessen its weight'. The better reason, he says, is that we see that we are *loved* (q.38 a.3). A good first interview is already the first treatment.`}
+],
+theo:{h:"The dignity of the one who is asked", body:`**Being seen.** When Jesus met the woman with the haemorrhage, he could have let her go: she was healed. He stopped a crowd to *look for her* and to hear 'all the truth' (Mark 5:33). She had been ill for twelve years, had 'suffered many things from many physicians', and had spent everything. He called her 'Daughter'. Healing the body took a moment. He gave the *telling* its own time.
+
+**The one who suffers is worth your best.** A depressed person feels worthless, and will watch your face to see whether you agree. The Christian claim isn't that she *feels* precious, or that she's useful. It is that she is **loved into being**. Aquinas says that God's love differs from ours in just this way. We love things because they are good. *God's love makes them good*: it 'infuses and creates goodness' (ST I q.20 a.2). Worth isn't achieved. It's received, and it isn't withdrawn in illness.
+
+**Involuntary care and freedom.** Is it ever right to treat someone against their will? For a Thomist the will is *rational* appetite: it needs a working judgement (ST I-II q.6, q.9). When illness has overpowered judgement, a person's refusal may not be *their* free act but the illness's. Protecting them then serves their freedom, like holding back a sleepwalker. That gives a real ground for involuntary treatment, and sets its **limits**: only when judgement is truly lost, only to prevent serious harm, only as long as needed, with others checking. A bad decision isn't the same as an incapable one.
+
+**Asking about faith.** Try: *Does faith or anything spiritual play a part in your life? Is it a help just now, or has it become hard?* Many depressed believers feel that God has left. Don't correct the feeling. The Psalms let it stand: 'Lord, why castest thou off my prayer: why turnest thou away thy face from me?' (Psalm 87:15). That psalm ends in darkness, without a happy verse. The Church prays it every Friday night, on behalf of those who can say nothing else.`,
+ terms:[["Creative love","God's love, which causes the goodness of what it loves (ST I q.20 a.2)."],["Rational appetite","The will: desire that follows judgement."],["Capacity","The ability to understand, weigh and decide."],["Compline","The Church's night prayer."]],
+ read:"ST I q.20 a.2; ST I-II q.38 a.2–3; ST I-II q.6 a.1; CCC 1730–1735, 2559; Psalm 87"},
+terms:[["PHQ-9","A nine-item measure of depressive symptoms."],["Voluntary, assisted, involuntary care","The three kinds of care under the Mental Health Care Act."],["Review Board","An independent body that reviews assisted and involuntary care."],["Severity","Judged by symptoms, function and safety."],["Medical work-up","Physical examination and tests to exclude bodily causes."],["Psychomotor retardation","Visible slowing of movement and speech."],["Collateral history","Information from someone who knows the person."],["Capacity","Ability to understand, weigh and communicate a decision."]],
+sources:`Cholera, R. et al. (2014) *Journal of Affective Disorders*, 167, 160–166. doi:10.1016/j.jad.2014.06.003.
+
+Kroenke, K., Spitzer, R.L. & Williams, J.B.W. (2001) The PHQ-9. *Journal of General Internal Medicine*, 16(9), 606–613. doi:10.1046/j.1525-1497.2001.016009606.x.
+
+Mental Health Care Act 17 of 2002 (South Africa).
+
+American Psychiatric Association (2022) *DSM-5-TR*. Health Professions Council of South Africa: Ethical rules of conduct.`,
+mem:{keys:[["Don't miss","Bipolar, medical illness, substances, psychosis, violence at home"],["Item nine","Any answer above zero needs a conversation the same day"],["Three kinds of care","Voluntary, assisted, involuntary, with a Review Board"]],
+ cards:[["What single question screens for past hypomania?","'Have you ever had days when you needed little sleep and felt unusually energetic or irritable, not like yourself?'"],["How do assisted and involuntary care differ?","In both the person can't decide; in assisted care they don't refuse, in involuntary care they refuse and serious harm is likely."],["What are the PHQ-9 cut-offs?","5 mild, 10 moderate, 15 moderately severe, 20 severe."],["How does God's love differ from ours, according to Aquinas?","We love things because they're good; God's love makes them good (ST I q.20 a.2)."]]}});
+
+L({id:"path-suicide", title:"Suicide: understanding, assessment and prevention", refs:"WHO (2025) · Franklin et al. (2017) · Stanley et al. (2018) · ST II-II q.64 a.5 · CCC 2280–2283", mins:23,
+outcomes:["Describe the scale of suicide and its risk factors","Explain the interpersonal theory","Ask about suicidal thoughts directly and kindly","Explain why prediction fails and what replaces it","Build a safety plan and support people after a suicide","State the Church's teaching on suicide, responsibility and hope"],
+sections:[
+ S("path-suicide", "A note before you begin"),
+ S("path-suicide", "The scale of the problem"),
+ S("path-suicide", "The interpersonal theory"),
+ S("path-suicide", "Asking is safe"),
+ {h:"Why we can't predict, and what to do instead", kind:"ev", body:`A meta-analysis of 365 studies over fifty years reached a humbling result. Every known risk factor, alone, predicted suicidal thoughts and acts only *slightly better than chance*, and prediction hadn't improved in half a century (Franklin et al., 2017).
+
+This doesn't mean that nothing can be done. It means a change of question: from *'What category of risk is this person?'* to ***'What is this person's pain, and what would make the next days safer?'*** Labels such as 'low risk' give false comfort: many of those who die had been given one.
+
+Suicidal states **come and go**, often within hours. That's why time, company and distance from means save lives. It's also why *'He seemed better'* isn't reassurance enough.`},
+ S("path-suicide", "Safety planning works"),
+ {h:"Those who are left", kind:"cl", body:`After a suicide the family's grief is heavy with questions: *Why? What did I miss?* There may be shame, anger, relief, and silence from neighbours who don't know what to say. The bereaved are themselves at higher risk. Support for them is called **postvention**.
+
+- Say the name of the person who died. Say *'died by suicide'*, not 'committed'.
+- 'You couldn't have known what you know now.'
+- Keep coming.
+- **In schools and parishes**: tell the truth simply, avoid detail about how, don't glorify, don't condemn, and watch over those who were close. Careless reporting can lead to imitation (the **Werther effect**). Stories of people who came through a crisis can protect (the **Papageno effect**).
+
+**For helpers.** Losing a client is one of the hardest things in this work. Tell your supervisor the same day. You'll need care, too.`},
+ S("path-suicide", "Life as gift")
+],
+theo:{h:"What the Church teaches, whole", body:`Half of this teaching, quoted alone, has done harm. Here is all of it.
+
+**1. Life is a gift, held in trust.** We are stewards, not owners, of our lives (CCC 2280). Aquinas gives three reasons why suicide is gravely wrong: it goes against the natural love of oneself, it injures the community to which each of us belongs, and it takes over what belongs to God (ST II-II q.64 a.5). Read the second as good news as well: *you belong. Your death would be a wound in others, whatever the illness tells you.*
+
+**2. Responsibility may be greatly reduced.** The Catechism goes on at once: 'Grave psychological disturbances, anguish, or grave fear of hardship, suffering, or torture' can diminish it (CCC 2282). Aquinas's own principle is that an act done when passion or illness has taken away the use of reason isn't fully voluntary (I-II q.77 a.7). Today we know how often a severely ill mind stands behind a suicide. We shouldn't presume that a person *freely* rejected God.
+
+**3. There is hope.** The Catechism tells us 'not to despair' of the salvation of those who have died this way. God can give them, in ways that only he knows, the chance to turn to him, and the Church prays for them (CCC 2283). They're buried with Mass and prayer. Families who remember a time when this was refused should be told, plainly, that it isn't so now.
+
+**A story often told** of St John Vianney: a widow whose husband had jumped from a bridge stood in despair at the edge of the crowd. The priest, who didn't know her, whispered as he passed: he is saved; between the parapet and the water he had time to make an act of contrition. Whether or not every detail is history, the Church has kept telling it, because it says what she hopes.
+
+**Belonging protects.** Among 89,708 American nurses, those who attended religious services weekly had about a **five-fold lower** suicide rate than those who never did, and the link was strongest among Catholics (VanderWeele et al., 2016). It is an observational study of one group of women, and doesn't prove cause. But a parish is, among other things, a place where someone notices when you don't come. *Be that someone.*
+
+**If you're carrying this yourself**: your life is worth more than you can feel tonight. Tell someone now. SADAG 0800 567 567; UP Student Careline 0800 747 747.`,
+ terms:[["Stewardship of life","Life is received from God and held in trust (CCC 2280)."],["Imputability","How far an act can be charged to a person's free responsibility."],["Salutary repentance","Turning to God that leads to salvation."],["Intercessory prayer","Prayer on behalf of others, including the dead."]],
+ read:"ST II-II q.64 a.5; ST I-II q.77 a.7; CCC 1735, 2280–2283, 1032"},
+terms:[["Suicidal ideation","Thoughts of ending one's life."],["Thwarted belongingness","The painful sense of not belonging."],["Perceived burdensomeness","The mistaken belief that others would be better off without one."],["Acquired capability","Lowered fear of death through painful experience."],["Means restriction","Putting distance between a person in crisis and lethal means."],["Safety plan","A written, collaborative list of steps for a crisis."],["Postvention","Care for those bereaved by suicide."],["Werther and Papageno effects","Harmful imitation after careless reporting; protection from stories of coping."]],
+sources:A.lessons["path-suicide"].sources + `
+
+Franklin, J.C. et al. (2017) Risk factors for suicidal thoughts and behaviors: a meta-analysis of 50 years of research. *Psychological Bulletin*, 143(2), 187–232. doi:10.1037/bul0000084.
+
+VanderWeele, T.J. et al. (2016) Association between religious service attendance and lower suicide rates among US women. *JAMA Psychiatry*, 73(8), 845–851. doi:10.1001/jamapsychiatry.2016.1243.`,
+mem:{keys:[["Change the question","Not 'what risk category?' but 'what is the pain, and what makes the next days safer?'"],["Safety plan","Signs, coping, people, helpers, professionals, distance from means"],["Hope","We're not to despair of those who have died by suicide (CCC 2283)"]],
+ cards:[["What did fifty years of research show about predicting suicide?","Known risk factors predict only slightly better than chance (Franklin et al., 2017)."],["What two states together create the desire for death in the interpersonal theory?","Thwarted belongingness and perceived burdensomeness."],["What is postvention?","Support for those bereaved by suicide, who are themselves at higher risk."],["What does the Catechism say about responsibility and hope in suicide?","Grave psychological disturbance can diminish responsibility, and we should not despair of their salvation (CCC 2282–2283)."]]}});
+});
+
+A.pack("academy", A => {
+/* PSY 301 at degree depth, part 2: bipolar, psychosis, personality, eating, somatic, and three new lessons. */
+const L = o => { const p = A.lessons[o.id] || {}; A.lessons[o.id] = Object.assign({track:p.track || "clinical", quiz:p.quiz || []}, o); };
+const S = (id, h, x) => { const s = A.lessons[id].sections.find(y => y.h.startsWith(h)); if(!s) throw new Error("no section " + id + " / " + h); return Object.assign({h:s.h, kind:s.kind, body:s.body}, x || {}); };
+
+L({id:"bp-what", title:"Bipolar disorders: nature and causes", refs:"Merikangas et al. (2011) · McGuffin et al. (2003) · Mullins et al. (2021) · Johnson et al. (2008) · ST I-II q.40 a.5–6", mins:22,
+outcomes:["Describe mania, hypomania and mixed states","Distinguish bipolar I, bipolar II and cyclothymic disorder","Explain why the diagnosis is often missed","Summarise prevalence, genetics and triggers","Explain the circadian and reward theories","Relate hope and daring in Aquinas to elevated mood, and responsibility to episodes"],
+sections:[
+ S("bp-what", "More than mood swings"),
+ {h:"What mania is like", body:`At first it can be wonderful. Colours are brighter, ideas arrive faster than you can write them, you need three hours' sleep and wake up ready. Everyone is fascinating. You're fascinating. Then it tips. Friends can't keep up and look worried, which is irritating. You spend, sign, resign, propose, preach. You're chosen, or watched. By the time someone takes you to hospital you may believe that *they* are ill.
+
+Afterwards come the bills, the messages you sent, and often depression.
+
+- **Mania**: at least a week of elevated or irritable mood *and* increased energy, with other changes (less need for sleep, pressure of speech, racing thoughts, distractibility, grand plans, reckless acts), severe enough to break up life or need hospital. Psychosis may occur.
+- **Hypomania**: the same picture, milder, for at least four days: noticeable to others, without marked impairment or psychosis.
+- **Mixed features**: depression and agitation together: miserable *and* driven. This is a time of high suicide risk.
+
+*Needing* less sleep is the tell-tale. The anxious person lies awake and is exhausted. The manic one sleeps three hours and isn't tired.`},
+ S("bp-what", "Types"),
+ S("bp-what", "Why it is often missed"),
+ {h:"How common, and why?", kind:"ev", body:`In surveys of 61,392 adults in 11 countries, lifetime prevalence was **0.6%** for bipolar I, **0.4%** for bipolar II, and 2.4% for the whole spectrum. Three-quarters had another disorder too, most often anxiety. In low-income countries only a quarter had been in contact with mental health services (Merikangas et al., 2011). Men and women are affected about equally. It usually starts between the mid-teens and mid-twenties, which means at school or university.
+
+**Genes** matter more here than in almost any other mental disorder: heritability about **85%** in a British twin study (McGuffin et al., 2003). Most of the genetic liability to mania isn't shared with depression. A study of 41,917 people with bipolar disorder found 64 places in the genome, each of small effect, and rich in genes for signalling between nerve cells (Mullins et al., 2021). A close relative's risk is raised, but *most children of a bipolar parent don't develop it*.
+
+**What sets off an episode?** 125 people with bipolar I were interviewed every month for over two years. **Reaching a goal** (a new job, a romance, a success) predicted rising *manic* symptoms (Johnson et al., 2008).`},
+ {h:"Two theories that help in practice", body:`**The body clock.** Jet lag, night shifts, a new baby, an all-night essay: lost sleep can set off mania in a vulnerable person. The **social rhythm** theory says that life events work partly by breaking daily routines, which unsettle the clock, which unsettles mood. Regular waking, meals, light and company are protective.
+
+**The reward system.** Some people's 'go' system (the **behavioural activation system**) is highly sensitive. Success makes them reach for more; failure makes them crash. This is why a graduation can be as risky as a bereavement.
+
+**Kindling**: later episodes may need less provocation than the first. The evidence is mixed, but it is one more reason to treat early and keep it up.
+
+**Creativity?** Bipolar disorder is somewhat commoner among artists and writers. But most people who have it aren't artists, and most artists don't have it. The romance has cost lives.
+
+**Try it.** For seven days, write down when you woke, first saw another person, ate and slept. How regular is your rhythm? It matters for anyone's mood.`},
+ {h:"The Thomistic lens", kind:"th", body:`Aquinas asks what causes hope, and gives two answers. One is real power and *experience* (ST I-II q.40 a.5). The other is youth and drink, which make people hopeful because they know neither the obstacles nor their own shortcomings. They 'think that they will steadily obtain' what they hope for (q.40 a.6). It is a good description of mania: hope and daring without experience to anchor them. And because 'any disturbance in the body hinders even the judgment of reason' (q.48 a.3), the person isn't simply being foolish.`}
+],
+theo:{h:"What I did when I was ill", body:`After an episode people often face a question that no clinic asks: *Was that me? Am I guilty?* Someone was unfaithful, spent her mother's savings, shouted blasphemies in the street. Two answers are cruel: 'Of course, you did it' and 'Forget it, that was only the illness.'
+
+**Aquinas's distinctions help.** He separates cases where passion or bodily disorder *wholly binds* reason, so that there is neither movement of reason nor, consequently, of will, from cases in which reason 'retains, to a certain extent, its freedom' (ST I-II q.10 a.3). In the first there is no sin. In the second there is less.
+
+**So a person can ask, with help:**
+
+1. **In the full episode**, could I judge at all? If not, I didn't *sin*, though harm was done.
+2. **On the way up**, was there a point at which I knew, and chose to stop my tablets because I liked the feeling? Then there may be some real fault, *there*. Name that, and only that.
+3. **Now**, what can I repair? One may owe an apology for harm that wasn't a sin. 'I was ill, and I'm sorry for what it did to you' is true, and heals.
+
+**The Church says the same.** Ignorance, fear, habit and 'other psychological or social factors' can diminish, or even remove, responsibility for an act (CCC 1735). In confession, say what you can: 'I was ill at the time and I'm not sure how responsible I was.' You don't need to work it out. God knows it exactly.
+
+**What about religious experiences during mania?** Some feel that God spoke to them. Not everything felt in an episode is worthless, and not everything is true. St Ignatius's rule is good: judge by the *fruits* and by whether it stands in calm weather. Nothing from God requires you to stop sleeping, stop your medicine or act tonight.
+
+**Taking the tablets.** For someone with this illness, a dull pill every evening may be the most concrete act of **prudence** and of charity to his family that he does all day.`,
+ terms:[["Imputability","How far an act can be charged to a person's free responsibility."],["Discernment of spirits","Judging where inner movements come from by their fruits and direction."],["Reparation","Making good, as far as one can, a harm done."],["Prudence","Right reason about what to do."]],
+ read:"ST I-II q.10 a.3; ST I-II q.40 a.5–6; ST I-II q.77 a.7; CCC 1734–1735, 1459"},
+terms:[["Mania","A week or more of elevated or irritable mood and energy with marked impairment."],["Hypomania","A milder form of at least four days without marked impairment."],["Mixed features","Symptoms of both poles at once."],["Cyclothymic disorder","Two years or more of fluctuating mild symptoms."],["Rapid cycling","Four or more episodes in a year."],["Social rhythm theory","Broken routines upset the body clock and mood."],["Behavioural activation system","The brain system that drives pursuit of reward."],["Prodrome","Early signs that an episode is coming."]],
+sources:`Johnson, S.L. et al. (2008) Life events as predictors of mania and depression in bipolar I disorder. *Journal of Abnormal Psychology*, 117(2), 268–277. doi:10.1037/0021-843X.117.2.268.
+
+McGuffin, P. et al. (2003) The heritability of bipolar affective disorder and the genetic relationship to unipolar depression. *Archives of General Psychiatry*, 60(5), 497–502. doi:10.1001/archpsyc.60.5.497.
+
+Merikangas, K.R. et al. (2011) Prevalence and correlates of bipolar spectrum disorder in the World Mental Health Survey Initiative. *Archives of General Psychiatry*, 68(3), 241–251. doi:10.1001/archgenpsychiatry.2011.12.
+
+Mullins, N. et al. (2021) Genome-wide association study of more than 40,000 bipolar disorder cases. *Nature Genetics*, 53(6), 817–829. doi:10.1038/s41588-021-00857-4.
+
+American Psychiatric Association (2022) *DSM-5-TR*. World Health Organization (2022) *ICD-11*.`,
+mem:{keys:[["The tell-tale","Needing little sleep and not being tired"],["Genes","Heritability about 85%, among the highest"],["Triggers","Lost sleep, broken routine, and success as well as failure"]],
+ cards:[["How do mania and hypomania differ?","Mania lasts a week or more with marked impairment, hospital or psychosis; hypomania lasts at least four days without these."],["Why is bipolar disorder often missed?","People seek help when depressed, and don't mention, or don't recognise, past highs."],["What did Johnson et al. (2008) find to predict rising manic symptoms?","Reaching a goal, that is, successes rather than losses."],["How does Aquinas divide acts done under a disordered mind?","If reason is wholly bound there's no voluntary act; if partly free, responsibility is lessened (I-II q.10 a.3)."]]}});
+
+L({id:"path-schizophrenia", title:"Schizophrenia and other psychotic disorders", refs:"Trubetskoy et al. (2022) · Howes & Kapur (2009) · Leucht et al. (2012) · Correll et al. (2018) · ST I q.84 a.7; III q.80 a.9", mins:26,
+outcomes:["Describe positive, negative, disorganised and cognitive symptoms","Distinguish the disorders of the schizophrenia spectrum","Explain genetic, developmental, social and dopamine accounts","Evaluate medical and psychological treatment and early intervention","Distinguish psychosis from culturally sanctioned experience","Explain the dignity and sacramental life of a person with psychosis"],
+sections:[
+ S("path-schizophrenia", "The symptoms"),
+ {h:"From the inside", body:`Imagine that a door bangs and you *know* it was meant for you. A newsreader touches his tie: a signal. The world becomes thick with meanings, all of them about you. It's exhausting and frightening. Then an explanation comes, that it is the neighbours, or the police, or God, and with it, relief. *Now it makes sense.* The relief is one reason why a delusion is so hard to argue away. It is an answer to something.
+
+**Voices** are usually heard as real, often as more than one, commonly critical. Brain imaging suggests that inner speech is being produced without the usual tag that says 'mine'.
+
+**Negative symptoms** look like laziness and aren't. They are often harder on families, and on work and friendship, than the voices.
+
+**Three myths**
+
+- It isn't a *split personality*. The 'schism' in the name is between thought, feeling and reality.
+- It isn't *untreatable*. Many people recover well; many more live good lives with some symptoms.
+- Most people with schizophrenia are *not violent*. They're far more likely to be victims. The risk that does exist is concentrated in untreated illness combined with drugs or alcohol.`},
+ S("path-schizophrenia", "Diagnosis and the spectrum"),
+ S("path-schizophrenia", "Causes: from genes", {h:"Causes: from genes to dopamine", kind:"ev", body:`**Genes.** Heritability is 60–80%. A study of up to 76,755 people with schizophrenia found common variants at **287** places in the genome, concentrated in genes used by nerve cells at their synapses (Trubetskoy et al., 2022). There's no 'gene for schizophrenia'. An identical twin of someone affected is *unaffected* more often than not.
+
+**Early development.** Complications in pregnancy and birth, and subtle delays in childhood long before the illness, suggest that the brain's wiring differs early and shows itself after adolescence, as connections are pruned.
+
+**Adversity.** Childhood trauma raised the odds nearly three times (OR **2.78**) across 36 studies (Varese et al., 2012). Migration, city life and being visibly in the minority also raise risk: *exclusion* seems to matter.
+
+**Cannabis.** In eleven European sites daily users had about **3 times** the odds of a psychotic disorder, and daily users of high-potency types nearly **5 times** (Di Forti et al., 2019). Most users never become psychotic, and shared causes may explain part of the link. For someone with a family history, the advice is simple: don't.
+
+**Dopamine.** These paths meet. Too much dopamine is made and released in the striatum, and dopamine marks things as *important*. So trivial things feel momentous (**aberrant salience**), and the mind explains them (Howes & Kapur, 2009). Medicines turn down the salience. They don't remove the explanation, and that is where psychology comes in. **Glutamate** is probably involved in the negative and cognitive symptoms.`}),
+ {h:"Treatment", kind:"cl", body:`**Medication prevents relapse.** In 65 trials with 6,493 patients, 27% relapsed within a year on antipsychotics, and **64%** on placebo: one relapse prevented for every three people treated. More of those treated gained weight or had movement problems (Leucht et al., 2012). **Clozapine** helps when others have failed, and needs blood tests.
+
+**Come early.** Teams that offer medication, family work, therapy, and help with study and jobs in the first years did better than usual care on all 13 outcomes measured in ten trials, including symptoms, hospital admissions, and work or study (Correll et al., 2018).
+
+**Talk and family.** Family programmes that teach about the illness and lower criticism reduce relapse. **CBT for psychosis** has small effects, smaller still in blinded trials (Jauhar et al., 2014).
+
+**The body.** People with schizophrenia die many years early, mostly of ordinary physical illness. A blood pressure cuff is mental health care.
+
+**How to talk with someone in psychosis.** Don't argue and don't agree. Speak to the *feeling*: 'That sounds terrifying. I don't see it myself, but I can see how frightened you are. What would help you to feel safer?'`},
+ {h:"Ukuthwasa, prophecy and psychosis", kind:"pr", body:`In South Africa a person may dream of ancestors, hear them and fall ill, and be recognised by a traditional healer as *called* (**ukuthwasa**). A Pentecostal may hear God's voice. Are these psychosis? *Not as such.* Ask:
+
+- **Do people of the same community recognise it**, or are they worried too?
+- **Can the person do ordinary things**, and does it have a beginning and an end?
+- **Are there other signs**: muddled speech, withdrawal, neglect, fear?
+- **What are its fruits** over time?
+
+Both errors harm. One calls a culture an illness; the other calls an illness a calling, while the person goes untreated. The two can also occur together. Work *with* the family and, where they wish it, the healer or pastor.
+
+**If you're worried about a friend** who has become suspicious, withdrawn, odd or sleepless over weeks: go *with* them to Student Counselling or a clinic. Early help changes the whole course.`}
+],
+theo:{h:"Is he still himself? The soul in psychosis", body:`A mother says: *'My son has gone. I don't know who this is.'* What can a Thomist tell her?
+
+**He hasn't gone.** The rational soul is the form of the body, and it can't be ill in itself, since understanding is not the act of a bodily organ. But in this life, to think *anything*, we need images supplied by the brain. So when the act of the imagination is hindered 'by a lesion of the corporeal organ, for instance in a case of frenzy', a person is 'hindered from actually understanding things of which he had a previous knowledge' (ST I q.84 a.7). A great musician at a broken piano is still a musician. The music isn't lost. It can't get out.
+
+That is no mere comfort. It means that he's a person, an image of God, wholly and *now*, not when he recovers. The image rests first in the very nature of the mind, 'which is common to all men' (I q.93 a.4).
+
+**The sacraments.** Aquinas asks whether those who lack the use of reason should receive Communion. His answer is careful. Those with *weak* use of reason, who can have some devotion, aren't to be refused. To those who once had devotion and have lost the use of reason, it is to be given at the hour of death (III q.80 a.9). Today the Church gives it more freely still to the sick. It's worth knowing that in the 13th century the question was asked with such tenderness.
+
+**Saints.** The town of **Geel** in Belgium has taken mentally ill pilgrims to St Dymphna *into family homes* since the Middle Ages, and still does. They're called boarders, not patients. It began as an overflow from a shrine, and psychiatry has been studying it for two centuries.
+
+**A word against a cruelty.** People with voices are sometimes told that they lack faith or have a demon. Remember the rule: rule out illness first (CCC 1673). And remember Mark 5: when Jesus had healed the man who lived among the tombs, crying out and hurting himself, the townsfolk found him 'sitting, clothed, and well in his wits', and *they* were afraid. The one whom everyone had chained, Jesus sent home to his friends.
+
+**Life Esidimeni.** 'As long as you did it to one of these my least brethren, you did it to me' (Matthew 25:40). It's also a verdict.`,
+ terms:[["Phantasm","An image in the imagination, needed for all human thinking in this life."],["Image of God","The soul's natural capacity to know and love God, never lost."],["St Dymphna","Patron saint of people with mental illness; her shrine is at Geel."],["Stigma","A mark of shame placed on a person because of a condition."]],
+ read:"ST I q.84 a.7; ST I q.93 a.4; ST III q.80 a.9; CCC 1673, 1700, 2276; Mark 5:1–20"},
+terms:[["Delusion","A fixed belief, not shared by one's culture, held despite clear evidence."],["Hallucination","A perception without an outside stimulus."],["Negative symptoms","Losses: flat expression, little speech, lack of drive, pleasure or sociability."],["Aberrant salience","Ordinary things feeling loaded with meaning."],["Prodrome","The period of subtle change before psychosis."],["Duration of untreated psychosis","Time from first symptoms to treatment; shorter is better."],["Schizoaffective disorder","Psychosis together with, and also apart from, major mood episodes."],["Expressed emotion","Criticism, hostility or over-involvement in the family; predicts relapse."],["Clozapine","The most effective antipsychotic when others fail."],["Ukuthwasa","The calling and training of a traditional healer."]],
+sources:A.lessons["path-schizophrenia"].sources + `
+
+Correll, C.U. et al. (2018) Comparison of early intervention services vs treatment as usual for early-phase psychosis. *JAMA Psychiatry*, 75(6), 555–565. doi:10.1001/jamapsychiatry.2018.0623.
+
+Di Forti, M. et al. (2019) The contribution of cannabis use to variation in the incidence of psychotic disorder across Europe. *Lancet Psychiatry*, 6(5), 427–436. doi:10.1016/S2215-0366(19)30048-3.
+
+Leucht, S. et al. (2012) Antipsychotic drugs versus placebo for relapse prevention in schizophrenia. *Lancet*, 379(9831), 2063–2071. doi:10.1016/S0140-6736(12)60239-6.
+
+Trubetskoy, V. et al. (2022) Mapping genomic loci implicates genes and synaptic biology in schizophrenia. *Nature*, 604, 502–508. doi:10.1038/s41586-022-04434-5.
+
+Varese, F. et al. (2012) Childhood adversities increase the risk of psychosis. *Schizophrenia Bulletin*, 38(4), 661–671. doi:10.1093/schbul/sbs050.`,
+mem:{keys:[["Four groups","Positive, negative, disorganised, cognitive"],["Relapse in a year","27% on medication, 64% on placebo; treat one relapse for every three"],["Still himself","A great musician at a broken piano (I q.84 a.7)"]],
+ cards:[["What is aberrant salience?","Ordinary things feel charged with meaning because dopamine marks them as important; delusions explain it."],["How should one answer a delusion?","Neither argue nor agree; speak to the feeling and to safety."],["How can ukuthwasa be told apart from psychosis?","By whether the community recognises it, whether life goes on, whether other signs of illness are present, and its fruits."],["Why, for Aquinas, is thinking disturbed in 'frenzy' though the intellect has no organ?","The intellect needs images from the bodily imagination, and that organ is injured (I q.84 a.7)."]]}});
+
+L({id:"path-personality", title:"Personality disorders and psychopathy", refs:"Winsper et al. (2020) · Zanarini et al. (2012) · Leichsenring et al. (2023) · Blair (2013) · ST I-II q.94 a.6; II-II q.156", mins:25,
+outcomes:["Define personality disorder and describe the clusters","Compare categorical and dimensional systems","Explain the causes, treatment and hopeful course of borderline personality disorder","Distinguish antisocial personality disorder from psychopathy","Discuss the neurobiology and legal responsibility of psychopathy","Explain habit, second nature and the natural law, and apply them"],
+sections:[
+ S("path-personality", "What a personality disorder is"),
+ S("path-personality", "From categories to dimensions"),
+ {h:"Borderline personality disorder", kind:"cl", body:`Think of a person born without emotional skin. A late reply feels like abandonment. Someone is an angel on Monday and a traitor on Thursday. Who *I* am seems to change with whom I'm with. Emptiness is so unbearable that hurting oneself can seem preferable to it.
+
+It affects roughly **0.7 to 2.7%** of adults (Leichsenring et al., 2023). Both genes and early adversity contribute. **Linehan's biosocial theory**: an emotionally sensitive child grows up in an **invalidating environment**, where feelings are ignored, mocked or punished, and so never learns to name or steer them. **Fonagy** puts weight on **mentalising**: under stress, the ability to imagine what is in one's own or another's mind collapses.
+
+**The good news**, long unknown even to clinicians: it gets better. In a 16-year follow-up, **78 to 99%** had a lasting remission of symptoms, depending on how long a remission was required. Full recovery, *including* steady work and relationships, was rarer: 40 to 60% (Zanarini et al., 2012). So treatment must aim at a life, not only at fewer crises.
+
+**Treatment** is psychotherapy: DBT, mentalisation-based, transference-focused. No medicine consistently helps the core problem.
+
+**Beware the label.** 'Borderline' has been used for *patients we find difficult*. Self-harm isn't 'attention-seeking'. It's a sign of pain that hasn't found words. If you struggle with it, SADAG (0800 567 567) and Student Counselling will take it seriously.`},
+ S("path-personality", "Antisocial personality versus psychopathy"),
+ {h:"The psychopathic brain", kind:"ev", body:`Two impairments stand out in young people with psychopathic traits (Blair, 2013).
+
+- **Reduced response to others' distress**, linked to a less responsive **amygdala**. For most of us a frightened face is a brake. Here it isn't.
+- **Poor learning from punishment and reward**, linked to the striatum and the ventromedial prefrontal cortex.
+
+Genes contribute to these. Whether they turn into *crime* depends a good deal on upbringing, poverty and opportunity.
+
+**A caution about brains.** A difference in a scan shows that something is *different*, not that a person *couldn't help it*. Every act has a brain state behind it, including the generous ones. And group averages say little about the man in the dock.
+
+**The rules-and-reasons debate.** Psychopathic people can usually say what is wrong. Do they grasp *why*? Some philosophers hold that without empathy moral words are like colours to the colour-blind: used correctly, not seen. Others reply that one can respect others from reason alone. The Honours project on psychopathy and moral responsibility stands exactly here.`},
+ S("path-personality", "In criminology and court"),
+ S("path-personality", "Can the natural law be erased")
+],
+theo:{h:"Second nature, and whether a hardened heart can change", body:`**How character sets.** Aquinas likes Cicero's phrase: virtue is 'a habit like a second nature in accord with reason' (ST I-II q.56 a.5). A habit inclines us as nature does, easily and with pleasure. Vice does so as well. Habits come from *many* acts, not one (q.51 a.3). They also come from what we're *trained into* before we can choose. Aquinas would find nothing strange in the finding that a child who was never comforted struggles to comfort.
+
+**Two kinds of wrongdoer.** He distinguishes them sharply (II-II q.156 a.3).
+
+- The **incontinent** person (*incontinens*, weak-willed) knows what is right, is swept away by passion, and 'repents at once, as soon as the passion has passed'.
+- The **intemperate** one has the vice as a *habit*. His very judgement of what is good has been bent. He 'rejoices in having sinned', since the act has become 'connatural' to him.
+
+The first is easier to heal. The second is harder, because the *starting point* of his reasoning is corrupt. Most violent offenders belong to the first group. The psychopathic one resembles the second.
+
+**What if he never had a chance?** Here one must go beyond the text with care. A vice in the strict sense is *acquired by one's own acts*. If the affective capacity was missing from childhood, through genes or neglect, that part isn't a vice but a **privation he suffered**. Responsibility is measured by what was in his power. He can still know the general principles of the natural law, which 'can nowise be blotted out from men's hearts' (I-II q.94 a.6). He can still choose. But we don't know how heavy his burden was. 'Judge not' (Matthew 7:1) forbids just this: claiming to know a soul's guilt. It doesn't forbid a court to judge *acts* and to protect people.
+
+**Can he change?** No one in this life is beyond grace. Aquinas insists that even the intemperate man can be cured, by the same means as the other, grace within and correction without; it is simply harder (II-II q.156 a.3 ad 2). Protect others, be hard to fool, and *don't give up on him before God*. Those aren't opposites. St John Paul II went into a prison cell to speak with the man who had shot him.
+
+**For all of us.** You're becoming someone today. Every small act of truthfulness, patience or cruelty lays down a thread. This is a warning, and also the best news in ethics.`,
+ terms:[["Second nature","A habit so settled that acting from it feels natural."],["Incontinence","Weakness of will: knowing the good, overcome by passion."],["Intemperance","Settled vice in which judgement itself is bent."],["Connatural","Fitting one's nature, so that it is done with ease and pleasure."],["Hardness of heart","Resistance to truth and to grace."]],
+ read:"ST I-II q.51 a.3; ST I-II q.94 a.6; ST II-II q.156 a.3; CCC 1735, 1865, 1954–1960"},
+terms:[["Personality disorder","An enduring, inflexible pattern that harms self or relationships."],["Clusters A, B, C","Odd; dramatic; anxious."],["Trait domains (ICD-11)","Negative affectivity, detachment, dissociality, disinhibition, anankastia."],["Invalidating environment","One that ignores, mocks or punishes feelings."],["Mentalising","Understanding behaviour in terms of inner states."],["Splitting","Seeing people as all good or all bad."],["Psychopathy","Callous, manipulative traits with an impulsive, antisocial life."],["PCL-R","Hare's 20-item checklist, scored by trained raters."],["Criminal capacity","The ability to know wrongfulness and act on that knowledge."]],
+sources:A.lessons["path-personality"].sources + `
+
+Blair, R.J.R. (2013) The neurobiology of psychopathic traits in youths. *Nature Reviews Neuroscience*, 14(11), 786–799. doi:10.1038/nrn3577.
+
+Leichsenring, F. et al. (2023) Borderline personality disorder: a review. *JAMA*, 329(8), 670–679. doi:10.1001/jama.2023.0589.
+
+Zanarini, M.C. et al. (2012) Attainment and stability of sustained symptomatic remission and recovery among patients with borderline personality disorder. *American Journal of Psychiatry*, 169(5), 476–483. doi:10.1176/appi.ajp.2011.11101550.`,
+mem:{keys:[["Borderline","78–99% remit over 16 years; full recovery 40–60%"],["ASPD and psychopathy","Behaviour; behaviour plus callous, manipulative traits"],["Weak or bent","The incontinent repents at once; the intemperate rejoices (II-II q.156)"]],
+ cards:[["What is Linehan's biosocial theory?","An emotionally sensitive child meets an invalidating environment and never learns to regulate feelings."],["What two impairments does Blair describe in psychopathic traits?","Reduced response to others' distress (amygdala) and poor reward and punishment learning (striatum, vmPFC)."],["Do most people with ASPD have psychopathy?","No; most psychopathic offenders meet ASPD criteria, but most people with ASPD aren't psychopathic."],["How do incontinent and intemperate persons differ, for Aquinas?","The first knows the good and is overcome by passion, then repents; in the second a habit has bent judgement itself."]]}});
+
+L({id:"path-eating", title:"Feeding and eating disorders", refs:"Arcelus et al. (2011) · Fairburn et al. (2003) · Lock et al. (2010) · le Grange et al. (1998) · ST II-II q.141 a.6; q.142 a.1; q.147", mins:22,
+outcomes:["Describe the main feeding and eating disorders","Explain why they are dangerous and who is affected in South Africa","Explain the transdiagnostic model and other causes","Outline effective treatment","Respond helpfully to someone who is struggling","Distinguish Christian fasting from an eating disorder"],
+sections:[
+ S("path-eating", "A note on this lesson"),
+ S("path-eating", "The main disorders"),
+ S("path-eating", "Why they are serious", {body:`Eating disorders are among the most dangerous mental disorders. A meta-analysis of 36 studies found that people with anorexia nervosa died at nearly **six times** the expected rate, and those with bulimia at about twice (Arcelus et al., 2011). The causes are medical complications and suicide. Someone may look well and be in danger. Appearance is not a measure of severity.
+
+**Not a 'white girls' illness'.** In a study of 1,435 South African college students, Black students scored *higher* than others on measures of disordered eating, and equal proportions of Black and white women were in the clinical range (le Grange et al., 1998). Yet clinicians still miss it, because they don't expect it. The same happens with men, whose version is often a drive to be muscular, and with people in larger bodies.
+
+**Two harms of stereotype**: people who don't fit the picture aren't asked, and they conclude that they aren't 'ill enough' to deserve help. *There's no such threshold.* If food and body take up your mind, that's enough.`}),
+ S("path-eating", "A transdiagnostic model"),
+ {h:"Where do they come from?", kind:"ev", body:`No one *chooses* an eating disorder, and families don't cause it.
+
+- **Genes**: twin studies show substantial heritability, partly shared with anxiety and obsessive traits.
+- **Temperament**: perfectionism, anxiety, sensitivity to criticism.
+- **Culture**: ideals of thinness or muscularity, sport and dance that prize a certain body, and phones that measure faces all day.
+- **Events**: teasing about weight, trauma, loss, change of school.
+- **The illness feeds itself.** Going without food changes the brain and mood of *anyone*. In the 1940s healthy volunteers in Minnesota who were underfed became obsessed with food, irritable, sad and withdrawn. Much of what looks like the person's character is the effect of starvation, and lifts with nourishment. That's why feeding comes first and insight second.
+
+**Treatment.** For adolescents, **family-based treatment** (parents take charge of meals for a time, without blame) produced more full remissions at 6 and 12 months than individual therapy (Lock et al., 2010). For adults, **CBT-E** and others. For everyone: a doctor as well as a psychologist. Recovery is common, sometimes slow, and always possible.`},
+ S("path-eating", "Recognising and responding"),
+ S("path-eating", "Body and soul")
+],
+theo:{h:"Fasting and starving are not the same thing", body:`The Church fasts, and has done so since the apostles. So a Christian with an eating disorder can hide it, even from herself, behind a holy word. It's worth being very clear.
+
+**What fasting is for.** Aquinas gives three purposes: to bridle desire, to free the mind for God, and to make satisfaction for sin (ST II-II q.147 a.1). It is an act of *love*, under *reason*. When it no longer serves love, it's no longer the virtue.
+
+**Its limit.** It must never take from nature what nature needs. Aquinas repeats a saying then credited to St Jerome: to afflict the body beyond measure, by too little food or too little sleep, is 'to offer a sacrifice of stolen goods' (q.147 a.1 ad 2). The body is God's, and it isn't ours to spend. Refusing pleasure 'to the extent of omitting things that are necessary for nature's preservation' is itself a *vice* (q.142 a.1). He called it insensibility. The Church has always set the mean on *both* sides.
+
+**How they differ**
+
+- Fasting looks *at God*. An eating disorder looks at *me*.
+- Fasting is *free*, and can be stopped for charity's sake, for a guest or a birthday. The disorder can't be stopped, and panics at the birthday.
+- Fasting ends in a *feast*. The disorder has no Easter.
+- Fasting makes one gentler. The disorder makes one hidden.
+
+**The rule.** The Church *excuses the sick* from fasting. If you have or have had an eating disorder, you're excused, including on Ash Wednesday and Good Friday. For you, *eating the meal* is the obedience and the penance. Offer that. Give up something that has nothing to do with food, and tell your confessor why.
+
+**The body in the Creed.** Christians believe in the *resurrection of the body*. The body isn't a project or an enemy but 'a temple of the Spirit' (cf. CCC 364), and God will want it back. The Catechism even warns against a **cult of the body** that idolises physical perfection (CCC 2289). Such a cult asks for human sacrifice, and mostly gets it from the young.
+
+**The Eucharist** is, strangely, a meal. God chose to come to us as *food*. For someone at war with eating, that may be hard to receive, and it may be where the peace begins: a table at which no one is weighed.`,
+ terms:[["Fasting","Freely going without food for love of God, ruled by reason and health."],["Insensibility","The vice of refusing even what nature needs (ST II-II q.142 a.1)."],["Cult of the body","Idolising physical perfection (CCC 2289)."],["Dispensation or excuse","Release from a Church law, as for the sick."]],
+ read:"ST II-II q.147 a.1; ST II-II q.142 a.1; ST II-II q.141 a.6; CCC 364, 2043, 2288–2290"},
+terms:[["Anorexia nervosa","Restriction with intense fear of weight gain and disturbed body experience."],["Bulimia nervosa","Binges followed by attempts to compensate."],["Binge-eating disorder","Binges with distress, without regular compensation."],["ARFID","Restricted eating not driven by weight or shape."],["Overvaluation","Judging one's worth mainly by shape, weight and control."],["Family-based treatment","Parents temporarily take charge of their child's nourishment."],["CBT-E","Enhanced CBT for all eating disorders."],["Muscle dysmorphia","Preoccupation with not being muscular enough."]],
+sources:A.lessons["path-eating"].sources + `
+
+le Grange, D., Telch, C.F. & Tibbs, J. (1998) Eating attitudes and behaviors in 1,435 South African Caucasian and non-Caucasian college students. *American Journal of Psychiatry*, 155(2), 250–254. doi:10.1176/ajp.155.2.250.
+
+Lock, J. et al. (2010) Randomized clinical trial comparing family-based treatment with adolescent-focused individual therapy for adolescents with anorexia nervosa. *Archives of General Psychiatry*, 67(10), 1025–1032. doi:10.1001/archgenpsychiatry.2010.128.`,
+mem:{keys:[["No threshold","You needn't look ill to be ill or to deserve help"],["The core","Worth judged by shape, weight and control"],["Fasting","Free, for God, ends in a feast; the sick are excused"]],
+ cards:[["Why does nourishment come before insight in treatment?","Going without food itself causes obsession, low mood and rigid thinking, which lift with nourishment."],["What did le Grange et al. (1998) find among South African students?","Disordered eating attitudes were at least as common among Black students as among white students."],["What distinguishes fasting from an eating disorder?","Fasting is free, directed to God, limited by health and ends in a feast; the disorder is compelled and turned on the self."],["What does Aquinas call refusing what nature needs?","The vice of insensibility (II-II q.142 a.1)."]]}});
+
+L({id:"path-somatic", title:"Somatic symptom and functional disorders", refs:"Stone et al. (2010) · Espay et al. (2018) · van Dessel et al. (2014) · ST I-II q.22 a.1; q.37 a.4; I q.76 a.1", mins:21,
+outcomes:["Describe the somatic symptom and related disorders","Explain functional neurological disorder and its positive signs","Explain how symptoms are maintained","Evaluate the evidence for treatment","Work with bodily distress in South African settings","Explain the unity of soul and body and what it means for pain"],
+sections:[
+ S("path-somatic", "A changed approach"),
+ S("path-somatic", "The disorders"),
+ {h:"Functional neurological disorder", kind:"ev", body:`A student's legs give way the week before exams. The scans are clear. She's told, 'There's nothing wrong with you.' She goes home on crutches, humiliated.
+
+There *is* something wrong: not in the wiring but in how it is *running*. A favourite comparison is a computer with a software fault and sound hardware. **Functional** disorders are common. Among 3,781 new patients at Scottish neurology clinics, functional and psychological symptoms made up **16%**, second only to headache (Stone et al., 2010).
+
+**It's diagnosed by what's there**, not by what isn't. In **Hoover's sign** a 'paralysed' leg pushes down normally while the *other* leg is lifted: the strength exists, and is locked out when attention turns to it. DSM-5 dropped the requirement of a psychological cause, since many people have none that they can name (Espay et al., 2018).
+
+**The old story.** Hysteria was once blamed on a wandering womb, then by Freud on a forbidden wish *converted* into a symptom. Today's model speaks of **prediction**: the brain expects weakness or a seizure so strongly, after an injury, an illness or a fright, that the expectation overrides the signals from the body.
+
+**It isn't faking.** Faking is *deliberate*. This isn't.`},
+ S("path-somatic", "Maintaining cycles"),
+ {h:"What helps, and how much?", kind:"cl", body:`A Cochrane review of 21 trials (2,658 people) with long-lasting unexplained symptoms found that psychological therapies, mostly CBT, reduced symptoms *a little* compared with usual care or waiting: a standardised difference of **0.34**, from evidence of low quality (van Dessel et al., 2014). So: honest hope, no miracles.
+
+**What seems to matter most is the first conversation.** Say
+
+1. 'Your symptoms are real, and I've seen them before.'
+2. 'They have a name.'
+3. 'Here's the sign that shows it, and it shows that the pathway *works*.'
+4. 'It can improve, and this is how.'
+
+Then: physiotherapy that distracts from the affected part, a gradual return to activity, sleep, treatment of depression or anxiety where they're present, one regular doctor.
+
+**Two dangers to hold together.** Doctors sometimes miss a disease and call it stress; keep an open mind and re-examine when something changes. They also go on testing for years and never say what it is. Both do harm.`},
+ {h:"The body speaks our languages", kind:"pr", body:`In many South African communities a sore body is the *proper* way to say that life is too heavy. 'My heart is painful', 'my blood is high', 'something moves inside me'. A nurse who hears only a body orders tests. One who hears only 'stress' insults. Ask both: *'Tell me about the pain. And tell me what's been happening at home.'*
+
+**Work and class.** A domestic worker with an aching back may have a damaged back, a hard floor, no money and a dead brother. All of it is true at once.
+
+**Try it.** Sit still for one minute and attend only to your left foot. Most people begin to feel tingling, warmth or an itch that they hadn't noticed. Nothing in the foot has changed. Imagine attending to your heart like that all day.`},
+ S("path-somatic", "Passion and the body")
+],
+theo:{h:"One thing, not two: pain and the whole person", body:`**'Is it in my body or in my mind?'** For Descartes that question makes sense: body and mind are two things. For Aquinas it's like asking whether a smile is in the mouth or in the friendliness. The soul is the *form* of the body, one substance with it (ST I q.76 a.1). The Church teaches the same: spirit and matter in man are not two natures united, but 'their union forms a single nature' (CCC 365).
+
+**What follows**
+
+- **Every feeling is bodily.** A passion, by definition, involves a bodily change (I-II q.22 a.1). Grief *is* the tightness in the chest, seen from another side.
+- **Sorrow injures.** 'Of all the soul's passions, sorrow is most harmful to the body' (q.37 a.4). He says why: it runs against the very movement of life.
+- **So bodily remedies help the soul**: tears, sleep, baths (q.38). And joy, friendship and prayer are good for the body.
+- **No pain is 'only' anything.**
+
+**Christ healed bodies.** He didn't tell the lame to rise above it. He touched, used spittle and mud, fed people, wept at a grave. After the resurrection he ate fish. A faith whose God has a body can't despise anyone's back pain.
+
+**When healing doesn't come.** Paul asked three times for his 'sting of the flesh' to be taken away. The answer was: 'My grace is sufficient for thee; for power is made perfect in infirmity' (2 Corinthians 12:9). We don't know what the sting was. Perhaps we aren't told so that everyone with a long illness may put her own there. Illness can lead to anguish and self-absorption, even to despair; it can also make a person more mature, and very often it sets off a search for God (CCC 1501). Neither is guaranteed. It is a place where grace is *offered*.
+
+**Anointing of the Sick** isn't only for the dying. It's for anyone who begins to be in danger from sickness or old age, and it can be repeated (CCC 1514–1515). Serious mental illness can be a reason to ask a priest about it.
+
+**Offering it up.** The old phrase can be a way of silencing people. Said by someone *to herself*, freely, while she also goes to the physiotherapist, it can mean something true: *Lord, I don't waste this. Use it for someone.*`,
+ terms:[["Hylomorphism","Aquinas's teaching that a human being is one substance of form (soul) and matter."],["Dualism","The view that mind and body are two separate things."],["Anointing of the Sick","The sacrament that strengthens those who are seriously ill."],["Redemptive suffering","Suffering united freely with Christ's, for others."]],
+ read:"ST I q.76 a.1; ST I-II q.22 a.1; ST I-II q.37 a.4; ST I-II q.38 a.1–5; CCC 362–368, 1500–1515"},
+terms:[["Somatic symptom disorder","Distressing symptoms with excessive thoughts, feelings or behaviour about them."],["Illness anxiety disorder","Fear of serious illness with few or no symptoms."],["Functional neurological disorder","Real symptoms from altered functioning, not structural damage."],["Hoover's sign","A positive sign of functional leg weakness."],["Factitious disorder","Deliberately falsified illness without outward reward."],["Malingering","Pretending illness for gain; not a mental disorder."],["Somatosensory amplification","Attention making bodily sensations stronger."],["Iatrogenic harm","Harm caused by medical care."]],
+sources:A.lessons["path-somatic"].sources + `
+
+Espay, A.J. et al. (2018) Current concepts in diagnosis and treatment of functional neurological disorders. *JAMA Neurology*, 75(9), 1132–1141. doi:10.1001/jamaneurol.2018.1264.
+
+Stone, J. et al. (2010) Who is referred to neurology clinics? *Clinical Neurology and Neurosurgery*, 112(9), 747–751. doi:10.1016/j.clineuro.2010.05.011.
+
+van Dessel, N. et al. (2014) Non-pharmacological interventions for somatoform disorders and medically unexplained physical symptoms in adults. *Cochrane Database of Systematic Reviews*, CD011142. doi:10.1002/14651858.CD011142.pub2.`,
+mem:{keys:[["Software, not hardware","Functional disorders are real problems of running, not wiring"],["Diagnosed by what's there","Positive signs such as Hoover's"],["One nature","Soul and body are not two natures united but one (CCC 365)"]],
+ cards:[["How is functional neurological disorder diagnosed?","By positive signs, such as Hoover's sign, not merely by normal tests."],["How large was the benefit of psychological therapies in the Cochrane review?","Small: a standardised difference of 0.34, with low-quality evidence."],["How do factitious disorder and malingering differ from functional disorders?","They're deliberate: factitious without outward gain, malingering for gain; functional symptoms aren't deliberate."],["Which passion does Aquinas say harms the body most?","Sorrow, because it runs against the vital movement itself (I-II q.37 a.4)."]]}});
+
+L({id:"path-substance", track:"clinical", title:"Substance use and addiction", refs:"Stein et al. (2008) · Volkow et al. (2016) · Heyman (2013) · Kelly et al. (2020) · ST II-II q.150; q.156 a.3; CCC 2290–2291", mins:25,
+outcomes:["Describe substance use disorder and its severity","Explain the cycle of addiction in brain and behaviour","Evaluate the brain disease model and its critics","Describe alcohol and drug problems in South Africa","Explain effective treatment, including mutual help","Use Aquinas on weakness of will and drunkenness to discuss freedom and responsibility"],
+sections:[
+ {h:"When use becomes a disorder", body:`DSM-5-TR speaks of **substance use disorder**, from mild to severe, by the number of signs present over a year. They fall into four groups:
+
+- **loss of control**: more than intended, failed attempts to cut down, much time spent, craving;
+- **social cost**: work, study or home neglected, conflicts, other pleasures given up;
+- **risky use**: in dangerous situations, or despite known harm;
+- **bodily adaptation**: **tolerance** (needing more) and **withdrawal** (illness on stopping).
+
+ICD-11 distinguishes **harmful use** from **dependence**. *Dependence of the body* alone isn't addiction: a cancer patient on morphine has tolerance and withdrawal but no compulsion.
+
+**Gambling disorder** sits in the same chapter, since it behaves in the same way without any chemical. The phone has put a casino in every pocket, and betting has spread fast among young South African men.
+
+**Most who try don't become dependent.** In a large American survey the lifetime chance of passing from first use to dependence was about 68% for nicotine, 23% for alcohol, 21% for cocaine and 9% for cannabis (Lopez-Quintero et al., 2011). The legal ones aren't the mild ones.`},
+ {h:"The circle in the brain", body:`George Koob and Nora Volkow describe three stages, each with its own circuit.
+
+1. **Binge and intoxication** (basal ganglia). Dopamine surges and teaches the brain: *this matters, remember how you got it*. Cues such as a street, a friend or a ringtone take on the pull of the drug itself.
+2. **Withdrawal and low mood** (extended amygdala). The system adapts. Ordinary pleasures pale, and stress circuits wake up. Now one uses not to feel good but *to stop feeling bad*. This is **negative reinforcement**.
+3. **Preoccupation and anticipation** (prefrontal cortex). Craving rises just as planning and restraint weaken.
+
+**Wanting isn't liking.** Kent Berridge showed that these are different systems. In addiction *wanting* grows as *liking* fades. That's the strangest and saddest thing about it: people long for something that they no longer enjoy.
+
+**Learning explains the rest**: classical conditioning (cues), operant conditioning (relief), and habit, which runs without a decision.`},
+ {h:"Disease, choice, or something between?", kind:"ev", body:`**The brain disease model** (Volkow et al., 2016) points to lasting brain changes and high heritability. It has reduced blame and opened clinics.
+
+**Its critics** point to recovery. Gene Heyman (2013) showed from national surveys that most people who were once dependent *stopped*, many without treatment, often when they had jobs, children or other reasons. After the Vietnam war most soldiers who had been addicted to heroin there didn't go back to it at home (Robins et al., 1974). A change of *place* did what no clinic had.
+
+**The defenders reply** (Heilig et al., 2021) that some of these criticisms have merit, but that people in clinics are the most severely ill, and that a disease can remit and be shaped by circumstances. So can diabetes.
+
+A fair summary: addiction is a disorder of **choice**. It doesn't abolish the will, and it bends the scales on which the will weighs. What restores it is a mix of medicine, meaning, company and a reason to get up.
+
+**Why some?** Genes account for perhaps half. Add early use, trauma, ADHD, depression, friends who use, and a neighbourhood with a tavern on each corner and no library.`},
+ {h:"Alcohol and drugs in South Africa", body:`Substance use disorders affected **13.4%** of South African adults at some time, *high by world standards*, beginning at a median age of 21 (Stein et al., 2008).
+
+**Alcohol** does the most harm. It was linked with about 62,300 adult deaths in 2015, and 60% of them were among the poorest, who were *less* likely to drink at all but drank more heavily when they did (Probst et al., 2018). The pattern has a history. Farmworkers in the Cape were for generations paid partly in wine, the **dop system**. Townships were given beer halls where they might have had schools.
+
+**Others**: cannabis; methamphetamine (*tik*), especially in the Cape; and low-grade heroin mixtures (*nyaope*, *whoonga*), with withdrawal that is painful and drives crime. Heroin and similar drugs carry a high risk of fatal overdose, especially after a break, when tolerance has fallen.
+
+**Warning.** *Suddenly stopping heavy daily drinking, or sedatives, can cause fits and can kill.* It needs medical care.
+
+**Help**: SADAG Substance Abuse Helpline 0800 12 13 14 (24 hours); Alcoholics Anonymous South Africa; SANCA; for students, Student Counselling.`},
+ {h:"What works", kind:"cl", body:`- **Motivational interviewing.** Asking, not arguing: 'What do you like about it? What don't you like?' People believe what they hear *themselves* say.
+- **Brief advice** in a clinic, for risky drinking.
+- **CBT** and **relapse prevention**: learn the triggers, plan for them. A **lapse** isn't a relapse. 'I've failed, so I may as well' (the *abstinence violation effect*) does more damage than the drink.
+- **Contingency management**: small, certain rewards for clean tests. Among the best supported for stimulants, and too seldom used.
+- **Medicines**: naltrexone or acamprosate for alcohol; methadone or buprenorphine for opioids, which save lives and are hard to get in the public sector.
+- **Alcoholics Anonymous.** For years scientists smiled at it. Then a Cochrane review of 27 studies (10,565 people) found that well-delivered AA and twelve-step programmes led to *more* continuous abstinence at a year than treatments such as CBT (risk ratio **1.21**), and did about as well on other outcomes (Kelly et al., 2020). It works largely by changing who one's friends are. It's also free.
+- **Harm reduction**: keep people alive (clean needles, safer use) while they aren't yet ready to stop. The dead don't recover.
+
+**For families.** You didn't cause it, you can't control it, you can't cure it. You can stop *cushioning* it, look after yourself and keep the door open.`},
+ {h:"The Thomistic lens", kind:"th", body:`Aquinas's **incontinent** man fits many addicts better than any modern label. He knows what's right, wills it in calm hours, is overcome, and 'repents at once, as soon as the passion has passed' (ST II-II q.156 a.3). He isn't a bad man who likes what he does. He is a divided one. Aquinas adds that knowledge alone won't cure him: he needs grace within, and from outside *admonishment and correction*, so that he can begin to resist and desire can weaken (ad 2). A sponsor, a meeting, a Higher Power. It's hard not to smile.`}
+],
+theo:{h:"Bound and free: drink, guilt and the Twelve Steps", body:`**Wine is good.** Christ's first sign was to make a great deal of it. No food or drink is evil in itself; evil comes from use without measure (ST II-II q.149 a.3). The virtue is **sobriety**, from a word for *measure* (q.149 a.1). It protects what's most precious in us, the use of reason.
+
+**When is drunkenness a sin?** Aquinas gives three cases (q.150 a.2). Someone who doesn't know how strong the drink is: *no sin*. Someone who knows that it's a lot, but not that it will make him drunk: a *lesser* fault. Someone who knows well, and 'would rather be drunk than abstain from drink': this is grave, because he knowingly throws away his reason. The Catechism adds those who endanger others on the road (CCC 2290), and drug use outside treatment (CCC 2291).
+
+**What about what one does while drunk?** If the drinking wasn't blameworthy, neither is what followed. If it was, the later sin is *lessened but not removed*, since he put himself there (q.150 a.4). Many legal systems reason in the same way.
+
+**And in addiction?** Habit and passion have cut into freedom. The Catechism names habit among the things that lessen responsibility (CCC 1735). So the *tenth* drink of a dependent man may be hardly free at all. Where is he free? Usually *earlier* and *smaller*: in ringing a friend at four o'clock, in the route he takes home, in going to the meeting. Moral effort belongs where freedom still is. It's a great relief to be told where to push.
+
+**Grace and the Twelve Steps.** Step one: *we are powerless*. Steps two and three: a Power greater than ourselves can restore us; we hand ourselves over. Then examination of conscience, confession to another person, amends, prayer, service. A Catholic will recognise nearly every one. AA grew out of a Christian movement and was much helped by a Jesuit, Fr Edward Dowling. Aquinas would have agreed with the first step: without grace, wounded nature can avoid this or that sin but can't stay long without falling (I-II q.109 a.8). To admit it isn't defeat. It is where help gets in.
+
+**Relapse.** Peter asked whether seven times was enough. 'I say not to thee, till seven times; but till seventy times seven times' (Matthew 18:22). Confession has no quota.
+
+**Venerable Matt Talbot** (1856–1925), a Dublin labourer and an alcoholic from his early teens, one day waited outside a pub with no money, and not one friend offered him a drink. He went home, took the pledge and kept it for forty-one years, with daily Mass and hidden generosity. He is a patron of everyone who begins with nothing.`,
+ terms:[["Sobriety","The virtue of measure in what affects the use of reason."],["Incontinence","Being overcome by passion against one's better judgement."],["Indirectly voluntary","An effect one didn't aim at but is answerable for, having caused it knowingly."],["The pledge","A promise to abstain from alcohol, taken for love of God and neighbour."]],
+ read:"ST II-II q.149 a.1–3; ST II-II q.150 a.1–4; ST II-II q.156 a.3; CCC 1735, 1809, 2290–2291"},
+terms:[["Substance use disorder","Continued use despite harm, with loss of control; mild to severe."],["Tolerance","Needing more for the same effect."],["Withdrawal","Illness when a substance is stopped."],["Craving","Strong urge set off by cues or states."],["Incentive salience","Cues acquiring a 'must have' pull; wanting without liking."],["Dop system","Part-payment of farmworkers in wine."],["Motivational interviewing","Drawing out a person's own reasons to change."],["Abstinence violation effect","Giving up entirely after a single lapse."],["Contingency management","Rewards for verified abstinence."],["Harm reduction","Lowering the damage of continued use."]],
+sources:`Heilig, M. et al. (2021) Addiction as a brain disease revised. *Neuropsychopharmacology*, 46(10), 1715–1723. doi:10.1038/s41386-020-00950-y.
+
+Heyman, G.M. (2013) Quitting drugs: quantitative and qualitative features. *Annual Review of Clinical Psychology*, 9, 29–59. doi:10.1146/annurev-clinpsy-032511-143041.
+
+Kelly, J.F., Humphreys, K. & Ferri, M. (2020) Alcoholics Anonymous and other 12-step programs for alcohol use disorder. *Cochrane Database of Systematic Reviews*, CD012880. doi:10.1002/14651858.CD012880.pub2.
+
+Lopez-Quintero, C. et al. (2011) Probability and predictors of transition from first use to dependence. *Drug and Alcohol Dependence*, 115(1–2), 120–130. doi:10.1016/j.drugalcdep.2010.11.004.
+
+Probst, C. et al. (2018) The socioeconomic profile of alcohol-attributable mortality in South Africa. *BMC Medicine*, 16, 97. doi:10.1186/s12916-018-1080-0.
+
+Robins, L.N., Davis, D.H. & Goodwin, D.W. (1974) Drug use by U.S. Army enlisted men in Vietnam: a follow-up on their return home. *American Journal of Epidemiology*, 99(4), 235–249.
+
+Stein, D.J. et al. (2008) *British Journal of Psychiatry*, 192(2), 112–117. doi:10.1192/bjp.bp.106.029280.
+
+Volkow, N.D., Koob, G.F. & McLellan, A.T. (2016) Neurobiologic advances from the brain disease model of addiction. *New England Journal of Medicine*, 374(4), 363–371. doi:10.1056/NEJMra1511480.`,
+mem:{keys:[["Three stages","Binge, withdrawal, preoccupation; wanting grows as liking fades"],["AA","More continuous abstinence at a year than CBT-type treatment (RR 1.21)"],["Where freedom is","Earlier and smaller: the route home, the phone call"]],
+ cards:[["What are the four groups of signs of substance use disorder?","Loss of control, social cost, risky use, bodily adaptation."],["What do Heyman's data and the Vietnam study suggest?","Most people who were once dependent stop, and circumstances matter greatly."],["Why is suddenly stopping heavy drinking dangerous?","Withdrawal from alcohol (and sedatives) can cause fits and death; it needs medical care."],["How does Aquinas judge what someone does while drunk?","If the drinking was blameless, so is what follows; if not, the later fault is lessened but not removed (II-II q.150 a.4)."]]}});
+
+L({id:"path-dissociative", track:"clinical", title:"Dissociation, memory and the self", refs:"Dalenberg et al. (2012) · Loftus (1993) · ST I q.29 a.1; I q.78 a.4", mins:20,
+outcomes:["Describe the dissociative disorders","Compare the trauma and sociocognitive models","Explain how memory can be lost and how it can be made","Interview without leading a witness","Explain what a person is, and why identity is more than memory"],
+sections:[
+ {h:"Coming apart", body:`You drive home and can't remember the last five kilometres. That is everyday **absorption**. **Dissociation** in the clinical sense goes further: things that normally belong together, such as awareness, memory, feeling, body and sense of self, come apart.
+
+- **Depersonalisation**: 'I watched myself from outside.' **Derealisation**: 'The world was behind glass.' Brief episodes are common with exhaustion, panic or cannabis. When they persist, and the person *knows* that they aren't real, it is **depersonalisation/derealisation disorder**.
+- **Dissociative amnesia**: forgetting important personal events, usually traumatic ones, beyond ordinary forgetting. Rarely with **fugue**, travelling away with no memory of who one is.
+- **Dissociative identity disorder** (once 'multiple personality'): two or more distinct identity states, with gaps in memory. In some cultures it appears as **possession**; it counts as a disorder only when it is unwanted, distressing and *not* an accepted part of the culture or religion.
+
+Many people with PTSD have dissociative symptoms too.`},
+ {h:"Two explanations", kind:"ev", body:`**The trauma model.** A child who can't escape physically escapes *mentally*. Repeated often, it becomes the mind's way of dealing with pain, and the self doesn't knit together.
+
+**The sociocognitive** (or fantasy) **model.** Suggestible people, encouraged by certain therapists, films and forums, come to *understand* their confusion as several persons, and behave accordingly. The number of cases rose after famous books and films, which needs explaining.
+
+**The evidence.** A large review tested the two against each other. Trauma and dissociation were moderately and consistently linked, also where the trauma was *objectively documented*; dissociation wasn't reliably linked with suggestibility (Dalenberg et al., 2012). Critics reply that much of the evidence rests on memory, and that suggestion plainly shapes how the disorder *looks*.
+
+A careful student can hold this much: severe dissociation is real, usually linked to trauma, and *its form* is shaped by culture and by the questions people are asked. 'Real' and 'shaped' aren't opposites.`},
+ {h:"The memory wars", body:`In the 1980s and 90s many adults, some in therapy, reported newly recovered memories of childhood abuse. Families broke up. Some abusers were rightly exposed, and some innocent people went to prison.
+
+**Elizabeth Loftus** (1993) asked how authentic such memories are. Her experiments showed that memory isn't a recording. It is *rebuilt* at each telling, and a trusted person's suggestions can be built in. In one well-known study about a quarter of adults came to 'remember' being lost in a shopping mall as a child, though it had been invented.
+
+**What we can say**
+
+- Most abused children *remember*, often too well.
+- Some don't think of it for years, and then a reminder brings it back. Such memories can be *true*.
+- *False* memories can be created, especially by hypnosis, guided imagery and repeated leading questions.
+- **Vividness and confidence don't prove accuracy.** Without outside evidence no one, including the therapist, can tell them apart by listening.
+
+**South African courts** treat such evidence with caution, while the law protects children's right to be heard. Child abuse is common here and false denial is much commoner than false accusation. *Take every report seriously* and *don't put words into anyone's mouth*. Those are the same rule.`},
+ {h:"Asking without leading", kind:"cl", body:`- **Open first**: 'Tell me everything you remember about that day.'
+- **Then widen**: 'And then?' 'Tell me more about the part with the car.'
+- **Not**: 'Did he touch you?' to someone who has said nothing of the kind.
+- **Accept 'I don't know'** as a good answer.
+- **Don't interpret symptoms as proof.** Nightmares and low mood have many causes.
+- **Write down the exact words**, yours included.
+- If a child discloses abuse, **stop investigating**. Say 'You were right to tell me', and *report* (Children's Act 38 of 2005, s 110). The rest belongs to trained people.
+
+**In a session when someone dissociates**: speak calmly, use their name, invite them to open their eyes, feel their feet, name five things in the room. Don't touch without asking. Go slower next time.`},
+ {h:"Grounding, for anyone", kind:"pr", body:`If the world goes far away or unreal, it's frightening but not dangerous, and it doesn't mean that you're going mad.
+
+- Name **five** things you see, **four** you can feel, **three** you hear, **two** you smell, **one** you taste.
+- Press your feet into the floor. Say the date, and where you are.
+- Hold something with texture: a key, a rosary.
+- Then *rest*. It is often a sign of exhaustion or anxiety.
+
+If it keeps happening, tell a doctor or psychologist. Fits, head injury, migraine and drugs can cause it too, and should be checked.`},
+ {h:"The Thomistic lens", kind:"th", body:`For Aquinas, sense memory keeps not only images but their *significance*, that something 'is harmful or otherwise', together with 'the very formality of the past' (ST I q.78 a.4). In people it also works by *reminiscence*: we search for the past, reasoning from one clue to the next. A memory that is searched for with reasoning can be reasoned into error. That's Loftus's finding, seen from the other side.`}
+],
+theo:{h:"One person, however broken the story", body:`If someone has several 'selves', is she several *persons*? If I forget everything, am I still I?
+
+**Locke's answer** has shaped the modern world: a person is a *consciousness* that remembers itself. Same memory, same person. It follows that a deep amnesia makes someone new, and that a baby, or a woman with dementia, isn't quite a person. Some philosophers today draw precisely that conclusion.
+
+**Aquinas's answer** uses Boethius's definition: a person is 'an individual substance of a rational nature' (ST I q.29 a.1). Personhood isn't something that I *do*, or feel, or remember. It's what I *am*. Memory and awareness are *acts* of the person, and they presuppose someone who has them. *There must be someone there to forget.*
+
+**So**
+
+- However divided her experience, a woman with dissociative identity disorder is **one person**, whose one mind copes with the unbearable by partition. Good therapy treats the 'parts' with respect *and* works towards wholeness, not towards ever more parts.
+- She has one soul, one baptism, one name by which God knows her.
+- Responsibility is a real question here. It needs patience: what was in her power, in that state?
+
+**Possession and dissociation.** They can look alike, and the Church requires illness to be excluded first (CCC 1673). A distressed person who's told 'It's a demon' may come to act accordingly; suggestion works here as well. Prayer *with* someone, gentle, short and without drama, harms no one. A spectacle does.
+
+**Your story is kept.** 'Can a woman forget her infant, so as not to have pity on the son of her womb? and if she should forget, yet will not I forget thee' (Isaias 49:15). We're held in existence not by *our* memory but by *God's* knowledge. Those who've lost parts of their life, through trauma, illness or age, have lost nothing that he can't give back. Christian hope is, among other things, the hope of being told one's whole story, truthfully, by someone who loves us.`,
+ terms:[["Person","An individual substance of a rational nature (Boethius; ST I q.29 a.1)."],["Substance","That which exists in itself, and has its qualities and acts."],["Reminiscence","Searching for a memory by a kind of reasoning."],["Personal identity","What makes someone the same person over time."]],
+ read:"ST I q.29 a.1; ST I q.78 a.4; ST I q.79 a.6; CCC 357, 1673, 1700"},
+terms:[["Dissociation","Loss of the normal joining of awareness, memory, identity, feeling and body."],["Depersonalisation","Feeling detached from oneself."],["Derealisation","Feeling that the world is unreal."],["Dissociative amnesia","Inability to recall important personal, usually traumatic, information."],["Dissociative identity disorder","Two or more distinct identity states with memory gaps."],["Sociocognitive model","The view that suggestion and role-taking produce the disorder."],["False memory","A sincere memory of something that didn't happen."],["Leading question","A question that suggests its answer."],["Grounding","Using the senses to return to the present."]],
+sources:`Dalenberg, C.J. et al. (2012) Evaluation of the evidence for the trauma and fantasy models of dissociation. *Psychological Bulletin*, 138(3), 550–588. doi:10.1037/a0027447.
+
+Loftus, E.F. (1993) The reality of repressed memories. *American Psychologist*, 48(5), 518–537. doi:10.1037/0003-066X.48.5.518.
+
+Loftus, E.F. & Pickrell, J.E. (1995) The formation of false memories. *Psychiatric Annals*, 25(12), 720–725.
+
+American Psychiatric Association (2022) *DSM-5-TR*. Children's Act 38 of 2005 (South Africa), s 110.`,
+mem:{keys:[["Real and shaped","Dissociation is linked to trauma; its form is shaped by culture and questions"],["Memory","Rebuilt at each telling; vividness doesn't prove accuracy"],["Person","What I am, not what I remember (I q.29 a.1)"]],
+ cards:[["How do depersonalisation and derealisation differ?","In the first the self feels unreal or distant; in the second the world does."],["What did Dalenberg et al. (2012) conclude?","The link between trauma and dissociation is moderate and consistent, and not explained by suggestibility."],["What should you do if a child discloses abuse?","Listen, don't question further, say they were right to tell, record the exact words and report."],["Why does losing one's memory not make one a different person, for Aquinas?","A person is an individual substance of a rational nature; memory is an act of that person, not what makes one."]]}});
+
+L({id:"path-neurocog", track:"clinical", title:"Delirium, dementia and brain injury", refs:"Livingston et al. (2024) · de Jager et al. (2017) · Hshieh et al. (2015) · ST I q.77 a.8; I q.89 a.6; II-II q.101", mins:23,
+outcomes:["Distinguish delirium, dementia and depression in older people","Describe the main causes of dementia","Explain what lowers the risk of dementia","Summarise what is known in South Africa","Care for a person with dementia and their family","Explain the Church's teaching on dignity when the mind fails"],
+sections:[
+ {h:"Three Ds", body:`An old man is confused. Which is it?
+
+- **Delirium**: sudden, over hours or days. Attention comes and goes; worse at night; perhaps seeing things. It is a *medical emergency*: infection, dehydration, a new medicine, pain, withdrawal from alcohol. It's often reversible, and often missed, especially the quiet kind, where he only seems sleepy.
+- **Dementia** (major neurocognitive disorder): slow, over months and years. A decline in memory, language, planning or recognition that takes away independence. He is awake and attentive, at least early on.
+- **Depression**: weeks. 'I can't remember' and 'I don't know', with little effort to try; low mood; a clear beginning. Treatable.
+
+**They overlap.** Dementia is the greatest risk factor for delirium. So the rule: *any sudden change is delirium until proven otherwise.*
+
+**Preventing delirium** needs no drugs: glasses and hearing aids on, a clock and a calendar, water, walking, sleep, familiar faces. Such programmes **halved** its odds (OR 0.47) and reduced falls (Hshieh et al., 2015). Every grandchild visiting a hospital can do half of it.`},
+ {h:"Kinds of dementia", body:`Dementia is the *syndrome*. These are the common causes, and mixtures are the rule in old age.
+
+- **Alzheimer's disease**, the commonest. New memories fail first ('Did you eat?' 'No', an hour after lunch), then words, then recognition. The brain shows **amyloid plaques** between nerve cells and **tau tangles** within them, beginning perhaps twenty years before symptoms.
+- **Vascular dementia**: from strokes and damaged small vessels, often in steps.
+- **Lewy body dementia**: fluctuating alertness, vivid visual hallucinations, stiffness. Ordinary antipsychotics can be dangerous.
+- **Frontotemporal dementia**: earlier, often in the fifties. *Personality* changes first: tactlessness, apathy, loss of empathy. Families think of a midlife crisis.
+- **HIV-associated neurocognitive disorder**: mostly mild since antiretroviral treatment, and important in South Africa.
+- **Traumatic brain injury**: from road accidents, violence and sport. Two people with the same scan may recover very differently.
+
+**Mild neurocognitive disorder**: measurable decline, life still managed. Many never progress.
+
+**Ordinary ageing** makes names slower to come. Forgetting where you put the keys is normal. Forgetting what keys are *for* isn't.`},
+ {h:"Can it be prevented?", kind:"ev", body:`Partly. The *Lancet* Commission (Livingston et al., 2024) estimates that about **45%** of dementia worldwide is linked to **14 risk factors** that could in principle be changed. By stage of life:
+
+- **Early**: too little education.
+- **Midlife**: hearing loss, high LDL cholesterol, depression, head injury, physical inactivity, diabetes, smoking, high blood pressure, obesity, too much alcohol.
+- **Later**: loneliness, polluted air, untreated loss of sight.
+
+**Read it critically.** This is a figure for *populations*, and it assumes that the links are causal. It doesn't mean that anyone with dementia brought it upon himself. Many who did everything right have it.
+
+**Cognitive reserve.** People with more education, and more demanding work and friendships, can carry more damage before it shows. You're building yours tonight.
+
+**South Africa.** In rural, isiXhosa-speaking communities, roughly **one in ten** of those over 65 screened positive for dementia, *higher than expected* (de Jager et al., 2017). Most had had less than seven years of schooling, which also makes tests less fair. There's little diagnosis and less support. Families carry it, mostly women, and memory loss is sometimes taken for witchcraft, with terrible results for old women.`},
+ {h:"Caring for the person", kind:"cl", body:`**Tom Kitwood** changed the field with one phrase: see the *PERSON* with dementia, not the person with *DEMENTIA*. Much 'difficult behaviour' is an unmet need. Shouting may be pain. Wandering may be looking for someone. Hitting may be the fear of a woman being undressed by a stranger.
+
+- **Don't quiz.** 'Do you know who I am?' is an exam that she'll fail. Say 'Hello, Ouma, it's Thabo.'
+- **Don't correct what doesn't matter.** She asks for her husband, dead ten years. Don't kill him again every day. 'You're missing him. Tell me about him.'
+- **One thing at a time.** Short sentences. Wait.
+- **Use what lasts**: music, prayers, touch, hands that remember how to knead.
+- **Avoid sedating drugs** where you can.
+
+**The carer** is the second patient. Depression is common; so are guilt and anger. Respite isn't a luxury. The question to ask isn't 'How is your mother?' but *'Who's looking after you?'*
+
+**The law.** Speak early about wishes and money. In South Africa an ordinary power of attorney *lapses* when the person loses capacity, which surprises many families; a court may then have to appoint a curator, or the Master an administrator under the Mental Health Care Act. Get legal advice in good time.`},
+ {h:"A visit", kind:"pr", body:`Take one hour this month for someone old. Bring a photograph from their youth, a song from when they were eighteen, or a prayer that they learned as a child. Sit on the side of the good ear. Don't hurry. Note what wakes up.
+
+**And your own brain?** Of the fourteen, which three could you do something about now? For most students they're sleep's friends: movement, company, not smoking, protecting hearing (turn the earphones down) and a helmet.`},
+ {h:"The Thomistic lens", kind:"th", body:`Aquinas distinguishes powers that belong to the *soul alone* (intellect and will) from those that belong to soul and body *together* (sense, imagination, sense memory). When the body fails, the second kind can't act, though they remain in the soul 'virtually', 'as in their principle or root' (ST I q.77 a.8). It is a striking thing to say about dementia: the powers aren't destroyed but *disarmed*. The root is alive. And he holds that what was understood here remains in the soul after death (I q.89 a.6).`}
+],
+theo:{h:"When the mind goes: who is left?", body:`Some modern thinkers say that a person consists of self-awareness, planning and preferences, so that a woman with late dementia is a former person. The view is rarely said aloud at the bedside. It is often *acted* on.
+
+**The Christian answer.** Her dignity never rested on her abilities. It rests on *what she is*: a creature with a rational soul, made in God's image, loved into being and called to live with him for ever (CCC 1700, 1703). The abilities come and go. A sleeping mathematician isn't a non-mathematician. 'Those whose lives are diminished or weakened deserve special respect' (CCC 2276). The word is *special*, not *the same*.
+
+**Honour thy father and thy mother.** Aquinas sets out **piety** (*pietas*), the virtue by which we give our parents reverence and service, because they, after God, are the source of our being (ST II-II q.101 a.1). He asks whether we must *support* them, and answers that when a parent is ill we are to visit and help, and when poor to provide (a.2). Sirach is nearly clinical: 'Son, support the old age of thy father, and grieve him not in his life; and if his understanding fail, have patience with him' (Ecclesiasticus 3:14–15). The Bible knew dementia.
+
+**Duty and limits.** Honouring isn't the same as doing it all yourself until you break. To choose a good home, and to visit, can be full obedience to the commandment. Guilt isn't always a sign that you've done wrong. It is often a sign of love with nothing left to do.
+
+**Faith when faith is forgotten.** She may no longer know what Easter is. Then the Church believes *for* her, as she once did for the infant. Many who can't follow a sentence can still say the Our Father, since prayers learned early and said daily lie deep. Pray slowly, with her hands in yours. Give the Anointing. Bring Communion as long as she can receive it.
+
+**At the end of life.** The Church doesn't ask for everything possible. One may refuse treatment that is burdensome or out of proportion to its result; that isn't killing, but accepting that one can't prevent death (CCC 2278). It *never* permits deliberately ending a life (CCC 2277). Between those two lies a wide and gentle country called **palliative care** (CCC 2279).
+
+**Hope.** 'It is sown in weakness, it shall rise in power' (1 Corinthians 15:43). Dementia looks like a long goodbye. For a Christian it's also a long *au revoir*. What was understood remains, what was loved remains, and the body itself will be given back, with every name in it.`,
+ terms:[["Piety (pietas)","The virtue of reverence and service to parents and country."],["Dignity","The worth of a person, which rests on what they are and not on what they can do."],["Disproportionate treatment","Treatment whose burden outweighs its benefit; it may be refused (CCC 2278)."],["Palliative care","Care that relieves suffering without aiming to shorten life."],["Viaticum","Communion given to the dying, 'food for the journey'."]],
+ read:"ST I q.77 a.8; ST I q.89 a.6; ST II-II q.101 a.1–2; CCC 1700–1703, 2214–2218, 2276–2279"},
+terms:[["Delirium","Sudden, fluctuating disturbance of attention with a medical cause."],["Dementia","Acquired decline in thinking that takes away independence."],["Alzheimer's disease","The commonest cause; amyloid plaques and tau tangles, early memory loss."],["Vascular dementia","Dementia from strokes or damaged small vessels."],["Lewy body dementia","Fluctuation, visual hallucinations and stiffness."],["Frontotemporal dementia","Early change of personality or language."],["Cognitive reserve","The capacity to bear brain damage before it shows."],["Person-centred care","Kitwood's approach: the person before the disease."],["Mild neurocognitive disorder","Measurable decline with independence kept."]],
+sources:`de Jager, C.A. et al. (2017) Dementia prevalence in a rural region of South Africa: a cross-sectional community study. *Journal of Alzheimer's Disease*, 60(3), 1087–1096. doi:10.3233/JAD-170325.
+
+Hshieh, T.T. et al. (2015) Effectiveness of multicomponent nonpharmacological delirium interventions: a meta-analysis. *JAMA Internal Medicine*, 175(4), 512–520. doi:10.1001/jamainternmed.2014.7779.
+
+Inouye, S.K., Westendorp, R.G.J. & Saczynski, J.S. (2014) Delirium in elderly people. *Lancet*, 383(9920), 911–922. doi:10.1016/S0140-6736(13)60688-1.
+
+Kitwood, T. (1997) *Dementia Reconsidered: The Person Comes First*. Buckingham: Open University Press.
+
+Livingston, G. et al. (2024) Dementia prevention, intervention, and care: 2024 report of the Lancet standing Commission. *Lancet*, 404(10452), 572–628. doi:10.1016/S0140-6736(24)01296-0.
+
+American Psychiatric Association (2022) *DSM-5-TR*.`,
+mem:{keys:[["Three Ds","Delirium in hours, depression in weeks, dementia in years"],["45%","Share of dementia linked to 14 changeable risk factors (2024)"],["The root remains","The powers are in the soul 'as in their principle or root' (I q.77 a.8)"]],
+ cards:[["What is the safest assumption about a sudden change in an old person's mind?","Delirium, a medical emergency, until proven otherwise."],["Which dementia often starts with a change of personality in the fifties?","Frontotemporal dementia."],["What is cognitive reserve?","The capacity, built by education and an active life, to carry brain damage before it shows."],["May a Catholic refuse burdensome treatment at the end of life?","Yes, when it's out of proportion to its result (CCC 2278); deliberately ending life is never permitted (2277)."]]}});
+});
+
+A.pack("academy", A => {
 /* Original diagrams for the lessons. Theme-aware SVG (classes in polish.css), 360 units wide so text stays readable on a phone.
    Each figure is attached to a lesson section by heading. */
 const T = (x, y, s, c = "", a = "middle") => `<text x="${x}" y="${y}" class="${c}" text-anchor="${a}">${s}</text>`;
@@ -6495,6 +7584,28 @@ put("sally", "asd-what", "How minds may differ", 190, [["1", "Sally puts her mar
 put("rti", "dev-idld", "A disorder in the child, or in the school?", 188, B(90, 4, 180, 38, "She can’t read yet", "f-b") + AR(180, 43, 180, 58) + B(60, 60, 240, 40, "Teach phonics well for ten weeks", "f-t") + AR(120, 101, 90, 122) + AR(240, 101, 270, 122) + B(6, 124, 164, 56, "She moves|It was the teaching|Keep going", "f-a") + B(190, 124, 164, 56, "She hardly moves|Look for a disorder|Specialist help", "f-a"),
   "Response to intervention: let good teaching be part of the test.", "Flow: child cannot read; teach phonics well; if she moves it was the teaching; if not, look for a learning disorder.");
 
+/* ---- PSY 301 ---- */
+put("sash", "path-models", "How common are they here?", 178, [["Any disorder", 30.3, "f-t"], ["Anxiety", 15.8, "f-a"], ["Substance use", 13.4, "f-a"], ["Mood", 9.8, "f-a"]].map((r, i) => { const y = 8 + i * 42; return T(106, y + 20, r[0], "f-m", "end") + `<rect x="114" y="${y}" width="${(r[1] * 6).toFixed(1)}" height="30" rx="6" class="${r[2]}"/>` + T(122 + r[1] * 6, y + 20, r[1] + "%", "", "start"); }).join(""),
+  "Lifetime prevalence among South African adults (Stein et al., 2008). People can have more than one, so the bars don’t add up.", "Bars: any disorder 30.3 percent, anxiety 15.8, substance use 13.4, mood 9.8.");
+put("fear4", "anx-what", "What keeps it going", 236, B(110, 4, 140, 42, "A sensation|or a doubt", "f-b") + AR(250, 32, 290, 66) + B(220, 70, 136, 42, "“It’s dangerous”", "f-a") + AR(288, 114, 252, 146) + B(110, 142, 140, 42, "Fear", "f-t") + AR(108, 160, 70, 116) + B(4, 70, 136, 42, "Avoid, check,|stay safe", "f-a") + AR(72, 68, 110, 34) + TL(180, 92, "never|tested", "f-m") + T(180, 212, "Break it anywhere; most easily on the left.", "f-m"),
+  "The circle that all the anxiety disorders share. Safety behaviour keeps the belief from ever being tested.", "Circle: sensation or doubt, danger belief, fear, avoidance and checking, back to doubt.");
+put("ocd", "path-ocd", "Why intrusive thoughts stick", 268, B(90, 4, 180, 40, "Unwanted thought|(nearly everyone has them)", "f-b") + AR(180, 45, 180, 60) + B(90, 62, 180, 40, "“It means something|about me”", "f-a") + AR(180, 103, 180, 118) + B(90, 120, 180, 34, "Distress", "f-t") + AR(180, 155, 180, 170) + B(90, 172, 180, 34, "Ritual or reassurance", "f-a") + AR(180, 207, 180, 222) + B(90, 224, 180, 34, "Relief, for a moment", "f-b") + P("M270 241Q340 241 340 132Q340 24 272 24", "f-ds", 1) + TL(312, 132, "and|back", "f-m"),
+  "Salkovskis’s model. The thought isn’t the problem; its meaning is. ERP cuts the link between distress and ritual.", "Chain: unwanted thought, meaning, distress, ritual, brief relief, and back to the thought.");
+put("dualrep", "ptsd-what", "How trauma stays present", 196, B(100, 4, 160, 36, "Extreme fear", "f-t") + AR(140, 41, 90, 64) + AR(220, 41, 270, 64) + B(4, 66, 170, 58, "Senses, stored strongly|sights, smells, sounds", "f-a") + B(186, 66, 170, 58, "Context, stored weakly|where, when, “it ended”", "f-b") + AR(90, 125, 140, 148) + P("M270 125L220 148", "f-ds", 1) + B(70, 150, 220, 40, "A reminder: it feels like now", "f-t"),
+  "Brewin’s dual representation theory. Therapy joins the two halves, so that the past becomes past.", "Extreme fear leads to strong sensory memory and weak context memory; a reminder then feels like the present.");
+put("rope", "dep-what", "Causes", 206, [["Genes", 4, 4], ["Loss, humiliation", 124, 4], ["Loneliness", 244, 4], ["Self-critical|thoughts", 4, 62], ["Rumination", 244, 62], ["Broken sleep,|stress hormones", 4, 120], ["Withdrawal", 244, 120]].map(r => B(r[1], r[2], 112, 44, r[0], "f-b")).join("") + B(124, 76, 112, 74, "Depression", "f-t") + [[180, 49, 180, 74], [92, 49, 128, 80], [268, 49, 232, 80], [117, 88, 123, 96], [243, 88, 237, 96], [117, 138, 124, 130], [243, 138, 236, 130]].map(a => AR(...a)).join("") + T(180, 192, "Many strands, one rope. Each can be loosened.", "f-m"),
+  "No single cause. The strands also pull on each other, which is why help can begin at any of them.", "Seven boxes around depression: genes, loss and humiliation, loneliness, self-critical thoughts, rumination, broken sleep and stress hormones, withdrawal.");
+put("joiner", "path-suicide", "The interpersonal theory", 214, `<circle cx="132" cy="84" r="78" class="f-a" opacity=".85"/><circle cx="228" cy="84" r="78" class="f-t" opacity=".6"/>` + TL(100, 84, "“I don’t|belong”", "") + TL(262, 84, "“I’m a|burden”", "") + TL(180, 84, "pain", "f-m") + T(180, 188, "Both are feelings that a kind person can answer.", "f-m") + T(180, 206, "Neither is a fact.", "f-m"),
+  "Joiner’s two painful beliefs. Connection answers the first; being needed and loved answers the second.", "Two overlapping circles: I don’t belong, and I’m a burden; where they meet there is most pain.");
+put("moods", "bp-what", "Types", 210, [["Bipolar I", 40, "M88 40C104 40 108 8 122 8S140 40 152 40S176 66 196 66S224 40 240 40S262 10 276 10S296 40 350 40"], ["Bipolar II", 108, "M88 108C104 108 108 94 122 94S140 108 152 108S172 136 202 136S236 108 250 108S270 134 296 134S322 108 350 108"], ["Cyclothymic", 176, "M88 176C96 176 100 166 110 166S122 186 134 186S148 166 160 166S174 186 186 186S200 166 212 166S226 186 238 186S252 166 264 166S278 186 290 186S304 166 316 166S332 176 350 176"]].map(r => T(80, r[1] + 4.5, r[0], "f-m", "end") + P(`M88 ${r[1]}H350`, "f-ds") + P(r[2], "f-ac")).join(""),
+  "Mood over time, much simplified. The dashed line is ordinary mood. Full mania makes it bipolar I.", "Three curves: bipolar I with high peaks and lows, bipolar II with small peaks and deep lows, cyclothymic with small constant waves.");
+put("paths", "path-schizophrenia", "Causes: from genes to dopamine", 250, ["Many small|gene effects", "Early brain|development", "Adversity,|exclusion", "Heavy|cannabis"].map((t, i) => B(4 + i * 90, 4, 82, 46, t, "f-b") + AR(45 + i * 90, 51, 150 + i * 20, 80)).join("") + B(90, 82, 180, 38, "Too much dopamine|in the striatum", "f-a") + AR(180, 121, 180, 136) + B(70, 138, 220, 38, "Trivial things feel important", "f-a") + AR(180, 177, 180, 192) + B(70, 194, 220, 46, "The mind explains it:|a delusion", "f-t"),
+  "The ‘final common pathway’ of Howes and Kapur (2009). Medicine acts in the middle, therapy lower down.", "Genes, early development, adversity and cannabis lead to excess dopamine, then to aberrant salience, then to delusion.");
+put("addict", "path-substance", "The circle in the brain", 246, B(90, 4, 180, 48, "Binge, intoxication|“remember this”", "f-a") + AR(262, 54, 292, 108) + B(188, 112, 168, 48, "Withdrawal, low mood|“make it stop”", "f-t") + AR(186, 136, 174, 136) + B(4, 112, 168, 48, "Craving, planning|“just once”", "f-a") + AR(68, 110, 98, 54) + P("M40 196H320") + P("M40 196v-4M320 196v-4") + T(40, 216, "liking fades", "f-m", "start") + T(320, 216, "wanting grows", "f-m", "end") + AR(140, 211, 210, 211) + T(180, 240, "with each turn", "f-m"),
+  "Koob and Volkow’s three stages. In the end one uses to stop feeling bad.", "Cycle: binge and intoxication, withdrawal and low mood, craving and planning; liking fades while wanting grows.");
+put("threeD", "path-neurocog", "Three Ds", 172, P("M24 46H346") + [["hours", 60], ["weeks", 180], ["years", 300]].map(r => `<circle cx="${r[1]}" cy="46" r="7" class="f-dot"/>` + T(r[1], 26, r[0], "f-m")).join("") + B(4, 66, 112, 98, "Delirium|comes and goes|inattentive|EMERGENCY", "f-t") + B(124, 66, 112, 98, "Depression|“I don’t know”|low, slowed|treatable", "f-a") + B(244, 66, 112, 98, "Dementia|slow decline|attentive|early on", "f-b"),
+  "How fast did it come? The first question to ask about any confused older person.", "Delirium develops in hours, depression in weeks, dementia in years.");
+
 Object.entries(F).forEach(([id, f]) => { const l = A.lessons[f.lesson], s = l && l.sections.find(x => x.h === f.sec); if(s) s.fig = id; else (A.figMiss = A.figMiss || []).push(id); });
 A.addFig = (id, lesson, sec, h, body, cap, alt) => { F[id] = {lesson, sec, svg: svg(h, body), cap, alt}; const l = A.lessons[lesson], s = l && l.sections.find(x => x.h === sec); if(s) s.fig = id; else (A.figMiss = A.figMiss || []).push(id); };
 A.figKit = {T, TL, B, AR, P};
@@ -6546,9 +7657,9 @@ A.programme = {
     ]},
     {n:3, title:"Year 3", sub:"Psychopathology and intervention", modules:[
       {code:"PSY 301", title:"Adult psychopathology", credits:16, color:"#7A2E3A", prereq:["PSY 202"],
-       desc:"What counts as a disorder, how disorders are classified, and the major adult conditions in depth.",
-       outcomes:["Evaluate definitions and classification systems, including DSM-5-TR, ICD-11 and HiTOP","Describe the presentation and assessment of anxiety, OCD, depression, bipolar, psychotic, personality, eating, somatic and trauma-related disorders","Assess suicide risk and build a safety plan","Build a biopsychosocial formulation that includes culture"],
-       lessons:["path-models","anx-what","anx-assess","path-ocd","dep-what","dep-assess","path-suicide","bp-what","path-schizophrenia","path-personality","path-eating","path-somatic","ptsd-what"]},
+       desc:"What counts as a disorder, how disorders are classified, and the major adult conditions in depth, from anxiety to addiction and dementia, each with its theology.",
+       outcomes:["Evaluate definitions and classification systems, including DSM-5-TR, ICD-11 and HiTOP","Describe the presentation and assessment of anxiety, OCD, depression, bipolar, psychotic, personality, eating, somatic, trauma-related, dissociative, substance use and neurocognitive disorders","Assess suicide risk and build a safety plan","Build a biopsychosocial formulation that includes culture","Use privation, habit, passion and the use of reason to think about illness, freedom and responsibility"],
+       lessons:["path-models","anx-what","anx-assess","path-ocd","ptsd-what","path-dissociative","dep-what","dep-assess","path-suicide","bp-what","path-schizophrenia","path-personality","path-eating","path-somatic","path-substance","path-neurocog"]},
       {code:"PSY 305", title:"Child and adolescent psychopathology", credits:16, color:"#8A4B2A", prereq:["PSY 201"],
        desc:"How problems begin and change in childhood: ADHD, autism, conduct problems, learning and intellectual disability.",
        outcomes:["Describe the presentation and assessment of ADHD and autism across development","Explain ODD, conduct disorder and developmental pathways to antisocial behaviour","Plan school-based support and parent training in South African settings"],

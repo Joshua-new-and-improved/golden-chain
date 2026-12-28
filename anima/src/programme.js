@@ -44,9 +44,9 @@ A.programme = {
     ]},
     {n:3, title:"Year 3", sub:"Psychopathology and intervention", modules:[
       {code:"PSY 301", title:"Adult psychopathology", credits:16, color:"#7A2E3A", prereq:["PSY 202"],
-       desc:"What counts as a disorder, how disorders are classified, and the major adult conditions in depth.",
-       outcomes:["Evaluate definitions and classification systems, including DSM-5-TR, ICD-11 and HiTOP","Describe the presentation and assessment of anxiety, OCD, depression, bipolar, psychotic, personality, eating, somatic and trauma-related disorders","Assess suicide risk and build a safety plan","Build a biopsychosocial formulation that includes culture"],
-       lessons:["path-models","anx-what","anx-assess","path-ocd","dep-what","dep-assess","path-suicide","bp-what","path-schizophrenia","path-personality","path-eating","path-somatic","ptsd-what"]},
+       desc:"What counts as a disorder, how disorders are classified, and the major adult conditions in depth, from anxiety to addiction and dementia, each with its theology.",
+       outcomes:["Evaluate definitions and classification systems, including DSM-5-TR, ICD-11 and HiTOP","Describe the presentation and assessment of anxiety, OCD, depression, bipolar, psychotic, personality, eating, somatic, trauma-related, dissociative, substance use and neurocognitive disorders","Assess suicide risk and build a safety plan","Build a biopsychosocial formulation that includes culture","Use privation, habit, passion and the use of reason to think about illness, freedom and responsibility"],
+       lessons:["path-models","anx-what","anx-assess","path-ocd","ptsd-what","path-dissociative","dep-what","dep-assess","path-suicide","bp-what","path-schizophrenia","path-personality","path-eating","path-somatic","path-substance","path-neurocog"]},
       {code:"PSY 305", title:"Child and adolescent psychopathology", credits:16, color:"#8A4B2A", prereq:["PSY 201"],
        desc:"How problems begin and change in childhood: ADHD, autism, conduct problems, learning and intellectual disability.",
        outcomes:["Describe the presentation and assessment of ADHD and autism across development","Explain ODD, conduct disorder and developmental pathways to antisocial behaviour","Plan school-based support and parent training in South African settings"],
