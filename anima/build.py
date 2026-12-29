@@ -9,7 +9,8 @@ ROOT = pathlib.Path(__file__).resolve().parent
 SRC, PACKS = ROOT / "src", ROOT / "packs"
 GROUPS = {"readings": ["readings1.js", "readings2.js", "readings3.js", "deep-advent.js","deep-christmas.js","deep-ordinary.js","deep-lent.js","deep-easter.js","memory.js","theory1.js","theory2.js", "fields.js"],
           "academy": ["academy1.js", "academy2.js", "academy3.js", "academy4.js", "academy-core-deep.js", "academy-core-new.js", "academy-theory1.js", "academy-theory2.js", "academy-depth1.js", "academy-depth2.js", "academy-y1a.js", "academy-y1b.js", "academy-y1c.js", "academy-y1d.js", "academy-y1e.js", "academy-phi1.js", "academy-phi2.js", "academy-phi3.js", "academy-302a.js", "academy-302b.js", "academy-302c.js", "academy-303.js", "academy-305.js", "academy-201a.js", "academy-201b.js", "academy-202.js", "academy-203.js", "academy-203b.js", "academy-304.js", "academy-401.js", "academy-306.js", "academy-301a.js", "academy-301b.js", "academy-figs.js", "programme.js"],
-          "series": ["series.js"], "terms": ["terms.js"], "questions": ["questions.js"]}
+          "series": ["series.js"], "terms": ["terms.js"], "questions": ["questions.js"],
+          "heart": sorted(f.name for f in SRC.glob("heart*.js")), "three": ["scene3d.js", "scenes-brain.js", "scenes-cell.js"]}
 h8 = lambda b: hashlib.sha256(b).hexdigest()[:10]
 
 # --- exact Summa quotations for the readings (verified against the Benziger text) ---
@@ -30,6 +31,11 @@ for name, parts in GROUPS.items():
     fn = f"packs/{name}.{h8(body)}.js"
     (ROOT / fn).write_bytes(body)
     files[name] = fn
+# the 3D brain model (fsaverage/ENIGMA Toolbox, BSD-3; ggseg3d, MIT)
+for old in PACKS.glob("brain.*.json"): old.unlink()
+brain = (SRC / "brain.json").read_bytes()
+files["brain"] = f"packs/brain.{h8(brain)}.json"
+(ROOT / files["brain"]).write_bytes(brain)
 
 # --- full Summa questions cited anywhere in the content (public domain, Benziger 1947) ---
 STDIR = PACKS / "st"; STDIR.mkdir(exist_ok=True)

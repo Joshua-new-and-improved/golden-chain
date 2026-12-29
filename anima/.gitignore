@@ -1,2 +1,3 @@
 node_modules/
 __pycache__/
+src/_s3test.html

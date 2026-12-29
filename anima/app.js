@@ -1,7 +1,8 @@
 /* Anima — core engine. Content arrives in lazy-loaded packs (packs/*.js) that call A.pack(). */
 "use strict";
-const PACK_FILES = /*PACKS*/{"readings":"packs/readings.f6f509c72c.js","academy":"packs/academy.4788dea866.js","series":"packs/series.e08c995293.js","terms":"packs/terms.ef152100d7.js","questions":"packs/questions.a5d125abf2.js"}/*END*/;
+const PACK_FILES = /*PACKS*/{"readings":"packs/readings.f6f509c72c.js","academy":"packs/academy.4788dea866.js","series":"packs/series.e08c995293.js","terms":"packs/terms.ef152100d7.js","questions":"packs/questions.a5d125abf2.js","heart":"packs/heart.fd3aa673c5.js","three":"packs/three.90c7f50468.js","brain":"packs/brain.9c76a80965.json"}/*END*/;
 const A = window.A = {readings:[],tracks:[],lessons:{},series:[],terms:[],questions:[],_ok:{},_p:{},_res:{}};
+A.packURL = n => PACK_FILES[n];
 A.pack = (name, fn) => { try { fn(A); } finally { A._ok[name] = true; (A._res[name] || (() => {}))(); } };
 
 /* in-app confirm: browsers block confirm() inside the artifact frame */
@@ -45,16 +46,20 @@ function inline(s, ctx){
     return t ? `<button type="button" class="term" data-term="${t.id}">${label}</button>` : label;
   });
   h = h.replace(/\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+)\)/g, (m, t, u) => `<a href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ""}>${t}</a>`);
-  h = h.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*]+)\*/g, "<i>$1</i>");
+  h = h.replace(/\*\*((?:[^*]|\*[^*]+\*)+)\*\*/g, "<b>$1</b>").replace(/\*([^*]+)\*/g, "<i>$1</i>");
   return h;
 }
+A.inline = s => inline(s);
 function md(s, ctx){
   if(!s) return "";
-  const out = []; let para = [], list = null, kind = null;
+  const out = []; let para = [], list = null, kind = null, tab = null;
+  const flushT = () => { if(!tab) return; const hd = tab[1] && tab[1].every(c => /^:?-+:?$/.test(c)) ? tab.splice(0, 2)[0] : null; out.push(`<div class="tb"><table>${hd ? `<thead><tr>${hd.map(c => c ? `<th scope="col">${inline(c, ctx)}</th>` : "<td></td>").join("")}</tr></thead>` : ""}<tbody>${tab.map(w => `<tr>${w.map((c, i) => i ? `<td>${inline(c, ctx)}</td>` : `<th scope="row">${inline(c, ctx)}</th>`).join("")}</tr>`).join("")}</tbody></table></div>`); tab = null; };
   const flushP = () => { if(para.length){ out.push("<p>" + inline(para.join(" "), ctx) + "</p>"); para = []; } };
   const flushL = () => { if(list){ out.push(`<${kind}>` + list.map(l => "<li>" + inline(l, ctx) + "</li>").join("") + `</${kind}>`); list = null; kind = null; } };
   String(s).split(/\n/).forEach(raw => {
     const l = raw.trim(); let m;
+    if(l[0] === "|" && l.endsWith("|")){ flushP(); flushL(); (tab = tab || []).push(l.slice(1, -1).split("|").map(c => c.trim())); return; }
+    flushT();
     if(!l){ flushP(); flushL(); return; }
     if((m = l.match(/^- (.*)$/))){ flushP(); if(kind !== "ul"){ flushL(); list = []; kind = "ul"; } list.push(m[1]); return; }
     if((m = l.match(/^\d+\. (.*)$/))){ flushP(); if(kind !== "ol"){ flushL(); list = []; kind = "ol"; } list.push(m[1]); return; }
@@ -62,7 +67,7 @@ function md(s, ctx){
     flushL(); para.push(l);
   });
   flushP(); flushL();
-  return out.join("");
+  flushT(); return out.join("");
 }
 function termFind(k){ k = k.toLowerCase(); return A.terms.find(t => t.id === k || t.t.toLowerCase() === k || (t.alias || []).some(a => a.toLowerCase() === k)); }
 
@@ -112,7 +117,7 @@ function todaysReading(){
 function applySeason(){ const L = liturgical(); const r = document.documentElement.style; r.setProperty("--season", L.season.color); r.setProperty("--season-soft", L.season.soft); }
 
 /* ---------- packs ---------- */
-const NEEDS = {field:["readings","terms"], today:["readings","academy","series","questions","terms"], reading:["readings","terms"], readings:["readings"], academy:["academy"], module:["academy"], exam:["academy","terms"], transcript:["academy"], track:["academy"], lesson:["academy","terms"], series:["series","terms"], glossary:["terms"], term:["terms"], questions:["questions","terms"], q:["questions","terms"], search:Object.keys(PACK_FILES), progress:["readings","academy","series"], review:["readings","terms","academy"], threads:["readings"], thread:["readings"], theories:["readings"]};
+const NEEDS = {field:["readings","terms"], today:["readings","academy","series","questions","terms"], reading:["readings","terms"], readings:["readings"], academy:["academy"], module:["academy"], exam:["academy","terms"], transcript:["academy"], track:["academy"], lesson:["academy","terms"], series:["series","terms"], glossary:["terms"], term:["terms"], questions:["questions","terms"], q:["questions","terms"], search:Object.keys(PACK_FILES).filter(n => n !== "brain" && n !== "three"), progress:["readings","academy","series"], review:["readings","terms","academy"], threads:["readings"], thread:["readings"], theories:["readings"]};
 function packLoad(names){
   return Promise.all(names.filter(n => PACK_FILES[n] && !A._ok[n]).map(n => A._p[n] || (A._p[n] = new Promise((res, rej) => {
     A._res[n] = res; const s = document.createElement("script"); s.src = PACK_FILES[n]; s.async = true;
@@ -239,7 +244,7 @@ async function route(){
   window._routed = true;
   updateHUD(); if(A._ok && A._ok.readings) checkAch();
 }
-function navOf(v){ return ({boss:"arena",theories:"theories",thread:"threads",field:"field",st:"today",reading:"today",readings:"readings",office:"today",track:"academy",lesson:"academy",module:"academy",exam:"academy",transcript:"academy",term:"glossary",q:"questions",help:"today",about:"today"})[v] || v; }
+function navOf(v){ return ({boss:"arena",theories:"theories",thread:"threads",field:"field",st:"today",reading:"today",readings:"readings",office:"today",heart:"today",track:"academy",lesson:"academy",module:"academy",exam:"academy",transcript:"academy",term:"glossary",q:"questions",help:"today",about:"today"})[v] || v; }
 
 /* ---------- level switch ---------- */
 const LEVELS = [["plain","Plain"],["student","Student"],["clinical","Clinical"]];
@@ -354,7 +359,7 @@ ${questsHTML()}
 ${(() => { const nx = nextStep(); if(!nx) return ""; const m = nx.m; return nx.exam ? `<a class="tile" href="#exam/${m.id}"><div class="kicker">Continue your degree</div><div class="ser" style="font-size:19px;margin-top:2px">${esc(m.code)} module exam</div><div class="small muted">${esc(m.title)} · ${PG().examSize} questions</div><div class="bar" style="margin-top:10px"><i style="width:${modPct(m)}%"></i></div></a>` : `<a class="tile" href="#lesson/${nx.id}"><div class="kicker">Continue your degree</div><div class="ser" style="font-size:19px;margin-top:2px">${esc(A.lessons[nx.id].title)}</div><div class="small muted">${esc(m.code)} ${esc(m.title)} · Lesson ${m.lessons.indexOf(nx.id) + 1} of ${m.lessons.length}</div><div class="bar" style="margin-top:10px"><i style="width:${modPct(m)}%"></i></div></a>`; })()}
 ${sr ? `<a class="tile" href="#series/${sr.id}/${sdIdx+1}" style="padding:0;overflow:hidden">${seriesArt(sr, sdIdx, 640, 220)}<div style="padding:14px 16px 16px"><div class="kicker" style="color:var(--pr)">Weekly series · Day ${sdIdx+1} of 7</div><div class="ser" style="font-size:19px">${esc(sr.title)}: ${esc(sr.days[sdIdx].t)}</div></div></a>` : ""}
 <section class="card"><div class="kicker">Life's questions</div><ul class="clean list">${A.questions.slice(0,3).map(q => `<li><a href="#q/${q.id}"><span class="grow t ser" style="font-size:17px;font-weight:400">${esc(q.q)}</span>${I.chev}</a></li>`).join("")}</ul><a class="small" href="#questions">All questions</a></section>
-<nav class="card more" aria-label="More"><div class="kicker">More</div><div class="chips" style="margin-top:6px"><a class="chip" href="#journey">Your journey</a><a class="chip" href="#arena">Boss arena</a><a class="chip" href="#review">Review</a><a class="chip" href="#threads">Threads</a><a class="chip" href="#theories">Theories</a><a class="chip" href="#readings">All readings</a><a class="chip" href="#glossary">Glossary</a><a class="chip" href="#field">Field of psychology</a><a class="chip" href="#questions">Life's questions</a><a class="chip" href="#progress">Progress</a></div></nav>
+<nav class="card more" aria-label="More"><div class="kicker">More</div><div class="chips" style="margin-top:6px"><a class="chip" href="#journey">Your journey</a><a class="chip" href="#arena">Boss arena</a><a class="chip" href="#heart">By heart</a><a class="chip" href="#review">Review</a><a class="chip" href="#threads">Threads</a><a class="chip" href="#theories">Theories</a><a class="chip" href="#readings">All readings</a><a class="chip" href="#glossary">Glossary</a><a class="chip" href="#field">Field of psychology</a><a class="chip" href="#questions">Life's questions</a><a class="chip" href="#progress">Progress</a></div></nav>
 <p class="tiny muted" style="text-align:center">Anima is education, not therapy or diagnosis. <a href="#about">About Anima</a></p>`,
   after: root => { bindLevelIntro(root); bindQuests(root); }};
 };
@@ -473,6 +478,7 @@ ${groups.map(g => `<section class="card">${g.title ? `<h2 style="font-size:20px"
 function completeLesson(id){ const l = A.lessons[id]; S.lessons[id] = Object.assign(S.lessons[id] || {}, {done:true, at:dkey()});
   if(l.mem){ S.srs = S.srs || {}; l.mem.cards.forEach((c, ci) => { const cid = `L:${id}:${ci}`; if(!S.srs[cid]) S.srs[cid] = {b:0, d:dkey(addDays(new Date(), 1))}; }); } }
 VIEWS.lesson = id => {
+  bind3();
   const l = A.lessons[id]; if(!l) return VIEWS.academy();
   const mod = PG() && PG().modOf[id];
   const tr = mod ? {id:mod.id, title:mod.code + " " + mod.title, color:mod.color, lessons:mod.lessons, href:"#module/" + mod.id} : Object.assign({href:"#track/" + l.track}, A.tracks.find(t => t.id === l.track)), i = tr.lessons.indexOf(id);
@@ -484,13 +490,13 @@ VIEWS.lesson = id => {
 ${levelSeg()}
 ${hidden ? `<p class="tiny muted" style="margin:0">${hidden} more section${hidden > 1 ? "s" : ""} at the ${S.level === "plain" ? "Student and Clinical levels" : "Clinical level"}.</p>` : ""}
 ${outcomesHTML(l)}${secs.map(s => secHTML(s, ctxPart)).join("")}
-${theoHTML(l, ctxPart)}${termsHTML(l)}${l.mem ? `<section class="card mem"><div class="kicker">Remember this</div><dl class="keys">${l.mem.keys.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl><h2 class="mem-h">Recall</h2><p class="small muted" style="margin:0 0 6px">Answer before you look. Your answers schedule each card for spaced review.</p>${l.mem.cards.map((c, i) => recallHTML(`L:${l.id}:${i}`, c[0], c[1])).join("")}</section>` : ""}
+${heartHTML(heartOf(id), "new", "By heart")}${heartHTML(heartOf(id), "work")}${theoHTML(l, ctxPart)}${termsHTML(l)}${l.mem ? `<section class="card mem"><div class="kicker">Remember this</div><dl class="keys">${l.mem.keys.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl><h2 class="mem-h">Recall</h2><p class="small muted" style="margin:0 0 6px">Answer before you look. Your answers schedule each card for spaced review.</p>${l.mem.cards.map((c, i) => recallHTML(`L:${l.id}:${i}`, c[0], c[1])).join("")}</section>` : ""}
 ${l.sources ? `<section class="card"><div class="kicker">Sources</div><div class="small">${md(l.sources)}</div></section>` : ""}
 ${QZ() && l.quiz.length ? `<section class="card quiz" aria-labelledby="qh"><h2 id="qh" style="font-size:21px">Check your understanding</h2><p class="small muted" style="margin-top:2px">${l.quiz.length} questions. Pass mark: ${Math.ceil(l.quiz.length*0.6)}.</p>
 <form id="quiz">${l.quiz.map((q, qi) => `<fieldset><legend>${qi+1}. ${inline(q.q)}</legend>${optsHTML(q, qi, l.id + ":" + qi)}<p class="why" id="why${qi}" hidden></p></fieldset>`).join("")}
 <button class="btn" type="submit">Check answers</button></form><p id="qres" role="status" style="font-weight:700"></p></section>` : `<button class="btn ${lDone(id) ? "ghost" : ""}" type="button" id="lRead" style="width:100%">${lDone(id) ? "Read ✓" : "Mark this lesson as read"}</button>`}
 <div class="row small">${i > 0 ? `<a href="#lesson/${tr.lessons[i-1]}">← Previous lesson</a>` : "<span></span>"}${i < tr.lessons.length - 1 ? `<a href="#lesson/${tr.lessons[i+1]}">Next lesson →</a>` : mod ? `<a href="#module/${mod.id}">Back to ${esc(mod.code)} →</a>` : `<a href="${tr.href}">Back to the track</a>`}</div>`,
-  after: root => { bindLevel(root); bindRecall(root);
+  after: root => { bindLevel(root); bindRecall(root); bindRich(root);
     const lr = $("#lRead", root); if(lr) lr.onclick = () => { if(lDone(id)) return; completeLesson(id); award(100, "lesson", lr); sfx("good"); bumpStreak(); save(); lr.textContent = "Read ✓"; lr.classList.add("ghost"); };
     if(!$("#quiz", root)) return; $("#quiz", root).onsubmit = e => {
     e.preventDefault(); const {score, answered} = gradeQuiz(root, l.quiz);
@@ -685,7 +691,7 @@ VIEWS.about = () => ({title:"About", html:`<h1>About Anima</h1><section class="c
 <h2 class="ab-h">How Anima helps you remember</h2><p>Each reading ends with <b>key ideas</b> and <b>recall questions</b>. Answer before you look: the effort of retrieval strengthens memory more than rereading (the testing effect). Cards you mark as recalled return at growing intervals, from 1 day up to 90 days (spaced practice); missed cards return the next day. In a large review of study techniques, practice testing and distributed practice were the two rated most useful (Dunlosky et al., 2013). Readings name what they <b>build on</b> and begin with a warm-up question from the earlier reading, and <b>threads</b> show how the readings connect.</p><p>Aquinas gives four rules for a good memory (ST II-II q.49 a.1 ad 2): attach what you learn to a striking image; set it in order so you can pass from one memory to the next; care about it earnestly; and reflect on it often. Anima's share cards, threads, practice and spaced review follow them.</p>
 <h2 class="ab-h">Why it feels like a game</h2><p>XP, ranks, daily quests, achievements and boss battles are there to make practice enjoyable. They reward the behaviours that build lasting learning (reading, recalling, spacing and connecting) and never take anything away: no XP is lost, and a missed day only resets the streak counter. Boss battles are multiple-choice retrieval practice with feedback.</p>
 <h2 class="ab-h">Privacy</h2><p>Anima has no accounts, ads or tracking. Your progress is saved only in this browser.</p>
-<p class="small muted">A sister to <a href="https://joshua-new-and-improved.github.io/golden-chain/" target="_blank" rel="noopener">Golden Chain</a>. Fonts: Newsreader and Atkinson Hyperlegible (SIL Open Font License). AI-assisted study aid; not an official Church resource.</p></section>`});
+<p class="small muted">A sister to <a href="https://joshua-new-and-improved.github.io/golden-chain/" target="_blank" rel="noopener">Golden Chain</a>. Fonts: Newsreader and Atkinson Hyperlegible (SIL Open Font License). AI-assisted study aid; not an official Church resource.</p></section><section class="card prose"><h2 style="font-size:20px">By heart</h2><p>Some things a clinical psychologist can't stop to look up: what to ask when someone's in danger, how long a mood must last, what lithium poisoning looks like. Each day brings one of them: explained in the morning, at work in a story at midday, once more at night. Then it comes back by itself after 1, 3, 7, 16, 35, 75 and 150 days. You needn't press or answer anything; say it to yourself, and read on. The people in the stories are invented.</p><p>The choice of topics follows what registration exams and professional standards ask for (the HPCSA board examination, the American EPPP and the British HCPC standards of proficiency). It's a study aid. It doesn't replace supervision, a current formulary or the text of the law.</p><h2 style="font-size:20px">The brain in three dimensions</h2><p>The model is made from real scans, averaged over many people. The surface is <i>fsaverage</i> with the Desikan–Killiany regions, from the ENIGMA Toolbox (Larivière et al., 2021, <a href="https://doi.org/10.1038/s41592-021-01186-4" target="_blank" rel="noopener">doi</a>; BSD-3 licence). The deep structures come from <i>ggseg3d</i> (Mowinckel &amp; Vidal-Piñeiro, 2020, <a href="https://doi.org/10.1177/2515245920928009" target="_blank" rel="noopener">doi</a>; MIT licence). The smallest nuclei are drawn as spheres at about the right place, and the pathways are simplified. No brain region does only one thing.</p></section>`});
 
 /* ---------- deep dives and the field map ---------- */
 function fieldName(id){ const f = (A.fields || []).find(x => x.id === id); return f ? f.name : id; }
@@ -1104,17 +1110,53 @@ function lessonParts(l){
 }
 function slotMins(o, k){
   if(o.kind === "L"){ const l = A.lessons[o.ref], p = lessonParts(l);
-    if(k === "m") return mins(p.learn.reduce((t, s) => t + words(s.body), 0) + (l.terms ? l.terms.length * 18 : 0)) + 1;
-    if(k === "d") return mins(p.more.concat(p.ap).reduce((t, s) => t + words(s.body), 0)) + 1 + (QZ() ? Math.ceil(l.quiz.length * 0.4) : 0);
-    return mins(p.th.reduce((t, s) => t + words(s.body), 0) + (l.theo ? words(l.theo.body) + 60 : 0)) + 3; }
-  if(o.kind === "X") return k === "m" ? 8 : k === "d" ? 5 : QZ() ? 12 : 6;
+    const h = heartOf(l.id), B = bhPlan(o), hw = ids => ids.reduce((t, id) => t + heartWords(heartId(id)), 0);
+    if(k === "m") return mins(p.learn.reduce((t, s) => t + words(s.body) + s3W(s), 0) + (l.terms ? l.terms.length * 18 : 0) + heartWords(h) + hw(B.m)) + 1;
+    if(k === "d") return mins(p.more.concat(p.ap).reduce((t, s) => t + words(s.body) + s3W(s), 0) + (h ? words(h.x) : 0)) + 1 + (QZ() ? Math.ceil(l.quiz.length * 0.4) : 0);
+    return mins(p.th.reduce((t, s) => t + words(s.body), 0) + (l.theo ? words(l.theo.body) + 60 : 0) + heartWords(h) + hw(B.n) + (B.back ? heartWords(heartId(B.back)) + words(heartId(B.back).x) : 0)) + 3; }
+  if(o.kind !== "L" && k === "d") return mins(heartSet(o).reduce((t, h) => t + heartWords(h), 0) + (o.kind === "X" ? modScenes(PG().byId[o.ref]).reduce((t, id) => t + (A.scenes3 && A.scenes3[id] ? A.scenes3[id].steps.reduce((n, q) => n + words(q.t), 0) : 0), 0) : 0)) + 3;
+  if(o.kind === "X") return k === "m" ? 8 : QZ() ? 12 : 5 + mins(bhPlan(o).n.reduce((t, id) => t + heartWords(heartId(id)), 0) || 1) - 1;
   if(k === "m"){ const r = A.readings.find(x => x.id === o.ref); return r ? r.mins : 8; } return k === "d" ? 5 : 5;
 }
 function slotState(o, k){ if(o.slots[k]) return "done"; const i = SLOTS.findIndex(s => s.k === k); if(i > 0 && !o.slots[SLOTS[i - 1].k]) return "wait"; return "open"; }
 function outcomesHTML(l){ return l.outcomes ? `<section class="card lo"><div class="kicker">By the end of today you should be able to</div><ul>${l.outcomes.map(x => `<li>${inline(x)}</li>`).join("")}</ul></section>` : ""; }
 function termsHTML(l){ return l.terms ? `<section class="card"><div class="kicker">Key terms</div><dl class="keys terms">${l.terms.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${inline(b)}</dd>`).join("")}</dl></section>` : ""; }
 function theoHTML(l, ctx){ const t = l.theo; if(!t) return ""; return `<section class="card th prose theo"><div class="kicker">The theology explained</div><h2 style="font-size:21px;margin-bottom:6px">${esc(t.h)}</h2>${md(t.body, ctx)}${t.terms ? `<h3 class="theo-h">Terms</h3><dl class="keys terms">${t.terms.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${inline(b)}</dd>`).join("")}</dl>` : ""}${t.read ? `<p class="small" style="margin:10px 0 0"><b>Read it yourself:</b> ${stLinks(esc(t.read), ctx)}</p>` : ""}</section>`; }
-function secHTML(s, ctx){ return `<section class="card ${s.kind || ""} prose">${s.kind ? `<div class="kicker">${esc(({ev:"The evidence",th:"The Thomistic lens",cl:"In the clinic",pr:"Practice",deep:"Going deeper"})[s.kind])}</div>` : ""}<h2 style="font-size:21px;margin-bottom:6px">${esc(s.h)}</h2>${s.fig ? figHTML(s.fig) : ""}${md(s.body, ctx)}</section>`; }
+function secHTML(s, ctx){ return `<section class="card ${s.kind || ""} prose">${s.kind ? `<div class="kicker">${esc(({ev:"The evidence",th:"The Thomistic lens",cl:"In the clinic",pr:"Practice",deep:"Going deeper"})[s.kind])}</div>` : ""}<h2 style="font-size:21px;margin-bottom:6px">${esc(s.h)}</h2>${s.fig ? figHTML(s.fig) : ""}${md(s.body, ctx)}</section>${s.s3 && A.s3HTML ? A.s3HTML(s.s3) : ""}`; }
+/* 3D scenes: which section each one follows */
+const S3AT = {"bio-neurons":{"The neural impulse":"neuron","Drugs at the synapse":"synapse"}, "bio-brain":{"The cerebral cortex":"lobes"}, "core-mindbrain":{"What neuroscience shows":"damage"}, "core-sensation":{"Vision":"vision"}, "core-consciousness":{"The architecture of sleep":"sleep"}, "core-memory":{"Kinds of long-term memory":"memory"}, "core-language":{"What language is":"language"}, "core-emotion":{"The components of emotion":"fear"}, "anx-what":{"How fear is learned: a century of argument":"fear"}, "core-health":{"The body under stress":"stress"}, "th-inner":{"The four inner senses":"inner"}, "dev-adolescence":{"The adolescent brain":"maturing"}, "path-ocd":{"Why intrusive thoughts stick":"ocd"}, "ptsd-what":{"How trauma stays present":"ptsd"}, "dep-what":{"Causes":"mood"}, "path-schizophrenia":{"Causes: from genes to dopamine":"dopamine"}, "path-substance":{"The circle in the brain":"reward"}, "path-neurocog":{"Kinds of dementia":"dementia"}, "adhd-what":{"What goes on: three theories":"adhd"}, "dep-treat":{"Medication in practice":"synapse"}};
+let s3ok = false;
+function bind3(){ if(s3ok || !A._ok.academy || !A.scenes3) return; s3ok = true; A.s3Miss = []; for(const id in S3AT) for(const h in S3AT[id]){ const l = A.lessons[id], x = l && l.sections.find(q => q.h === h); if(x) x.s3 = S3AT[id][h]; else A.s3Miss.push(id + ":" + h); } }
+function modScenes(m){ bind3(); return [...new Set(m.lessons.flatMap(id => A.lessons[id].sections.map(x => x.s3)).filter(Boolean))].slice(0, 4); }
+function s3W(x){ bind3(); const c = x.s3 && A.scenes3 && A.scenes3[x.s3]; return c ? c.steps.reduce((t, q) => t + words(q.t), 0) : 0; }
+
+/* ---------- by heart: one thing a day to know without a book, returning at growing intervals ---------- */
+const BH_STEP = [1, 3, 7, 16, 35, 75, 150];
+const BH_AREA = {safety:["Safety","--alarm-ink"], assessment:["Assessment","--ev"], numbers:["Numbers","--ev"], brain:["Brain and body","--pr"], medicine:["Medicine","--pr"], treatment:["Treatment","--cl"], law:["Law and ethics","--th"], people:["People and ideas","--brand"], soul:["Soul and virtue","--th"]};
+const heartOf = id => (A.heart || []).find(h => h.l === id);
+const heartId = id => (A.heart || []).find(h => h.id === id);
+const bhAll = () => S.bh = S.bh || {};
+function bhNew(id){ const b = bhAll(); if(heartId(id) && !b[id]) b[id] = {n:0, d:dkey(addDays(new Date(), 1)), f:dkey()}; }
+function bhSeen(id){ const x = bhAll()[id]; if(!x || x.d > dkey()) return; x.n++; x.d = dkey(addDays(new Date(), BH_STEP[Math.min(x.n, BH_STEP.length - 1)])); }
+/* today's returns: the newest first thing in the morning, the others at night; and one from a lesson finished before this began */
+function bhPlan(o){ if(o.bh || !A.heart) return o.bh || {m:[], n:[], back:null};
+  const b = bhAll(), t = dkey(), due = A.heart.filter(h => b[h.id] && b[h.id].d <= t && h.l !== o.ref).sort((x, y) => b[x.id].n - b[y.id].n || (b[x.id].d < b[y.id].d ? -1 : 1)).map(h => h.id);
+  const ord = PG() ? PG().modules.flatMap(m => m.lessons) : [], bk = o.kind === "L" ? ord.find(id => id !== o.ref && lDone(id) && heartOf(id) && !b[heartOf(id).id]) : null;
+  const mine = o.kind === "X" ? PG().byId[o.ref].lessons : [];
+  o.bh = o.kind === "S" ? {m:[], n:[], back:null} : o.kind === "X" ? {m:[], n:due.filter(id => !mine.includes(id)).slice(0, 3), back:null} : {m:due.slice(0, 2), n:due.slice(2, 5), back:bk ? heartOf(bk).id : null}; save(); return o.bh; }
+const heartWords = h => h ? words(h.pts) + words(h.hook) : 0;
+function areaTag(h){ const a = BH_AREA[h.area] || BH_AREA.people; return `<span class="bh-a" style="--ac:var(${a[1]})">${a[0]}</span>`; }
+function heartHTML(h, mode, label){ if(!h) return ""; const ago = (bhAll()[h.id] || {}).f;
+  if(mode === "work") return `<section class="card bh-x prose" style="--ac:var(${(BH_AREA[h.area] || BH_AREA.people)[1]})"><div class="kicker">${esc(label || "By heart, at work")}</div><h2>${inline(h.xh)}</h2>${md(h.x)}<p class="tiny muted bh-src">${inline("**To know by heart:** " + h.t + ". " + (h.src ? "*" + h.src + "*" : ""))}</p></section>`;
+  const again = mode === "again";
+  return `<section class="card bh" style="--ac:var(${(BH_AREA[h.area] || BH_AREA.people)[1]})"><div class="bh-top"><div class="kicker">${esc(label || "By heart today")}</div>${areaTag(h)}</div><h2>${inline(h.t)}</h2>${again ? `<p class="bh-say">Say it to yourself first. Then read on.</p>` : ""}<div class="bh-pts prose"${again ? " data-veil" : ""}>${md(h.pts)}</div><p class="bh-hook"${again ? " data-veil" : ""}>${inline(h.hook)}</p>${again && ago && ago !== dkey() ? `<p class="tiny muted bh-src">First learned ${new Date(ago + "T12:00").toLocaleDateString("en-GB", {day:"numeric", month:"long"})}, from <i>${esc((A.lessons[h.l] || {}).title || "")}</i>.</p>` : ""}</section>`; }
+/* the answer comes up as you scroll to it: a moment to remember, with nothing to press */
+function bindVeil(root){ const el = $$("[data-veil]", root), fg = $$(".fig svg", root); if(!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  el.forEach(x => { x.classList.add("veil"); $$("li,p,tr", x).forEach((k, i) => k.style.setProperty("--i", Math.min(i, 12))); });
+  if(el.length){ const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting || e.boundingClientRect.top < 0){ e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -34% 0px"}); el.forEach(x => io.observe(x)); }
+  fg.forEach(v => { v.classList.add("fx"); [...v.children].filter(k => !/^(defs|title|style)$/.test(k.tagName)).forEach((k, i, a) => k.style.setProperty("--i", (i / a.length).toFixed(3))); });
+  if(fg.length){ const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting || e.boundingClientRect.top < 0){ e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -18% 0px"}); fg.forEach(x => io.observe(x)); } }
+function bindRich(root){ bindVeil(root); if(A.s3Mount) A.s3Mount(root); }
 function figHTML(id){ const f = (A.figs || {})[id]; return f ? `<figure class="fig"><div class="fig-b" role="img" aria-label="${esc(f.alt)}">${f.svg}</div><figcaption>${inline(f.cap)}</figcaption></figure>` : ""; }
 function cardsHTML(list, label, note){ if(!list.length) return ""; return `<section class="card mem"><div class="kicker">${esc(label)}</div>${note ? `<p class="small muted" style="margin:2px 0 6px">${note}</p>` : ""}${list.map(c => recallHTML(c.id, c.q, c.a, c.src)).join("")}</section>`; }
 function lessonCards(id, n){ const l = A.lessons[id]; return l && l.mem ? l.mem.cards.slice(0, n || 9).map((c, i) => ({id:`L:${id}:${i}`, q:c[0], a:c[1], src:esc(l.title)})) : []; }
@@ -1122,6 +1164,7 @@ function prevLesson(){ const log = (S.ofLog || []).filter(x => x.kind === "L"); 
 function ofFinish(k, btn, stay){
   const o = S.of; if(!o || o.slots[k]) return; const first = !o.slots.m && !o.slots.d && !o.slots.n;
   o.slots[k] = true; if(first) bumpStreak();
+  { const B = bhPlan(o), h = o.kind === "L" ? heartOf(o.ref) : null; if(h) bhNew(h.id); (B[k] || []).forEach(bhSeen); if(k === "n" && B.back) bhNew(B.back); if(k === "d" && o.kind !== "L") heartSet(o).forEach(x => { bhNew(x.id); bhSeen(x.id); }); }
   if(k === "n" && o.kind === "L") completeLesson(o.ref);
   if(k === "n" && o.kind === "X"){ S.revs = S.revs || {}; S.revs[o.ref] = dkey(); }
   const all = ofDone(o); if(all){ S.ofLog = S.ofLog || []; S.ofLog.push({date:dkey(), kind:o.kind, ref:o.ref}); }
@@ -1131,6 +1174,8 @@ function ofFinish(k, btn, stay){
   else toast(`${s.name} reading done · ${SLOTS[SLOTS.indexOf(s) + 1].name.toLowerCase()} reading is next`);
   if(!stay) setTimeout(() => { location.hash = "#today"; }, all ? 300 : 650);
 }
+/* what belongs to a review day or a Sunday */
+function heartSet(o){ const ids = o.kind === "X" ? PG().byId[o.ref].lessons : (S.ofLog || []).filter(x => x.kind === "L").slice(-6).map(x => x.ref); return ids.map(heartOf).filter(Boolean); }
 window.officeHook = (kind, id) => { const o = S.of; if(!o || ofDone(o)) return;
   if(kind === "read" && o.kind === "S" && o.ref === id && !o.slots.m){ o.slots.m = true; bumpStreak(); save(); toast("Morning reading done"); }
   if(kind === "exam" && o.kind === "X" && o.ref === id && o.slots.d && !o.slots.n) setTimeout(() => ofFinish("n", $("#qres"), true), 1200); };
@@ -1172,7 +1217,7 @@ function finishText(){ const left = planItems().filter(it => !itemDone(it)).leng
 VIEWS.office = k => {
   const o = office(), s = SLOTS.find(x => x.k === k); if(!o || !s) return VIEWS.today();
   const state = slotState(o, k); if(state === "wait") return VIEWS.today();
-  const mod = ofMod(o), done = state === "done", seen = new Set();
+  bind3(); const mod = ofMod(o), done = state === "done", seen = new Set(), BP = bhPlan(o), back = BP.back && heartId(BP.back);
   const head = `<a class="small" href="#today">← Today</a><div class="kicker of-k">${SLOT_IC[k]}${s.name} reading · ${s.hour} · Day ${ofDay()}${mod ? " · " + esc(mod.code) : ""} · ${slotMins(o, k)} min</div><h1>${esc(ofTitle(o))}</h1>`;
   const foot = done ? `<div class="chips"><span class="btn" aria-disabled="true">${s.name} reading done ✓</span><a class="btn ghost" href="#today">Back to Today</a></div>` : `<button class="btn of-fin" type="button" id="ofFin">Finish the ${s.name.toLowerCase()} reading</button>`;
   let body = "", after = null;
@@ -1180,9 +1225,11 @@ VIEWS.office = k => {
     const l = A.lessons[o.ref], p = lessonParts(l), ctx = ((l.refs || "").match(/ST (I-II|II-II|III|I)\b/) || [])[1];
     if(k === "m"){ const pv = prevLesson(), warm = pv ? lessonCards(pv, 2) : []; warm.forEach(c => seen.add(c.id));
       body = `${warm.length ? cardsHTML(warm, "Warm-up · recall yesterday", "Before reading anything new, try to recall yesterday's lesson. Retrieval after a night's sleep is one of the strongest ways to make learning last.") : ""}
-${outcomesHTML(l)}<p class="small muted" style="margin:0">Read slowly. The lesson continues at midday; tonight you'll see it through St Thomas's eyes.</p>${p.learn.map(x => secHTML(x, ctx)).join("")}${termsHTML(l)}`; }
+${BP.m.map(id => heartHTML(heartId(id), "again", "By heart · back again")).join("")}
+${outcomesHTML(l)}<p class="small muted" style="margin:0">Read slowly. The lesson continues at midday; tonight you'll see it through St Thomas's eyes.</p>${p.learn.map(x => secHTML(x, ctx)).join("")}${heartHTML(heartOf(l.id), "new")}${termsHTML(l)}`; }
     else if(k === "d"){
       body = `${p.more.concat(p.ap).map(x => secHTML(x, ctx)).join("")}
+${heartHTML(heartOf(l.id), "work")}
 <section class="card"><div class="kicker">In your own words</div><p class="small muted" style="margin:2px 0 8px">If you like, write the main idea in two or three sentences, as you would explain it to a friend. It stays on this device.</p><label class="vh" for="selfx">Your explanation</label><textarea id="selfx" class="ta" rows="3" placeholder="The main idea is…">${esc((S.notes || {})[l.id] || "")}</textarea></section>
 ${QZ() && l.quiz.length ? `<section class="card quiz" aria-labelledby="qh"><h2 id="qh" style="font-size:21px">Test yourself</h2><p class="small muted" style="margin-top:2px">${l.quiz.length} optional questions on today's lesson.</p>
 <form id="quiz">${l.quiz.map((q, qi) => `<fieldset><legend>${qi + 1}. ${inline(q.q)}</legend>${optsHTML(q, qi, l.id + ":" + qi)}<p class="why" id="why${qi}" hidden></p></fieldset>`).join("")}
@@ -1198,27 +1245,30 @@ ${QZ() && l.quiz.length ? `<section class="card quiz" aria-labelledby="qh"><h2 i
       body = `${p.th.length ? p.th.map(x => secHTML(x, ctx)).join("") : `<section class="card th prose"><div class="kicker">The Thomistic lens</div><p>Look back at today's reading and ask: what does this show about the human person as St Thomas understood him, a unity of body and soul, with intellect, will and passions ordered to the good?</p></section>`}
 ${theoHTML(l, ctx)}
 ${l.mem ? `<section class="card mem"><div class="kicker">Remember this</div><dl class="keys">${l.mem.keys.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl><p class="small muted" style="margin:8px 0 0">Today's recall cards join your deck tonight and return tomorrow morning, then at growing intervals.</p></section>` : ""}
+${heartHTML(heartOf(l.id), "again", "By heart · today's, once more")}
+${BP.n.map(id => heartHTML(heartId(id), "again", "By heart · back again")).join("")}
+${back ? heartHTML(back, "new", "By heart · from an earlier lesson") + heartHTML(back, "work") : ""}
 ${cardsHTML(due, "Review · before you sleep", "Cards from earlier lessons that are due. A minute of honest recall now protects weeks of learning.")}
 <section class="card pr"><div class="kicker">Examen</div><p class="ser" style="font-size:19px;margin:4px 0 0">${esc(ex)}</p></section>
 ${l.sources ? `<details class="card"><summary class="kicker" style="cursor:pointer">Sources</summary><div class="small">${md(l.sources)}</div></details>` : ""}`; }
   } else if(o.kind === "X"){
     const m = PG().byId[o.ref], e = exOf(m);
     if(k === "m") body = `<p class="muted" style="margin:0">Today you consolidate ${esc(m.code)} ${esc(m.title)}. Read the key ideas of every lesson, then try to say each one aloud without looking.</p>${m.lessons.map(id => { const l = A.lessons[id]; return `<section class="card mem"><div class="kicker">${esc(l.title)}</div>${l.mem ? `<dl class="keys">${l.mem.keys.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>` : ""}</section>`; }).join("")}`;
-    else if(k === "d"){ const pool = shuf(m.lessons.flatMap(id => lessonCards(id)), m.id + ":" + dkey()).slice(0, 8); body = `<p class="muted" style="margin:0">Mixed recall from across the module. Answer before you look.</p>${cardsHTML(pool, "Mixed recall")}`; }
-    else if(!QZ()) body = `<p class="muted" style="margin:0">Tonight, choose one of these and read it in the original. Tap a reference to open the article.</p><section class="card th"><div class="kicker">Read it yourself</div><ul class="clean rv">${m.lessons.map(id => { const l = A.lessons[id], t = l.theo && l.theo.read ? l.theo.read : l.refs; return `<li><b>${esc(l.title)}</b><span class="small">${stLinks(esc(t || ""))}</span></li>`; }).join("")}</ul></section><section class="card pr"><div class="kicker">Examen</div><p class="ser" style="font-size:19px;margin:4px 0 0">Which idea in this module most changed how you see the human person? Give thanks for it, and ask for the grace to live it.</p></section>`;
+    else if(k === "d"){ const pool = shuf(m.lessons.flatMap(id => lessonCards(id)), m.id + ":" + dkey()).slice(0, 8); const sc = modScenes(m); body = `<p class="muted" style="margin:0">Everything from ${esc(m.code)} that belongs in your head and not in a book. Say each one first, then read on.</p>${heartSet(o).map(h => heartHTML(h, "again", "By heart · " + m.code)).join("")}${sc.length ? `<p class="muted" style="margin:0">And the module's pictures, once more.</p>${sc.map(id => A.s3HTML(id)).join("")}` : ""}${cardsHTML(pool, "Mixed recall")}`; }
+    else if(!QZ()) body = `<p class="muted" style="margin:0">Tonight, choose one of these and read it in the original. Tap a reference to open the article.</p><section class="card th"><div class="kicker">Read it yourself</div><ul class="clean rv">${m.lessons.map(id => { const l = A.lessons[id], t = l.theo && l.theo.read ? l.theo.read : l.refs; return `<li><b>${esc(l.title)}</b><span class="small">${stLinks(esc(t || ""))}</span></li>`; }).join("")}</ul></section><section class="card pr"><div class="kicker">Examen</div><p class="ser" style="font-size:19px;margin:4px 0 0">Which idea in this module most changed how you see the human person? Give thanks for it, and ask for the grace to live it.</p></section>${BP.n.map(id => heartHTML(heartId(id), "again", "By heart · back again")).join("")}`;
     else { const ready = examReady(m); body = `<section class="card exam-card"><div class="kicker">Module exam</div><h2 style="font-size:20px">${PG().examSize} questions from across ${esc(m.code)}</h2><p class="small muted">Pass mark ${PG().examPass}%. ${e && e.n ? `Best so far ${e.best}%.` : ""} Finishing the exam completes tonight's reading. If you don't pass, tomorrow becomes a resit day.</p>${ready ? `<a class="btn" href="#exam/${m.id}">Start the exam</a>` : `<p>The exam opens once ${m.prereq.length ? "the prerequisites are passed and " : ""}every lesson is complete.</p>`}</section>`;
       after = root => { const f = $("#ofFin", root); if(f){ f.textContent = e && e.at === dkey() ? "Finish the night reading" : "Take the exam to finish"; f.disabled = !(e && e.at === dkey()); } }; }
   } else {
     const r = A.readings.find(x => x.id === o.ref);
     if(k === "m") body = r ? `<p class="muted" style="margin:0">On Sundays the course rests. The morning reading is from the Church's season: ${esc(SEASONS[r.season].name)}.</p><a class="tile" href="#reading/${r.id}"><div class="kicker" style="color:var(--brand)">Seasonal reading · ${r.mins} min</div><div class="ser" style="font-size:22px;font-weight:600;margin-top:4px">${esc(r.title)}</div><p class="small muted" style="margin:6px 0 0">${esc(r.hook)}</p><span class="btn" style="margin-top:12px;width:100%">${S.read[r.id] ? "Read again" : "Open the reading"}</span></a><p class="small muted" style="margin:0">Mark it as read at the end and this reading is complete.</p>` : "";
     else if(k === "d"){ const week = (S.ofLog || []).filter(x => x.kind === "L").slice(-6).map(x => x.ref), pool = shuf(week.flatMap(id => lessonCards(id)), "wk" + dkey()).slice(0, 8);
-      body = `<p class="muted" style="margin:0">Recall from this week's lessons, mixed together. Mixing topics is harder, and that is why it works.</p>${pool.length ? cardsHTML(pool, "This week") : `<section class="card"><p style="margin:0">Your first week's cards will appear here next Sunday.</p></section>`}`; }
+      body = `${heartSet(o).length ? `<p class="muted" style="margin:0">What you learned by heart this week. Say each one first, then read on.</p>${heartSet(o).map(h => heartHTML(h, "again", "By heart · this week")).join("")}` : ""}<p class="muted" style="margin:0">Recall from this week's lessons, mixed together. Mixing topics is harder, and that is why it works.</p>${pool.length ? cardsHTML(pool, "This week") : `<section class="card"><p style="margin:0">Your first week's cards will appear here next Sunday.</p></section>`}`; }
     else { const week = (S.ofLog || []).filter(x => x.kind === "L").slice(-6).map(x => A.lessons[x.ref]);
       body = `${week.length ? `<section class="card"><div class="kicker">This week you learned</div><ul>${week.map(l => `<li><a href="#lesson/${l.id}">${esc(l.title)}</a></li>`).join("")}</ul></section>` : ""}
 <section class="card pr"><div class="kicker">Sunday examen</div><p class="ser" style="font-size:19px;margin:4px 0 0">Looking back over the week: which idea changed how you see yourself or others? Offer the week to God, and ask for the grace to keep learning well.</p></section>`; }
     if(k === "m") after = root => { const f = $("#ofFin", root); if(f && !S.read[o.ref]){ f.textContent = "Mark the reading as read to finish"; f.disabled = true; } };
   }
-  return {title:`${s.name} reading`, html:`${head}${body}${foot}`, after: root => { bindRecall(root); if(after) after(root); const f = $("#ofFin", root); if(f) f.onclick = () => { if(!f.disabled) ofFinish(k, f); }; }};
+  return {title:`${s.name} reading`, html:`${head}${body}${foot}`, after: root => { bindRecall(root); bindRich(root); if(after) after(root); const f = $("#ofFin", root); if(f) f.onclick = () => { if(!f.disabled) ofFinish(k, f); }; }};
 };
 
 VIEWS.plan = () => {
@@ -1243,7 +1293,9 @@ function icsDaily(){
     return ["BEGIN:VEVENT", `UID:anima-${s.k}-${Date.now()}-${i}@anima`, "DTSTAMP:" + f(new Date()), "DTSTART:" + f(d), "DTEND:" + f(e), "RRULE:FREQ=DAILY", `SUMMARY:Anima · ${s.name} reading`, `DESCRIPTION:${s.hour}: ${s.desc}.`, "BEGIN:VALARM", "TRIGGER:PT0M", "ACTION:DISPLAY", `DESCRIPTION:Anima · ${s.name} reading`, "END:VALARM", "END:VEVENT"].join("\r\n"); });
   dl(new Blob([["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Anima//EN", ...ev, "END:VCALENDAR"].join("\r\n")], {type:"text/calendar"}), "anima-daily-readings.ics"); toast("Open the file to add three daily reminders");
 }
-NEEDS.today = ["readings","academy","terms"]; NEEDS.office = ["readings","academy","terms"]; NEEDS.plan = ["readings","academy"];
+NEEDS.today = ["readings","academy","terms","heart","three"]; NEEDS.office = ["readings","academy","terms","heart","three"]; NEEDS.heart = ["academy","heart"]; NEEDS.lesson = [...new Set([...(NEEDS.lesson || []), "heart", "three"])];
+VIEWS.heart = () => { const b = bhAll(), H = A.heart || [], by = {}; H.forEach(h => (by[h.area] = by[h.area] || []).push(h));
+  return {title:"By heart", html:`<a class="small" href="#today">← Today</a><h1>By heart</h1><p class="muted" style="margin:0">${H.length} things that a clinical psychologist should be able to say without opening a book. One comes with each day's reading, and then comes back by itself after 1, 3, 7, 16, 35, 75 and 150 days. You've met ${H.filter(h => b[h.id]).length} so far.</p>${Object.keys(BH_AREA).filter(a => by[a]).map(a => `<section class="card"><h2 style="font-size:20px">${BH_AREA[a][0]}</h2><ul class="clean bh-l">${by[a].map(h => `<li${b[h.id] ? ' class="dn"' : ""}><a href="#lesson/${h.l}"><b>${esc(h.t)}</b><span class="small muted">${inline(h.hook)}</span></a></li>`).join("")}</ul></section>`).join("")}`}; }; NEEDS.plan = ["readings","academy"];
 
 NEEDS.map = ["readings"]; NEEDS.arena = ["readings"]; NEEDS.boss = ["readings"]; NEEDS.journey = ["readings","academy"];
 
