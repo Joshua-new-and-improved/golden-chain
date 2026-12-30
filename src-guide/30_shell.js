@@ -84,7 +84,7 @@ function openVerseSheet(p){
   const k=p.dataset.ref, txt=verseText(p);
   const [ks,kc,kv]=k.split("|");const cur=(typeof COMM_CUR!=="undefined"&&COMM_CUR&&COMM_CUR.slug===ks&&COMM_CUR.ch===+kc)?COMM_CUR:null;
   const vcBtn=(()=>{let n=p.nextElementSibling;for(let i=0;i<4&&n;i++,n=n.nextElementSibling){const b=n.matches?.(".vc-btn")?n:n.querySelector?.(".vc-btn");if(b)return b;if(n.matches?.("p.v"))break;}return null;})();
-  const hasC=!!vcBtn||(cur&&commAt(cur.d,+kv,ks,+kc).n);
+  const hasC=!!vcBtn||(cur&&(commAt(cur.d,+kv,ks,+kc).n||nearVerse(cur.d,+kv,ks,+kc)));
   openSheet(`<div class="label">${esc(refLabel(k))}</div><p class="vs-text">${esc(txt.length>220?txt.slice(0,218)+"…":txt)}</p>
    <div class="label">Highlight</div><div class="hl-row">${HL_COLORS.map(([c,l])=>`<button class="sw sw-${c}" data-hlc="${c}" aria-label="${l}" aria-pressed="${S.vhl[k]===c}"></button>`).join("")}<button class="sw sw-none" data-hlc="" aria-label="Remove highlight">✕</button></div>
    <label class="label" for="vnote-t" style="display:block;margin-top:14px">Note</label><textarea id="vnote-t" rows="3" placeholder="Write a note on this verse">${esc(S.vnote[k]||"")}</textarea>

@@ -82,6 +82,7 @@ def clip0(t,mx,mn):
 def fathers(s,n,d,cap):
     c=[]
     for x in d.get('f',[]):
+        if len(x)>5:continue   # shorter excerpts made for the verse panel in the app
         a=AU.get(str(x[2]),{}).get('n','');src=(x[3] or '').strip();k=series(s,n,a,src)
         if not k or re.sub(r'[^A-Za-z]','',src).isupper():continue
         if x[1]-x[0]>6 or BAD.search(x[4]):continue
@@ -218,6 +219,30 @@ def note(x,s,n):
     a,b,who,src,q,short,_=x;r=f'verse {a}' if a==b else f'verses {a}–{b}'
     if who=='Haydock':return f'<div class="n"><p class="r"><a href="#v{a}">On {r}</a></p><p>{"<strong>"+e(src)+".</strong> " if src else ""}{e(q)}</p></div>'
     return f'<div class="n"><p class="r"><a href="#v{a}">On {r}</a></p><blockquote>“{e(inner(q))}{" …" if short else ""}”</blockquote><p class="s">{e(who)}{", <i>"+e(src)+"</i>" if not src.startswith("in ") else ", "+e(src)}</p></div>'
+# St Thomas: his lectures in short where we have them, otherwise passages of the Summa (public-domain translation) on verses of the chapter
+TBAD=re.compile(BAD.pattern[:-1]+r'|\b(reprobat\w*|damned|venereal|fornicat\w*|lust\w*|seminal|slaves?|bondm[ae]n|heretic\w*|slay|killed?|usur\w*|women|woman|matrimony|virgin\w*|marriage)\b)' if BAD.pattern.endswith(')') else BAD.pattern+r'|\b(reprobat\w*|damned|venereal|fornicat\w*|lust\w*|seminal|slaves?|bondm[ae]n|heretic\w*|slay|killed?|usur\w*|women|woman|matrimony|virgin\w*|marriage)\b',re.I)
+def thomas(s,n,d,vt,nm):
+    out=[]
+    for a,b,t in d.get('x',[]):
+        r=f'verse {a}' if a==b else f'verses {a}–{b}';out.append(f'<div class="n"><p class="r"><a href="#v{a}">On {r}</a></p>'+''.join(f'<p>{e(x)}</p>' for x in t.split('\n'))+'</div>')
+    src='Our own short version, written from the Latin.' if out else ''
+    if not out:
+        c=[]
+        for a,b,ref,ti,x,url in d.get('t',[]):
+            if x.startswith(('…','“…','Objection')) or TBAD.search(x) or TBAD.search(ti) or 'Suppl' in ref:continue
+            k=len(stem(x)&stem(' '.join(vt.get(v,'') for v in range(a,b+1))));c.append((k-(len(x)>1100),a,b,ref,ti,x,url))
+        seen=set()
+        for k,a,b,ref,ti,x,url in sorted(c,key=lambda y:-y[0]):
+            if k<3 or a in seen or len(seen)>=3:continue
+            seen.add(a);out.append((a,b,ref,ti,x,url))
+        out=[f'<div class="n"><p class="r"><a href="#v{a}">On '+(f'verse {a}' if a==b else f'verses {a}–{b}')+f'</a></p><p><strong>{e(ti)}</strong></p>'+''.join(f'<p>{e(z)}</p>' for z in x.split('\n'))+f'<p class="s">St Thomas Aquinas, <i>Summa Theologiae</i> ({e(ref)})</p></div>' for a,b,ref,ti,x,url in sorted(out,key=lambda y:y[0])]
+        src='Translated by the Fathers of the English Dominican Province (1911–25).' if out else ''
+    lk=''
+    if d.get('l'):
+        code=d['l'][0][3] if len(d['l'])==1 else d['l'][0][3].rsplit('.L',1)[0];lk=f'<p><a href="https://aquinas.cc/la/en/~{code}" rel="noopener">Read his whole commentary on {e(nm)}, Latin and English</a> (Aquinas Institute, free)</p>'
+    if not out and not lk:return ''
+    stat['t']+=len(out)
+    return f'<h2>St Thomas Aquinas on {e(nm)}</h2>'+''.join(out)+lk+(f'<p class="dr">{src}</p>' if src else '')
 stat=collections.Counter()
 for i,(s,n) in enumerate(CH):
     b=BK[s];B=J(f'bible/{s}.json') if i==0 or CH[i-1][0]!=s else B
@@ -237,6 +262,7 @@ for i,(s,n) in enumerate(CH):
      f'<h2 id="text">The text of {e(nm)}</h2>',''.join(f'<p class="v" id="v{v}"><sup><a href="#v{v}">{v}</a></sup>{e(t)}</p>{cn}' for v,t,cn in ((x[0],x[1],chal(x)) for x in vs))]
     if F or H:q.append('<div id="notes"></div>')
     if F:q.append(f'<h2>What the Fathers and Doctors say about {e(nm)}</h2>'+''.join(note(x,s,n) for x in F))
+    q.append(thomas(s,n,d,vt,nm))
     if H:q.append(f'<h2>{"More notes" if F else "Notes on "+e(nm)}</h2>'+''.join(note(x,s,n) for x in H)+'<p class="dr">From George Leo Haydock’s Catholic Bible Commentary (1859), shortened.</p>')
     W=[w for k,w in D['words'].items() if k.rsplit('|',1)[0]==f'{s}|{n}']
     if W:q.append('<h2>Word by word</h2>'+''.join(f'<div class="n"><p class="r"><a href="#v{w["r"][2]}">Verse {w["r"][2]}: {e(w["w"])}</a></p><p><strong>{e(w["q"])}</strong></p><p>{e(w["a"])}</p></div>' for w in W))
