@@ -123,6 +123,7 @@ async function attachChapterComm(B,chap){
 // For the John 1–6 study units: Haydock and the other Fathers for the unit's verses (the Catena is already shown)
 async function attachUnitComm(B,chap){
   const r=await loadComm(B.slug,chap.n);if(!r)return;const d=r.d;
+  COMM_CUR={slug:B.slug,ch:chap.n,d};
   const head=document.getElementById("comm-head");if(head)head.innerHTML=await commChapterHead(B.slug,chap.n,d);
   document.querySelectorAll("#units .unit").forEach(u=>{
     const uu=(typeof UNITS!=="undefined"?UNITS:[]).find(x=>x.id===u.id);if(!uu)return;
