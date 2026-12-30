@@ -58,3 +58,5 @@ X={
 }
 if __name__=='__main__':
     n=sum(len(t.split()) for L in X.values() for _,_,t in L);print(sum(map(len,X.values())),n)
+from digest_heb import H as _H
+X.update({('hebrews',_c):_v for _c,_v in _H.items()})

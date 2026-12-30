@@ -43,4 +43,12 @@ Not covered
 - Verses on which nothing was found (6,331, mostly lists, laws and narrative in the Old Testament) now say so and open the nearest note.
 - All 35,804 verses opened by machine: every one shows something, no errors.
 - Commentary files split into 256 smaller ones (about 450 KB at most, except single long chapters).
-- STILL OPEN: about 7,900 notes with source titles in capitals that look like modern copyrighted translations. After this work 1,094 verses would lose their only Father if they were removed, and 385 of those would have no other note.
+- About 7,900 notes with source titles in capitals look like modern translations. Joshua decided on 30 December 2026 to leave them as they are.
+
+## 30 December 2026 · St Thomas on Hebrews in short
+- All 13 chapters, 303 verses, 129 sections, about 16,000 words, in our own words (digest_heb.py), written from the Latin text of the lectures.
+- Checked by machine: every verse is covered once; every phrase in quotation marks compared with the Douay text of the verse, and what differed corrected or shown to be his Latin reading or another book; every Father he is said to quote is named in the Latin of that chapter; all 303 verses opened in the app and the whole text shown.
+- Chapters 8, 9 and 10 were compared line by line with the Latin a second time; small corrections there and in 11. Chapters 1-7, 12 and 13 were written straight from the Latin and not compared a second time.
+- Two notes of our own, marked as such: on who wrote the letter (1:1), and that suffering is not always a punishment (12:5-8).
+- Left out: his divisions of the text, chains of Scripture references, variant readings, and side questions such as the furniture of the tabernacle, which sacraments can be repeated, and how angels are sent.
+- The edition of the Latin used leaves out part of some Scripture quotations; where a sentence depended on one, the meaning was taken from the rest of the sentence.
