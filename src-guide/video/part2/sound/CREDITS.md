@@ -1,0 +1,51 @@
+# Recorded sounds used in Part 2 (all CC0 on Freesound)
+
+- `bells1`: Bells of the Church of St. Peter & Paul (Crkva Svetog Petra i Pavla) 5 by SignatureSoundsOrg <https://freesound.org/s/870014/>
+- `bells2`: bec bells pealing cropped.wav by HMTSCCSound <https://freesound.org/s/554653/>
+- `bells5`: Church Bells_End of mass.wav by KaleidacousticsAudio <https://freesound.org/s/627198/>
+- `book2`: Book dropped on table by Valerie-Vivegnis <https://freesound.org/s/836521/>
+- `bookdrop`: Books Dropping by deleted_user_3280201 <https://freesound.org/s/178611/>
+- `boom`: TGN Boom FX 01.wav by TGN.LiveOrganism <https://freesound.org/s/608429/>
+- `bread1`: Crunching bread by Luisa_Sanchez <https://freesound.org/s/813436/>
+- `bread2`: dry crackle by cognito perceptu <https://freesound.org/s/723851/>
+- `chain2`: chain by nettimato <https://freesound.org/s/387240/>
+- `chant_rome`: Gregorian choir & organ in Rome <https://freesound.org/s/780488/>
+- `church_murmur`: Crowd in the church.wav by Sindbad13 <https://freesound.org/s/654533/>
+- `crickets`: Crickets at Night by hungryrj <https://freesound.org/s/502907/>
+- `desert`: Slight cricket singing with silent breeze recorded at night in the desert at Bagdad California by felix.blume <https://freesound.org/s/651241/>
+- `doorbang2`: Door Bang 1.wav by iamslenderman <https://freesound.org/s/315935/>
+- `doorbreak`: Wooden Door breaks by Saladsounds <https://freesound.org/s/723974/>
+- `doorkick`: Kicking/Forcing/Breaking Wooden Door by qubodup <https://freesound.org/s/160213/>
+- `drone4`: Massive Zebra Drone by be-steele <https://freesound.org/s/323052/>
+- `fire_close`: Campfire Close Crackling Sticks.mp3 by FunWithSound <https://freesound.org/s/588401/>
+- `fire_kind`: Campfire deer camp - adding kindling - med wind - part 4.wav by Ambient-X <https://freesound.org/s/660298/>
+- `gasp`: Crowd gasp.wav <https://freesound.org/s/635110/>
+- `gasp_shock`: Crowd shock.wav by deleted_user_2104797 <https://freesound.org/s/324898/>
+- `heart`: Heartbeat 97 BPM by Cloud-10 <https://freesound.org/s/688735/>
+- `heavyfall`: HeavyObjectsFalling.wav by wilhellboy <https://freesound.org/s/351374/>
+- `imp1`: DSGNImpt_Deep Cinematic Impact 3_ZAZZ by zazz.sound.design <https://freesound.org/s/754422/>
+- `imp2`: DSGNImpt_Deep Cinematic Impact 1_ZAZZ by zazz.sound.design <https://freesound.org/s/754420/>
+- `imp3`: Cinematic Low Pitch Impact by Jofae <https://freesound.org/s/408141/>
+- `imp4`: Micheal Bay Hit by Kinoton <https://freesound.org/s/347561/>
+- `imp_sub`: Subterranean Deep Sub-Bass Rumble Drop by brktkrgll <https://freesound.org/s/856174/>
+- `knock_heavy`: DoorKnock_heavy.aif by kbnevel <https://freesound.org/s/119833/>
+- `magshim`: MAGShim_Reverse, Shimmering, Sweeping, Slow_14_JW Audio by JW_Audio <https://freesound.org/s/831805/>
+- `march_army`: R16-15-Army Marching.wav by craigsmith <https://freesound.org/s/480656/>
+- `march_loop`: marching-concrete-loop.aif by stib <https://freesound.org/s/240732/>
+- `ooh`: Voice Choir OOOH.wav by Uzbazur <https://freesound.org/s/413713/>
+- `page`: Page Turn, Big Book by supaluci <https://freesound.org/s/726518/>
+- `revcym`: reverse cymbal.wav by John Rayson <https://freesound.org/s/23127/>
+- `riser1`: Cinematic Riser #3 subtle by BeaconStudio <https://freesound.org/s/859482/>
+- `riser2`: Metallic Horror Riser FX.wav by eldiariosonoro_ <https://freesound.org/s/545798/>
+- `sanctuary`: Quiet Ambience in a Small Church Sanctuary by leonelmail <https://freesound.org/s/427862/>
+- `scream`: Crowd Screaming by DigestContent <https://freesound.org/s/459101/>
+- `shimmer`: Shimmer by adh.dreaming <https://freesound.org/s/632344/>
+- `sparkle`: Mysterious Sparkle Flourish by SkySpeira <https://freesound.org/s/844398/>
+- `steps_grp`: Group Walking, Group Footsteps <https://freesound.org/s/758223/>
+- `steps_stone`: Footsteps stone + sneaker by xkeril <https://freesound.org/s/677069/>
+- `sword`: sheath_sword.wav by Qat <https://freesound.org/s/107590/>
+- `taiko_seq`: Taiko Drum Sequence for Looping (The Sacrifice) by Infinita08 <https://freesound.org/s/459561/>
+- `torchsw`: Torch Swooshes.WAV by kentnelson64 <https://freesound.org/s/647220/>
+- `whoosh1`: DSGNWhsh_Noisy air whoosh with little reverb and sub note_Anton Bushinskiy_AB FX by pryanic <https://freesound.org/s/776651/>
+- `whoosh2`: swoosh by Halgrimm <https://freesound.org/s/169867/>
+- `whoosh3`: fast simple chop 5.aif by dave.des <https://freesound.org/s/127197/>

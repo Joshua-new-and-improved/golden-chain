@@ -1,0 +1,724 @@
+{
+ "edge": {
+  "house": 0,
+  "fire": 3.894,
+  "town": 9.564,
+  "read": 12.739,
+  "bread": 14.812,
+  "raid": 16.815,
+  "judge": 20.615,
+  "face": 23.971,
+  "heart": 27.836,
+  "world": 33.019,
+  "book": 38.276,
+  "phone": 43.183,
+  "end": 51.329
+ },
+ "end": 56.48,
+ "lines": [
+  {
+   "k": "hook",
+   "text": "Forty nine people were killed for going to Mass.",
+   "a": 0.46,
+   "b": 3.334,
+   "w": [
+    [
+     "Forty",
+     0.46
+    ],
+    [
+     "nine",
+     0.782
+    ],
+    [
+     "people",
+     1.023
+    ],
+    [
+     "were",
+     1.365
+    ],
+    [
+     "killed",
+     1.545
+    ],
+    [
+     "for",
+     2.45
+    ],
+    [
+     "going",
+     2.59
+    ],
+    [
+     "to",
+     2.892
+    ],
+    [
+     "Mass.",
+     3.012
+    ]
+   ],
+   "take": "c_hook_2"
+  },
+  {
+   "k": "ban1",
+   "text": "It was the year three hundred and four.",
+   "a": 4.134,
+   "b": 5.669,
+   "w": [
+    [
+     "It",
+     4.134
+    ],
+    [
+     "was",
+     4.215
+    ],
+    [
+     "the",
+     4.377
+    ],
+    [
+     "year",
+     4.477
+    ],
+    [
+     "three",
+     4.78
+    ],
+    [
+     "hundred",
+     5.043
+    ],
+    [
+     "and",
+     5.305
+    ],
+    [
+     "four.",
+     5.446
+    ]
+   ],
+   "take": "c_ban1_2"
+  },
+  {
+   "k": "ban2",
+   "text": "The Emperor had banned the Bible, and banned Sunday Mass.",
+   "a": 5.929,
+   "b": 9.284,
+   "w": [
+    [
+     "The",
+     5.929
+    ],
+    [
+     "Emperor",
+     6.129
+    ],
+    [
+     "had",
+     6.511
+    ],
+    [
+     "banned",
+     6.692
+    ],
+    [
+     "the",
+     7.074
+    ],
+    [
+     "Bible,",
+     7.174
+    ],
+    [
+     "and",
+     7.777
+    ],
+    [
+     "banned",
+     7.978
+    ],
+    [
+     "Sunday",
+     8.561
+    ],
+    [
+     "Mass.",
+     8.963
+    ]
+   ],
+   "take": "c_ban2_4"
+  },
+  {
+   "k": "meet",
+   "text": "In a small town in Africa, they met anyway.",
+   "a": 9.904,
+   "b": 12.619,
+   "w": [
+    [
+     "In",
+     9.904
+    ],
+    [
+     "a",
+     10.025
+    ],
+    [
+     "small",
+     10.145
+    ],
+    [
+     "town",
+     10.507
+    ],
+    [
+     "in",
+     10.829
+    ],
+    [
+     "Africa,",
+     11.05
+    ],
+    [
+     "they",
+     11.734
+    ],
+    [
+     "met",
+     11.956
+    ],
+    [
+     "anyway.",
+     12.297
+    ]
+   ],
+   "take": "c_meet_3"
+  },
+  {
+   "k": "read",
+   "text": "One man read from the Scriptures.",
+   "a": 13.079,
+   "b": 14.652,
+   "w": [
+    [
+     "One",
+     13.079
+    ],
+    [
+     "man",
+     13.261
+    ],
+    [
+     "read",
+     13.603
+    ],
+    [
+     "from",
+     13.886
+    ],
+    [
+     "the",
+     14.047
+    ],
+    [
+     "Scriptures.",
+     14.168
+    ]
+   ],
+   "take": "c_read_2"
+  },
+  {
+   "k": "bread",
+   "text": "A priest broke the bread.",
+   "a": 15.052,
+   "b": 16.385,
+   "w": [
+    [
+     "A",
+     15.052
+    ],
+    [
+     "priest",
+     15.173
+    ],
+    [
+     "broke",
+     15.678
+    ],
+    [
+     "the",
+     16.001
+    ],
+    [
+     "bread.",
+     16.123
+    ]
+   ],
+   "take": "c_bread_2"
+  },
+  {
+   "k": "raid",
+   "text": "Then the soldiers came.",
+   "a": 17.735,
+   "b": 18.925,
+   "w": [
+    [
+     "Then",
+     17.735
+    ],
+    [
+     "the",
+     17.997
+    ],
+    [
+     "soldiers",
+     18.159
+    ],
+    [
+     "came.",
+     18.683
+    ]
+   ],
+   "take": "c_raid_2"
+  },
+  {
+   "k": "judge",
+   "text": "The judge asked the reader: why did you let them in?",
+   "a": 20.975,
+   "b": 23.611,
+   "w": [
+    [
+     "The",
+     20.975
+    ],
+    [
+     "judge",
+     21.116
+    ],
+    [
+     "asked",
+     21.478
+    ],
+    [
+     "the",
+     21.68
+    ],
+    [
+     "reader:",
+     21.82
+    ],
+    [
+     "why",
+     22.585
+    ],
+    [
+     "did",
+     22.846
+    ],
+    [
+     "you",
+     23.007
+    ],
+    [
+     "let",
+     23.128
+    ],
+    [
+     "them",
+     23.309
+    ],
+    [
+     "in?",
+     23.551
+    ]
+   ],
+   "take": "c_judge_3"
+  },
+  {
+   "k": "ans",
+   "text": "He said: without Sunday, we cannot live.",
+   "a": 24.311,
+   "b": 27.126,
+   "w": [
+    [
+     "He",
+     24.311
+    ],
+    [
+     "said:",
+     24.472
+    ],
+    [
+     "without",
+     24.914
+    ],
+    [
+     "Sunday,",
+     25.316
+    ],
+    [
+     "we",
+     26.362
+    ],
+    [
+     "cannot",
+     26.523
+    ],
+    [
+     "live.",
+     26.905
+    ]
+   ],
+   "take": "c_ans_4"
+  },
+  {
+   "k": "q2",
+   "text": "Do you have any Scriptures?",
+   "a": 28.176,
+   "b": 29.408,
+   "w": [
+    [
+     "Do",
+     28.176
+    ],
+    [
+     "you",
+     28.317
+    ],
+    [
+     "have",
+     28.459
+    ],
+    [
+     "any",
+     28.721
+    ],
+    [
+     "Scriptures?",
+     28.943
+    ]
+   ],
+   "take": "c_q2_2"
+  },
+  {
+   "k": "heart",
+   "text": "I have them in my heart.",
+   "a": 30.008,
+   "b": 31.929,
+   "w": [
+    [
+     "I",
+     30.008
+    ],
+    [
+     "have",
+     30.128
+    ],
+    [
+     "them",
+     30.368
+    ],
+    [
+     "in",
+     31.369
+    ],
+    [
+     "my",
+     31.489
+    ],
+    [
+     "heart.",
+     31.689
+    ]
+   ],
+   "take": "b1"
+  },
+  {
+   "k": "world",
+   "text": "Seventeen hundred years later, that same Mass is still offered, all over the world.",
+   "a": 33.379,
+   "b": 37.876,
+   "w": [
+    [
+     "Seventeen",
+     33.379
+    ],
+    [
+     "hundred",
+     33.881
+    ],
+    [
+     "years",
+     34.162
+    ],
+    [
+     "later,",
+     34.463
+    ],
+    [
+     "that",
+     35.106
+    ],
+    [
+     "same",
+     35.367
+    ],
+    [
+     "Mass",
+     35.708
+    ],
+    [
+     "is",
+     36.089
+    ],
+    [
+     "still",
+     36.21
+    ],
+    [
+     "offered,",
+     36.571
+    ],
+    [
+     "all",
+     37.113
+    ],
+    [
+     "over",
+     37.314
+    ],
+    [
+     "the",
+     37.515
+    ],
+    [
+     "world.",
+     37.635
+    ]
+   ],
+   "take": "c_world_3"
+  },
+  {
+   "k": "you1",
+   "text": "They risked their lives to hear these words.",
+   "a": 38.596,
+   "b": 40.77,
+   "w": [
+    [
+     "They",
+     38.596
+    ],
+    [
+     "risked",
+     38.818
+    ],
+    [
+     "their",
+     39.14
+    ],
+    [
+     "lives",
+     39.361
+    ],
+    [
+     "to",
+     39.864
+    ],
+    [
+     "hear",
+     40.005
+    ],
+    [
+     "these",
+     40.246
+    ],
+    [
+     "words.",
+     40.488
+    ]
+   ],
+   "take": "c_you1_3"
+  },
+  {
+   "k": "you2",
+   "text": "You can open them right now.",
+   "a": 41.13,
+   "b": 42.843,
+   "w": [
+    [
+     "You",
+     41.13
+    ],
+    [
+     "can",
+     41.271
+    ],
+    [
+     "open",
+     41.533
+    ],
+    [
+     "them",
+     41.795
+    ],
+    [
+     "right",
+     42.339
+    ],
+    [
+     "now.",
+     42.641
+    ]
+   ],
+   "take": "c_you2_3"
+  },
+  {
+   "k": "app1",
+   "text": "Open Golden Chain. Tap Mass.",
+   "a": 43.543,
+   "b": 46.804,
+   "w": [
+    [
+     "Open",
+     43.543
+    ],
+    [
+     "Golden",
+     43.883
+    ],
+    [
+     "Chain.",
+     44.344
+    ],
+    [
+     "Tap",
+     46.144
+    ],
+    [
+     "Mass.",
+     46.484
+    ]
+   ],
+   "take": "b1"
+  },
+  {
+   "k": "app2",
+   "text": "Every day's readings, and what the saints saw in them.",
+   "a": 47.304,
+   "b": 50.219,
+   "w": [
+    [
+     "Every",
+     47.304
+    ],
+    [
+     "day's",
+     47.565
+    ],
+    [
+     "readings,",
+     47.907
+    ],
+    [
+     "and",
+     48.772
+    ],
+    [
+     "what",
+     48.892
+    ],
+    [
+     "the",
+     49.073
+    ],
+    [
+     "saints",
+     49.234
+    ],
+    [
+     "saw",
+     49.636
+    ],
+    [
+     "in",
+     49.958
+    ],
+    [
+     "them.",
+     50.079
+    ]
+   ],
+   "take": "c_app2_4"
+  },
+  {
+   "k": "end",
+   "text": "It's free. The link is in our bio.",
+   "a": 51.669,
+   "b": 54.083,
+   "w": [
+    [
+     "It's",
+     51.669
+    ],
+    [
+     "free.",
+     51.891
+    ],
+    [
+     "The",
+     52.937
+    ],
+    [
+     "link",
+     53.077
+    ],
+    [
+     "is",
+     53.319
+    ],
+    [
+     "in",
+     53.439
+    ],
+    [
+     "our",
+     53.58
+    ],
+    [
+     "bio.",
+     53.721
+    ]
+   ],
+   "take": "c_end_3"
+  }
+ ],
+ "burst": 19.065,
+ "knocks": [
+  16.995,
+  17.335
+ ],
+ "th": 31.669,
+ "books": [
+  [
+   0,
+   4.914
+  ],
+  [
+   1,
+   5.844
+  ],
+  [
+   2,
+   7.224
+  ],
+  [
+   3,
+   8.983
+  ]
+ ],
+ "tap1": 46.384,
+ "tap2": 48.457,
+ "quote": 49.657
+}
