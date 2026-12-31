@@ -99,12 +99,17 @@ def page_tex(seed=0,w=150,h=200):
             d.text((x,y),q,(110,66,30),F);x+=l;k+=1
         y+=17
     return np.asarray(i).astype(np.float32)/255
-def page(x,tex,p,s,a,b,c,lit=1.,alpha=1.,blurpx=0):
+def page(x,tex,p,s,a,b,c,lit=1.,alpha=1.,blurpx=0,ms=None):
     """a loose leaf turning in the air: angles a,b,c, slightly curled"""
     h,w=tex.shape[:2];q=np.array([[-w/2,-h/2,0],[w/2,-h/2,0],[w/2,h/2,0],[-w/2,h/2,0]])*s;ca,sa,cb,sb,cc,sc=np.cos(a),np.sin(a),np.cos(b),np.sin(b),np.cos(c),np.sin(c);R=np.array([[cc,-sc,0],[sc,cc,0],[0,0,1]])@np.array([[cb,0,sb],[0,1,0],[-sb,0,cb]])@np.array([[1,0,0],[0,ca,-sa],[0,sa,ca]]);q=q@R.T;f=900/(900+q[:,2]);P=(q[:,:2]*f[:,None]+p).astype(np.float32)
     if abs(np.cross(P[2]-P[0],P[3]-P[1]))<60 if np.__version__<'2' else abs((P[2]-P[0])[0]*(P[3]-P[1])[1]-(P[2]-P[0])[1]*(P[3]-P[1])[0])<60:return
     x0,y0=np.floor(P.min(0)-6-blurpx*2).astype(int);x1,y1=np.ceil(P.max(0)+6+blurpx*2).astype(int);X0,Y0,X1,Y1=max(x0,0),max(y0,0),min(x1,W),min(y1,H)
     if X0>=X1 or Y0>=Y1:return
-    M=cv2.getPerspectiveTransform(np.float32([[0,0],[w,0],[w,h],[0,h]]),P-np.float32([X0,Y0]));sz=(X1-X0,Y1-Y0);n=R[:,2];sh=.55+.65*abs(n[1]*.4+n[0]*.5)+.25*abs(n[2]);t=cv2.warpPerspective(tex*np.array([1.,.93,.80],np.float32)*sh*lit,M,sz,flags=cv2.INTER_AREA);m=cv2.warpPerspective(np.ones((h,w),np.float32),M,sz,flags=cv2.INTER_LINEAR)*alpha
+    M=cv2.getPerspectiveTransform(np.float32([[0,0],[w,0],[w,h],[0,h]]),P-np.float32([X0,Y0]));sz=(X1-X0,Y1-Y0);n=R[:,2];sh=.55+.65*abs(n[1]*.4+n[0]*.5)+.25*abs(n[2]);t=cv2.warpPerspective(tex*np.array([1.,.93,.80],np.float32)*sh*lit,M,sz,flags=cv2.INTER_AREA);m=cv2.warpPerspective(np.ones((h,w),np.float32) if ms is None else ms,M,sz,flags=cv2.INTER_LINEAR)*alpha
     if blurpx>.6:t=cv2.GaussianBlur(t,(0,0),blurpx);m=cv2.GaussianBlur(m,(0,0),blurpx)
     m=m[...,None];x[Y0:Y1,X0:X1]=x[Y0:Y1,X0:X1]*(1-m)+t*(m>0)*np.minimum(1,m*1.0) if blurpx<=.6 else x[Y0:Y1,X0:X1]*(1-m)+t
+
+def burnt_tex(seed=0,w=150,h=200):
+    """a leaf that is burning: eaten edges, charred, with a glowing seam -> picture, outline"""
+    g=np.random.default_rng(seed+500);y,x=np.mgrid[:h,:w].astype(np.float32);n=sum(cv2.resize(g.normal(0,1,(max(2,h//k),max(2,w//k))).astype(np.float32),(w,h),interpolation=cv2.INTER_CUBIC)*a for k,a in((40,15),(16,8),(7,3.5)));d=np.minimum(np.minimum(x*1.15+6,w-x+8),np.minimum(y+(-26 if seed%2 else 8),h-y+(8 if seed%2 else -26)))+n-9
+    a=np.clip(d/1.6,0,1);t=page_tex(seed,w,h)*np.array([1.,.86,.64],np.float32);char=np.exp(-np.clip(d,0,None)/13.)[...,None];t=t*(1-.93*char)+np.array([.10,.05,.03],np.float32)*.93*char;e=np.exp(-((d-2.2)/2.6)**2)[...,None];t=t+e*np.array([2.6,1.05,.22],np.float32);return t.astype(np.float32),a.astype(np.float32)

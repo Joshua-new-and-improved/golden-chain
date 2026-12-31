@@ -1,0 +1,22 @@
+import json
+J=[
+('march','out/march3_2.png',33,'A great crowd of ancient Christians walks toward the camera at sunset. In front, two people in hooded robes walk hand in hand with steady steps, their legs moving, robes swinging and blowing in the wind. The crowd behind them walks too. Dust drifts, clouds move across the orange sky.'),
+('burn','out/burn_1.png',33,'Roman soldiers in front of a burning temple. The soldier in the middle swings his raised arm and throws a burning book into the fire. Big flames flicker and leap, a red banner flaps in the wind, sparks and burning pages fly upward, smoke rises.'),
+('burnb','out/burnb_1.png',33,'Burning pages of a holy book fly and tumble through the black air. The paper curls, turns to ash and flips over, bright flames lick upward quickly, glowing sparks and embers rise.'),
+('town','out/town_1.png',33,'People in hooded robes walk up a narrow stone street at night, away from the camera. Their legs step, their robes sway from side to side. Warm lamps flicker in the windows, palm leaves move in the wind.'),
+('read','out/read_1.png',25,'A bearded man with long dark curls reads aloud from an open book. His lips move as he speaks, his eyes move along the lines, he blinks, his head nods slightly. The lamp flame flickers, his hair moves softly. Static camera.'),
+('bread','out/bread_1.png',25,'An old priest with a long white beard lifts the pieces of glowing bread in his hands and breaks the bread apart. Golden light grows brighter from the bread. His hands move upward, his beard and sleeves sway, candles flicker.'),
+('gate','out/door_11.png',25,'Silhouettes of Roman soldiers with spears march forward through a stone gate toward the camera, legs stepping in rhythm, capes and a torn banner waving in the wind, dust rising, clouds moving in the golden sky.'),
+('judgec','out/judgec2_2.png',25,'A stern Roman judge with a golden laurel wreath looks down and speaks angrily. His mouth opens and closes as he talks, his brows frown, he blinks and leans forward. His purple cloak moves in the wind, clouds drift.'),
+('face','out/face2_3.png',25,'Close-up of a young man with long dark hair in strong wind. He lifts his chin and speaks, his lips move, a tear runs down his cheek, he blinks. His hair blows wildly across his face, sunlight glitters.'),
+('icon','out/icong_52.png',33,'A golden icon of a man with dark curly hair holding an open book. He slowly blinks and speaks solemnly, his lips move, his hair sways a little, the pages of the book lift. Golden leaves glitter. Static camera, the background stays still.'),
+('heart','out/heart_1.png',33,'A man with long dark hair stands with closed eyes and a gentle smile, his hand on his chest over a glowing golden heart. The light of the heart pulses brighter, he breathes deeply, his hair blows in the wind, many paper pages swirl around him and fly toward his heart.'),
+('sky','out/sky_1.png',33,'Time-lapse of a huge sky over the sea at sunrise. The clouds race and billow quickly across the sky, the sun rises on the horizon, light rays sweep, the sea glitters, birds fly.'),
+('wafr','out/wafr_1.png',25,'An African priest in golden vestments lifts a golden chalice high above his head with both hands. His robe sways, sunlight flashes on the gold, the great crowd behind him moves and prays, dust floats in the light.'),
+('wasia','out/wasia_1.png',25,'Snow falls softly at night on a wooden chapel. A crowd of people holding candles walks slowly toward the chapel door, the candle flames flicker, their cloaks sway. The priest in red raises his arms.'),
+('book','out/book_1.png',33,'An ancient book is opened by two hands and its pages burst upward. Glowing golden pages with writing fly out of the book toward the camera, turning and fluttering in the air, golden sparks rise.'),
+('girl','out/girl2_2.png',25,'A young woman sits by the window at sunrise and reads on her phone. Her thumb scrolls on the screen, she blinks, then smiles softly, her hair moves in the breeze, leaves sway, the sun rises over the city.'),
+('end','out/end_1.png',33,'A small white church on a hill at sunrise. Golden wheat waves in the wind, clouds drift slowly, birds fly across the sky, light rays move. Static camera.'),
+]
+ex=json.load(open('extra.json')) if __import__('os').path.exists('extra.json') else []
+json.dump([dict(name=n,pic=p,n=f,prompt=t,seed=11) for n,p,f,t in J]+ex,open('jobs.json','w'),indent=1)

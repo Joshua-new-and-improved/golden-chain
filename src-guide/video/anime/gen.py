@@ -37,7 +37,7 @@ def loadu(p):
 def unet(p='m/unet8'):
     if p not in _u:_u.clear();gc.collect();_u[p]=loadu(p)
     return _u[p]
-def sample(c,W,H,seed,steps=8,u='m/unet8',cfg=1.,neg=None,init=None,strength=1.,smp='dpm',cfgr=.0,log=True):
+def sample(c,W,H,seed,steps=8,u='m/unet8',cfg=1.,neg=None,init=None,strength=1.,smp='dpm',cfgr=.0,log=True,mask=None):
     U=unet(u);s=EulerDiscreteScheduler.from_pretrained('m/anim4/scheduler',timestep_spacing='trailing') if cfg==1 else (DPMSolverMultistepScheduler.from_pretrained('m/anim4/scheduler',use_karras_sigmas=True,algorithm_type='dpmsolver++') if smp=='dpm' else EulerAncestralDiscreteScheduler.from_pretrained('m/anim4/scheduler') if smp=='ea' else EulerDiscreteScheduler.from_pretrained('m/anim4/scheduler',timestep_spacing='trailing'));s.set_timesteps(steps);T=s.timesteps;g=torch.Generator().manual_seed(seed);n=torch.randn((1,4,H//8,W//8),generator=g)
     if init is not None:
         k=int(round(steps*(1-strength)));T=T[k:];x=s.add_noise(init,n,T[:1]);s.set_begin_index(k)
@@ -48,6 +48,8 @@ def sample(c,W,H,seed,steps=8,u='m/unet8',cfg=1.,neg=None,init=None,strength=1.,
             z=s.scale_model_input(x,t).to(BF).to(memory_format=torch.channels_last);e=U(z,t,encoder_hidden_states=c[0],added_cond_kwargs=dict(text_embeds=c[1],time_ids=ids)).sample.float()
             if cfg!=1:e0=U(z,t,encoder_hidden_states=neg[0],added_cond_kwargs=dict(text_embeds=neg[1],time_ids=ids)).sample.float();ec=e;e=e0+cfg*(e-e0);e=e*(1-cfgr)+cfgr*e*(ec.std()/e.std())
             x=s.step(e,t,x,generator=g).prev_sample
+            if mask is not None:   # keep everything outside the mask as it was
+                j=list(T).index(t);bk=s.add_noise(init,n,T[j+1:j+2]) if j+1<len(T) else init;x=mask*x+(1-mask)*bk
             if log:print('  step %.0f %.1fs'%(t,time.time()-t0),flush=True)
     return x
 _v=[None]

@@ -40,15 +40,34 @@ def icon_():
     for _ in range(26):   # places for small gleams: the brightest bits of gold, well apart
         k=int((c*l+gr.uniform(0,.12,c.shape)*(c>.5)).argmax());y,x=divmod(k,W);K.append((x,y,gr.uniform(0,6.28),gr.uniform(.5,1.1)));cv2.circle(c,(x,y),95,0,-1)
     return p,g.astype(np.float32),fig.astype(np.float32),n,K,l
+@cache
+def hair_():
+    p=icon_()[0];im=cv2.remap(p.im,xx+p.ox,yy+p.oy,1);return blur(((im.max(2)<.30)&(np.abs(xx-551)<290)&(yy>330)&(yy<830)).astype(np.float32)*np.clip((np.hypot((xx-530)/1.0,(yy-570)/1.15)-105)/90,0,1),8)
+@cache
+def env_():
+    import soundfile as sf
+    v,sr=sf.read('/home/claude/vid/tts2/vo3.wav');h=int(sr*.02);e=np.array([np.sqrt((v[i:i+h]**2).mean()) for i in range(0,len(v)-h,h)]);e=np.convolve(e,np.ones(4)/4,'same');return e/np.percentile(e,97)
+def mouth_(t):e=env_();return float(np.clip(np.interp(t/.02-1,np.arange(len(e)),e)*1.1-.12,0,1))
 def s_face(t):
     a=M._e['face'];TI=24.80;b=M._e['heart']
     def A():
         p=face_();u=(t-a)/1.3;sky=blur(p.mask(lambda d,y,x:(d<.08)*smooth(1560,1350,y)),16);hair=blur(p.mask(lambda d,y,x:(d>.03)*smooth(760,620,y)*smooth(560,640,x)),12);wx,wy=wind(t,hair,8,1.0,.013);x=p.draw(zoom=lerp(1.03,1.09,u),c=(800,650),cam=(lerp(20,2,u),0),dx=wx,dy=wy,flow=(-20,0,sky,3.0),t=t);x=screen(x,rays(x,(620,220),t,k=.45,thr=.70,seed=5));x=dust(x,t,90,21,k=.6,v=(-26,-16),big=.12);g=np.exp(-((t-24.45)/.16)**2);return star(x,(833,592),150,k=.9*g,w=2.) if g>.02 else x
     def B():
-        p,g,fig,n,K,l=icon_();u=(t-TI)/(b-TI);z=lerp(1.10,1.0,1-(1-np.clip((t-TI)/1.5,0,1))**3)+.045*u;c=(551,560);x=p.draw(zoom=z,c=c,cam=(lerp(-10,10,u),0),t=t);zz=1+(z-1)*.98;Z=lambda m:cv2.warpAffine(m,np.float32([[zz,0,c[0]*(1-zz)],[0,zz,c[1]*(1-zz)]]),(W,H),flags=cv2.INTER_LINEAR)
+        p,g,fig,n,K,l=icon_();u=(t-TI)/(b-TI);z=lerp(1.10,1.0,1-(1-np.clip((t-TI)/1.5,0,1))**3)+.045*u;c=(551,560);zz=1+(z-1)*.98;at=lambda a_,b_:(c[0]+(a_-c[0])*zz,c[1]+(b_-c[1])*zz);wx,wy=wind(t,hair_(),6,.7,.016);dy=wy-3.2*np.sin(2*np.pi*.33*t)*np.exp(-((xx-520)/330)**2-((yy-1000)/330)**2)
+        bk=max(np.exp(-((t-25.02)/.055)**4),np.exp(-((t-26.22)/.06)**4),np.exp(-((t-27.45)/.06)**4))
+        if bk>.02:
+            for a_,b_ in((477,524),(580,532)):ex,ey=at(a_,b_);dy=dy-bk*21*np.exp(-((xx-ex)/36)**2)*smooth(ey-34,ey+4,yy)*(1-smooth(ey+11,ey+16,yy))
+        mo=mouth_(t);mx_,my_=at(499,624);tl=.30*(xx-mx_)
+        if mo>.03:dy=dy-mo*11*np.exp(-((xx-mx_)/46)**2)*smooth(my_+tl-1,my_+tl+2,yy)*np.exp(-np.clip(yy-my_-tl,0,999)/46)
+        x=p.draw(zoom=z,c=c,cam=(lerp(-10,10,u),0),t=t,dx=wx,dy=dy)
+        if mo>.03:
+            v=(yy-my_-tl-mo*5.5)/(mo*6.+.6);h=(xx-mx_)/(26+8*mo);m_=np.clip(1.15-(v*v+h*h),0,1)[...,None]*min(1,mo*3);x=x*(1-m_)+np.array([.24,.085,.075],np.float32)*m_
+        Z=lambda m:cv2.warpAffine(m,np.float32([[zz,0,c[0]*(1-zz)],[0,zz,c[1]*(1-zz)]]),(W,H),flags=cv2.INTER_LINEAR)
         g_=Z(g);f_=Z(fig);s=xx*.8+yy*.6;B1=np.exp(-((s-(-300+2700*((t-TI-.02)/1.25)))/150)**2)+.9*np.exp(-((s-(-300+2700*((t-26.25)/1.5)))/180)**2);tw=.5+.5*np.sin(6.28*(n[0]*2.4+t*.55+n[1]));lf=.10+.16*tw**3   # leaf gold is never still
         k=1-(1-np.clip((t-25.30)/.6,0,1))**3;hc=(551,545);S=sunburst(hc,318,560,t,k)*(1-f_) if k>0 else 0*g_
         if k>0:x=x*(1-.22*k*(1-f_)*np.exp(-((xx-hc[0])**2+(yy-hc[1])**2)/430**2))[...,None]
+        # the gold leaf paints itself outward from his head
+        R=lerp(210,1700,ease((t-TI+.05)/1.55));rr=np.hypot(xx-551,(yy-480)*.86)+85*n[1]+60*noise(21,120);ins=np.maximum(1-smooth(R-50,R+25,rr),f_)[...,None];x=x*ins+x*np.array([.10,.13,.23],np.float32)*(1-ins);ed=np.exp(-((rr-R+20)/60)**2)*(R<1650);x=screen(x,(ed*(1-f_)*(.25+1.0*g_))[...,None]*np.array([1.,.80,.38],np.float32));g_=g_*ins[...,0]
         x=screen(x,((lf+B1*(.45+.55*tw)*.85)*g_*(.35+.9*Z(l)))[...,None]*np.array([1.,.84,.46],np.float32));x=screen(x,glow(hc,400,(1.,.74,.32),.34*k)*(1-f_)[...,None]);x=screen(x,(S*.95)[...,None]*np.array([1.,.86,.50],np.float32))
         for (a_,b_,ph,sp) in K:
             e=max(0,np.sin(1.9*sp*t+ph))**14+.9*float(np.exp(-((a_*.8+b_*.6-(-300+2700*((t-TI-.02)/1.25)))/120)**2))
